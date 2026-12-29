@@ -1,0 +1,10 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== early
+      button at (300, 293)
+PASS  home-at-once: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  app-at-once: nothing of it is seen any more  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen []
+PASS  back-at-once: nothing of it is seen any more  com.tj.optimized.lab.one/com.tj.optimized.lab.Screen []
+      (68 s)
+
+all passed

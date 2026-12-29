@@ -1,0 +1,31 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1250048 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install telegram.apk 93 MB: Success 5 s
+      install thunderbird.apk 11 MB: Success 2 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite net.thunderbird.android org.telegram.messenger.web
+
+== sleep
+      apps: com.android.settings com.android.deskclock com.android.contacts com.android.calendar com.android.camera2 com.android.gallery3d com.android.documentsui org.telegram.messenger.web net.thunderbird.android; 5 stand-ins of 80 MB
+      ballast 681574400 bytes, free 607 MB
+      processors: 4 at 40 %; fixed work 274 ms
+      awake: {'free': 308, 'idle': 116, 'ms': 11933, 'cold': 0, 'busy': 25880, 'fault': 41487, 'swin': 149, 'alive': 5}
+      asleep: {'free': 795, 'idle': 6, 'ms': 7925, 'cold': 0, 'busy': 22290, 'fault': 928, 'swin': 1, 'alive': 0}
+      asleep: {'free': 793, 'idle': 6, 'ms': 8654, 'cold': 0, 'busy': 22240, 'fault': 106, 'swin': 0, 'alive': 0}
+      awake: {'free': 331, 'idle': 106, 'ms': 8835, 'cold': 0, 'busy': 25150, 'fault': 35207, 'swin': 134, 'alive': 5}
+      awake: {'free': 350, 'idle': 84, 'ms': 8279, 'cold': 0, 'busy': 24580, 'fault': 18345, 'swin': 67, 'alive': 5}
+      asleep: {'free': 817, 'idle': 5, 'ms': 7913, 'cold': 0, 'busy': 20860, 'fault': 656, 'swin': 1, 'alive': 0}
+      processors: 4 at 100 %; fixed work 112 ms
+
+RESULT sleep (3 rounds, processors at 40 %)
+| background apps | free, MB | processor time per idle second, ms | 27 switches together, ms | started from nothing | processor time, ms | page faults from storage | read back from compressed memory, MB | stand-ins alive at the end |
+| - | - | - | - | - | - | - | - | - |
+| awake | 331 (308-350) | 106 (84-116) | 8835 (8279-11933) | 0 (0-0) | 25150 (24580-25880) | 35207 (18345-41487) | 134 (67-149) | 5 (5-5) |
+| asleep | 795 (793-817) | 6 (5-6) | 7925 (7913-8654) | 0 (0-0) | 22240 (20860-22290) | 656 (106-928) | 1 (0-1) | 0 (0-0) |
+      (1064 s)

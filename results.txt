@@ -1,0 +1,50 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1308956 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install launcher.apk 6 MB: Success 2 s
+      install probe.apk 0 MB: Success 0 s
+      install tiklive.apk 1 MB: Success 1 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe com.tj.tiklive org.lineageos.eleven
+
+== saver
+      processors: 4 at 40 %; fixed work 580 ms
+
+RESULT saver (processors at 40 %; the six seconds after the change)
+
+home screen (com.android.launcher3/.Launcher)
+| Battery Saver goes | way | all processor time, ms | main thread of the app, ms | whole app, ms | screens built again | theme changed |
+| - | - | - | - | - | - | - |
+| - | nothing changed | 275 [252-375] | 0 [0-0] | 0 [0-0] | 0 in 12 | 0 in 12 |
+| off | as Android does it | 1950 [1790-2118] | 203 [184-240] | 404 [362-459] | 6 in 6 | 6 in 6 |
+| off | theme left alone | 560 [510-742] | 0 [0-0] | 0 [0-0] | 0 in 6 | 0 in 6 |
+| on | as Android does it | 2160 [1798-2222] | 221 [203-257] | 418 [335-507] | 6 in 6 | 6 in 6 |
+| on | theme left alone | 455 [358-525] | 0 [0-0] | 0 [0-0] | 0 in 6 | 0 in 6 |
+
+TikLive player screen (com.tj.tiklive/.PlayerActivity
+Failed to write while dumping service activity: Broken pipe)
+| Battery Saver goes | way | all processor time, ms | main thread of the app, ms | whole app, ms | screens built again | theme changed |
+| - | - | - | - | - | - | - |
+| - | nothing changed | 415 [300-620] | 1 [0-9] | 9 [0-68] | 0 in 12 | 0 in 12 |
+| off | as Android does it | 2385 [2272-2458] | 103 [89-151] | 418 [335-473] | 6 in 6 | 6 in 6 |
+| off | theme left alone | 525 [472-590] | 0 [0-0] | -6 [-21-0] | 0 in 6 | 0 in 6 |
+| on | as Android does it | 2350 [2285-2570] | 133 [107-155] | 421 [298-552] | 6 in 6 | 6 in 6 |
+| on | theme left alone | 420 [355-498] | 0 [0-0] | -3 [-24-8] | 0 in 6 | 0 in 6 |
+
+Android settings (com.android.settings/.homepage.SettingsHomepageActivity
+Failed to write while dumping service activity: Broken pipe)
+| Battery Saver goes | way | all processor time, ms | main thread of the app, ms | whole app, ms | screens built again | theme changed |
+| - | - | - | - | - | - | - |
+| - | nothing changed | 305 [275-360] | 0 [0-0] | 0 [0-0] | 0 in 12 | 0 in 12 |
+| off | as Android does it | 4725 [4592-4938] | 527 [487-608] | 1666 [1512-1876] | 6 in 6 | 6 in 6 |
+| off | theme left alone | 745 [705-860] | 0 [0-1] | 186 [179-244] | 0 in 6 | 0 in 6 |
+| on | as Android does it | 4955 [4572-5158] | 525 [469-574] | 1544 [1212-1974] | 6 in 6 | 6 in 6 |
+| on | theme left alone | 655 [615-750] | 0 [0-1] | 203 [192-228] | 0 in 6 | 0 in 6 |
+
+Battery Saver policy, only as Android does it: enable_night_mode=true
+only with the theme left alone: value: enable_night_mode=false
+      processors: 4 at 100 %; fixed work 230 ms
+      (956 s)

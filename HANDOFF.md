@@ -2,7 +2,7 @@
 
 Read `CLAUDE.md` first (the owner's request and every standing rule), then this, then `docs/DESIGN.md`.
 
-## Where it stands (2026-12-29, 21:35Z)
+## Where it stands (2026-12-29, 22:00Z)
 
 **Done**
 - The whole app, version 1.0, branch `claude/build-v1`: rules (`Visit`, `Leftovers`, `Keep`), the pressing part (`Presser`, `PressService`,
@@ -14,7 +14,7 @@ Read `CLAUDE.md` first (the owner's request and every standing rule), then this,
   (`MainActivity.up`, `Presser.away`). Back while a page was still on its way is noticed too (`MainActivity.onResume`). While it waits, the service
   is not listed to other apps (`PressService.listen`), so browsers do no extra work because of it.
 
-**In progress**: the whole lab once more on the commit to be released (run 14).
+**In progress**: the whole lab once more on the commit to be released (run 15).
 
 **Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.
 

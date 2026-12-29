@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 
 /**
@@ -21,6 +22,7 @@ public final class PressService extends AccessibilityService {
     private static Ready waiting;
 
     private Presser presser;
+    private boolean watching;
 
     /** Calls back as soon as Android has started the service, at the latest after this time. */
     static void whenReady(long wait, Ready r) {
@@ -50,9 +52,32 @@ public final class PressService extends AccessibilityService {
     /** Takes itself off Android's list when it was put there for one cleanup only. */
     void goIfBorrowed() {
         Choice c = new Choice(this);
-        if (!c.borrowed()) return;
+        if (watching || !c.borrowed()) return;
         c.setBorrowed(false);
         disableSelf();
+    }
+
+    /**
+     * The owner went Home in the very moment a page of Settings was asked for. Android holds such a page back for five seconds and then shows it
+     * after all: if it comes, it is closed again. Nothing is done before that time, and nothing after it.
+     */
+    void closeLate(String app) {
+        if (watching) return;
+        watching = true;
+        long from = SystemClock.uptimeMillis();
+        Run.MAIN.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                boolean came = self != null && !Run.isWorking() && Presser.isPageOf(getRootInActiveWindow(), app);
+                if (came) performGlobalAction(GLOBAL_ACTION_BACK);
+                if (!came && self != null && !Run.isWorking() && SystemClock.uptimeMillis() - from < 8_000) {
+                    Run.MAIN.postDelayed(this, 250);
+                    return;
+                }
+                watching = false;
+                if (!Run.isWorking()) goIfBorrowed();
+            }
+        }, 3_000);
     }
 
     /** Hears what happens in Settings, and nothing else, while a cleanup runs; hears nothing at all otherwise. */

@@ -282,6 +282,19 @@ final class Presser implements Runnable, Run.Listener {
      * (AccessibilityManagerService calls setFocusedActivity), so a press in that moment would undo Home.
      */
     private boolean away() {
+        long from = SystemClock.uptimeMillis();
+        try {
+            return asked();
+        } finally {
+            asks++;
+            askedFor += SystemClock.uptimeMillis() - from;
+        }
+    }
+
+    private int asks;
+    private long askedFor;
+
+    private boolean asked() {
         Run.Host h = run.host;
         int up = h == null ? Screen.OURS : h.up();
         for (int i = 0; up == Screen.NOBODY && i < 10; i++) {
@@ -403,8 +416,13 @@ final class Presser implements Runnable, Run.Listener {
         return null;
     }
 
+    /** Is this window the App info page of the app with this name? */
+    static boolean isPageOf(AccessibilityNodeInfo root, String label) {
+        return root != null && root.getPackageName() != null && SETTINGS.contentEquals(root.getPackageName()) && names(root, label);
+    }
+
     /** Is this app's name the title of the page? */
-    private boolean names(AccessibilityNodeInfo root, String label) {
+    private static boolean names(AccessibilityNodeInfo root, String label) {
         for (AccessibilityNodeInfo n : root.findAccessibilityNodeInfosByViewId(SETTINGS + ":id/entity_header_title")) if (is(n, label)) return true;
         return text(root, label) != null;
     }
@@ -475,17 +493,20 @@ final class Presser implements Runnable, Run.Listener {
     private void finish(int how) {
         if (closing) return;
         closing = true;
+        run.note("asked whose screen is up: " + asks + " times, " + askedFor + " ms");
         hands.removeCallbacksAndMessages(null);
         if (visit != null && at < run.jobs.size()) {
             Run.Job j = run.jobs.get(at);       // what was done to this app counts, even if the rest was not
             j.slept = visit.sleep;
             j.cleared = visit.cache;
+            if (!opened) late = j.app.label;
         }
         Run.MAIN.post(() -> close(how));
         thread.quitSafely();
     }
 
     private boolean closed;
+    private volatile String late;           // the app whose page was asked for and has not come
 
     /** Main thread. The pages close under the cover, then the cover goes; when the owner went elsewhere, it goes at once and nobody is called back. */
     private void close(int how) {
@@ -493,6 +514,7 @@ final class Presser implements Runnable, Run.Listener {
         closed = true;
         if (thread != null) thread.quitSafely();
         Run.Host h = run.host;
+        if (how == Run.LEFT && late != null && !gone) service.closeLate(late);
         if (how == Run.LEFT || how == Run.SCREEN_OFF || h == null) {
             over(how);
             if (h != null && how == Run.LEFT) h.leave();

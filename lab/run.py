@@ -508,9 +508,8 @@ def part_early(when=(('home', (0, .1, .2, .35, .6)), ('back', (0, .1, .15, .2, .
             calm(load)
             time.sleep(1.5)
         if name.startswith('back') and covered():
-            say(f'      {name}: this Back was lost between two windows; once more')
-            open(f'{OUT}/lost-{name}.txt', 'w').write(sh('logcat -d -v time -b main,system,events'))
             sh('input keyevent BACK')
+            say(f'      {name}: this Back was lost between two windows; pressed once more')
             time.sleep(6)
         ours = APP + '/' in front()
         check(f'{name}: nothing of it is seen any more', bool(front()) and ours == name.startswith('back') and 'settings' not in front() and not covered() and not pages(), f'{front()} {pages()}')
@@ -765,6 +764,34 @@ def part_launcher():
     time.sleep(1)
     check('and the launcher is in front', 'com.tj.launcher' in front(), front())
     shot('launcher-2-home')
+
+
+def part_late():
+    """Android holds a page back for five seconds when it is asked for in the moment of Home. It is closed again; the owner's own pages are not."""
+    def info(p):
+        sh(f'am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:{p} -f 0x10000000')
+    for own in (False, True):
+        for t in (.3, .4, .5, .6, .8, 1, 1.3, 1.6):
+            fresh(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], own=own, service=not own)
+            x, y = button()
+            sh(f'input tap {x} {y}; sleep {t}; input keyevent HOME')
+            until(lambda: not covered(), 5, .1)
+            r = saved('report', 'text')
+            if 'App info asked for' in r and 'pressed' not in r and 'went somewhere else' in r:
+                break
+        else:
+            check('a page was asked for in the moment of Home', False, r)
+            continue
+        say(f'      own {own}, Home after {t} s')
+        time.sleep(3.2)
+        info(ONE)
+        until(lambda: 'settings' in front(), 5, .1)
+        check(f'own {own}: a page that comes late is closed again', bool(until(lambda: 'settings' not in front(), 5, .1)) and not pages(), front())
+        time.sleep(8)
+        check(f'own {own}: the service is as it was before', (f'{APP}/' in services()) != own, services())
+        info(ONE); time.sleep(4)
+        check(f'own {own}: a page the owner opens later stays', 'settings' in front(), front())
+        sh('input keyevent BACK')
 
 
 def part_calls():

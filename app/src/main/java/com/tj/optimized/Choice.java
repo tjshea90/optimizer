@@ -8,7 +8,7 @@ import java.util.Set;
 /** What the owner has chosen, and the last result. Kept in one small file. */
 final class Choice {
     private static final String CACHE = "cache", CACHE_NOT = "cache_not", SLEEP = "sleep", INSTALLERS = "installers";
-    private static final String LAST_AT = "last_at", LAST_BYTES = "last_bytes", LAST_EXACT = "last_exact", REPORT = "report", BORROWED = "borrowed";
+    private static final String LAST_AT = "last_at", LAST_BYTES = "last_bytes", LAST_EXACT = "last_exact", REPORT = "report", BORROWED = "borrowed", REST = "rest ";
 
     private final SharedPreferences prefs;
 
@@ -43,6 +43,18 @@ final class Choice {
         if (on) s.add(app);
         else s.remove(app);
         prefs.edit().putStringSet(SLEEP, s).apply();
+    }
+
+    /**
+     * What Android still counted as this app's cache right after it was cleared. Brave, for one, moves tens of megabytes from its cache
+     * folder to its own files; they stay on Android's count and no "Clear cache" takes them. They are not promised to the owner again.
+     */
+    long rest(String app) {
+        return prefs.getLong(REST + app, 0);
+    }
+
+    void setRest(String app, long bytes) {
+        prefs.edit().putLong(REST + app, bytes).apply();
     }
 
     boolean installers() {

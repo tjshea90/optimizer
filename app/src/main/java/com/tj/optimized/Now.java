@@ -52,7 +52,7 @@ final class Now {
             if (stop) return;
             if (choice.clears(a.pkg)) {
                 cacheApps++;
-                long b = canMeasure ? Apps.cache(c, a.info) : 0;
+                long b = canMeasure ? Apps.toClear(c, choice, a.info) : 0;
                 if (b >= Apps.EMPTY) bytes += b;
             }
             if (choice.sleeps(a.pkg) && a.keep == Keep.FREE) {

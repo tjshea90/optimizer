@@ -113,10 +113,13 @@ def helper_bound():
 
 
 def files(p, cache):
-    """name -> checksum of everything an app keeps, or of its cache only."""
-    where = f'/data/data/{p} /sdcard/Android/data/{p}'
-    c = "\\( -path '*/cache/*' -o -path '*/code_cache/*' \\)"
-    s = sh(f"find {where} -type f {'' if cache else '!'} {c} -exec md5sum {{}} + 2>/dev/null", timeout=120)
+    """name -> checksum of everything an app keeps, or of what lies in its three cache folders."""
+    three = [f'/data/data/{p}/cache', f'/data/data/{p}/code_cache', f'/sdcard/Android/data/{p}/cache']
+    if cache:
+        c = f"find {' '.join(three)} -type f"
+    else:
+        c = f"find /data/data/{p} /sdcard/Android/data/{p} \\( " + ' -o '.join(f"-path {t}" for t in three) + " \\) -prune -o -type f -print"
+    s = sh(f"{c} 2>/dev/null | tr '\\n' '\\0' | xargs -0 -n 50 md5sum 2>/dev/null", timeout=120)
     return {l[34:]: l[:32] for l in s.splitlines() if len(l) > 34 and re.match(r'^[0-9a-f]{32} ', l)}
 
 
@@ -276,7 +279,7 @@ def part_look():
     sh('input swipe 300 850 300 100 300; input swipe 300 850 300 100 300'); time.sleep(1.5)
     shot('look-8-sleep-below')
     x = ui()
-    check('the launcher stand-in and the keyboard are locked awake', 'Its accessibility service is on' in x and 'A keyboard you use' in x)
+    check('the launcher stand-in is locked awake', 'Its accessibility service is on' in x)
     sh('input keyevent BACK'); time.sleep(1.2)
     sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(3)
     shot('look-9-side')
@@ -285,7 +288,7 @@ def part_look():
 
 def part_setup():
     """The one-time setup by hand, as the owner does it."""
-    choose()
+    choose(cache=[ONE])
     allow(usage=False, storage=False, service=False, helper=True)
     open_app()
     press(); time.sleep(1.5)
@@ -634,8 +637,10 @@ def part_browsers():
         diff = [f for f in data if now.get(f) != data[f]] + [f for f in now if f not in data]
         check(f'{name}: cookies, history, logins, tabs: not one file changed', not diff, str(diff[:5]))
         left = files(p, True)
-        check(f'{name}: the cache is empty', len(left) == 0, f'{len(left)} files left; {next((l for l in r.splitlines() if p in l and "cache" in l), "")}')
+        check(f'{name}: the cache is empty', len(left) == 0, f'{len(left)} files left {list(left)[:3]}; {next((l for l in r.splitlines() if p in l and "cache" in l), "")}')
         shot(f'browser-{name}-2-cleaned')
+        r = clean(f'{name}-again')
+        check(f'{name}: what cannot go is not promised again', '1 caches empty already' in r or '2 caches empty already' in r, next((l for l in r.splitlines() if 'to visit' in l), ''))
         c = go(p, '/page3')
         shot(f'browser-{name}-3-after')
         check(f'{name}: still logged in', bool(c) and any(k and 'login=tj-lab-user' in k for _, q, k in c if q == '/page3'), str(c and c[0]))

@@ -97,7 +97,7 @@
     <string name="set_files">Delete leftover files</string>
     <string name="set_files_text">Every time, only what nothing needs any more:</string>
     <string name="kind_removed">Files of apps you have removed</string>
-    <string name="kind_thumbs">Preview pictures of photos and films that are gone</string>
+    <string name="kind_thumbs">Previews of photos and films that are gone</string>
     <string name="kind_logs">The tablet\'s old debug logs</string>
     <string name="kind_temp">Temp files nobody has touched for a week</string>
     <string name="kind_traces">Folder notes left by Windows and Mac computers</string>

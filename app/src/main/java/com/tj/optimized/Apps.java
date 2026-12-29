@@ -157,6 +157,14 @@ final class Apps {
         return mode == AppOpsManager.MODE_ALLOWED;
     }
 
+    /** What "Clear cache" would free here, or {@link #UNKNOWN}: Android's count without what the last clearing could not take. */
+    static long toClear(Context c, Choice choice, ApplicationInfo i) {
+        long now = cache(c, i);
+        if (now == UNKNOWN) return now;
+        long rest = choice.rest(i.packageName);
+        return Math.max(0, now - rest);
+    }
+
     /** The app's cache in bytes as Android counts it, or {@link #UNKNOWN}. */
     static long cache(Context c, ApplicationInfo i) {
         try {

@@ -185,7 +185,7 @@ final class Run {
             }
             if (choice.clears(a.pkg)) {
                 if (measure) j.before = Apps.cache(c, a.info);
-                if (j.before != Apps.UNKNOWN && j.before < Apps.EMPTY) alreadyEmpty++;
+                if (j.before != Apps.UNKNOWN && j.before - choice.rest(a.pkg) < Apps.EMPTY) alreadyEmpty++;
                 else j.cache = true;
             }
             if (j.sleep || j.cache) out.add(j);
@@ -238,7 +238,11 @@ final class Run {
         measuring = true;
         thread("result", () -> {
             boolean measure = Apps.canMeasure(c);
-            for (Job j : jobs) if (measure && j.cleared == Visit.DONE) j.after = Apps.cache(c, j.app.info);
+            Choice choice = new Choice(c);
+            for (Job j : jobs) if (measure && j.cleared == Visit.DONE) {
+                j.after = Apps.cache(c, j.app.info);
+                if (j.after != Apps.UNKNOWN) choice.setRest(j.app.pkg, j.after < Apps.EMPTY ? 0 : j.after);
+            }
             for (Job j : jobs) note(j.app.pkg + ": " + (j.sleep ? "sleep " + WORD[j.slept] + ", " : "") + (j.cache ? "cache " + WORD[j.cleared] + " "
                     + j.before + " -> " + j.after + " B" : "") + (j.why.isEmpty() ? "" : " (" + j.why + ")"));
             MAIN.post(this::over);

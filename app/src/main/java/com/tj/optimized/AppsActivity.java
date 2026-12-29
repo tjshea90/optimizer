@@ -107,7 +107,7 @@ public final class AppsActivity extends Activity {
             if (!Apps.canMeasure(this)) return;
             for (Apps.App a : found) {
                 if (w.isShutdown()) return;
-                a.cache = Apps.cache(this, a.info);
+                a.cache = Apps.toClear(this, choice, a.info);
             }
             runOnUiThread(() -> show(w, found));
         });

@@ -38,13 +38,14 @@ final class Keep {
     /** @param uid the app's user id; below 10000 it runs as Android itself. */
     static int reason(String app, int uid, boolean persistent, Facts f) {
         if (app.equals(f.self)) return SELF;
+        if (PARTS.contains(app)) return SYSTEM;
         if (f.home.contains(app) || HOMES.contains(app)) return HOME;
         if (f.keyboards.contains(app)) return KEYBOARD;
         if (f.access.contains(app)) return ACCESS;
         if (f.admins.contains(app)) return ADMIN;
         if (app.equals(f.web)) return WEB;
         if (app.equals(f.wallpaper)) return WALLPAPER;
-        if (persistent || uid < 10_000 || PARTS.contains(app) || app.startsWith("com.android.providers.")) return SYSTEM;
+        if (persistent || uid < 10_000 || app.startsWith("com.android.providers.")) return SYSTEM;
         return FREE;
     }
 

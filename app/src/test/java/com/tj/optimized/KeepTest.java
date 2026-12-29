@@ -15,7 +15,8 @@ public class KeepTest {
         f.keyboards.add("app.swoop.keyboard");
         f.access.addAll(Keep.packagesIn("com.tj.launcher/com.tj.launcher.Sleeper:com.reader/.Voice"));
         f.admins.add("com.find.tablet");
-        f.web = "com.android.webview";
+        f.web = "org.other.webview";
+        f.wallpaper = "com.moving.picture";
         return f;
     }
 
@@ -31,7 +32,9 @@ public class KeepTest {
         assertEquals(Keep.KEYBOARD, reason("app.swoop.keyboard"));
         assertEquals(Keep.ACCESS, reason("com.reader"));
         assertEquals(Keep.ADMIN, reason("com.find.tablet"));
-        assertEquals(Keep.WEB, reason("com.android.webview"));
+        assertEquals(Keep.SYSTEM, reason("com.android.webview"));
+        assertEquals(Keep.WEB, reason("org.other.webview"));
+        assertEquals(Keep.WALLPAPER, reason("com.moving.picture"));
         assertEquals(Keep.SYSTEM, reason("com.android.systemui"));
         assertEquals(Keep.SYSTEM, reason("com.android.providers.media"));
         assertEquals(Keep.SYSTEM, Keep.reason("some.vendor.thing", 1000, false, tablet()));

@@ -226,12 +226,12 @@ def part_compile():
         say(f'      {p}: profile {sh(f"stat -c %s /data/misc/profiles/cur/0/{p}/primary.prof")} bytes; the ordinary app sees: {probe("state", f"a{len(lines)}", 20, pkg=p)[:1]}')
     table = ['| app | state | start to screen, ms | processor time in the first 5 s, ms | memory, MB | machine code, MB |', '|' + ' - |' * 6]
     for n, p in enumerate(apps):
-        got = {'interpreted': [], 'compiled': [], 'whole': []}
+        got = {'as installed': [], 'compiled': [], 'whole': []}
         size, mem = {}, {}
         for r in range(rounds):
-            for s in (['interpreted', 'compiled'] if r % 2 == 0 else ['compiled', 'interpreted']):
+            for s in (['as installed', 'compiled'] if r % 2 == 0 else ['compiled', 'as installed']):
                 sh(f'am force-stop {p}')
-                sh(f'cmd package compile -m verify -f {p}', 600)
+                sh(f'cmd package compile -m quicken -f {p}', 600)     # what an install without a profile leaves behind
                 if s == 'compiled':
                     if r == 0:
                         throttle(SLOW)

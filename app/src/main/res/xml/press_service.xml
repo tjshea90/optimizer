@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No event types: between two cleanups Android has nothing to tell this service. PressService.listen turns its ears on for a cleanup. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/service_about"
+    android:packageNames="com.android.settings"
+    android:settingsActivity="com.tj.optimized.SettingsActivity" />

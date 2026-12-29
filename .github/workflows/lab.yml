@@ -1,0 +1,157 @@
+# The emulator lab: an Android 10 emulator set up like the tablet (Go: 2 GB, 4 cores, low_ram, 600 x 1024 at 170 dpi, font 1.2) runs real
+# cleanups, and lab/run.py checks what is gone and what is still there. Each group of parts gets an emulator of its own; its results and
+# pictures go to the branch lab-results-<run number>-<group>.
+name: Lab
+run-name: Lab ${{ inputs.parts || 'from a commit' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'A space starts another emulator'
+        default: 'look,setup clean,own leave,odd slow idle browsers launcher'
+  push:
+    branches: ['claude/**']
+    paths: ['lab/PARTS']
+
+permissions:
+  contents: write   # only to push the results branches
+
+jobs:
+  groups:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.g.outputs.list }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: g
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: |
+          [ -n "$PARTS" ] || PARTS=$(grep -v "^#" lab/PARTS)
+          echo "list=$(printf '%s' "$PARTS" | jq -Rsc 'split("[ \n]+"; null) | map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Release APK and the test apps
+        run: |
+          ./gradlew :app:assembleRelease :lab:assembleDebug -x lintVitalRelease --console=plain -q
+          mkdir -p /tmp/apks; cp app/build/outputs/apk/release/app-release.apk /tmp/apks/optimized.apk
+          for f in one two three; do cp lab/build/outputs/apk/$f/debug/*.apk /tmp/apks/$f.apk; done; ls -l /tmp/apks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-apks
+          path: /tmp/apks
+          retention-days: 3
+
+  # Kestrel as an x86_64 build, made from its own public sources; only when the group "browsers" is asked for.
+  kestrel:
+    needs: groups
+    if: contains(needs.groups.outputs.list, 'browsers')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    continue-on-error: true
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/cache@v4
+        id: apk
+        with:
+          path: /tmp/kestrel
+          key: kestrel-x86_64-2
+      - if: steps.apk.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 https://github.com/tjshea90/Browser /tmp/src && cd /tmp/src
+          ./gradlew :geckoapp:assembleDebug -PgeckoAbi=x86_64 --console=plain -q
+          mkdir -p /tmp/kestrel; cp $(find geckoapp/build/outputs/apk -name '*.apk' | head -1) /tmp/kestrel/kestrel.apk; ls -l /tmp/kestrel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kestrel
+          path: /tmp/kestrel/kestrel.apk
+          retention-days: 3
+
+  lab:
+    needs: [groups, kestrel]
+    if: always() && needs.groups.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        parts: ${{ fromJSON(needs.groups.outputs.list) }}
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd
+      ABI: ${{ contains(matrix.parts, 'browsers') && 'x86_64' || 'x86' }}     # the tablet is 32-bit; the browsers' test builds are 64-bit
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: lab-apks
+          path: /tmp/apks
+      - uses: actions/download-artifact@v5
+        if: contains(matrix.parts, 'browsers')
+        continue-on-error: true
+        with:
+          name: kestrel
+          path: /tmp/apks
+      - name: Brave, from its own releases
+        if: contains(matrix.parts, 'browsers')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api 'repos/brave/brave-browser/releases?per_page=30' --jq '.[]|select(.prerelease|not)|.tag_name as $t|.assets[]|select(.name|test("apk$"))|[$t,.name,.browser_download_url]|@tsv' > /tmp/brave.tsv || true
+          head -20 /tmp/brave.tsv
+          URL=$(grep -iE 'x64.*\.apk|x86_64.*\.apk' /tmp/brave.tsv | head -1 | cut -f3)
+          [ -n "$URL" ] && curl -sSL -o /tmp/apks/brave.apk "$URL"; ls -l /tmp/apks
+      - name: The owner's launcher, from its public releases
+        if: contains(matrix.parts, 'launcher')
+        run: |
+          U=https://github.com/tjshea90/Launcher; curl -sI $U | head -1
+          T=$(curl -sI $U/releases/latest | tr -d '\r' | sed -n 's/^location: .*tag\///ip'); echo "tag $T"
+          curl -s $U/releases/expanded_assets/$T | grep -o 'href="[^"]*\.apk"' | head
+          A=$(curl -s $U/releases/expanded_assets/$T | grep -o 'href="[^"]*\.apk"' | head -1 | cut -d'"' -f2)
+          [ -n "$A" ] && curl -sSL -o /tmp/apks/launcher.apk "https://github.com$A"; ls -l /tmp/apks
+      - name: Emulator image
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          python3 -m pip -q install pillow
+          SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | $SDKM/sdkmanager --licenses >/dev/null 2>&1 || true
+          $SDKM/sdkmanager --install emulator platform-tools "system-images;android-29;default;$ABI" >/dev/null
+          mkdir -p $ANDROID_AVD_HOME
+          echo no | $SDKM/avdmanager create avd -n go -k "system-images;android-29;default;$ABI" -d "Nexus 7 2013" --force
+          printf 'hw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=170\nhw.ramSize=2048\nhw.cpu.ncore=4\nhw.keyboard=yes\nhw.mainKeys=no\ndisk.dataPartition.size=4G\n' >> $ANDROID_AVD_HOME/go.avd/config.ini
+      - name: Start the emulator as an Android 10 Go tablet
+        run: |
+          nohup $ANDROID_HOME/emulator/emulator -avd go -gpu swiftshader_indirect -no-window -no-audio -no-snapshot -no-boot-anim -memory 2048 -cores 4 \
+            -skin 600x1024 > /tmp/emulator.log 2>&1 &
+          export PATH=$PATH:$ANDROID_HOME/platform-tools
+          timeout 240 adb wait-for-device
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
+          adb root; sleep 3; adb wait-for-device
+          if [ "$(adb shell getprop ro.config.low_ram | tr -d '\r')" != true ]; then
+            adb shell setprop ro.config.low_ram true; adb shell setprop sys.boot_completed 0; adb shell stop; sleep 2; adb shell start
+            for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 8
+          fi
+          adb shell wm size 600x1024; adb shell wm density 170; adb shell settings put system font_scale 1.2
+          adb shell svc power stayon true; adb shell wm dismiss-keyguard
+          for a in /tmp/apks/*.apk; do adb install -r -t -g $a 2>&1 | tail -1; done; adb shell pm list packages -3
+          tail -5 /tmp/emulator.log
+      - name: Clean and look
+        env:
+          PARTS: ${{ matrix.parts }}
+        run: |
+          export PATH=$PATH:$ANDROID_HOME/platform-tools
+          python3 lab/run.py
+      - name: Keep the results
+        if: always()
+        run: |
+          mkdir -p out; cp /tmp/emulator.log /tmp/brave.tsv out/ 2>/dev/null || true
+          cd out && git init -q -b lab-results && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "Lab ${{ github.run_id }} of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-results:lab-results-${{ github.run_number }}-$(echo '${{ matrix.parts }}' | tr , -)

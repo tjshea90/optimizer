@@ -1,0 +1,111 @@
+package com.tj.optimized;
+
+import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.AccessibilityServiceInfo;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.view.accessibility.AccessibilityEvent;
+
+/**
+ * Android's permission to press "Force stop" and "Clear cache" in Settings. Between two cleanups it listens to nothing: Android sends it no
+ * event, and it has no timer, so it costs a little memory and no battery. {@link Presser} does the work while a cleanup runs.
+ */
+public final class PressService extends AccessibilityService {
+    interface Ready {
+        /** @param s the running service, or null when Android did not start it in time. */
+        void ready(PressService s);
+    }
+
+    /** The running service. Main thread. */
+    static PressService self;
+    private static Ready waiting;
+
+    private Presser presser;
+
+    /** Calls back as soon as Android has started the service, at the latest after this time. */
+    static void whenReady(long wait, Ready r) {
+        if (self != null) {
+            r.ready(self);
+            return;
+        }
+        waiting = r;
+        Run.MAIN.postDelayed(() -> {
+            if (waiting == r) {
+                waiting = null;
+                r.ready(self);
+            }
+        }, wait);
+    }
+
+    @Override
+    protected void onServiceConnected() {
+        self = this;
+        listen(false);
+        Ready r = waiting;
+        waiting = null;
+        if (r != null) r.ready(this);
+        else if (!Run.isWorking()) goIfBorrowed();      // too late, or its app was ended in the middle of a cleanup
+    }
+
+    /** Takes itself off Android's list when it was put there for one cleanup only. */
+    void goIfBorrowed() {
+        Choice c = new Choice(this);
+        if (!c.borrowed()) return;
+        c.setBorrowed(false);
+        disableSelf();
+    }
+
+    /** Hears what happens in Settings, and nothing else, while a cleanup runs; hears nothing at all otherwise. */
+    void listen(boolean on) {
+        AccessibilityServiceInfo i = getServiceInfo();
+        if (i == null) return;
+        i.eventTypes = on ? AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED | AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED : 0;
+        i.packageNames = new String[] {Presser.SETTINGS};
+        i.flags = on ? AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS : 0;
+        i.notificationTimeout = 0;
+        setServiceInfo(i);
+    }
+
+    void begin(Run run) {
+        listen(true);
+        presser = new Presser(this, run);
+        presser.start();
+    }
+
+    void presserOver() {
+        presser = null;
+        listen(false);
+    }
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent e) {
+        if (presser != null) presser.lookSoon();
+    }
+
+    @Override
+    public void onInterrupt() {}
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        if (presser != null) presser.screenChanged();
+    }
+
+    @Override
+    public boolean onUnbind(Intent i) {
+        gone();
+        return super.onUnbind(i);
+    }
+
+    @Override
+    public void onDestroy() {
+        gone();
+        super.onDestroy();
+    }
+
+    private void gone() {
+        if (self == this) self = null;
+        if (presser != null) presser.serviceGone();
+        presser = null;
+    }
+}

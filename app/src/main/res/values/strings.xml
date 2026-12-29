@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Optimized</string>
+    <string name="service_about">Presses \"Force stop\" and \"Clear cache\" in Settings for the apps you picked, only after you pressed Clean. Between two cleanups it does nothing.</string>
+
+    <!-- The home screen -->
+    <string name="clean">Clean</string>
+    <string name="stop">Stop</string>
+    <string name="stopping">Stopping\u2026</string>
+    <string name="settings">Settings</string>
+    <string name="looking">Looking\u2026</string>
+    <string name="looking_sub">Checking what can go</string>
+    <string name="ready">Ready</string>
+    <string name="ready_sub">One press cleans everything below</string>
+    <string name="ready_bytes_sub">can go. One press does it all</string>
+    <string name="tidy">All clean</string>
+    <string name="tidy_sub">Hardly anything to clear right now</string>
+    <plurals name="awake_sub">
+        <item quantity="one">%d app is awake that you want asleep</item>
+        <item quantity="other">%d apps are awake that you want asleep</item>
+    </plurals>
+    <string name="last">Last cleaned %1$s</string>
+
+    <string name="cell_cache">Clear cache</string>
+    <string name="cell_sleep">Put to sleep</string>
+    <string name="cell_clip">Clipboard</string>
+    <string name="cell_files">Leftover files</string>
+    <string name="choose">Choose apps</string>
+    <plurals name="apps">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="with_size">%1$s \u00b7 %2$s</string>
+    <string name="all_empty_apps">%1$s \u00b7 empty</string>
+    <string name="with_awake">%1$s \u00b7 %2$d awake</string>
+    <string name="all_asleep">%1$s \u00b7 all asleep</string>
+    <string name="clip_full">Holds a copy</string>
+    <string name="clip_empty">Empty</string>
+    <string name="clip_emptied">Emptied</string>
+    <string name="clip_failed">Not emptied</string>
+    <string name="files_none">None found</string>
+    <string name="files_no_permission">Not allowed yet</string>
+    <string name="searching">Searching\u2026</string>
+    <string name="waiting">Waiting</string>
+    <string name="skipped">Skipped</string>
+    <string name="n_of_m">%1$d of %2$d</string>
+    <string name="n_cleared">%d cleared</string>
+    <string name="n_asleep">%d put to sleep</string>
+    <string name="all_empty">Already empty</string>
+    <string name="all_sleeping">Already asleep</string>
+    <string name="no_apps">No apps picked</string>
+    <string name="size_gone">%1$s gone</string>
+
+    <string name="working">Cleaning</string>
+    <string name="working_files">Looking for leftover files</string>
+    <string name="working_apps">Getting your apps ready</string>
+    <string name="working_end">Finishing</string>
+    <string name="doing_sleep">Putting it to sleep</string>
+    <string name="doing_cache">Clearing its cache</string>
+
+    <string name="freed_in">freed in %s</string>
+    <string name="done_in">done in %s</string>
+    <string name="done">Done</string>
+    <plurals name="seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <string name="minutes">%1$d min %2$d s</string>
+
+    <string name="note_switch">One switch is missing before it can clear caches and put apps to sleep. Set it up</string>
+    <plurals name="note_failed">
+        <item quantity="one">%d app did not work. See why</item>
+        <item quantity="other">%d apps did not work. See why</item>
+    </plurals>
+    <string name="note_stopped">Stopped before the end</string>
+    <string name="note_left">Stopped, because you went to another screen</string>
+    <string name="note_screen">Stopped, because the screen went off</string>
+    <string name="note_different">Settings looks different on this tablet. See the report</string>
+    <plurals name="note_kept">
+        <item quantity="one">%d app was left awake, because the tablet needs it now</item>
+        <item quantity="other">%d apps were left awake, because the tablet needs them now</item>
+    </plurals>
+
+    <!-- The question when the switch is missing -->
+    <string name="ask_title">One switch is missing</string>
+    <string name="ask_text">To clear caches and put apps to sleep, Optimized presses the buttons in Android\'s settings for you. Android asks you to allow that once, under Accessibility.</string>
+    <string name="ask_setup">Set it up</string>
+    <string name="ask_without">Clean without it</string>
+
+    <!-- Settings -->
+    <string name="back">Back</string>
+    <string name="head_apps">What the button does</string>
+    <string name="set_cache">Clear the cache of</string>
+    <string name="set_sleep">Put to sleep</string>
+    <string name="set_clip">Empty the clipboard</string>
+    <string name="set_clip_text">Every time. The last copy goes too, so nothing can be pasted or seen.</string>
+    <string name="set_files">Delete leftover files</string>
+    <string name="set_files_text">Every time, only what nothing needs any more:</string>
+    <string name="kind_removed">Files of apps you have removed</string>
+    <string name="kind_thumbs">Preview pictures of photos and films that are gone</string>
+    <string name="kind_logs">The tablet\'s old debug logs</string>
+    <string name="kind_temp">Temp files nobody has touched for a week</string>
+    <string name="kind_traces">Folder notes left by Windows and Mac computers</string>
+    <string name="kind_installers">Used installers too</string>
+    <string name="kind_installers_text">APK files in Download whose app is already installed in that version or a newer one. You can\'t get them back, so this is off until you switch it on.</string>
+    <string name="nothing">nothing</string>
+    <plurals name="files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <string name="kept_own">Left alone, because files of your own may be inside: %s</string>
+
+    <string name="head_setup">Set up once</string>
+    <string name="setup_press">Press the buttons for you</string>
+    <string name="setup_press_text">In the list that opens, tap Optimized and switch it on. Needed to clear caches and put apps to sleep.</string>
+    <string name="setup_press_self">On only while it cleans. Optimized switches it on and off by itself.</string>
+    <string name="setup_measure">See how big caches are</string>
+    <string name="setup_measure_text">Switch on \"Permit usage access\". Then empty caches are skipped, so a cleanup is faster, and you see how much was freed.</string>
+    <string name="setup_files">See leftover files</string>
+    <string name="setup_files_text">Tap Allow. Needed to find and delete leftover files.</string>
+    <string name="setup_on">On</string>
+    <string name="setup_missing">Tap to set up</string>
+    <string name="setup_adb_text">Optional: after this one command, the first switch is on only while a cleanup runs, and nothing of Optimized runs in between.\n\nadb shell pm grant com.tj.optimized android.permission.WRITE_SECURE_SETTINGS</string>
+
+    <string name="head_last">Last cleanup</string>
+    <string name="report">Report</string>
+    <string name="report_text">Every step with its time. Useful when something did not work.</string>
+    <string name="report_none">No cleanup yet</string>
+    <string name="share">Share</string>
+    <string name="version">Version %s</string>
+
+    <!-- Choosing apps -->
+    <string name="pick_cache_text">Only temporary files go. Logins, cookies, history, open tabs and settings stay. The next start of a cleared app can take a little longer.</string>
+    <string name="pick_sleep_text">A sleeping app does nothing until you open it again: no notifications, messages, alarms, music or downloads. Its data stays.</string>
+    <string name="all">All</string>
+    <string name="none">None</string>
+    <string name="tab_cache">Cache</string>
+    <string name="tab_sleep">Sleep</string>
+    <string name="cache_empty">Empty</string>
+    <string name="is_asleep">Asleep</string>
+    <string name="is_awake">Awake</string>
+    <string name="warn_vpn">%s \u00b7 its VPN switches off</string>
+    <string name="warn_alarm">%s \u00b7 its alarms will not ring</string>
+    <string name="head_kept">Always awake</string>
+    <string name="keep_home">Home screen</string>
+    <string name="keep_keyboard">A keyboard you use</string>
+    <string name="keep_access">Its accessibility service is on, and sleep would switch it off</string>
+    <string name="keep_admin">Device admin, Android does not allow it</string>
+    <string name="keep_web">Shows web pages inside other apps</string>
+    <string name="keep_wallpaper">Draws your live wallpaper</string>
+    <string name="keep_system">Part of Android</string>
+    <string name="loading">Loading your apps\u2026</string>
+
+    <string name="now">just now</string>
+</resources>

@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Three make-believe apps for the emulator lab, the same code under three names. Never part of a release.
+android {
+    namespace 'com.tj.optimized.lab'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.tj.optimized.lab'
+        minSdk 29
+        targetSdk 29
+        versionCode 1
+        versionName '1'
+    }
+    flavorDimensions = ['name']
+    productFlavors {
+        one {
+            applicationIdSuffix '.one'
+            manifestPlaceholders = [label: 'Lab One']
+        }
+        two {
+            applicationIdSuffix '.two'
+            manifestPlaceholders = [label: 'Lab Two']
+        }
+        three {
+            applicationIdSuffix '.three'
+            manifestPlaceholders = [label: 'Lab Three']
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

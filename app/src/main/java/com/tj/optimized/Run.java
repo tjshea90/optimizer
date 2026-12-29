@@ -1,0 +1,343 @@
+package com.tj.optimized;
+
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Rect;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * One cleanup, from the press of the button to its result. It lives on the main thread; the searching, measuring and deleting happen on
+ * threads of its own that end with it, and the pages in Settings are worked by {@link Presser}. When it is over nothing is left running.
+ */
+final class Run {
+    static final int WORKING = 1, OVER = 2;
+
+    interface Listener {
+        void onRun(Run r);
+    }
+
+    /** The screen that started it: the pages of Settings open on top of it, and close onto it. */
+    interface Host {
+        /** Opens a page of Settings on top of this screen. False when the screen is no longer there. */
+        boolean open(Intent page);
+
+        /** Closes whatever is on top of this screen. */
+        void comeBack();
+
+        /** Closes this screen and whatever is on top of it, because the owner has gone elsewhere. */
+        void leave();
+
+        /** Where this screen sits on the display, so that the cover lies exactly over it. */
+        Rect place();
+    }
+
+    /** One app and what is to be done with it. */
+    static final class Job {
+        Apps.App app;
+        boolean sleep, cache;
+        /** The results, in {@link Visit}'s words. */
+        int slept, cleared;
+        long before = Apps.UNKNOWN, after = Apps.UNKNOWN;
+        String why = "";
+
+        long freed() {
+            return before == Apps.UNKNOWN || after == Apps.UNKNOWN ? 0 : Math.max(0, before - after);
+        }
+
+        boolean failed() {
+            return slept == Visit.FAILED || cleared == Visit.FAILED;
+        }
+    }
+
+    /** Why the apps were not visited, or not all of them. */
+    static final int ALL = 0, NO_SERVICE = 1, STOPPED = 2, LEFT = 3, SCREEN_OFF = 4, SETTINGS_DIFFERENT = 5, NOT_ASKED = 6;
+
+    /** The run that goes on, or the last one of this process. Main thread only. */
+    static Run current;
+
+    static final Handler MAIN = new Handler(Looper.getMainLooper());
+
+    final Context c;
+    /** Null once the run is over, so that a closed screen can go. */
+    Host host;
+    final long started = System.currentTimeMillis();
+    private final long startedUp = SystemClock.elapsedRealtime();
+    private long endedUp;
+    int state = WORKING;
+
+    List<Job> jobs;                 // null until they are known
+    int at = -1;                    // the job being worked on
+    boolean onCache;                // it is at its cache, not its sleep
+    private float part;             // how far that job is
+    int ended = ALL;
+    /** Ticked apps that needed nothing: asleep already, or an empty cache. */
+    int alreadyAsleep, alreadyEmpty;
+    /** Ticked for sleep, but the tablet needs them awake at this moment. */
+    int keptAwake;
+
+    boolean clipEmpty;
+    boolean canSeeFiles;
+    Leftovers.Sum files;            // null while it searches
+    private volatile Leftovers search;
+    private boolean appsDone;
+    private volatile boolean stopAsked;
+    private final List<Listener> listeners = new ArrayList<>();
+    private final StringBuilder log = new StringBuilder();
+
+    private Run(Context c, Host host) {
+        this.c = c.getApplicationContext();
+        this.host = host;
+    }
+
+    static boolean isWorking() {
+        return current != null && current.state == WORKING;
+    }
+
+    /** @param withApps false when the owner chose to go on without the accessibility service. */
+    static Run start(Context c, Host host, boolean withApps) {
+        if (isWorking()) return current;
+        Run r = current = new Run(c, host);
+        r.begin(withApps);
+        return r;
+    }
+
+    void add(Listener l) {
+        if (!listeners.contains(l)) listeners.add(l);
+    }
+
+    void remove(Listener l) {
+        listeners.remove(l);
+    }
+
+    private void tell() {
+        for (Listener l : new ArrayList<>(listeners)) l.onRun(this);
+    }
+
+    // ---------------------------------------------------------------------------------------------- the steps
+
+    private void begin(boolean withApps) {
+        note("Optimized " + version() + ", " + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date(started)));
+        clipEmpty = clearClipboard(c);
+        note("clipboard: " + (clipEmpty ? "empty" : "NOT empty"));
+        canSeeFiles = Tablet.canSeeFiles(c);
+        Choice choice = new Choice(c);
+        if (canSeeFiles) thread("leftovers", () -> clearFiles(choice.installers()));
+        else {
+            files = new Leftovers.Sum();
+            note("leftovers: no permission to see files");
+        }
+        if (withApps) thread("apps", () -> {
+            List<Job> found = findJobs(choice);
+            MAIN.post(() -> jobsFound(found));
+        });
+        else {
+            jobs = new ArrayList<>();
+            appsOver(NOT_ASKED);
+        }
+        tell();
+    }
+
+    static boolean clearClipboard(Context c) {
+        ClipboardManager cm = c.getSystemService(ClipboardManager.class);
+        try {
+            cm.clearPrimaryClip();
+            return !cm.hasPrimaryClip();
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private void clearFiles(boolean installers) {
+        Leftovers l = Tablet.finder(c);
+        search = l;
+        if (stopAsked) l.stop = true;
+        l.search(installers);
+        Leftovers.Sum gone = Tablet.delete(c, l);
+        note("leftovers: found " + l.found.files() + " files, " + l.found.bytes() + " B; deleted " + gone.files() + ", " + gone.bytes() + " B; by kind "
+                + java.util.Arrays.toString(gone.files) + (gone.kept.isEmpty() ? "" : "; left alone, own files inside: " + gone.kept));
+        MAIN.post(() -> {
+            files = gone;
+            tell();
+            finishIfDone();
+        });
+    }
+
+    /** What there is to do in Settings. An app that is asleep already, or whose cache is empty, is not visited at all. */
+    private List<Job> findJobs(Choice choice) {
+        List<Job> out = new ArrayList<>();
+        Keep.Facts facts = Apps.facts(c);
+        boolean measure = Apps.canMeasure(c);
+        for (Apps.App a : Apps.chosen(c, choice, facts)) {
+            Job j = new Job();
+            j.app = a;
+            if (choice.sleeps(a.pkg)) {
+                if (a.keep != Keep.FREE || facts.unknown) keptAwake++;
+                else if (a.stopped) alreadyAsleep++;
+                else j.sleep = true;
+            }
+            if (choice.clears(a.pkg)) {
+                if (measure) j.before = Apps.cache(c, a.info);
+                if (j.before != Apps.UNKNOWN && j.before < Apps.EMPTY) alreadyEmpty++;
+                else j.cache = true;
+            }
+            if (j.sleep || j.cache) out.add(j);
+        }
+        note("apps: " + out.size() + " to visit, " + alreadyAsleep + " asleep already, " + alreadyEmpty + " caches empty already, " + keptAwake + " kept awake"
+                + (measure ? "" : "; sizes not known, no Usage access"));
+        return out;
+    }
+
+    private void jobsFound(List<Job> found) {
+        jobs = found;
+        if (jobs.isEmpty()) appsOver(ALL);
+        else if (stopAsked) appsOver(STOPPED);
+        else {
+            if (!Access.isOn(c) && !Access.switchOn(c)) appsOver(NO_SERVICE);
+            else PressService.whenReady(4_000, s -> {
+                if (s == null) appsOver(NO_SERVICE);
+                else if (stopAsked) appsOver(STOPPED);
+                else s.begin(this);
+            });
+        }
+        tell();
+    }
+
+    /** The presser is at this job now. */
+    void working(int job, boolean cache, float part) {
+        if (state != WORKING || job == at && cache == onCache && part <= this.part) return;
+        at = job;
+        onCache = cache;
+        this.part = part;
+        tell();
+    }
+
+    /** Every page is closed again (or there was none to open). */
+    void appsOver(int how) {
+        if (appsDone) return;
+        appsDone = true;
+        ended = how;
+        at = jobs.size();
+        note("apps: over, " + new String[] {"all visited", "the accessibility service is not running", "stopped by hand", "the owner went somewhere else",
+                "the screen went off", "Settings looks different here", "not asked for"}[how]);
+        PressService s = PressService.self;
+        if (s != null) s.goIfBorrowed();
+        tell();
+        finishIfDone();
+    }
+
+    private void finishIfDone() {
+        if (!appsDone || files == null || state == OVER || measuring) return;
+        measuring = true;
+        thread("result", () -> {
+            boolean measure = Apps.canMeasure(c);
+            for (Job j : jobs) if (measure && j.cleared == Visit.DONE) j.after = Apps.cache(c, j.app.info);
+            for (Job j : jobs) note(j.app.pkg + ": " + (j.sleep ? "sleep " + WORD[j.slept] + ", " : "") + (j.cache ? "cache " + WORD[j.cleared] + " "
+                    + j.before + " -> " + j.after + " B" : "") + (j.why.isEmpty() ? "" : " (" + j.why + ")"));
+            MAIN.post(this::over);
+        });
+    }
+
+    private static final String[] WORD = {"not tried", "done", "nothing to do", "FAILED"};
+    private boolean measuring;
+
+    private void over() {
+        endedUp = SystemClock.elapsedRealtime();
+        state = OVER;
+        host = null;
+        clipEmpty = clearClipboard(c) || clipEmpty;
+        note("over after " + (endedUp - startedUp) + " ms, freed " + freed() + " B");
+        String report;
+        synchronized (log) {
+            report = log.toString();
+        }
+        new Choice(c).setLast(System.currentTimeMillis(), freed(), exact(), report);
+        tell();
+    }
+
+    void stop() {
+        if (stopAsked || state == OVER) return;
+        stopAsked = true;
+        Leftovers l = search;
+        if (l != null) l.stop = true;
+        tell();
+    }
+
+    boolean stopAsked() {
+        return stopAsked;
+    }
+
+    // ---------------------------------------------------------------------------------------------- the figures
+
+    /** 0 to 1. The pages in Settings are nearly all of it; the files count for a tenth. */
+    float progress() {
+        if (state == OVER) return 1;
+        float f = files != null ? 1 : .3f, a = 0;
+        if (appsDone) a = 1;
+        else if (jobs != null && !jobs.isEmpty()) a = (Math.max(0, at) + part) / jobs.size();
+        return Math.min(.99f, .03f + .10f * f + .87f * a);
+    }
+
+    int count(boolean sleep, int result) {
+        int n = 0;
+        if (jobs != null) for (Job j : jobs) if ((sleep ? j.slept : j.cleared) == result) n++;
+        return n;
+    }
+
+    /** Apps where something did not work. */
+    int failures() {
+        int n = 0;
+        if (jobs != null) for (Job j : jobs) if (j.failed()) n++;
+        return n;
+    }
+
+    long cacheFreed() {
+        long n = 0;
+        if (jobs != null) for (Job j : jobs) n += j.freed();
+        return n;
+    }
+
+    long freed() {
+        return cacheFreed() + (files == null ? 0 : files.bytes());
+    }
+
+    /** False when a cache was cleared whose size nobody could tell. */
+    boolean exact() {
+        if (jobs != null) for (Job j : jobs) if (j.cleared == Visit.DONE && (j.before == Apps.UNKNOWN || j.after == Apps.UNKNOWN)) return false;
+        return true;
+    }
+
+    long took() {
+        return (state == OVER ? endedUp : SystemClock.elapsedRealtime()) - startedUp;
+    }
+
+    // ---------------------------------------------------------------------------------------------- the report
+
+    /** A line for the report under Settings > Last cleanup. Any thread. */
+    void note(String line) {
+        synchronized (log) {
+            if (log.length() < 24_000) log.append(String.format(Locale.US, "%7.2f  ", (SystemClock.elapsedRealtime() - startedUp) / 1000f)).append(line).append('\n');
+        }
+    }
+
+    private String version() {
+        try {
+            return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return "?";
+        }
+    }
+
+    private static void thread(String name, Runnable r) {
+        Thread t = new Thread(r, name);
+        t.setPriority(Thread.NORM_PRIORITY - 1);
+        t.start();
+    }
+}

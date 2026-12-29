@@ -1,0 +1,51 @@
+# How Optimized works, and why
+
+One button. The owner's six points, and what each really does on Android 10:
+
+| Point | What the button does | Who makes sure |
+|---|---|---|
+| 1 Cache of chosen apps | Opens the app's page in Android's Settings and presses "Clear cache" there | `Presser`, `Visit` |
+| 2 Sleep for chosen apps | On the same page "Force stop" and its OK. The app does nothing until it is opened again | `Presser`, `Visit`, `Keep` |
+| 3 Clipboard | `clearPrimaryClip()` at the start and again at the end; checks that nothing is left | `Run` |
+| 4 Kestrel and Brave | The same "Clear cache", ticked from the start. Cookies, history, logins and tabs lie outside the cache | `Keep.isBrowserToClear` |
+| 5 Temp files | `.tmp`/`.temp` files nobody wrote to for a week, MediaTek's debug logs older than a day | `Leftovers` |
+| 6 Other waste | Folders of removed apps, previews of deleted pictures, folder notes of Windows and macOS, and (off until switched on) used installers | `Leftovers` |
+
+The research behind it, with sources: `docs/RESEARCH.md`.
+
+## The parts
+
+- `Visit`: one app's visit as a state machine without Android in it. It is asked every 150 ms, or right after something changed, what to do
+  next. Every wait has an end.
+- `Presser`: looks at Settings through the accessibility service and does what `Visit` says. It finds buttons by Settings' own wording (read
+  from Settings' resources), on a page whose title is the right app. It presses three things: Force stop, the OK of "Force stop?", Clear cache.
+  "Clear storage" is never pressed: nothing in the code looks for it.
+- `PressService`: Android's permission for that. It hears nothing between two cleanups.
+- `Dash`: the home screen, and at the same time the cover that lies over Settings while it is worked. Both draw from the same `Run`.
+- `Run`: one cleanup from press to result, on the main thread. `Leftovers`, `Apps`, `Tablet` do their work on threads that end with it.
+- `Keep`: which apps are never put to sleep. Asked for the list, and again right before each press.
+
+## Rules that must stay
+
+1. **Nothing runs between two cleanups.** No timer, no receiver, no notification, no event types on the service.
+2. **The cover always goes**: at the end, on Stop, Home, Back, when the screen goes off, when the service or the app ends (Android removes the
+   window with the process). `MainActivity.whenBack` waits for the home screen at most 2.5 s. After three failed apps in a row the run ends.
+3. **When the owner goes somewhere else, nothing more is pressed.** `Presser.left`.
+4. **Never put to sleep**: Optimized itself, home screens (the owner's launcher by name), keyboards that are switched on, apps with an
+   accessibility service that is on (a force stop switches it off for good), device admins, the WebView, parts of Android. If Android does not
+   answer one of these questions, nothing is put to sleep.
+5. **Other entries of the accessibility list are never touched.** The own entry is appended (`Access.switchOn`) and taken out by Android itself
+   (`disableSelf`).
+6. **Files: only what is on the list above**, never through a link, each one checked again (size, time) right before it is deleted.
+   `Android/media` is never touched. A folder of a removed app that may hold the owner's own files is left alone and named in Settings.
+7. **Every deletion rule has a test** in `LeftoversTest`, with the things that only look like rubbish beside it.
+
+## Decisions
+
+- **targetSdk 29, on purpose.** With 30 or more an app can no longer see `Android/data` or other apps' files on the shared storage, so points 5
+  and 6 would be gone. The tablet is Android 10 and stays there; the app is not in a store.
+- **No "free up space" call.** `StorageManager.allocateBytes` can make Android delete caches, but it chooses the apps itself and keeps a tenth of
+  the storage back. The owner wants to choose.
+- **Plain Java, no libraries**: the tablet has 2 GB and slow storage.
+- **The look**: night ground, sand for what lies around, mint for what is clean. The dust around the button is as much as there is to clear; the arm
+  is the real progress. The screen stands still while nothing runs.

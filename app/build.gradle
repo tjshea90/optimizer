@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.tj.optimized'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.tj.optimized'
+        minSdk 29          // the tablet is Android 10 (API 29)
+        targetSdk 29       // on purpose, see docs/DESIGN.md: a higher one could no longer see leftover files on the shared storage
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Optimized's own key, public on purpose: every build anywhere installs over the one before. See docs/BUILD.md.
+    signingConfigs {
+        owner {
+            storeFile rootProject.file('signing/optimized.p12')
+            storePassword 'optimized-app'
+            keyAlias 'optimized'
+            keyPassword 'optimized-app'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.owner
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+
+    dependenciesInfo {
+        includeInApk false
+    }
+
+    lint {
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+        warningsAsErrors false
+        abortOnError true
+    }
+}
+
+// Nothing goes into the APK: the app uses Android's own classes only.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

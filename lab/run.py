@@ -1,0 +1,704 @@
+#!/usr/bin/env python3
+"""The emulator lab: real cleanups on an Android 10 Go emulator, and a look at what is gone and what is still there.
+
+Run by .github/workflows/lab.yml. Parts (comma list in PARTS): look, setup, clean, own, leave, odd, slow, idle, browsers, launcher.
+Everything is written to out/: results.txt, the app's own reports, pictures and short films.
+"""
+import http.server, os, re, subprocess, sys, threading, time
+from PIL import Image
+
+OUT = 'out'
+APP = 'com.tj.optimized'
+ME = f'{APP}/{APP}.PressService'
+ONE, TWO, THREE = [f'{APP}.lab.{n}' for n in ('one', 'two', 'three')]
+HELPER = f'{THREE}/{APP}.lab.Helper'
+GROUND = (0x0C, 0x11, 0x13)
+os.makedirs(OUT, exist_ok=True)
+lines, bad = [], []
+
+
+def say(s=''):
+    print(s, flush=True)
+    lines.append(s)
+    open(f'{OUT}/results.txt', 'w').write('\n'.join(lines) + '\n')
+
+
+def check(name, ok, detail=''):
+    say(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}")
+    if not ok:
+        bad.append(name)
+
+
+def adb(*a, timeout=60):
+    try:
+        r = subprocess.run(['adb', *a], capture_output=True, timeout=timeout)
+        return (r.stdout + r.stderr).decode('utf8', 'replace').replace('\r', '')
+    except subprocess.TimeoutExpired:
+        return 'TIMEOUT'
+
+
+def sh(c, timeout=60):
+    return adb('shell', c, timeout=timeout)
+
+
+def until(f, seconds=15, step=.25):
+    end = time.time() + seconds
+    while time.time() < end:
+        v = f()
+        if v:
+            return v
+        time.sleep(step)
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ the tablet
+
+def shot(name):
+    p = f'{OUT}/{name}.png'
+    with open(p, 'wb') as f:
+        f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+    return p
+
+
+def ui():
+    """Every text and button on the screen. Never during a cleanup: it switches other accessibility services off for a moment."""
+    sh('uiautomator dump /sdcard/ui.xml')
+    return sh('cat /sdcard/ui.xml; rm -f /sdcard/ui.xml')
+
+
+def find(text, x=None):
+    for a in ('text', 'content-desc'):
+        m = re.search(rf'{a}="{text}"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x or ui())
+        if m:
+            a, b, c, d = map(int, m.groups())
+            return (a + c) // 2, (b + d) // 2
+    return None
+
+
+def tap(text, wait=1.2):
+    p = until(lambda: find(text), 12, .5)
+    if not p:
+        say(f'      not on the screen: {text}')
+        return False
+    sh(f'input tap {p[0]} {p[1]}')
+    time.sleep(wait)
+    return True
+
+
+def front():
+    m = re.search(r'mCurrentFocus=Window\{\S+ \S+ ([^}]+)\}', sh('dumpsys window | grep mCurrentFocus'))
+    return m.group(1) if m else ''
+
+
+def covered():
+    """Is Optimized's cover on the display?"""
+    return bool(re.search(r'Window #\d+ Window\{\S+ u0 Optimized\}', sh('dumpsys window windows | grep "Window #"')))
+
+
+def pid(p):
+    return sh(f'pidof {p}').strip().split(' ')[0]
+
+
+def stopped(p):
+    m = re.search(r'User 0:.*?stopped=(\w+)', sh(f'dumpsys package {p}'))
+    return bool(m) and m.group(1) == 'true'
+
+
+def services():
+    return sh('settings get secure enabled_accessibility_services').strip()
+
+
+def helper_bound():
+    return 'Lab Three' in ''.join(re.findall(r'Bound services:\{.*', sh('dumpsys accessibility'))) or HELPER.split('/')[0] in sh('dumpsys activity services ' + HELPER)
+
+
+def files(p, cache):
+    """name -> checksum of everything an app keeps, or of its cache only."""
+    where = f'/data/data/{p} /sdcard/Android/data/{p}'
+    c = "\\( -path '*/cache/*' -o -path '*/code_cache/*' \\)"
+    s = sh(f"find {where} -type f {'' if cache else '!'} {c} -exec md5sum {{}} + 2>/dev/null", timeout=120)
+    return {l[34:]: l[:32] for l in s.splitlines() if len(l) > 34 and re.match(r'^[0-9a-f]{32} ', l)}
+
+
+# ------------------------------------------------------------------------------------------------ the apps
+
+def choose(cache=(), sleep=(), cache_not=(), installers=False):
+    """The owner's choice, as the app itself saves it."""
+    sh(f'am force-stop {APP}')
+    s = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
+    for k, v in (('cache', cache), ('sleep', sleep), ('cache_not', cache_not)):
+        s += f'<set name="{k}">' + ''.join(f'<string>{a}</string>' for a in v) + '</set>\n'
+    s += f'<boolean name="installers" value="{str(installers).lower()}" />\n</map>\n'
+    open('/tmp/choice.xml', 'w').write(s)
+    adb('push', '/tmp/choice.xml', '/data/local/tmp/choice.xml')
+    d = f'/data/data/{APP}'
+    sh(f'mkdir -p {d}/shared_prefs; cp /data/local/tmp/choice.xml {d}/shared_prefs/choice.xml; chown -R $(stat -c %u:%g {d}) {d}/shared_prefs; '
+       f'chmod 771 {d}/shared_prefs; chmod 660 {d}/shared_prefs/choice.xml; restorecon -R {d}/shared_prefs')
+
+
+def allow(usage=True, storage=True, service=True, helper=True, own=False):
+    sh(f'appops set {APP} GET_USAGE_STATS {"allow" if usage else "default"}')
+    for p in ('READ', 'WRITE'):
+        sh(f'pm {"grant" if storage else "revoke"} {APP} android.permission.{p}_EXTERNAL_STORAGE')
+    sh(f'pm {"grant" if own else "revoke"} {APP} android.permission.WRITE_SECURE_SETTINGS')
+    s = ':'.join(([HELPER] if helper else []) + ([ME] if service else []))
+    sh(f"settings put secure enabled_accessibility_services '{s}'; settings put secure accessibility_enabled {1 if s else 0}")
+    time.sleep(1.5)
+
+
+def fill(p, mb=6):
+    sh(f'am start -W -n {p}/{APP}.lab.Screen --ei fill {mb}')
+    until(lambda: f'{p} filled {mb}' in sh('logcat -d -s lab'), 60, .5)
+
+
+def rubbish():
+    """Leftovers of every kind, and beside them things that only look like it."""
+    sh('''cd /sdcard; rm -rf Android/data/com.gone.app Android/data/com.gone.music mtklog Pictures/.thumbnails Download/* Documents/*
+mkdir -p Android/data/com.gone.app/files Android/data/com.gone.music/files mtklog/mobilelog Pictures/.thumbnails Download Documents DCIM/Camera
+for f in Android/data/com.gone.app/files/engine.bin mtklog/mobilelog/main_log Download/old.tmp Documents/Thumbs.db Pictures/.thumbnails/999999.jpg; do head -c 400000 /dev/urandom > $f; done
+for f in Android/data/com.gone.music/files/song.mp3 mtklog/mobilelog/new_log Download/young.tmp Download/book.pdf DCIM/Camera/a.jpg Documents/letter.odt; do head -c 300000 /dev/urandom > $f; done
+touch -d '2026-11-01 10:00' Android/data/com.gone.app/files/engine.bin Android/data/com.gone.music/files/song.mp3 mtklog/mobilelog/main_log Download/old.tmp Documents/Thumbs.db Download/book.pdf
+touch -d '2026-11-01 10:00' Android/data/com.gone.app/files Android/data/com.gone.app Android/data/com.gone.music/files Android/data/com.gone.music''')
+    sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/DCIM/Camera/a.jpg')
+    # Android's clock can be ahead of or behind the dates above; what counts is only that they are weeks old.
+
+
+GONE = ['Android/data/com.gone.app', 'mtklog/mobilelog/main_log', 'Download/old.tmp', 'Documents/Thumbs.db', 'Pictures/.thumbnails/999999.jpg']
+KEPT = ['Android/data/com.gone.music/files/song.mp3', 'mtklog/mobilelog/new_log', 'Download/young.tmp', 'Download/book.pdf', 'DCIM/Camera/a.jpg', 'Documents/letter.odt']
+
+
+def there(f):
+    return sh(f'[ -e /sdcard/{f} ] && echo yes').strip() == 'yes'
+
+
+def open_app(wait=2.5):
+    sh(f'am start -W -n {APP}/.MainActivity')
+    time.sleep(wait)
+
+
+def saved(key, kind='long'):
+    x = sh(f'cat /data/data/{APP}/shared_prefs/choice.xml')
+    if kind == 'text':
+        m = re.search(rf'<string name="{key}">(.*?)</string>', x, re.S)
+        return m.group(1).replace('&#10;', '\n').replace('&quot;', '"').replace('&amp;', '&') if m else ''
+    m = re.search(rf'name="{key}" value="(\d+)"', x)
+    return int(m.group(1)) if m else 0
+
+
+BUTTON = None
+
+
+def button():
+    """The big button, looked up once by its name."""
+    global BUTTON
+    if BUTTON is None:
+        BUTTON = find('Clean') or (300, 300)
+        say(f'      button at {BUTTON}')
+    return BUTTON
+
+
+def press():
+    x, y = button()
+    sh(f'input tap {x} {y}')
+
+
+def clean(name, limit=120, film=None):
+    """Presses the button and waits for the end. The app's own report goes to out/."""
+    was = saved('last_at')
+    if film:
+        sh(f'rm -f /sdcard/{film}.mp4')
+        rec = subprocess.Popen(['adb', 'shell', f'screenrecord --time-limit {min(170, limit)} --bit-rate 6000000 /data/local/tmp/{film}.mp4'])
+        time.sleep(1)
+    t = time.time()
+    press()
+    ok = until(lambda: saved('last_at') != was, limit, .3)
+    took = time.time() - t
+    if film:
+        time.sleep(1.5)
+        sh('pkill -INT screenrecord')
+        rec.wait(timeout=20)
+        time.sleep(1)
+        adb('pull', f'/data/local/tmp/{film}.mp4', f'{OUT}/{film}.mp4')
+    r = saved('report', 'text')
+    open(f'{OUT}/report-{name}.txt', 'w').write(r)
+    say(f'      {name}: {took:.1f} s{"" if ok else ", NO END"}')
+    return r if ok else ''
+
+
+def fresh(cache=(), sleep=(), cache_not=(), **k):
+    """Apps full and running, the choice made, everything allowed, the clipboard full, the home screen of the app in front."""
+    sh('logcat -c')
+    allow_args = {a: k.pop(a) for a in list(k) if a in ('usage', 'storage', 'service', 'helper', 'own')}
+    for p in (ONE, TWO, THREE):
+        fill(p)
+    choose(cache, sleep, cache_not, **k)
+    allow(**allow_args)
+    sh(f"am start -W -n {ONE}/{APP}.lab.Screen --es copy secret123")
+    time.sleep(1.5)
+    open_app()
+
+
+def paste():
+    """What another app can paste now."""
+    sh('logcat -c')
+    sh(f'am start -W -n {THREE}/{APP}.lab.Screen')
+    until(lambda: 'clip has=' in sh('logcat -d -s lab'), 8, .3)
+    m = re.findall(r'clip has=(\w+) text=(.*?) pasted=\[(.*?)\]', sh('logcat -d -s lab'))
+    return m[-1] if m else None
+
+
+# ------------------------------------------------------------------------------------------------ the parts
+
+def part_look():
+    choose()
+    allow(usage=False, storage=False, service=False, helper=False)
+    d = []
+    for i in range(4):
+        sh(f'am force-stop {APP}')
+        d.append(int(re.search(r'TotalTime: (\d+)', sh(f'am start -W -n {APP}/.MainActivity')).group(1)))
+        time.sleep(1)
+    say(f'      cold start {sorted(d)} ms')
+    time.sleep(1.5)
+    shot('look-1-first')
+    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(1.5)
+    shot('look-2-settings-first')
+    fresh(cache=[ONE, TWO], sleep=[TWO, 'com.android.camera2'])
+    shot('look-3-ready')
+    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+    shot('look-4-settings')
+    sh('input swipe 300 850 300 200 400'); time.sleep(1.2)
+    shot('look-5-settings-below')
+    sh('input keyevent BACK'); time.sleep(1.2)
+    tap('Clear cache.*?'); time.sleep(1.5)
+    shot('look-6-cache')
+    tap('Sleep'); time.sleep(1)
+    shot('look-7-sleep')
+    sh('input swipe 300 850 300 100 300; input swipe 300 850 300 100 300'); time.sleep(1.5)
+    shot('look-8-sleep-below')
+    x = ui()
+    check('the launcher stand-in and the keyboard are locked awake', 'Its accessibility service is on' in x and 'A keyboard you use' in x)
+    sh('input keyevent BACK'); time.sleep(1.2)
+    sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(3)
+    shot('look-9-side')
+    sh('settings put system user_rotation 0'); time.sleep(2)
+
+
+def part_setup():
+    """The one-time setup by hand, as the owner does it."""
+    choose()
+    allow(usage=False, storage=False, service=False, helper=True)
+    open_app()
+    press(); time.sleep(1.5)
+    shot('setup-1-question')
+    tap('SET IT UP') or tap('Set it up')
+    time.sleep(1.5)
+    tap('Press the buttons for you', 2.5)
+    shot('setup-2-accessibility')
+    check('the list of accessibility services opens', 'com.android.settings' in front(), front())
+    tap('Optimized', 2); shot('setup-3-service')
+    tap('Use service', 2) or tap('Off', 2); shot('setup-4-allow')
+    tap('ALLOW', 2) or tap('Allow', 2) or tap('OK', 2)
+    check('the service is on, the other one still too', ME.split('/')[0] in services() and HELPER in services(), services())
+    for _ in range(3):
+        if APP in front():
+            break
+        sh('input keyevent BACK'); time.sleep(1.2)
+    tap('See how big caches are', 2.5); shot('setup-5-usage')
+    check('usage access opens at Optimized itself', 'UsageAccess' in front(), front())
+    tap('Permit usage access', 1.5)
+    sh('input keyevent BACK'); time.sleep(1.5)
+    tap('See leftover files', 2); shot('setup-6-files')
+    tap('ALLOW', 1.5) or tap('Allow', 1.5)
+    shot('setup-7-done')
+    check('both permissions are there', 'allow' in sh(f'appops get {APP} GET_USAGE_STATS') and
+          'WRITE_EXTERNAL_STORAGE: granted=true' in sh(f'dumpsys package {APP}'))
+    sh('input keyevent BACK'); time.sleep(2)
+    shot('setup-8-home')
+
+
+def part_clean():
+    """One whole cleanup: what was ticked is done, and nothing else."""
+    fresh(cache=[ONE, TWO], sleep=[TWO, 'com.android.settings', THREE])
+    rubbish()
+    data = {p: files(p, False) for p in (ONE, TWO, THREE)}
+    cache3 = files(THREE, True)
+    before = {p: len(files(p, True)) for p in (ONE, TWO, THREE)}
+    say(f'      cache files before: {before}; kept files: {[len(d) for d in data.values()]}')
+    check('there is something to paste first', (paste() or ('', '', ''))[2] == 'secret123')
+    open_app()
+    shot('clean-1-ready')
+    r = clean('clean', film='clean')
+    shot('clean-2-done')
+    after = {p: files(p, True) for p in (ONE, TWO, THREE)}
+    check('the caches of the ticked apps are empty', not after[ONE] and not after[TWO], f'{len(after[ONE])}, {len(after[TWO])} files left')
+    check('an app that was not ticked keeps its cache', after[THREE] == cache3)
+    for p in (ONE, TWO, THREE):
+        check(f'{p[-5:]}: logins, history, files unchanged', files(p, False) == data[p])
+    check('the app to sleep is asleep', stopped(TWO))
+    check('the other apps are not', not stopped(ONE) and not stopped(THREE))
+    check('the app with an accessibility service was ticked for sleep, but left awake', not stopped(THREE) and '1 kept awake' in r or '2 kept awake' in r)
+    check('Settings itself was not put to sleep', not stopped('com.android.settings'))
+    check('the other accessibility service is still on and connected', HELPER in services() and helper_bound(), services())
+    for f in GONE:
+        check(f'gone: {f}', not there(f))
+    for f in KEPT:
+        check(f'kept: {f}', there(f))
+    check('the cover is gone', not covered())
+    check('Optimized is in front again', APP + '/' in front(), front())
+    c = paste()
+    check('nothing can be pasted or seen', c is not None and c[0] == 'false' and c[1] == 'null' and c[2] == '', str(c))
+    check('the app opens and works after it', 'filled' in sh('logcat -d -s lab') and bool(pid(THREE)))
+    sh(f'am start -W -n {TWO}/{APP}.lab.Screen'); time.sleep(1)
+    check('a sleeping app wakes up when it is opened', not stopped(TWO) and bool(pid(TWO)))
+    film('clean')
+    open_app()
+    r = clean('again')
+    check('a second cleanup does not visit what is done already', 'apps: 1 to visit' in r or 'apps: 0 to visit' in r, next((l for l in r.splitlines() if 'to visit' in l), ''))
+
+
+def film(name):
+    """No picture of the film may show a page of Settings: the cover lies over all of them, from the press to the result."""
+    p = f'{OUT}/{name}.mp4'
+    d = f'/tmp/{name}'
+    os.makedirs(d, exist_ok=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', p, '-vsync', '0', f'{d}/%05d.png'])
+    n, odd = 0, []
+    for f in sorted(os.listdir(d)):
+        i = Image.open(f'{d}/{f}').convert('RGB')
+        n += 1
+        w, h = i.size
+        pts = [i.getpixel((int(w * x), int(h * y))) for x, y in ((.02, .35), (.98, .35), (.02, .62), (.98, .62), (.5, .66))]
+        if sum(max(abs(a - b) for a, b in zip(q, GROUND)) > 14 for q in pts) >= 2:
+            odd.append(f)
+    for f in odd[:3]:
+        Image.open(f'{d}/{f}').save(f'{OUT}/{name}-odd-{f}')
+    k = sorted(os.listdir(d))
+    for j, f in enumerate(k[len(k) // 6::max(1, len(k) // 6)][:5]):
+        Image.open(f'{d}/{f}').save(f'{OUT}/{name}-film-{j}.png')
+    check(f'{name}: Settings is never seen during a cleanup', n > 20 and not odd, f'{n} pictures, {len(odd)} odd')
+
+
+def part_own():
+    """With the one adb command the service is on only while a cleanup runs."""
+    fresh(cache=[ONE, TWO], sleep=[TWO], service=False, own=True)
+    check('off before', ME not in services())
+    r = clean('own')
+    check('it worked', stopped(TWO) and not files(ONE, True), r.splitlines()[-1] if r else '')
+    time.sleep(2)
+    check('off again, the other service untouched', ME not in services() and services() == HELPER and helper_bound(), services())
+    check('accessibility itself stays on for the other one', sh('settings get secure accessibility_enabled').strip() == '1')
+    sh('input keyevent HOME'); time.sleep(2)
+    say(f"      services of ours still there: {sh('dumpsys activity services ' + APP).count('ServiceRecord')}, process {pid(APP) or 'none'} (Android ends it when it needs the memory)")
+    fresh(cache=[ONE], sleep=[TWO], service=False, helper=False, own=True)
+    clean('own-alone')
+    time.sleep(2)
+    say(f"      with no other service: list '{services()}', on {sh('settings get secure accessibility_enabled').strip()}")
+    check('works when no other service is there', stopped(TWO))
+
+
+def part_leave():
+    """The owner stops it, or goes somewhere else, in the middle of a cleanup: the cover goes, and nothing more is pressed."""
+    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO])
+
+    def middle(name, act, wait=1.6):
+        fresh(**apps)
+        was = saved('last_at')
+        press()
+        ok = until(covered, 10, .1)
+        time.sleep(wait)
+        act()
+        t = time.time()
+        gone = until(lambda: not covered(), 8, .15)
+        s = time.time() - t
+        end = until(lambda: saved('last_at') != was, 12, .3)
+        r = saved('report', 'text')
+        open(f'{OUT}/report-leave-{name}.txt', 'w').write(r)
+        time.sleep(1)
+        shot(f'leave-{name}')
+        check(f'{name}: the cover came, and went by itself', bool(ok and gone), f'{s:.1f} s after it')
+        check(f'{name}: the cleanup ended there', bool(end), next((l for l in r.splitlines() if 'apps: over' in l), 'no end'))
+        check(f'{name}: the other accessibility service is still connected', HELPER in services() and helper_bound())
+        return r
+
+    x, y = 300, 0
+    img = Image.open(shot('leave-0'))
+    say(f'      screen {img.size}')
+
+    def stop():
+        shot('leave-running')
+        i = Image.open(f'{OUT}/leave-running.png').convert('RGB')
+        # The Stop pill is the first lighter plate below the middle of the screen.
+        w, h = i.size
+        ys = [q for q in range(int(h * .5), int(h * .72)) if max(abs(a - b) for a, b in zip(i.getpixel((w // 2 - 60, q)), (0x16, 0x1D, 0x20))) < 6]
+        yy = sum(ys) // len(ys) if ys else 640
+        say(f'      Stop at y {yy}')
+        sh(f'input tap {w // 2} {yy}')
+
+    middle('stop', stop)
+    check('stop: Optimized shows what was done until then', APP + '/' in front(), front())
+    middle('home', lambda: sh('input keyevent HOME'))
+    check('home: the home screen is in front', APP not in front() and 'settings' not in front(), front())
+    middle('back', lambda: sh('input keyevent BACK; sleep .4; input keyevent BACK'))
+    check('back: Optimized is in front', APP + '/' in front(), front())
+    middle('screen-off', lambda: sh('input keyevent POWER'))
+    sh('input keyevent WAKEUP; wm dismiss-keyguard'); time.sleep(2)
+    shot('leave-screen-on-again')
+    check('screen off: Optimized is in front when it is on again', APP + '/' in front(), front())
+    middle('another-app', lambda: sh(f'am start -n com.android.camera2/com.android.camera.CameraLauncher; am start -n {THREE}/{APP}.lab.Screen'))
+
+
+def part_odd():
+    """Things go wrong in the middle of a cleanup: the cover never stays."""
+    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO])
+
+    def middle(name, act, wait=1.6, ends=True):
+        fresh(**apps)
+        was = saved('last_at')
+        press()
+        ok = until(covered, 10, .1)
+        time.sleep(wait)
+        act()
+        gone = until(lambda: not covered(), 45, .2)
+        end = until(lambda: saved('last_at') != was, 45, .3) if ends else True
+        r = saved('report', 'text')
+        open(f'{OUT}/report-odd-{name}.txt', 'w').write(r)
+        time.sleep(1)
+        shot(f'odd-{name}')
+        check(f'{name}: the cover went', bool(ok and gone))
+        check(f'{name}: the cleanup came to an end', bool(end), next((l for l in r.splitlines() if 'apps: over' in l), ''))
+        return r
+
+    middle('process killed', lambda: sh(f'kill -9 {pid(APP)}'), ends=False)
+    check('process killed: the tablet can be used', bool(front()), front())
+    middle('service switched off', lambda: sh(f"settings put secure enabled_accessibility_services '{HELPER}'"))
+    r = middle('Settings killed', lambda: sh('kill -9 $(pidof com.android.settings)'))
+    r = middle('turned', lambda: sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'))
+    check('turned: it went on to the end', 'all visited' in r and not files(ONE, True))
+    sh('settings put system user_rotation 0'); time.sleep(2)
+    # An app that is removed while the cleanup is on its way to it.
+    r = middle('app removed', lambda: adb('uninstall', TWO), wait=.4)
+    adb('install', '-r', '-t', '-g', '/tmp/apks/two.apk')
+    # No permission for anything but the service.
+    fresh(cache=[ONE], sleep=[TWO], usage=False, storage=False)
+    shot('odd-no-permissions')
+    r = clean('no-permissions')
+    check('without sizes and files it still clears and puts to sleep', stopped(TWO) and not files(ONE, True))
+    shot('odd-no-permissions-done')
+    fresh(cache=[ONE], sleep=[TWO], service=False)
+    press(); time.sleep(1.5)
+    shot('odd-question')
+    tap('CLEAN WITHOUT IT') or tap('Clean without it')
+    time.sleep(2)
+    shot('odd-without')
+    check('without the switch it empties the clipboard and says what is missing', (paste() or ('x',))[0] == 'false' and not stopped(TWO))
+
+
+def part_slow():
+    """The processor kept busy, so that Settings is about as slow as on the tablet; more apps, and time per app."""
+    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO])
+    fresh(**apps)
+    clean('fast')
+    fresh(**apps)
+    p = subprocess.Popen(['adb', 'shell', 'for i in 1 2 3 4 5 6 7 8 9 10 11 12; do (while :; do :; done) & done; sleep 170; kill $(jobs -p)'])
+    time.sleep(2)
+    r = clean('slow', limit=160, film='slow')
+    check('slow: every app was done', stopped(ONE) and stopped(TWO) and not files(ONE, True) and not files(TWO, True) and not files(THREE, True))
+    p.kill()
+    sh('pkill -9 -f "while :"; for x in $(ps -A -o PID,NAME | grep " sh$" | awk "{print \\$1}"); do kill -9 $x; done')
+    film('slow')
+    shot('slow-done')
+
+
+def part_idle():
+    """What it costs when nobody uses it."""
+    fresh(cache=[ONE, TWO], sleep=[TWO])
+    clean('idle')
+    sh('input keyevent HOME'); time.sleep(6)
+    p = pid(APP)
+
+    def cpu():
+        s = sh(f'cat /proc/{p}/stat').split(')')[-1].split()
+        return int(s[11]) + int(s[12]) if len(s) > 12 else None
+
+    def wakes():
+        return sum(int(l.split()[2]) for l in sh(f'cat /proc/{p}/task/*/schedstat').splitlines() if len(l.split()) == 3)
+
+    def pss():
+        m = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {APP}'))
+        return int(m.group(1)) / 1024 if m else None
+
+    a, w = cpu(), wakes()
+    # An ordinary minute of somebody using the tablet, Settings included.
+    for _ in range(5):
+        sh('am start -W -a android.settings.SETTINGS; input swipe 300 800 300 300 200; input swipe 300 300 300 800 200; input keyevent HOME; input keyevent APP_SWITCH; input keyevent HOME')
+        time.sleep(4)
+    b, w2 = cpu(), wakes()
+    say(f'      processor time in a minute of using the tablet: {(b or 0) - (a or 0)} hundredths of a second, {w2 - w} wake-ups')
+    check('it does nothing between two cleanups', a is not None and b is not None and b - a <= 1, f'{a} -> {b}')
+    d = sh('dumpsys accessibility')
+    m = re.search(r'Service\[label=Optimized[^\]]*\]', d)
+    say(f'      {m.group(0)[:300] if m else "service not listed"}')
+    say(f'      memory with the screen closed {pss():.1f} MB')
+    check('no timer, no wake lock, no notification', APP not in sh('dumpsys alarm | grep -v "^ *Top\\|u0a.*wakeups"') and APP not in sh('dumpsys power | grep WAKE_LOCK') and APP not in sh('dumpsys notification --noredact | grep NotificationRecord'))
+    sh(f'am force-stop {APP}'); allow()
+    time.sleep(3)
+    say(f'      memory of the service alone, app never opened {pss() or 0:.1f} MB')
+    open_app()
+    say(f'      memory with the home screen open {pss():.1f} MB')
+    a = cpu() if (p := pid(APP)) else None
+    time.sleep(10)
+    check('the open home screen stands still', cpu() - a <= 1, f'{cpu() - a} hundredths of a second in 10 s')
+
+
+# ------------------------------------------------------------------------------------------------ the browsers
+
+class Site(http.server.BaseHTTPRequestHandler):
+    seen = []
+
+    def do_GET(self):
+        if self.path == '/' or self.path.startswith('/page'):
+            Site.seen.append((time.time(), self.path, self.headers.get('Cookie')))
+            body = (f'<html><title>Lab {self.path}</title><body style="font-size:40px">{self.path}<br>cookie {self.headers.get("Cookie")}<br><p id=p></p>'
+                    '<script>p.textContent="kept "+localStorage.k; localStorage.k="stored"; new Image().src="/ls?"+p.textContent</script>'
+                    + ''.join(f'<img width=60 src="/pic{i}">' for i in range(12)) + '</body></html>').encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html')
+            self.send_header('Set-Cookie', 'login=tj-lab-user; Max-Age=31536000; Path=/')
+        elif self.path.startswith('/ls?'):
+            Site.seen.append((time.time(), self.path, None))
+            body = b''
+            self.send_response(204)
+        else:
+            body = os.urandom(300_000)
+            Site.seen.append((time.time(), self.path, None))
+            self.send_response(200)
+            self.send_header('Content-Type', 'image/png')
+            self.send_header('Cache-Control', 'max-age=86400')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        if body:
+            self.wfile.write(body)
+
+    def log_message(self, *a):
+        pass
+
+
+def part_browsers():
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    adb('reverse', 'tcp:8123', 'tcp:8123')
+    have = [p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'kestrel.browser' in p or 'brave' in p]
+    say(f'      browsers here: {have}')
+    for want in ('kestrel', 'brave'):
+        check(f'{want} is there to be tested', any(want in p for p in have))
+
+    def go(p, path):
+        n = len(Site.seen)
+        sh(f'am start -W -a android.intent.action.VIEW -d http://127.0.0.1:8123{path} {p}')
+        ok = until(lambda: any(q == path for _, q, _ in Site.seen[n:]), 90, .5)
+        time.sleep(6)
+        return [x for x in Site.seen[n:]] if ok else None
+
+    for p in have:
+        name = 'kestrel' if 'kestrel' in p else 'brave'
+        for k in ('chrome-command-line', 'brave-command-line'):
+            sh(f"echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/{k}; chmod 644 /data/local/tmp/{k}")
+        sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)')
+        time.sleep(25)
+        shot(f'browser-{name}-0-first')
+        if name == 'brave':
+            for _ in range(5):      # its welcome pages
+                x = ui()
+                q = next((find(t, x) for t in ('Continue', 'Not now', 'Skip', 'Next', 'No thanks', 'Maybe later', 'Start browsing', 'Got it') if find(t, x)), None)
+                if not q:
+                    break
+                sh(f'input tap {q[0]} {q[1]}')
+                time.sleep(3)
+        a = go(p, '/page1')
+        b = go(p, '/page2')
+        shot(f'browser-{name}-1-before')
+        check(f'{name}: the login cookie is set', bool(b) and any(c and 'login=tj-lab-user' in c for _, q, c in b if q == '/page2'), str(b and b[0]))
+        sh(f'input keyevent HOME; sleep 4; am force-stop {p}')
+        data, cache = files(p, False), files(p, True)
+        size = sum(int(x) for x in re.findall(r'(\d+)\s+\S+cache', sh(f'du -sk /data/data/{p}/cache /data/data/{p}/code_cache /sdcard/Android/data/{p}/cache 2>/dev/null')))
+        say(f'      {name}: {len(data)} files of its own, cache {len(cache)} files, {size} kB')
+        # Asleep first: whatever changes now was changed by the cleanup.
+        choose()
+        allow()
+        open_app()
+        r = clean(f'{name}-asleep')
+        now = files(p, False)
+        diff = [f for f in data if now.get(f) != data[f]] + [f for f in now if f not in data]
+        check(f'{name}: cookies, history, logins, tabs: not one file changed', not diff, str(diff[:5]))
+        left = files(p, True)
+        check(f'{name}: the cache is empty', len(left) == 0, f'{len(left)} files left; {next((l for l in r.splitlines() if p in l and "cache" in l), "")}')
+        shot(f'browser-{name}-2-cleaned')
+        c = go(p, '/page3')
+        shot(f'browser-{name}-3-after')
+        check(f'{name}: still logged in', bool(c) and any(k and 'login=tj-lab-user' in k for _, q, k in c if q == '/page3'), str(c and c[0]))
+        check(f'{name}: what the site stored is still there', bool(c) and any('kept%20stored' in q for _, q, _ in c), str([q for _, q, _ in c or [] if q.startswith('/ls')]))
+        # And once with the browser open behind it, as it will mostly be.
+        open_app()
+        clean(f'{name}-running')
+        check(f'{name}: left running, not stopped', not stopped(p))
+        d = go(p, '/page4')
+        shot(f'browser-{name}-4-running')
+        check(f'{name}: works on and is still logged in after a cleanup behind its back', bool(d) and any(k and 'login=tj-lab-user' in k for _, q, k in d if q == '/page4'), str(d and d[0]))
+        sh('input keyevent HOME')
+
+
+def part_launcher():
+    """Beside the owner's own launcher, with its accessibility service on and as the home screen."""
+    if 'com.tj.launcher' not in sh('pm list packages'):
+        check('the launcher is there to be tested', False)
+        return
+    svc = 'com.tj.launcher/com.tj.launcher.TjAccessibilityService'
+    home = sh('cmd package resolve-activity --brief -c android.intent.category.HOME -a android.intent.action.MAIN com.tj.launcher').strip().splitlines()[-1]
+    say(f'      home {home}: ' + sh(f'cmd package set-home-activity {home}').strip())
+    global HELPER
+    HELPER = svc
+    fresh(cache=[ONE, TWO], sleep=[TWO, 'com.tj.launcher'])
+    sh('input keyevent HOME'); time.sleep(5)
+    shot('launcher-1-home')
+    check('the launcher is the home screen', 'com.tj.launcher' in front(), front())
+    p, conn = pid('com.tj.launcher'), 'com.tj.launcher' in ''.join(re.findall(r'Bound services:\{[^\n]*', sh('dumpsys accessibility')))
+    open_app()
+    r = clean('launcher', film='launcher')
+    check('the cleanup worked', stopped(TWO) and not files(ONE, True) and not files(TWO, True), next((l for l in r.splitlines() if 'apps: over' in l), ''))
+    check('the launcher was ticked for sleep and left awake', not stopped('com.tj.launcher') and '1 kept awake' in r)
+    check('the launcher runs on, the same as before', pid('com.tj.launcher') == p, f"{p} -> {pid('com.tj.launcher')}")
+    now = 'com.tj.launcher' in ''.join(re.findall(r'Bound services:\{[^\n]*', sh('dumpsys accessibility')))
+    check('its accessibility service is on and connected', svc.split('/')[0] in services() and now == conn, f'{services()} connected {conn} -> {now}')
+    film('launcher')
+    # Home during a cleanup goes to the launcher at once.
+    fresh(cache=[ONE, TWO], sleep=[TWO])
+    press(); until(covered, 10, .1); time.sleep(1.5)
+    sh('input keyevent HOME')
+    check('Home during a cleanup: the cover goes', bool(until(lambda: not covered(), 6, .15)))
+    time.sleep(1)
+    check('and the launcher is in front', 'com.tj.launcher' in front(), front())
+    shot('launcher-2-home')
+
+
+# ------------------------------------------------------------------------------------------------
+
+say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale').replace('\n', ' | '))
+sh('settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1')
+for name in os.environ.get('PARTS', 'look').split(','):
+    say(f'\n== {name}')
+    t = time.time()
+    try:
+        globals()['part_' + name]()
+    except Exception as e:
+        import traceback
+        say(traceback.format_exc())
+        shot(f'{name}-broke')
+        check(f'{name} ran to its end', False, repr(e))
+    crash = sh('logcat -d -b crash')
+    if APP + '\n' in crash or f'Process: {APP},' in crash or f'ANR in {APP}' in sh('logcat -d -s ActivityManager'):
+        open(f'{OUT}/crash-{name}.txt', 'w').write(crash)
+        check(f'{name}: no crash', False)
+    sh('logcat -b crash -c')
+    say(f'      ({time.time() - t:.0f} s)')
+say(f'\n{len(bad)} failed: {bad}' if bad else '\nall passed')
+sys.exit(1 if bad else 0)

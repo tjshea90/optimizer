@@ -27,7 +27,7 @@ Read this file and `HANDOFF.md` before any work. `docs/DESIGN.md` says what each
 - **Nothing runs between two cleanups:** no timer, no receiver, no polling, no service of our own. Work happens after a press of the button and ends with it.
 - The app has no dependencies in the APK, and it stays that way: the tablet has 2 GB of memory and four slow cores.
 - "do not make up improvements if there are none or if they are likely to cause regressions." Saying that nothing is worth building is a good answer.
-- Only this repository. The owner's other apps (Launcher, Kestrel, Swoop, LinkMeter ...) are never changed from here.
+- Only this repository. The owner's other apps (Launcher, Kestrel, Swoop ...) are never changed from here.
 
 ## Standing rules for all work (the owner, 2026-12-26, permanent)
 

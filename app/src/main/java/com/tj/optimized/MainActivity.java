@@ -1,0 +1,186 @@
+package com.tj.optimized;
+
+import android.app.Activity;
+import android.app.ActivityManager;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.graphics.Rect;
+import android.os.Bundle;
+
+/** The home screen: the button, what it would clean, and what it has cleaned. The pages in Settings open and close on top of it. */
+public final class MainActivity extends Activity implements Run.Listener, Run.Host, Dash.Taps {
+    private Dash dash;
+    private Now now;
+    /** A result stays on the screen until the owner has left it. */
+    private boolean resultSeen;
+
+    /** The screen in front, if it is this one; and who waits for it to be there again. */
+    private static MainActivity front;
+    private static Runnable waiting;
+
+    @Override
+    protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        dash = new Dash(this, this);
+        setContentView(dash);
+    }
+
+    /** The launcher's icon, or {@link #comeBack}: everything on top of this screen is closed. */
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (Run.current != null && !(Run.current.state == Run.OVER && resultSeen)) {
+            Run.current.add(this);
+            dash.show(Run.current, false);
+        } else look();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        front = this;
+        overridePendingTransition(0, 0);
+        Runnable w = waiting;
+        waiting = null;
+        if (w != null) dash.post(w);        // after this screen has been drawn below the cover
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean has) {
+        super.onWindowFocusChanged(has);
+        if (!has || now == null) return;
+        now.readClip(this);
+        dash.show(now, false);
+    }
+
+    @Override
+    protected void onPause() {
+        if (front == this) front = null;
+        super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        if (now != null) now.stop();
+        now = null;
+        if (Run.current != null && Run.current.state == Run.OVER) {
+            Run.current.remove(this);
+            resultSeen = true;
+        }
+        super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (Run.current != null) Run.current.remove(this);
+        super.onDestroy();
+    }
+
+    private void look() {
+        if (now != null) now.stop();
+        now = Now.look(this, n -> dash.show(n, true));
+        dash.show(now, false);
+    }
+
+    // ---------------------------------------------------------------------------------------------- the taps
+
+    @Override
+    public void clean() {
+        if (Run.isWorking()) return;
+        if (!Access.canPress(this) && hasApps()) {
+            new AlertDialog.Builder(this).setTitle(R.string.ask_title).setMessage(R.string.ask_text)
+                    .setPositiveButton(R.string.ask_setup, (d, w) -> startActivity(new Intent(this, SettingsActivity.class)))
+                    .setNegativeButton(R.string.ask_without, (d, w) -> start(false)).show();
+        } else start(true);
+    }
+
+    private boolean hasApps() {
+        return now == null || !now.known || now.cacheApps > 0 || now.sleepApps > 0;
+    }
+
+    private void start(boolean withApps) {
+        if (now != null) now.stop();
+        now = null;
+        resultSeen = false;
+        Run r = Run.start(this, this, withApps);
+        r.add(this);
+        dash.show(r, true);
+    }
+
+    @Override
+    public void gear() {
+        startActivity(new Intent(this, SettingsActivity.class));
+    }
+
+    @Override
+    public void cell(int which) {
+        if (which == Dash.CACHE || which == Dash.SLEEP) startActivity(AppsActivity.open(this, which == Dash.SLEEP));
+        else gear();
+    }
+
+    @Override
+    public void note() {
+        Run r = Run.current;
+        boolean report = r != null && r.state == Run.OVER && !resultSeen && (r.failures() > 0 || r.ended == Run.SETTINGS_DIFFERENT);
+        startActivity(new Intent(this, report ? ReportActivity.class : SettingsActivity.class));
+    }
+
+    @Override
+    public void onRun(Run r) {
+        dash.show(r, true);
+    }
+
+    // ---------------------------------------------------------------------------------------------- for the presser
+
+    @Override
+    public boolean open(Intent page) {
+        if (isDestroyed() || isFinishing()) return false;
+        try {
+            startActivity(page);
+            overridePendingTransition(0, 0);
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    @Override
+    public void comeBack() {
+        if (front == this) {        // nothing is on top of it
+            Runnable w = waiting;
+            waiting = null;
+            if (w != null) w.run();
+            return;
+        }
+        startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+    }
+
+    /** The owner is somewhere else: this task, with a page of Settings on top of it, goes from the list of recent apps. */
+    @Override
+    public void leave() {
+        for (ActivityManager.AppTask t : getSystemService(ActivityManager.class).getAppTasks()) t.finishAndRemoveTask();
+    }
+
+    @Override
+    public Rect place() {
+        int[] at = new int[2];
+        dash.getLocationOnScreen(at);
+        return new Rect(at[0], at[1], at[0] + dash.getWidth(), at[1] + dash.getHeight());
+    }
+
+    /** Runs this once the home screen is in front again, at the latest after two and a half seconds: the cover never stays. */
+    static void whenBack(Runnable r) {
+        waiting = r;
+        Run.MAIN.postDelayed(() -> {
+            if (waiting != r) return;
+            waiting = null;
+            r.run();
+        }, 2_500);
+    }
+}

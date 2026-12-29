@@ -1,0 +1,322 @@
+package com.tj.optimized;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.FileVisitResult;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/**
+ * Finds and deletes what nothing on the tablet needs any more, in the shared storage. Every kind below, and why it is safe, is in
+ * docs/DESIGN.md; anything that is not one of these kinds is left alone. No Android in here: {@link World} answers the questions about
+ * the tablet, so the rules are tested on the computer (LeftoversTest).
+ */
+final class Leftovers {
+    /** Folders in Android/data and Android/obb whose app is gone. Android deletes them itself when an app is removed. */
+    static final int REMOVED = 0;
+    /** Thumbnails of pictures, films and songs that are gone. The same rule as Android's own nightly job. */
+    static final int THUMBS = 1;
+    /** MediaTek's debug and crash logs in /sdcard/mtklog, a day old or more. */
+    static final int LOGS = 2;
+    /** .tmp and .temp files that nobody has written to for a week: saves that were cut off. */
+    static final int TEMP = 3;
+    /** Folder notes of Windows and macOS (Thumbs.db, desktop.ini, .DS_Store). Android never reads them. */
+    static final int TRACES = 4;
+    /** Installers (.apk) in Download of apps that are installed in that version or a newer one. Only when the owner has switched it on. */
+    static final int INSTALLERS = 5;
+    static final int KINDS = 6;
+
+    static final long HOUR = 3_600_000L, DAY = 24 * HOUR;
+    private static final int MAX_ENTRIES = 300_000, MAX_DEPTH = 24;
+
+    /** What only the tablet knows. */
+    interface World {
+        /** Is there an app of this name, switched off or removed with its data kept included? True when Android will not say. */
+        boolean installed(String packageName);
+
+        /** The numbers of all media files Android knows, sorted; null when it will not say. */
+        long[] mediaIds();
+
+        /** Is this installer's app here in the same version or a newer one? False when the file can't be read. */
+        boolean usedUp(File apk);
+    }
+
+    /** One file that may go, as it was when it was found. */
+    static final class Item {
+        final File file;
+        final int kind;
+        final long bytes, changed;
+
+        Item(File file, int kind, long bytes, long changed) {
+            this.file = file;
+            this.kind = kind;
+            this.bytes = bytes;
+            this.changed = changed;
+        }
+    }
+
+    /** What was found, or what is gone. */
+    static final class Sum {
+        final int[] files = new int[KINDS];
+        final long[] bytes = new long[KINDS];
+        /** Folders of removed apps that hold what looks like the owner's own files: left alone. */
+        final List<String> kept = new ArrayList<>();
+
+        void add(Item i) {
+            files[i.kind]++;
+            bytes[i.kind] += i.bytes;
+        }
+
+        int files() {
+            int n = 0;
+            for (int f : files) n += f;
+            return n;
+        }
+
+        long bytes() {
+            long n = 0;
+            for (long b : bytes) n += b;
+            return n;
+        }
+    }
+
+    private static final Pattern PACKAGE = Pattern.compile("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+");
+    /** Kinds of files people make or save themselves. */
+    private static final Set<String> PERSONAL = new HashSet<>(Arrays.asList("jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "dng",
+            "mp4", "mkv", "webm", "mov", "avi", "3gp", "m4v", "ts", "mp3", "m4a", "aac", "ogg", "opus", "flac", "wav", "amr", "mid", "pdf",
+            "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "txt", "rtf", "csv", "md", "epub", "mobi", "zip", "7z", "rar", "tar",
+            "gz", "apk", "apks", "xapk", "vcf", "ics", "kdbx", "key", "pem", "bak", "backup", "json", "html"));
+
+    private final File root;
+    private final World world;
+    private final long now;
+    final List<Item> items = new ArrayList<>();
+    final Sum found = new Sum();
+    /** Set from another thread to end a search early; what it found until then stands. */
+    volatile boolean stop;
+
+    Leftovers(File root, World world, long now) {
+        this.root = root;
+        this.world = world;
+        this.now = now;
+    }
+
+    // ---------------------------------------------------------------------------------------------- finding
+
+    Leftovers search(boolean installers) {
+        removedApps(new File(root, "Android/data"));
+        removedApps(new File(root, "Android/obb"));
+        thumbnails();
+        logs();
+        loose();
+        if (installers) installers();
+        return this;
+    }
+
+    private void found(File f, int kind, long bytes, long changed) {
+        Item i = new Item(f, kind, bytes, changed);
+        items.add(i);
+        found.add(i);
+    }
+
+    private void removedApps(File dir) {
+        String[] names = dir.list();
+        if (names == null) return;
+        for (String name : names) {
+            File d = new File(dir, name);
+            if (stop || !PACKAGE.matcher(name).matches() || !isDir(d) || world.installed(name)) continue;
+            List<Item> in = new ArrayList<>();
+            boolean[] own = {false};
+            boolean whole = walk(d, null, (f, a) -> {
+                in.add(new Item(f, REMOVED, a.size(), a.lastModifiedTime().toMillis()));
+                if (a.size() > 0 && PERSONAL.contains(ending(f)) && !inCache(d, f)) own[0] = true;
+            });
+            if (!whole) continue;
+            long newest = d.lastModified();
+            for (Item i : in) newest = Math.max(newest, i.changed);
+            if (newest > now - DAY) continue;                   // something is using it, or an app is just being put there
+            if (own[0]) {
+                found.kept.add(name);
+                continue;
+            }
+            for (Item i : in) {
+                items.add(i);
+                found.add(i);
+            }
+            items.add(new Item(d, REMOVED, 0, -1));             // the empty folders go last
+        }
+    }
+
+    private static boolean inCache(File app, File f) {
+        return f.getPath().startsWith(app.getPath() + "/cache/");
+    }
+
+    private void thumbnails() {
+        for (String place : new String[] {"Music", "Movies", "Pictures"}) {
+            File dir = new File(new File(root, place), ".thumbnails");
+            // The list of files first, the list of media after it: a thumbnail made meanwhile can't look like one without a picture.
+            File[] files = dir.listFiles();
+            if (stop || files == null || files.length == 0) continue;
+            long[] ids = world.mediaIds();
+            if (ids == null || ids.length == 0) return;
+            for (File f : files) {
+                long id = number(f.getName());
+                if (id < 0 || Arrays.binarySearch(ids, id) >= 0) continue;
+                BasicFileAttributes a = file(f);
+                if (a != null) found(f, THUMBS, a.size(), a.lastModifiedTime().toMillis());
+            }
+        }
+        File[] old = new File(root, "DCIM/.thumbnails").listFiles();
+        if (old != null) for (File f : old) {
+            BasicFileAttributes a = f.getName().startsWith(".thumbdata") ? file(f) : null;
+            if (a != null) found(f, THUMBS, a.size(), a.lastModifiedTime().toMillis());
+        }
+    }
+
+    /** "123.jpg" is 123; anything else is -1. */
+    static long number(String name) {
+        int dot = name.lastIndexOf('.');
+        String n = dot < 0 ? name : name.substring(0, dot);
+        if (n.isEmpty() || n.length() > 18) return -1;
+        for (int i = 0; i < n.length(); i++) if (n.charAt(i) < '0' || n.charAt(i) > '9') return -1;
+        return Long.parseLong(n);
+    }
+
+    private void logs() {
+        File dir = new File(root, "mtklog");
+        if (!isDir(dir)) return;
+        walk(dir, null, (f, a) -> {
+            long changed = a.lastModifiedTime().toMillis();
+            if (changed < now - DAY) found(f, LOGS, a.size(), changed);
+        });
+    }
+
+    /** Everything outside Android/ and the logs: old temp files, and what Windows and macOS left. */
+    private void loose() {
+        Set<File> skip = new HashSet<>(Arrays.asList(new File(root, "Android"), new File(root, "mtklog")));
+        walk(root, skip, (f, a) -> {
+            String name = f.getName();
+            long changed = a.lastModifiedTime().toMillis();
+            String end = ending(f);
+            if ((end.equals("tmp") || end.equals("temp")) && changed < now - 7 * DAY) found(f, TEMP, a.size(), changed);
+            else if (isTrace(name) && changed < now - HOUR) found(f, TRACES, a.size(), changed);
+        });
+    }
+
+    static boolean isTrace(String name) {
+        return name.equals(".DS_Store") || name.equalsIgnoreCase("Thumbs.db") || name.equalsIgnoreCase("desktop.ini");
+    }
+
+    private void installers() {
+        walk(new File(root, "Download"), null, (f, a) -> {
+            long changed = a.lastModifiedTime().toMillis();
+            if (ending(f).equals("apk") && changed < now - HOUR && world.usedUp(f)) found(f, INSTALLERS, a.size(), changed);
+        });
+    }
+
+    // ---------------------------------------------------------------------------------------------- deleting
+
+    /** Tells who keeps Android's list of files that this one is gone. */
+    interface Gone {
+        void gone(File f, int kind);
+    }
+
+    /** Deletes what the search found, each file only if it is still exactly the one that was found. */
+    Sum delete(Gone tell) {
+        Sum gone = new Sum();
+        gone.kept.addAll(found.kept);
+        for (Item i : items) {
+            if (stop) break;
+            if (i.changed == -1) {
+                deleteEmptyFolders(i.file);
+                continue;
+            }
+            BasicFileAttributes a = file(i.file);
+            if (a == null || a.size() != i.bytes || a.lastModifiedTime().toMillis() != i.changed) continue;
+            if (i.file.delete()) {
+                gone.add(i);
+                if (tell != null) tell.gone(i.file, i.kind);
+            }
+        }
+        return gone;
+    }
+
+    private static void deleteEmptyFolders(File dir) {
+        File[] in = dir.listFiles();
+        if (in == null) return;
+        for (File f : in) if (isDir(f)) deleteEmptyFolders(f);
+        dir.delete();       // refuses by itself when something is still in it
+    }
+
+    // ---------------------------------------------------------------------------------------------- files
+
+    private interface Each {
+        void file(File f, BasicFileAttributes a);
+    }
+
+    /** Every ordinary file under dir; links are never followed. False when it could not see everything. */
+    private boolean walk(File dir, Set<File> skip, Each each) {
+        int[] seen = {0};
+        boolean[] whole = {true};
+        try {
+            Files.walkFileTree(dir.toPath(), new HashSet<>(), MAX_DEPTH, new SimpleFileVisitor<Path>() {
+                @Override
+                public FileVisitResult preVisitDirectory(Path d, BasicFileAttributes a) {
+                    if (++seen[0] > MAX_ENTRIES || stop) return end();
+                    return skip != null && skip.contains(d.toFile()) ? FileVisitResult.SKIP_SUBTREE : FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public FileVisitResult visitFile(Path f, BasicFileAttributes a) {
+                    if (++seen[0] > MAX_ENTRIES || stop) return end();
+                    if (a.isRegularFile()) each.file(f.toFile(), a);
+                    else whole[0] = false;      // a folder too deep, or a link
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public FileVisitResult visitFileFailed(Path f, IOException e) {
+                    whole[0] = false;
+                    return FileVisitResult.CONTINUE;
+                }
+
+                private FileVisitResult end() {
+                    whole[0] = false;
+                    return FileVisitResult.TERMINATE;
+                }
+            });
+        } catch (IOException | SecurityException e) {
+            return false;
+        }
+        return whole[0];
+    }
+
+    private static BasicFileAttributes file(File f) {
+        try {
+            BasicFileAttributes a = Files.readAttributes(f.toPath(), BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+            return a.isRegularFile() ? a : null;
+        } catch (IOException | SecurityException e) {
+            return null;
+        }
+    }
+
+    private static boolean isDir(File f) {
+        return Files.isDirectory(f.toPath(), LinkOption.NOFOLLOW_LINKS);
+    }
+
+    private static String ending(File f) {
+        String n = f.getName();
+        int dot = n.lastIndexOf('.');
+        return dot < 0 ? "" : n.substring(dot + 1).toLowerCase(Locale.ROOT);
+    }
+}

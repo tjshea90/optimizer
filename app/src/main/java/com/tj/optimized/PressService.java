@@ -60,6 +60,8 @@ public final class PressService extends AccessibilityService {
         AccessibilityServiceInfo i = getServiceInfo();
         if (i == null) return;
         i.eventTypes = on ? AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED | AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED : 0;
+        // Browsers and other apps do extra work while Android lists an accessibility service as on. Without feedback it is connected, but not listed.
+        i.feedbackType = on ? AccessibilityServiceInfo.FEEDBACK_GENERIC : 0;
         i.packageNames = new String[] {Presser.SETTINGS};
         i.flags = on ? AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS : 0;
         i.notificationTimeout = 0;

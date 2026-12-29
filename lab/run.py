@@ -590,6 +590,7 @@ def part_idle():
     d = sh('dumpsys accessibility')
     m = re.search(r'Service\[label=Optimized[^\]]*\]', d)
     say(f'      {m.group(0)[:300] if m else "service not listed"}')
+    check('other apps are not told of a service that is on', bool(m) and 'feedbackType[]' in m.group(0))
     say(f'      memory with the screen closed {pss():.1f} MB')
     check('no timer, no wake lock, no notification', APP not in sh('dumpsys alarm | grep -v "^ *Top\\|u0a.*wakeups"') and APP not in sh('dumpsys power | grep WAKE_LOCK') and APP not in sh('dumpsys notification --noredact | grep NotificationRecord'))
     sh(f'am force-stop {APP}'); allow()

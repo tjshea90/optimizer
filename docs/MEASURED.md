@@ -7,13 +7,14 @@ times faster than the tablet's. What happens carries over; seconds do not. Nothi
 | :- | :- |
 | Size of the app | 150 KB |
 | Cold start to the home screen drawn | about 1 s |
-| Memory, service on, app never opened, settled | 8.3 MB |
-| Memory, home screen open or just closed | 19 to 22 MB (an app with one bare screen: 22.5 MB) |
+| Memory, service on, app never opened, settled | 6 to 8 MB |
+| Memory, home screen open or just closed | 18 to 22 MB (an app with one bare screen: 23 MB) |
 | Tablet lying there for half a minute, service on | not one wake-up of its own |
 | Thirty changes of the screen, service on | about 50 ms of processor time: Android tells every accessibility service, whether it listens or not |
 | Timers, wake locks, notifications | none |
+| Other apps asking which accessibility services are on, between cleanups | Optimized is not listed |
 | Cache of one browser, asleep | 2.5 to 4 s |
-| Six to nine apps, sleep and cache | 14 to 16 s; 19 s with every core kept busy |
+| Six to nine apps, sleep and cache | 9 to 16 s; 19 to 28 s with every core kept busy |
 | Second cleanup right after | under 1 s for what is done already: it is not visited again |
 
 **On the tablet, expected:** the launcher's own measurements there say about 3.4 s until App info can be pressed the first time and 1.5 s for the

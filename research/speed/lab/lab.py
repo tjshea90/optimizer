@@ -154,9 +154,11 @@ def pss(p):
 def probe(do, i, wait=600, **k):
     """Asks the ordinary app to do something and returns the lines that it writes to the log."""
     x = ''.join(f' --ez {a} {str(b).lower()}' if isinstance(b, bool) else f' --ei {a} {b}' if isinstance(b, int) else f' --es {a} {b}' for a, b in k.items())
-    sh(f'am start -n {PROBE}/{PROBE}.Probe --es do {do} --es id {i}{x}')
+    said = sh(f'am start --activity-clear-task -n {PROBE}/{PROBE}.Probe --es do {do} --es id {i}{x}')     # without the flag Android may only bring the old one to the front
     r = until(lambda: re.findall(rf'SPROBE.*?: ({do} {i} .*)', sh('logcat -d -s SPROBE')), wait, 1)
     time.sleep(.5)
+    if not r:
+        say(f'      NO ANSWER to {do} {i}: ' + said[-200:].replace('\n', ' / ') + ' ' + sh('logcat -d | grep -E "SPROBE|avc.*probe|dex2oat|DexOpt" | tail -5')[-900:])
     return re.findall(rf'SPROBE.*?: ({do} {i} .*)', sh('logcat -d -s SPROBE')) if r else []
 
 
@@ -239,12 +241,12 @@ def part_compile():
                     if r == 0:
                         throttle(SLOW)
                     b, t = busy(), time.time()
-                    x = probe('compile', f'c{n}{r}', 900, pkg=p, filter='speed-profile')
+                    x = probe('compile', f'c{n}{r}', 300, pkg=p, filter='speed-profile')
                     if r == 0:
                         say(f'      {x[:1]}; all processors {busy() - b} ms, {time.time() - t:.0f} s at the slowed speed; Android says {status(p)} ({reason(p)}); the ordinary app sees '
                             f'{probe("state", f"b{n}{r}", 20, pkg=p)[:1]}')
                         b, t = busy(), time.time()
-                        x = probe('compile', f'n{n}{r}', 900, pkg=p, filter='speed-profile', force=False)
+                        x = probe('compile', f'n{n}{r}', 300, pkg=p, filter='speed-profile', force=False)
                         say(f'      asked once more, nothing new to do: {x[:1]}; all processors {busy() - b} ms, {time.time() - t:.0f} s')
                         throttle(None)
                 size[s] = odex(p)

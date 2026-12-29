@@ -667,6 +667,25 @@ def part_stay():
     say('\nRESULT stay (150 s after leaving the app)\n| kind | what was done | then | after it was opened once more |\n| - | - | - | - |\n' + '\n'.join(res))
 
 
+CHECK = r'''for p in $(cmd package list packages -3 | cut -d: -f2); do f=$(pm path $p | head -1 | cut -d: -f2); f=${f%/*}/oat/arm/base.odex; if [ ! -e $f ]; then echo "none $p"; elif [ -r $f ]; then echo "NOT TUNED $p"; else echo "tuned $p"; fi; done'''
+
+
+def part_check():
+    """The one line for the owner's terminal app: which apps still have no machine code of their own? Tried as an ordinary app's user."""
+    apps = here(*BIG)
+    for p in apps:
+        use(p)
+    sh(f'am force-stop {apps[0]}; cmd package compile -m speed-profile -f {apps[0]}', 600)
+    line = CHECK.replace('/oat/arm/', '/oat/x86/')
+    uid = num(r'userId=(\d+)', sh(f'dumpsys package {PROBE}'))
+    open('out/check.sh', 'w').write(line + '\n')
+    adb('push', 'out/check.sh', '/data/local/tmp/check.sh')
+    sh('chmod 755 /data/local/tmp/check.sh')
+    say(f'\nRESULT check (compiled: {apps[0]}; only used: {apps[1:]})')
+    say(sh(f'su {uid:.0f} sh /data/local/tmp/check.sh', 200))
+    say('-- in the ordinary app domain: ' + sh(f'su {uid:.0f} runcon u:r:untrusted_app:s0:c512,c768 sh /data/local/tmp/check.sh 2>&1 | head -12', 200))
+
+
 # ------------------------------------------------------------------
 say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale; getprop pm.dexopt.install; '
        'getprop pm.dexopt.bg-dexopt').replace('\n', ' | '))

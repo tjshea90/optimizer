@@ -1,3 +1,2 @@
-# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, BALLAST, SYS, APPS). Changing this file starts a run. (12)
-compile ROUNDS=3 APPS=ytlite
-compile ROUNDS=3 APPS=ytlite
+# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, BALLAST, SYS, APPS). Changing this file starts a run. (13)
+check APPS=ytlite,thunderbird,telegram

@@ -77,8 +77,8 @@
     <string name="note_screen">Stopped, because the screen went off</string>
     <string name="note_different">Settings looks different on this tablet. See the report</string>
     <plurals name="note_kept">
-        <item quantity="one">%d app was left awake, because the tablet needs it now</item>
-        <item quantity="other">%d apps were left awake, because the tablet needs them now</item>
+        <item quantity="one">%d app stayed awake, the tablet needs it now</item>
+        <item quantity="other">%d apps stayed awake, the tablet needs them now</item>
     </plurals>
 
     <string name="doing_wait">Waiting until Android has finished tuning</string>

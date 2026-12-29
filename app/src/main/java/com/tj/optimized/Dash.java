@@ -128,7 +128,7 @@ final class Dash extends ViewGroup {
             int left = x + m + side + dp(24), column = w - side - dp(24) - 2 * m;
             put(title, left + dp(4), y, column - dp(56), bar);
             put(gear, left + column - dp(48), y + dp(4), dp(48), dp(48));
-            int row = dp(50), words = dp(72) + textHeight(sub, 1) + dp(8);
+            int row = dp(50), words = dp(72) + textHeight(sub, TextUtils.indexOf(sub.getText(), '\n') < 0 ? 1 : 2) + dp(8);
             int cell = clamp((h - bar - words - row - m - gap - dp(10)) / 2, dp(64), dp(116)), grid = 2 * cell + gap;
             int gridTop = y + h - m - grid;
             words(left, y + bar + Math.max(0, (gridTop - y - bar - words - row - dp(10)) / 2), column, row, gridTop);

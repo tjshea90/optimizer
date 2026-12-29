@@ -116,9 +116,19 @@ def busy():
 
 
 def cpu(p):
-    """Main thread and all threads of an app, ms."""
-    r = sh(f"P=$(pidof {p} | cut -d' ' -f1); [ -n \"$P\" ] && {{ cut -d' ' -f1 /proc/$P/schedstat; cat /proc/$P/task/*/schedstat | awk '{{s+=$1}} END{{printf \"%d\", s}}'; }}").split()
-    return (int(r[0]) / 1e6, int(r[1]) / 1e6) if len(r) == 2 and r[0].isdigit() and r[1].isdigit() else (None, None)
+    """Main thread and all threads of an app, ms: from schedstat, or in steps of 10 ms from stat where the kernel has no schedstat."""
+    r = sh(f"P=$(pidof {p} | cut -d' ' -f1); [ -n \"$P\" ] && {{ cat /proc/$P/task/$P/schedstat; echo ==; cat /proc/$P/task/*/schedstat; echo ==; cat /proc/$P/task/$P/stat; echo ==; cat /proc/$P/stat; }} 2>/dev/null").split('==')
+    if len(r) < 4:
+        return None, None
+
+    def ns(x):
+        return [int(i.split()[0]) for i in x.strip().splitlines() if re.match(r'\d+ \d+ \d+$', i.strip())]
+
+    def ticks(x):
+        i = x.rsplit(')', 1)[-1].split()
+        return (int(i[11]) + int(i[12])) * 10 if len(i) > 12 else None
+    m, t = ns(r[0]), ns(r[1])
+    return (m[0] / 1e6, sum(t) / 1e6) if m and m[0] and t else (ticks(r[2]), ticks(r[3]))
 
 
 def start(p, wait=5, fresh=True):
@@ -178,10 +188,14 @@ def install():
         say(f'      install {os.path.basename(a)} {os.path.getsize(a) >> 20} MB: {r.splitlines()[-1][:120] if r else "?"} {time.time() - t:.0f} s')
 
 
+INTO = {'io.github.tjshea90.ytlite': 'input tap 571 54; sleep 3'}      # from the first screen to one that scrolls (its settings)
+
+
 def use(p):
     """A little use of the app, so that Android collects a profile, and then makes it write the profile down."""
     sh(f'am start -W -n {act(p)}')
     time.sleep(9)
+    sh(INTO.get(p, 'true'))
     for _ in range(3):
         sh('input swipe 300 800 300 250 200; sleep 1; input swipe 300 250 300 800 200; sleep 1')
     sh('input swipe 500 500 80 500 200')
@@ -272,6 +286,8 @@ def part_quiet():
             say(f'      {p}: ' + sh(f'cmd package compile -m speed -f {p}', 900))
         sh(f'am start -W -n {act(p)}')
         time.sleep(8)
+        sh(INTO.get(p, 'true'))
+        sh('input swipe 300 820 300 260 180; sleep 1')
         shot('quiet-' + p)
         sh(f'am force-stop {p}')
     throttle(SLOW)
@@ -286,6 +302,7 @@ def part_quiet():
                 if r == 0:
                     say(f'      {a}: {bound()}')
                 d = start(p, 5)
+                sh(INTO.get(p, 'true'))
                 m0, a0 = cpu(p)
                 sh(f'dumpsys gfxinfo {p} reset >/dev/null')
                 sh('for i in 1 2 3 4 5 6; do input swipe 300 820 300 260 180; input swipe 300 260 300 820 180; done; sleep 1', 90)

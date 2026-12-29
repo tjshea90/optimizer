@@ -1,4 +1,3 @@
-# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, APPS). Changing this file starts a run. (4)
-web ROUNDS=6 APPS=brave
-web ROUNDS=6 APPS=brave
-page ROUNDS=8 APPS=brave
+# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, APPS). Changing this file starts a run. (5)
+quiet ROUNDS=6 APPS=ytlite
+quiet ROUNDS=6 APPS=ytlite

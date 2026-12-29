@@ -5,7 +5,7 @@ OUT=${1:?folder}; HERE=$(cd "$(dirname "$0")" && pwd)/probe; W=$(mktemp -d)
 BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); AJ=$ANDROID_HOME/platforms/android-29/android.jar
 mkdir -p "$OUT" "$W/c" "$W/d"
 "$BT/aapt2" compile --dir "$HERE/res" -o "$W/res.zip"
-javac -nowarn -source 8 -target 8 -bootclasspath "$AJ" -d "$W/c" $(find "$HERE" -name '*.java')
+javac -nowarn --release 8 -classpath "$AJ" -d "$W/c" $(find "$HERE" -name "*.java")
 "$BT/d8" --release --min-api 29 --lib "$AJ" --output "$W/d" $(find "$W/c" -name '*.class')
 keytool -genkeypair -keystore "$W/k.jks" -storepass lablab -alias lab -keyalg RSA -validity 1000 -dname CN=lab 2>/dev/null
 for p in probe hog1 hog2 hog3 hog4 hog5; do

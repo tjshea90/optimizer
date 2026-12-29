@@ -1,0 +1,28 @@
+   0.00  Optimized 1.0, 2026-12-29 18:27:14
+   0.00  clipboard: empty
+   0.00  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.01  apps: 3 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.30    App info asked for
+   1.52    Force stop pressed
+   9.89    App info asked for
+  10.23    Storage pressed
+  10.50    Clear cache pressed
+  10.54  com.tj.optimized.lab.one: 10357 ms, Android's question before a force stop did not come up
+  10.55    page: [Navigate up c] [Storage] [Search settings c] [Lab One] [1] [CLEAR STORAGE c] [CLEAR CACHE c grey] [SPACE USED] [App size] [40.96 kB] [User data] [209 kB] [Cache] [0 B] [Total] [250 kB]
+  10.60    App info asked for
+  11.03    Storage pressed
+  11.22    Clear cache pressed
+  11.27  com.tj.optimized.lab.three: 651 ms
+  11.33    App info asked for
+  11.64    Force stop pressed
+  20.58    App info asked for
+  20.89    Storage pressed
+  21.11    Clear cache pressed
+  21.17  com.tj.optimized.lab.two: 9795 ms, Android's question before a force stop did not come up
+  21.17    page: [Navigate up c] [Storage] [Search settings c] [Lab Two] [1] [CLEAR STORAGE c] [CLEAR CACHE c grey] [SPACE USED] [App size] [40.96 kB] [User data] [209 kB] [Cache] [0 B] [Total] [250 kB]
+  21.33  apps: over, all visited
+  21.34  com.tj.optimized.lab.one: sleep FAILED, cache done 6160384 -&gt; 40960 B (Android's question before a force stop did not come up)
+  21.34  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+  21.34  com.tj.optimized.lab.two: sleep FAILED, cache done 6160384 -&gt; 40960 B (Android's question before a force stop did not come up)
+  21.34  over after 21339 ms, freed 18358272 B
+    

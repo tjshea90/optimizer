@@ -1,0 +1,38 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== slow
+      button at (300, 293)
+      fast: 24.0 s
+      slow: 20.9 s
+FAIL  slow: every app was done  
+Traceback (most recent call last):
+  File "/home/runner/work/optimizer/optimizer/lab/run.py", line 691, in <module>
+    globals()['part_' + name]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/optimizer/optimizer/lab/run.py", line 508, in part_slow
+    film('slow')
+    ~~~~^^^^^^^^
+  File "/home/runner/work/optimizer/optimizer/lab/run.py", line 364, in film
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', p, '-vsync', '0', f'{d}/%05d.png'])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+
+FAIL  slow ran to its end  FileNotFoundError(2, 'No such file or directory')
+      (247 s)
+
+2 failed: ['slow: every app was done', 'slow ran to its end']

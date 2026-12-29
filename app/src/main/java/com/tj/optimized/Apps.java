@@ -6,8 +6,6 @@ import android.app.WallpaperManager;
 import android.app.admin.DevicePolicyManager;
 import android.app.usage.StorageStats;
 import android.app.usage.StorageStatsManager;
-import android.app.usage.UsageEvents;
-import android.app.usage.UsageStatsManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -149,26 +147,6 @@ final class Apps {
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
-    }
-
-    /**
-     * Whose screen is up, by what Android noted since this moment (as the clock counts): {@link Screen#OURS} for this app or Settings, also when
-     * nothing was noted or without "Usage access"; {@link Screen#OTHER}; or {@link Screen#NOBODY} when ours is going and the next one not there yet.
-     */
-    static int up(Context c, long since) {
-        int up = Screen.OURS;
-        if (canMeasure(c)) try {
-            UsageEvents all = c.getSystemService(UsageStatsManager.class).queryEvents(since, System.currentTimeMillis() + 1_000);
-            UsageEvents.Event e = new UsageEvents.Event();
-            while (all != null && all.getNextEvent(e)) {
-                boolean ours = c.getPackageName().equals(e.getPackageName()) || Presser.SETTINGS.equals(e.getPackageName());
-                if (e.getEventType() == UsageEvents.Event.ACTIVITY_RESUMED) up = ours ? Screen.OURS : Screen.OTHER;
-                else if (e.getEventType() == UsageEvents.Event.ACTIVITY_PAUSED && ours) up = Screen.NOBODY;
-            }
-        } catch (RuntimeException e) {
-            return Screen.OURS;
-        }
-        return up;
     }
 
     // ---------------------------------------------------------------------------------------------- sizes

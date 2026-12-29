@@ -11,10 +11,10 @@ Read `CLAUDE.md` first (the owner's request and every standing rule), then this,
   (`docs/MEASURED.md`). An independent review found nine things; all are fixed.
 - Last found and fixed, all about leaving in an unlucky moment: Android brings the page that a service presses to the front
   (`setFocusedActivity`), so a press just after Home undid Home. Now Android is asked right before every press whose screen is up
-  (`MainActivity.up`, `Presser.away`). Back while a page was still on its way is noticed too (`MainActivity.onResume`). While it waits, the service
+  (`MainActivity.away`, `Presser.away`). Back while a page was still on its way is noticed too (`MainActivity.onResume`). While it waits, the service
   is not listed to other apps (`PressService.listen`), so browsers do no extra work because of it.
 
-**In progress**: the whole lab once more on the commit to be released (run 15).
+**In progress**: the whole lab once more on the commit to be released (run 16).
 
 **Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.
 

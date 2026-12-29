@@ -36,10 +36,10 @@ final class Run {
         void leave();
 
         /**
-         * {@link Screen#OTHER} when the owner went Home or another app came up, like an alarm or a call. Android notes that at once, long before
-         * that screen has drawn itself and can be seen as the window in front. {@link Screen#NOBODY}: something is changing, ask again.
+         * True when the owner went Home, or another app came up, like an alarm or a call. Android notes that at once, long before that screen has
+         * drawn itself and can be seen as the window in front. Any thread.
          */
-        int up();
+        boolean away();
 
         /** Where this screen sits on the display, so that the cover lies exactly over it. */
         Rect place();

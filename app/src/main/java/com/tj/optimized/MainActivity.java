@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
+import android.os.SystemClock;
 import java.util.List;
 
 /** The home screen: the button, what it would clean, and what it has cleaned. The pages in Settings open and close on top of it. */
@@ -18,8 +19,9 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private static Runnable waiting;
     /** A page of Settings was asked for since this screen was last in front: it can be on its way still. */
     private boolean opened;
-    private volatile long openedAt;
-    private volatile int task;
+    private int task;
+    /** This Android marks the task in front, as Android 10 does: seen when the button was pressed, with this screen surely in front. */
+    private volatile boolean tellsAll;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -132,8 +134,9 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private void start(boolean withApps) {
         if (now != null) now.stop();
         now = null;
-        openedAt = System.currentTimeMillis();
+        tellsAll = front() == Screen.OURS;
         Run r = Run.start(this, this, withApps);
+        r.note("who is in front: Android tells " + (tellsAll ? "always" : "only after Home"));
         r.add(this);
         dash.show(r, true);
     }
@@ -166,13 +169,12 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     @Override
     public boolean open(Intent page) {
         if (isDestroyed() || isFinishing()) return false;
-        if (up() == Screen.OTHER) {
+        if (away()) {
             if (Run.isWorking()) Run.current.ownerLeft();
             return true;
         }
         try {
             opened = true;
-            openedAt = System.currentTimeMillis();
             startActivity(page);
             overridePendingTransition(0, 0);
             return true;
@@ -189,7 +191,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
             if (w != null) w.run();
             return;
         }
-        if (up() == Screen.OTHER) {                     // the owner went Home in this very moment, and is not called back
+        if (away()) {                     // the owner went Home in this very moment, and is not called back
             Runnable w = waiting;
             waiting = null;
             if (w != null) w.run();
@@ -199,17 +201,25 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
         startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
     }
 
-    /** Any thread. Of the tasks an app is told of its own and the home screen, the one in front first; of other apps' screens their coming and going. */
     @Override
+    public boolean away() {
+        if (isDestroyed() || isFinishing()) return false;       // the pages are in a task of their own then
+        int up = front();
+        return up == Screen.OTHER || up == Screen.NOBODY && tellsAll;
+    }
+
+    /** {@link Screen#OURS}, {@link Screen#OTHER} for the home screen, or {@link Screen#NOBODY}: this task, but Android has not marked it as the one in front. */
     @SuppressWarnings("deprecation")
-    public int up() {
-        int up = Apps.up(this, openedAt);
-        if (up != Screen.OURS) return up;
-        try {       // last, because Home counts here from the first moment
+    private int front() {
+        try {
+            long now = SystemClock.elapsedRealtime();
+            // An app is told of its own tasks and of the home screen, and whichever is in front is marked with the time of this very question.
             List<ActivityManager.RunningTaskInfo> t = getSystemService(ActivityManager.class).getRunningTasks(1);
-            return t.isEmpty() || t.get(0).taskId == task ? Screen.OURS : Screen.OTHER;
-        } catch (RuntimeException e) {
-            return Screen.OURS;
+            if (t.isEmpty()) return Screen.OURS;
+            if (t.get(0).taskId != task) return Screen.OTHER;
+            return ActivityManager.RunningTaskInfo.class.getField("lastActiveTime").getLong(t.get(0)) >= now ? Screen.OURS : Screen.NOBODY;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return Screen.NOBODY;
         }
     }
 

@@ -786,7 +786,7 @@ def part_late():
         time.sleep(3.2)
         info(ONE)
         until(lambda: 'settings' in front(), 5, .1)
-        check(f'own {own}: a page that comes late is closed again', bool(until(lambda: 'settings' not in front(), 5, .1)) and not pages(), front())
+        check(f'own {own}: a page that comes late is closed again', bool(until(lambda: front() and 'settings' not in front() and not pages(), 5, .2)), f'{front()} {pages()}')
         time.sleep(8)
         check(f'own {own}: the service is as it was before', (f'{APP}/' in services()) != own, services())
         info(ONE); time.sleep(4)
@@ -799,10 +799,15 @@ def part_calls():
     part_homes('lab.three', f'am start -n {THREE}/{APP}.lab.Screen')
 
 
-def part_homes(home='launcher3', act='input keyevent HOME'):
+def part_calls2():
+    """The same at other moments."""
+    part_homes('lab.three', f'am start -n {THREE}/{APP}.lab.Screen', .68)
+
+
+def part_homes(home='launcher3', act='input keyevent HOME', first=.5):
     """Home at every moment of a longer cleanup: it always wins, and nothing comes up over the launcher afterwards."""
     for k in range(14):
-        t = .5 + k * .37
+        t = first + k * .37
         fresh(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
         was = saved('last_at')
         x, y = button()

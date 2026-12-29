@@ -282,26 +282,8 @@ final class Presser implements Runnable, Run.Listener {
      * (AccessibilityManagerService calls setFocusedActivity), so a press in that moment would undo Home.
      */
     private boolean away() {
-        long from = SystemClock.uptimeMillis();
-        try {
-            return asked();
-        } finally {
-            asks++;
-            askedFor += SystemClock.uptimeMillis() - from;
-        }
-    }
-
-    private int asks;
-    private long askedFor;
-
-    private boolean asked() {
         Run.Host h = run.host;
-        int up = h == null ? Screen.OURS : h.up();
-        for (int i = 0; up == Screen.NOBODY && i < 10; i++) {
-            SystemClock.sleep(40);
-            up = h.up();
-        }
-        return up == Screen.OTHER;
+        return h != null && h.away();
     }
 
     private void visitOver(Run.Job j, long now) {
@@ -493,7 +475,6 @@ final class Presser implements Runnable, Run.Listener {
     private void finish(int how) {
         if (closing) return;
         closing = true;
-        run.note("asked whose screen is up: " + asks + " times, " + askedFor + " ms");
         hands.removeCallbacksAndMessages(null);
         if (visit != null && at < run.jobs.size()) {
             Run.Job j = run.jobs.get(at);       // what was done to this app counts, even if the rest was not

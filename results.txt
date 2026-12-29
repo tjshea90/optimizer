@@ -1,0 +1,17 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== early
+      button at (300, 293)
+FAIL  home-at-once: nothing of it is seen any more  com.android.settings/com.android.settings.applications.InstalledAppDetails ['com.android.settings/.applications.InstalledAppDetails', 'com.android.settings/.applications.InstalledAppDetails']
+FAIL  home-at-once: the press had started a cleanup, and it ended  no report
+PASS  app-at-once: nothing of it is seen any more  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen []
+PASS  app-at-once: the press had started a cleanup, and it ended     1.30  apps: over, the owner went somewhere else
+PASS  app-a-moment-later: nothing of it is seen any more  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen []
+PASS  app-a-moment-later: the press had started a cleanup, and it ended     2.03  apps: over, the owner went somewhere else
+PASS  home-a-moment-later: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-a-moment-later: the press had started a cleanup, and it ended     3.05  apps: over, the owner went somewhere else
+FAIL  back-at-once: nothing of it is seen any more  com.android.settings/com.android.settings.applications.InstalledAppDetails ['com.android.settings/.applications.InstalledAppDetails']
+PASS  back-at-once: the press had started a cleanup, and it ended     0.54  apps: over, stopped by hand
+      (113 s)
+
+3 failed: ['home-at-once: nothing of it is seen any more', 'home-at-once: the press had started a cleanup, and it ended', 'back-at-once: nothing of it is seen any more']

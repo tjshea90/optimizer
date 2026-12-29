@@ -1,0 +1,38 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1265256 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install ytlite.apk 7 MB: Success 2 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite
+
+== quiet
+      io.github.tjshea90.ytlite: Success
+      processors: 4 at 40 %; fixed work 565 ms
+      none: Bound services:{}
+      listed: Bound services:{Service[label=Loud, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=, notificationTimeout=0]}
+      unlisted: Bound services:{Service[label=Quiet, feedbackType[], capabilities=1, eventTypes=, notificationTimeout=0]}
+| io.github.tjshea90.ytlite | none | 563 [520-653] | 6609 [6232-6970] | 100 [100-100] | 150 [150-150] | 3332 [2762-3664] |
+| io.github.tjshea90.ytlite | listed | 568 [528-653] | 6935 [6412-7534] | 100 [100-100] | 150 [150-162] | 2971 [2685-3104] |
+| io.github.tjshea90.ytlite | unlisted | 716 [528-878] | 5959 [5702-6940] | 100 [99-100] | 150 [150-150] | 2948 [2656-3225] |
+      none: Bound services:{}
+      listed: Bound services:{Service[label=Loud, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=, notificationTimeout=0]}
+      unlisted: Bound services:{Service[label=Quiet, feedbackType[], capabilities=1, eventTypes=, notificationTimeout=0]}
+| com.android.settings | none | 556 [519-794] | 8024 [6927-8308] | 98 [98-99] | 93 [92-103] | 3232 [2846-4526] |
+| com.android.settings | listed | 552 [425-790] | 6670 [5974-9786] | 99 [96-100] | 95 [92-102] | 3236 [2974-4707] |
+| com.android.settings | unlisted | 484 [451-556] | 7916 [6885-9497] | 97 [97-98] | 99 [89-101] | 2858 [2796-3060] |
+      processors: 4 at 100 %; fixed work 227 ms
+
+RESULT quiet (6 rounds, processors at 40 %)
+| app | accessibility service | main thread, 12 swipes, ms | all threads, ms | slow frames, % | 90th percentile frame, ms | start to screen, ms |
+| - | - | - | - | - | - | - |
+| io.github.tjshea90.ytlite | none | 563 [520-653] | 6609 [6232-6970] | 100 [100-100] | 150 [150-150] | 3332 [2762-3664] |
+| io.github.tjshea90.ytlite | listed | 568 [528-653] | 6935 [6412-7534] | 100 [100-100] | 150 [150-162] | 2971 [2685-3104] |
+| io.github.tjshea90.ytlite | unlisted | 716 [528-878] | 5959 [5702-6940] | 100 [99-100] | 150 [150-150] | 2948 [2656-3225] |
+| com.android.settings | none | 556 [519-794] | 8024 [6927-8308] | 98 [98-99] | 93 [92-103] | 3232 [2846-4526] |
+| com.android.settings | listed | 552 [425-790] | 6670 [5974-9786] | 99 [96-100] | 95 [92-102] | 3236 [2974-4707] |
+| com.android.settings | unlisted | 484 [451-556] | 7916 [6885-9497] | 97 [97-98] | 99 [89-101] | 2858 [2796-3060] |
+      (862 s)

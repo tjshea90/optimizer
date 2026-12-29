@@ -1,0 +1,57 @@
+   0.00  Optimized 1.1, 2026-12-29 23:47:24
+   0.00  clipboard: empty
+   0.00  who is in front: Android tells always
+   0.00  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.01  apps: 9 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.32    App info asked for
+   1.34    Force stop pressed
+   1.69    OK pressed
+   1.85  com.android.calendar: 1531 ms
+   1.88    App info asked for
+   2.20    Force stop pressed
+   2.27    OK pressed
+   2.58  com.android.deskclock: 492 ms
+   2.59    App info asked for
+   2.84    Force stop pressed
+   2.92    OK pressed
+   3.14  com.android.contacts: 431 ms
+   3.17    App info asked for
+   3.84    Force stop pressed
+   4.03    OK pressed
+   4.28  com.android.gallery3d: 899 ms
+   4.33    App info asked for
+   4.62    Force stop pressed
+   4.74    OK pressed
+   4.97    Storage pressed
+   5.14    Clear cache pressed
+   5.17  com.tj.optimized.lab.one: 874 ms
+   5.35    App info asked for
+   5.75    Storage pressed
+   5.90    Clear cache pressed
+   5.98  com.tj.optimized.lab.three: 602 ms
+   6.06    App info asked for
+   6.42    Force stop pressed
+   6.51    OK pressed
+   6.64    Storage pressed
+   6.93    Clear cache pressed
+   6.95  com.tj.optimized.lab.two: 893 ms
+   7.04    App info asked for
+   7.45    Force stop pressed
+   7.69    OK pressed
+   7.87  com.android.messaging: 824 ms
+   8.03    App info asked for
+   8.38    Force stop pressed
+   8.52    OK pressed
+   8.73  com.android.dialer: 593 ms
+   8.84  apps: over, all visited
+   8.84  com.android.calendar: sleep done, 
+   8.84  com.android.deskclock: sleep done, 
+   8.84  com.android.contacts: sleep done, 
+   8.84  com.android.gallery3d: sleep done, 
+   8.84  com.tj.optimized.lab.one: sleep done, cache done 6160384 -&gt; 40960 B
+   8.84  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+   8.84  com.tj.optimized.lab.two: sleep done, cache done 6160384 -&gt; 40960 B
+   8.84  com.android.messaging: sleep done, 
+   8.84  com.android.dialer: sleep done, 
+   8.84  over after 8836 ms, freed 18358272 B
+    

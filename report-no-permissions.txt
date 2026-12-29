@@ -1,0 +1,17 @@
+   0.00  Optimized 1.0, 2026-12-29 19:02:39
+   0.00  clipboard: empty
+   0.00  leftovers: no permission to see files
+   0.13  apps: 2 to visit, 0 asleep already, 0 caches empty already, 0 kept awake; sizes not known, no Usage access
+   0.36    App info asked for
+   2.18    Storage pressed
+   2.62    Clear cache pressed
+   2.72  com.tj.optimized.lab.one: 2442 ms
+   2.96    App info asked for
+   3.53    Force stop pressed
+   3.97    OK pressed
+   4.36  com.tj.optimized.lab.two: 1089 ms
+   4.55  apps: over, all visited
+   4.55  com.tj.optimized.lab.one: cache done -1 -&gt; -1 B
+   4.55  com.tj.optimized.lab.two: sleep done, 
+   4.55  over after 4545 ms, freed 0 B
+    

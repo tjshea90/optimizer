@@ -22,7 +22,7 @@ import android.widget.TextView;
 public final class SettingsActivity extends Activity {
     private LinearLayout body, setup;
     private View setupHead;
-    private Page.Row cache, sleep, files, last, press, measure, see;
+    private Page.Row cache, sleep, tune, files, last, press, measure, see;
     private TextView adb;
     private final Page.Row[] kinds = new Page.Row[Leftovers.KINDS];
     private Switch installers;
@@ -58,8 +58,8 @@ public final class SettingsActivity extends Activity {
         // What the button does
         body.addView(Page.head(this, R.string.head_apps));
         LinearLayout does = Page.plate(this);
-        cache = new Page.Row(this, R.drawable.ic_cache, getText(R.string.set_cache)).tap(v -> startActivity(AppsActivity.open(this, false)));
-        sleep = new Page.Row(this, R.drawable.ic_sleep, getText(R.string.set_sleep)).tap(v -> startActivity(AppsActivity.open(this, true)));
+        cache = new Page.Row(this, R.drawable.ic_cache, getText(R.string.set_cache)).tap(v -> startActivity(AppsActivity.open(this, AppsActivity.CACHE)));
+        sleep = new Page.Row(this, R.drawable.ic_sleep, getText(R.string.set_sleep)).tap(v -> startActivity(AppsActivity.open(this, AppsActivity.SLEEP)));
         cache.end(Page.icon(this, R.drawable.ic_next, Look.FAINT, null));
         sleep.end(Page.icon(this, R.drawable.ic_next, Look.FAINT, null));
         Page.Row clip = new Page.Row(this, R.drawable.ic_clip, getText(R.string.set_clip)).says(getText(R.string.set_clip_text));
@@ -98,6 +98,14 @@ public final class SettingsActivity extends Activity {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
         p.topMargin = Page.dp(this, 14);
         body.addView(left, p);
+
+        LinearLayout fast = Page.plate(this);
+        tune = new Page.Row(this, R.drawable.ic_tune, getText(R.string.set_tune)).tap(v -> startActivity(AppsActivity.open(this, AppsActivity.TUNE)));
+        tune.end(Page.icon(this, R.drawable.ic_next, Look.FAINT, null));
+        fast.addView(tune, Page.wide());
+        p = new LinearLayout.LayoutParams(-1, -2);
+        p.topMargin = Page.dp(this, 14);
+        body.addView(fast, p);
 
         // Last cleanup
         body.addView(Page.head(this, R.string.head_last));
@@ -173,7 +181,9 @@ public final class SettingsActivity extends Activity {
                     : n.cacheBytes == 0 ? getString(R.string.all_empty_apps, Look.apps(this, n.cacheApps))
                     : getString(R.string.with_size, Look.apps(this, n.cacheApps), Look.size(this, n.cacheBytes)));
             sleep.says(n.sleepApps == 0 ? getText(R.string.no_apps) : getString(n.awake == 0 ? R.string.all_asleep : R.string.with_awake, Look.apps(this, n.sleepApps), n.awake));
+            tune.says(n.tuneApps == 0 ? getText(R.string.no_apps) : Look.apps(this, n.tuneApps));
         } else {
+            if (tune.words.length() == 0) tune.says("\u2026");
             if (cache.words.length() == 0) cache.says("\u2026");
             if (sleep.words.length() == 0) sleep.says("\u2026");
         }

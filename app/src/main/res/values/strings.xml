@@ -81,6 +81,13 @@
         <item quantity="other">%d apps were left awake, because the tablet needs them now</item>
     </plurals>
 
+    <string name="tuning">Tuning %1$s, %2$d of %3$d</string>
+    <plurals name="tuned">
+        <item quantity="one">%d app tuned</item>
+        <item quantity="other">%d apps tuned</item>
+    </plurals>
+    <string name="note_room">Nothing was tuned, because less than 1 GB of storage is free</string>
+
     <!-- The question when the switch is missing -->
     <string name="ask_title">One switch is missing</string>
     <string name="ask_text">To clear caches and put apps to sleep, Optimized presses the buttons in Android\'s settings for you. Android asks you to allow that once, under Accessibility.</string>
@@ -96,6 +103,7 @@
     <string name="set_clip_text">Every time. The last copy goes too, so nothing can be pasted or seen.</string>
     <string name="set_files">Delete leftover files</string>
     <string name="set_files_text">Every time, only what nothing needs any more:</string>
+    <string name="set_tune">Tune for speed</string>
     <string name="kind_removed">Files of apps you have removed</string>
     <string name="kind_thumbs">Previews of photos and films that are gone</string>
     <string name="kind_logs">The tablet\'s old debug logs</string>
@@ -132,13 +140,36 @@
     <!-- Choosing apps -->
     <string name="pick_cache_text">Only temporary files go. Logins, cookies, history, open tabs and settings stay. The next start of a cleared app can take a little longer.</string>
     <string name="pick_sleep_text">A sleeping app does nothing until you open it again: no notifications, messages, alarms, music or downloads. Its data stays.</string>
+    <string name="pick_sleep_measure">With \"See how big caches are\" switched on in the settings, this list also shows which apps run without you using them.</string>
+    <string name="pick_tune_text">Android prepares the parts of an app that you use, so the app opens a little faster. This runs after a cleanup, about half a minute for each new app. Untick an app to undo it.</string>
     <string name="all">All</string>
     <string name="none">None</string>
     <string name="tab_cache">Cache</string>
     <string name="tab_sleep">Sleep</string>
+    <string name="tab_tune">Tune</string>
     <string name="cache_empty">Empty</string>
     <string name="is_asleep">Asleep</string>
     <string name="is_awake">Awake</string>
+    <string name="opened_today">opened today</string>
+    <string name="opened_yesterday">opened yesterday</string>
+    <string name="opened_days">opened %d days ago</string>
+    <string name="opened_long">not opened for over two months</string>
+    <string name="opened_never">never opened</string>
+    <string name="unseen">%s in the background this week</string>
+    <string name="unseen_both">%1$s and %2$s</string>
+    <string name="min">%d min</string>
+    <string name="hours">%d h</string>
+    <string name="head_unused">Busy, but not opened for a week</string>
+    <string name="head_others">Other apps</string>
+    <string name="is_tuned">Tuned</string>
+    <string name="is_tuned_android">Tuned by Android</string>
+    <string name="is_plain">Not tuned</string>
+    <string name="will_tune">After the next cleanup</string>
+    <string name="open_first">Open it once first</string>
+    <string name="undoing">Undoing\u2026</string>
+    <string name="head_never">Never tuned</string>
+    <string name="never_browser">Browser. Tuning would make it slower</string>
+    <string name="never_helpers">Has separate helper parts that tuning would slow down</string>
     <string name="warn_vpn">%s \u00b7 its VPN switches off</string>
     <string name="warn_alarm">%s \u00b7 its alarms will not ring</string>
     <string name="head_kept">Always awake</string>

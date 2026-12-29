@@ -18,45 +18,56 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Choosing the apps: one list for the cache, one for sleep. A tick is saved the moment it is made. */
+/** Choosing the apps: a list for the cache, one for sleep, one for tuning. A tick is saved the moment it is made. */
 public final class AppsActivity extends Activity {
-    private static final String SLEEP = "sleep";
+    static final int CACHE = 0, SLEEP = 1, TUNE = 2;
+    private static final String TAB = "tab";
+    private static final int[] TABS = {R.string.tab_cache, R.string.tab_sleep, R.string.tab_tune}, ABOUT = {R.string.pick_cache_text, R.string.pick_sleep_text, R.string.pick_tune_text};
 
-    private boolean sleep;
+    private int tab;
     private Choice choice;
     private List<Apps.App> all;
     private final Lines lines = new Lines();
-    private TextView about, tabCache, tabSleep, empty;
+    private final TextView[] tabs = new TextView[3];
+    private TextView about, empty;
+    /** What has been asked for already, beside the names of the apps. */
+    private boolean sizes, uses, tuning;
+    /** Apps whose machine code Android is throwing away at the moment. Outlives the screen, as the work does. */
+    private static final Set<String> undoing = new HashSet<>();
+    private static final ExecutorService undoer = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "undo");
+        t.setDaemon(true);
+        return t;
+    });
     private ExecutorService worker;
     private final LruCache<String, Drawable> icons = new LruCache<>(120);
 
-    static Intent open(Context c, boolean sleep) {
-        return new Intent(c, AppsActivity.class).putExtra(SLEEP, sleep);
+    static Intent open(Context c, int tab) {
+        return new Intent(c, AppsActivity.class).putExtra(TAB, tab);
     }
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        sleep = saved != null ? saved.getBoolean(SLEEP) : getIntent().getBooleanExtra(SLEEP, false);
+        tab = saved != null ? saved.getInt(TAB) : getIntent().getIntExtra(TAB, CACHE);
         choice = new Choice(this);
         LinearLayout tools = new LinearLayout(this);
         tools.addView(word(R.string.all, v -> tickAll(true)));
         tools.addView(word(R.string.none, v -> tickAll(false)));
         LinearLayout page = Page.of(this, getText(R.string.choose), tools);
 
-        LinearLayout tabs = new LinearLayout(this);
-        tabs.setBackground(Look.plate(this, Look.SURFACE, 23, 0));
+        LinearLayout bar = new LinearLayout(this);
+        bar.setBackground(Look.plate(this, Look.SURFACE, 23, 0));
         int in = Page.dp(this, 4);
-        tabs.setPadding(in, in, in, in);
-        tabCache = tab(R.string.tab_cache, false);
-        tabSleep = tab(R.string.tab_sleep, true);
-        tabs.addView(tabCache, new LinearLayout.LayoutParams(0, Page.dp(this, 40), 1));
-        tabs.addView(tabSleep, new LinearLayout.LayoutParams(0, Page.dp(this, 40), 1));
-        page.addView(Page.middle(this, tabs, 620), Page.wide());
+        bar.setPadding(in, in, in, in);
+        for (int k = 0; k < tabs.length; k++) bar.addView(tabs[k] = tab(k), new LinearLayout.LayoutParams(0, Page.dp(this, 40), 1));
+        page.addView(Page.middle(this, bar, 620), Page.wide());
 
         about = Look.text(this, 14, Look.SOFT);
         about.setPadding(Page.dp(this, 6), Page.dp(this, 14), Page.dp(this, 6), Page.dp(this, 12));
@@ -88,28 +99,59 @@ public final class AppsActivity extends Activity {
         });
         page.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(page);
-        tabs();
+        showTab();
     }
 
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        out.putBoolean(SLEEP, sleep);
+        out.putInt(TAB, tab);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
         ExecutorService w = worker = Executors.newFixedThreadPool(2);
+        sizes = uses = tuning = false;
         w.execute(() -> {
             List<Apps.App> found = Apps.all(this);
             runOnUiThread(() -> show(w, found));
-            if (!Apps.canMeasure(this)) return;
-            for (Apps.App a : found) {
-                if (w.isShutdown()) return;
-                a.cache = Apps.toClear(this, choice, a.info);
-            }
-            runOnUiThread(() -> show(w, found));
+        });
+    }
+
+    /** What the lines of this list say beside the names, looked up when the list is first shown. */
+    private void details() {
+        ExecutorService w = worker;
+        List<Apps.App> found = all;
+        if (found == null || w == null || w.isShutdown()) return;
+        if (tab == CACHE && !sizes) {
+            sizes = true;
+            if (Apps.canMeasure(this)) more(w, found, () -> {
+                for (Apps.App a : found) {
+                    if (w.isShutdown()) return;
+                    a.cache = Apps.toClear(this, choice, a.info);
+                }
+            });
+        }
+        if (tab != CACHE && !uses) {
+            uses = true;
+            more(w, found, () -> Apps.addUse(this, found));
+        }
+        if (tab == TUNE && !tuning) {
+            tuning = true;
+            more(w, found, () -> {
+                Apps.addTuning(this, found);
+                for (Apps.App a : found) if (a.tuned == Tune.TUNED && !choice.tunes(a.pkg) && choice.tunedAt(a.pkg) != 0) runOnUiThread(() -> undo(a));
+            });
+        }
+    }
+
+    private void more(ExecutorService w, List<Apps.App> found, Runnable r) {
+        w.execute(() -> {
+            r.run();
+            runOnUiThread(() -> {
+                if (w == worker && !w.isShutdown() && all == found) lines.arrange();
+            });
         });
     }
 
@@ -123,31 +165,34 @@ public final class AppsActivity extends Activity {
         if (from != worker || from.isShutdown()) return;
         all = found;
         lines.arrange();
+        details();
     }
 
-    // ---------------------------------------------------------------------------------------------- the two lists
+    // ---------------------------------------------------------------------------------------------- the lists
 
-    private TextView tab(int text, boolean forSleep) {
+    private TextView tab(int which) {
         TextView t = Look.text(this, 16, Look.SOFT);
-        t.setText(text);
+        t.setText(TABS[which]);
         t.setGravity(Gravity.CENTER);
         t.setOnClickListener(v -> {
-            if (sleep == forSleep) return;
-            sleep = forSleep;
-            tabs();
+            if (tab == which) return;
+            tab = which;
+            showTab();
             lines.arrange();
+            details();
         });
         return t;
     }
 
-    private void tabs() {
-        for (TextView t : new TextView[] {tabCache, tabSleep}) {
-            boolean on = (t == tabSleep) == sleep;
-            t.setTextColor(on ? Look.ON_MINT : Look.SOFT);
-            t.setBackground(Look.plate(this, on ? Look.MINT : 0, 20, 0));
-            t.setSelected(on);
+    private void showTab() {
+        for (int k = 0; k < tabs.length; k++) {
+            boolean on = k == tab;
+            tabs[k].setTextColor(on ? Look.ON_MINT : Look.SOFT);
+            tabs[k].setBackground(Look.plate(this, on ? Look.MINT : 0, 20, 0));
+            tabs[k].setSelected(on);
         }
-        about.setText(sleep ? R.string.pick_sleep_text : R.string.pick_cache_text);
+        String s = getString(ABOUT[tab]);
+        about.setText(tab == SLEEP && !Apps.canMeasure(this) ? s + "\n" + getString(R.string.pick_sleep_measure) : s);
     }
 
     private TextView word(int text, View.OnClickListener l) {
@@ -163,42 +208,78 @@ public final class AppsActivity extends Activity {
     }
 
     private boolean ticked(Apps.App a) {
-        return sleep ? choice.sleeps(a.pkg) : choice.clears(a.pkg);
+        return tab == CACHE ? choice.clears(a.pkg) : tab == SLEEP ? choice.sleeps(a.pkg) : choice.tunes(a.pkg);
+    }
+
+    /** Not to be ticked in this list. */
+    private boolean shut(Apps.App a) {
+        return tab == SLEEP ? a.keep != Keep.FREE : tab == TUNE && a.tune != Tune.CAN;
     }
 
     private void tick(Apps.App a, boolean on) {
-        if (sleep) choice.setSleeps(a.pkg, on);
-        else choice.setClears(a.pkg, on);
+        if (tab == CACHE) choice.setClears(a.pkg, on);
+        else if (tab == SLEEP) choice.setSleeps(a.pkg, on);
+        else {
+            choice.setTunes(a.pkg, on);
+            if (!on && choice.tunedAt(a.pkg) != 0) undo(a);
+        }
     }
 
     private void tickAll(boolean on) {
         if (all == null) return;
-        for (Apps.App a : all) if (!sleep || a.keep == Keep.FREE) tick(a, on);
+        for (Apps.App a : all) if (!shut(a)) tick(a, on);
         lines.notifyDataSetChanged();
+    }
+
+    /** Takes back what was done for this app. An undo that was cut short is done when the list is opened again. */
+    private void undo(Apps.App a) {
+        if (!undoing.add(a.pkg)) return;
+        lines.notifyDataSetChanged();
+        Context c = getApplicationContext();
+        undoer.execute(() -> {
+            boolean ok = Tune.ask(a.pkg, false);
+            if (ok) new Choice(c).setTunedAt(a.pkg, 0);
+            int now = Tune.state(a.info);
+            Run.MAIN.post(() -> {
+                undoing.remove(a.pkg);
+                a.tuned = now;
+                lines.notifyDataSetChanged();
+            });
+        });
     }
 
     // ---------------------------------------------------------------------------------------------- the lines
 
-    /** The apps; in the sleep list a heading and the apps that always stay awake below them. */
+    /** The apps with a heading (its text's number) between them where there are kinds, the ones that cannot be ticked last. */
     private final class Lines extends BaseAdapter {
-        private final List<Apps.App> list = new ArrayList<>();
+        private final List<Object> list = new ArrayList<>();
         private int free;
 
         void arrange() {
             if (all == null) return;
             list.clear();
-            for (Apps.App a : all) if (!sleep || a.keep == Keep.FREE) list.add(a);
+            List<Apps.App> open = new ArrayList<>(), first = new ArrayList<>(), shut = new ArrayList<>();
+            for (Apps.App a : all) {
+                if (tab == TUNE && a.tune == Tune.ANDROID) continue;
+                (shut(a) ? shut : tab == SLEEP && a.unused ? first : open).add(a);
+            }
+            if (tab == TUNE) open.sort((x, y) -> Long.compare(y.use == null ? 0 : y.use.front, x.use == null ? 0 : x.use.front));      // the most used first
+            if (!first.isEmpty()) {
+                list.add(R.string.head_unused);
+                list.addAll(first);
+                if (!open.isEmpty()) list.add(R.string.head_others);
+            }
+            list.addAll(open);
             free = list.size();
-            if (sleep) {
-                list.add(null);
-                for (Apps.App a : all) if (a.keep != Keep.FREE) list.add(a);
-                if (list.size() == free + 1) list.remove(free);
+            if (!shut.isEmpty()) {
+                list.add(tab == SLEEP ? R.string.head_kept : R.string.head_never);
+                list.addAll(shut);
             }
             notifyDataSetChanged();
         }
 
         Apps.App app(int at) {
-            return list.get(at);
+            return list.get(at) instanceof Apps.App ? (Apps.App) list.get(at) : null;
         }
 
         boolean locked(int at) {
@@ -227,7 +308,7 @@ public final class AppsActivity extends Activity {
 
         @Override
         public int getItemViewType(int at) {
-            return list.get(at) == null ? 1 : 0;
+            return app(at) == null ? 1 : 0;
         }
 
         @Override
@@ -237,16 +318,18 @@ public final class AppsActivity extends Activity {
 
         @Override
         public boolean isEnabled(int at) {
-            return at < free;
+            return at < free && app(at) != null;
         }
 
         @Override
         public View getView(int at, View old, ViewGroup parent) {
-            Apps.App a = list.get(at);
+            Apps.App a = app(at);
             if (a == null) {
-                if (old != null) return old;
-                TextView h = Page.head(AppsActivity.this, R.string.head_kept);
-                h.setPadding(Page.dp(AppsActivity.this, 22), h.getPaddingTop(), 0, h.getPaddingBottom());
+                TextView h = (TextView) old;
+                if (h == null) {
+                    h = Page.head(AppsActivity.this, (Integer) list.get(at));
+                    h.setPadding(Page.dp(AppsActivity.this, 22), h.getPaddingTop(), 0, h.getPaddingBottom());
+                } else h.setText((Integer) list.get(at));
                 return h;
             }
             Line l = old == null ? new Line(AppsActivity.this) : (Line) old;
@@ -291,7 +374,7 @@ public final class AppsActivity extends Activity {
             String w = words(a, locked);
             words.setText(w);
             words.setVisibility(w.isEmpty() ? GONE : VISIBLE);
-            words.setTextColor(!locked && sleep && a.warning != Apps.NO_WARNING ? Look.AMBER : Look.SOFT);
+            words.setTextColor(!locked && tab == SLEEP && a.warning != Apps.NO_WARNING ? Look.AMBER : Look.SOFT);
             mark.setImageDrawable(locked ? Look.icon(getContext(), R.drawable.ic_lock, Look.FAINT) : on ? Look.icon(getContext(), R.drawable.ic_check, Look.ON_MINT) : null);
             mark.setBackground(locked ? null : ring(on));
             Drawable d = icons.get(a.pkg);
@@ -301,13 +384,36 @@ public final class AppsActivity extends Activity {
         }
 
         private String words(Apps.App a, boolean locked) {
+            if (tab == TUNE) return tuneWords(a, locked);
             if (locked) {
                 int[] why = {0, 0, R.string.keep_home, R.string.keep_keyboard, R.string.keep_access, R.string.keep_admin, R.string.keep_web, R.string.keep_system, R.string.keep_wallpaper, R.string.keep_assistant};
                 return getString(why[a.keep]);
             }
-            if (!sleep) return a.cache == Apps.UNKNOWN ? "" : a.cache < Apps.EMPTY ? getString(R.string.cache_empty) : Look.size(getContext(), a.cache);
+            if (tab == CACHE) return a.cache == Apps.UNKNOWN ? "" : a.cache < Apps.EMPTY ? getString(R.string.cache_empty) : Look.size(getContext(), a.cache);
             String now = getString(a.stopped ? R.string.is_asleep : R.string.is_awake);
-            return a.warning == Apps.WARN_VPN ? getString(R.string.warn_vpn, now) : a.warning == Apps.WARN_ALARM ? getString(R.string.warn_alarm, now) : now;
+            if (a.warning != Apps.NO_WARNING) now = getString(a.warning == Apps.WARN_VPN ? R.string.warn_vpn : R.string.warn_alarm, now);
+            return a.use == null ? now : now + useWords(a.use);
+        }
+
+        /** " · opened 12 days ago", and below it "3 h and 34 MB in the background this week" */
+        private String useWords(Use u) {
+            int days = Use.daysAgo(u.opened, System.currentTimeMillis());
+            String s = " \u00b7 " + (days < 0 ? getString(R.string.opened_never) : days == 0 ? getString(R.string.opened_today) : days == 1 ? getString(R.string.opened_yesterday)
+                    : days <= 60 ? getString(R.string.opened_days, days) : getString(R.string.opened_long));
+            long min = u.background / 60_000;
+            String time = u.background < Use.SOME_MS ? "" : min < 60 ? getString(R.string.min, min) : getString(R.string.hours, (min + 30) / 60);
+            String size = u.bytes < Use.SOME_BYTES ? "" : Look.size(getContext(), u.bytes);
+            if (time.isEmpty() && size.isEmpty()) return s;
+            return s + "\n" + getString(R.string.unseen, time.isEmpty() ? size : size.isEmpty() ? time : getString(R.string.unseen_both, time, size));
+        }
+
+        private String tuneWords(Apps.App a, boolean locked) {
+            if (locked) return getString(a.tune == Tune.BROWSER ? R.string.never_browser : R.string.never_helpers);
+            if (undoing.contains(a.pkg)) return getString(R.string.undoing);
+            boolean is = a.tuned == Tune.TUNED;
+            if (!on) return getString(is && choice.tunedAt(a.pkg) == 0 ? R.string.is_tuned_android : R.string.is_plain);
+            if (is) return getString(R.string.is_tuned);
+            return getString(a.use != null && a.use.opened < a.installed ? R.string.open_first : R.string.will_tune);
         }
 
         private Drawable ring(boolean on) {

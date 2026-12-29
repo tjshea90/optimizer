@@ -159,6 +159,17 @@ public class Pictures {
         set(r, "endedUp", (long) (long) android.os.SystemClock.elapsedRealtime() + 41_000);
         d.show(r, false);
         save(d, 600, 948, "over");
+        r.tuning = "Thunderbird";
+        r.tuneAt = 1;
+        r.tuneAll = 3;
+        d.show(r, false);
+        save(d, 600, 948, "over-tuning");
+        r.tuning = null;
+        r.tuned = 3;
+        d.show(r, false);
+        save(d, 600, 948, "over-tuned");
+        save(d, 1024, 524, "over-tuned-side");
+        r.tuned = 0;
         r.jobs.get(1).cleared = Visit.FAILED;
         d = dash();
         d.show(r, false);
@@ -196,6 +207,13 @@ public class Pictures {
         save(v, 600, page ? 2100 : 973, name);
     }
 
+    private static Object get(Object o, String field) throws Exception {
+        java.lang.reflect.Field f = o.getClass().getDeclaredField(field);
+        f.setAccessible(true);
+        return f.get(o);
+    }
+
+    @SuppressWarnings("unchecked")
     @Test
     public void pages() throws Exception {
         String[][] apps = {{"app.kestrel.browser.gecko", "Kestrel"}, {"com.brave.browser", "Brave"}, {"com.android.gallery3d", "Gallery"}, {"com.android.calendar", "Calendar"},
@@ -207,8 +225,34 @@ public class Pictures {
         c.setSleeps("com.termux", true);
         c.setSleeps("com.android.gallery3d", true);
         c.setSleeps("org.videolan.vlc", true);
-        whole(Robolectric.buildActivity(AppsActivity.class, AppsActivity.open(RuntimeEnvironment.getApplication(), true)).setup().get(), "pick-sleep", false);
-        whole(Robolectric.buildActivity(AppsActivity.class, AppsActivity.open(RuntimeEnvironment.getApplication(), false)).setup().get(), "pick-cache", false);
+        whole(Robolectric.buildActivity(AppsActivity.class, AppsActivity.open(RuntimeEnvironment.getApplication(), AppsActivity.SLEEP)).setup().get(), "pick-sleep", false);
+        whole(Robolectric.buildActivity(AppsActivity.class, AppsActivity.open(RuntimeEnvironment.getApplication(), AppsActivity.CACHE)).setup().get(), "pick-cache", false);
+        for (int tab = AppsActivity.SLEEP; tab <= AppsActivity.TUNE; tab++) {
+            AppsActivity x = Robolectric.buildActivity(AppsActivity.class, AppsActivity.open(RuntimeEnvironment.getApplication(), tab)).setup().get();
+            whole(x, "pick", false);
+            long now = System.currentTimeMillis(), day = Use.DAY_MS;
+            int n = 0;
+            c.setTunes("org.fdroid.fdroid", true);
+            c.setTunes("com.termux", true);
+            c.setTunes("org.videolan.vlc", true);
+            for (Apps.App q : (java.util.List<Apps.App>) get(x, "all")) {
+                q.installed = now - 40 * day;
+                q.use = new Use();
+                q.use.opened = now - (n * n % 11) * day;
+                q.use.front = 1000 * (n * 37 % 100);
+                q.use.background = n % 3 == 0 ? n * 1_900_000L : 0;
+                q.use.bytes = n % 4 == 0 ? n * 3_100_000L : 0;
+                q.unused = !q.stopped && q.keep == Keep.FREE && q.use.unused(now, q.installed);
+                q.tune = Tune.browsers(x.getPackageManager()).contains(q.pkg) || Keep.isBrowserToClear(q.pkg) ? Tune.BROWSER : q.label.startsWith("1.1") ? Tune.HELPERS : Tune.CAN;
+                q.tuned = q.label.equals("Termux") || q.label.equals("Swell") ? Tune.TUNED : Tune.PLAIN;
+                if (q.label.equals("VLC")) q.use.opened = 0;
+                n++;
+            }
+            java.lang.reflect.Method m = get(x, "lines").getClass().getDeclaredMethod("arrange");
+            m.setAccessible(true);
+            m.invoke(get(x, "lines"));
+            whole(x, tab == AppsActivity.SLEEP ? "pick-sleep-hints" : "pick-tune", false);
+        }
         whole(Robolectric.buildActivity(SettingsActivity.class).setup().get(), "settings-first", true);
         c.setLast(System.currentTimeMillis() - 7_200_000, 441_000_000, true, "   0.00  Optimized 1.0, 2026-12-29 12:00:00\n   0.03  clipboard: empty\n   0.41  apps: 5 to visit\n   1.88  Force stop pressed");
         org.robolectric.Shadows.shadowOf(RuntimeEnvironment.getApplication()).grantPermissions("android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.PACKAGE_USAGE_STATS", "android.permission.WRITE_SECURE_SETTINGS");

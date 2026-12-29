@@ -7,7 +7,7 @@ import java.util.Set;
 
 /** What the owner has chosen, and the last result. Kept in one small file. */
 final class Choice {
-    private static final String CACHE = "cache", CACHE_NOT = "cache_not", SLEEP = "sleep", INSTALLERS = "installers";
+    private static final String CACHE = "cache", CACHE_NOT = "cache_not", SLEEP = "sleep", INSTALLERS = "installers", TUNE = "tune", TUNED_AT = "tuned ";
     private static final String LAST_AT = "last_at", LAST_BYTES = "last_bytes", LAST_EXACT = "last_exact", REPORT = "report", BORROWED = "borrowed", REST = "rest ";
 
     private final SharedPreferences prefs;
@@ -57,6 +57,32 @@ final class Choice {
         prefs.edit().putLong(REST + app, bytes).apply();
     }
 
+    /** Only what the owner has ticked is ever tuned. */
+    boolean tunes(String app) {
+        return set(TUNE).contains(app);
+    }
+
+    Set<String> allTunes() {
+        return set(TUNE);
+    }
+
+    void setTunes(String app, boolean on) {
+        Set<String> s = set(TUNE);
+        if (on) s.add(app);
+        else s.remove(app);
+        prefs.edit().putStringSet(TUNE, s).apply();
+    }
+
+    /** When this app was tuned last, 0 when never. */
+    long tunedAt(String app) {
+        return prefs.getLong(TUNED_AT + app, 0);
+    }
+
+    void setTunedAt(String app, long at) {
+        if (at == 0) prefs.edit().remove(TUNED_AT + app).apply();
+        else prefs.edit().putLong(TUNED_AT + app, at).apply();
+    }
+
     boolean installers() {
         return prefs.getBoolean(INSTALLERS, false);
     }
@@ -67,6 +93,10 @@ final class Choice {
 
     void setLast(long at, long bytes, boolean exact, String report) {
         prefs.edit().putLong(LAST_AT, at).putLong(LAST_BYTES, bytes).putBoolean(LAST_EXACT, exact).putString(REPORT, report).apply();
+    }
+
+    void setReport(String report) {
+        prefs.edit().putString(REPORT, report).apply();
     }
 
     /** This app has switched its own service on and has to switch it off again, also if it was ended in between. Written at once. */

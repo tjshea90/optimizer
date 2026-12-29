@@ -8,7 +8,7 @@ final class Now {
     boolean canPress, canMeasure, canSee;
     /** False until the apps have been looked at. */
     boolean known;
-    int cacheApps, sleepApps, awake;
+    int cacheApps, sleepApps, awake, tuneApps;
     /** What the ticked apps' caches add up to, or {@link Apps#UNKNOWN}. */
     long cacheBytes = Apps.UNKNOWN;
     boolean clipFull;
@@ -60,12 +60,15 @@ final class Now {
                 if (!a.stopped) awake++;
             }
         }
-        int ca = cacheApps, sa = sleepApps, aw = awake;
+        int tunes = 0;
+        for (String app : choice.allTunes()) if (Tune.installed(c, app) != Long.MAX_VALUE) tunes++;
+        int ca = cacheApps, sa = sleepApps, aw = awake, tu = tunes;
         long by = canMeasure ? bytes : Apps.UNKNOWN;
         Run.MAIN.post(() -> {
             this.cacheApps = ca;
             this.sleepApps = sa;
             this.awake = aw;
+            tuneApps = tu;
             cacheBytes = by;
             known = true;
             if (!stop) told.now(this);

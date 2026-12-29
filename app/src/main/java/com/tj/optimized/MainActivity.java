@@ -94,6 +94,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
         now = null;
         if (Run.current != null && Run.current.state == Run.OVER) {     // a result stays until the owner has left it
             Run.current.remove(this);
+            Run.current.stopTuning();
             Run.current = null;
         }
         super.onStop();
@@ -148,7 +149,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
 
     @Override
     public void cell(int which) {
-        if (which == Dash.CACHE || which == Dash.SLEEP) startActivity(AppsActivity.open(this, which == Dash.SLEEP));
+        if (which == Dash.CACHE || which == Dash.SLEEP) startActivity(AppsActivity.open(this, which == Dash.SLEEP ? AppsActivity.SLEEP : AppsActivity.CACHE));
         else gear();
     }
 

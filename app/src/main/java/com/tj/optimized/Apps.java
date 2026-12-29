@@ -23,6 +23,7 @@ import android.webkit.WebView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /** The apps on the tablet: which there are, how big their caches are, which are asleep, which must stay awake. Off the main thread. */
@@ -42,6 +43,14 @@ final class Apps {
         boolean stopped;
         int keep;
         int warning;
+        /** {@link Tune}'s words: may it be tuned, and is it. Only filled for the list of apps to tune. */
+        int tune = Tune.ANDROID, tuned;
+        /** When it was installed or last updated. */
+        long installed;
+        /** What Android wrote down about its use; null when nobody may know. */
+        Use use;
+        /** Busy in the background, though it was not opened for a week. */
+        boolean unused;
     }
 
     private Apps() {}
@@ -118,6 +127,50 @@ final class Apps {
             boolean a = Keep.isBrowserToClear(x.pkg), b = Keep.isBrowserToClear(y.pkg);
             return a != b ? (a ? -1 : 1) : x.label.compareToIgnoreCase(y.label);
         });
+        return out;
+    }
+
+    /** How the apps are used, for the hints beside them. */
+    static void addUse(Context c, List<App> apps) {
+        Map<String, Use> uses = Use.all(c);
+        if (uses == null) return;
+        Map<Integer, Long> bytes = Use.unseenBytes(c);
+        long now = System.currentTimeMillis();
+        for (App a : apps) {
+            Use u = uses.get(a.pkg);
+            if (u == null) u = new Use();
+            u.bytes = bytes.getOrDefault(a.info.uid, 0L);
+            a.installed = Tune.installed(c, a.pkg);
+            a.unused = !a.stopped && a.keep == Keep.FREE && u.unused(now, a.installed);
+            a.use = u;
+        }
+    }
+
+    /** Which apps can be tuned, and which are. */
+    static void addTuning(Context c, List<App> apps) {
+        PackageManager pm = c.getPackageManager();
+        Set<String> browsers = Tune.browsers(pm);
+        for (App a : apps) {
+            a.tune = Tune.reason(pm, a.info, browsers);
+            a.tuned = a.tune == Tune.CAN ? Tune.state(a.info) : Tune.UNKNOWN;
+            a.installed = Tune.installed(c, a.pkg);
+        }
+    }
+
+    /** The ticked apps that Android is to be asked about at the end of a cleanup. */
+    static List<App> toTune(Context c, Choice choice) {
+        List<App> out = new ArrayList<>();
+        PackageManager pm = c.getPackageManager();
+        for (ApplicationInfo i : pm.getInstalledApplications(0)) if (i.enabled && choice.tunes(i.packageName)) out.add(app(pm, i, new Keep.Facts()));
+        if (out.isEmpty()) return out;
+        addTuning(c, out);
+        Map<String, Use> uses = Use.all(c);
+        long now = System.currentTimeMillis();
+        out.removeIf(a -> {
+            Use u = uses == null ? null : uses.get(a.pkg);
+            return a.tune != Tune.CAN || !Tune.due(now, a.installed, u == null ? 0 : u.opened, uses != null, choice.tunedAt(a.pkg), a.tuned == Tune.TUNED);
+        });
+        out.sort((x, y) -> x.label.compareToIgnoreCase(y.label));
         return out;
     }
 

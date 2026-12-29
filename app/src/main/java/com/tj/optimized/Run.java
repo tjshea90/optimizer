@@ -95,6 +95,13 @@ final class Run {
     private volatile Leftovers search;
     private boolean appsDone;
     private volatile boolean stopAsked, left;
+
+    /** After the result: the app that Android is preparing now, or null; how many there are, and how many are through. */
+    String tuning;
+    int tuneAll, tuneAt, tuned;
+    /** Nothing was tuned, because too little storage is free. */
+    boolean noRoom;
+    private volatile boolean tuneStopped;
     private final List<Listener> listeners = new ArrayList<>();
     private final StringBuilder log = new StringBuilder();
 
@@ -110,6 +117,7 @@ final class Run {
     /** @param withApps false when the owner chose to go on without the accessibility service. */
     static Run start(Context c, Host host, boolean withApps) {
         if (isWorking()) return current;
+        if (current != null) current.stopTuning();
         Run r = current = new Run(c, host);
         r.begin(withApps);
         return r;
@@ -264,9 +272,63 @@ final class Run {
         }
         new Choice(c).setLast(System.currentTimeMillis(), freed(), exact(), report);
         tell();
+        if (ended == ALL && MainActivity.isFront()) thread("tune", this::tune);
+    }
+
+    /**
+     * The cleanup is over and its result is on the screen. Now Android is asked, one app after the other, to prepare the apps that are ticked for
+     * it. That ends with the app in hand when the owner presses Stop, starts another cleanup or leaves.
+     */
+    private void tune() {
+        Choice choice = new Choice(c);
+        List<Apps.App> apps = Apps.toTune(c, choice);
+        if (apps.isEmpty()) return;
+        boolean roomy = true;
+        int done = 0;
+        for (int i = 0; i < apps.size() && !tuneStopped; i++) {
+            Apps.App a = apps.get(i);
+            if (!(roomy = Tune.roomy())) break;
+            int n = i, before = done;
+            MAIN.post(() -> tuning(a.label, n, apps.size(), before));
+            long from = SystemClock.elapsedRealtime();
+            boolean ok = Tune.ask(a.pkg, true);
+            note("tune " + a.pkg + ": " + (ok ? "" : "FAILED, ") + (SystemClock.elapsedRealtime() - from) + " ms");
+            if (!ok) continue;
+            done++;
+            choice.setTunedAt(a.pkg, System.currentTimeMillis());
+        }
+        if (!roomy) note("tune: less than 1 GB is free");
+        int all = done;
+        boolean room = roomy;
+        String report;
+        synchronized (log) {
+            report = log.toString();
+        }
+        choice.setReport(report);
+        MAIN.post(() -> {
+            noRoom = !room;
+            tuning(null, apps.size(), apps.size(), all);
+        });
+    }
+
+    private void tuning(String app, int at, int all, int done) {
+        tuning = tuneStopped ? null : app;
+        tuneAt = at;
+        tuneAll = all;
+        tuned = done;
+        tell();
+    }
+
+    /** No app after the one in hand. That one Android finishes by itself, in the background. */
+    void stopTuning() {
+        if (tuneStopped) return;
+        tuneStopped = true;
+        tuning = null;
+        tell();
     }
 
     void stop() {
+        if (state == OVER) stopTuning();
         if (stopAsked || state == OVER) return;
         stopAsked = true;
         Leftovers l = search;

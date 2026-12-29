@@ -116,7 +116,7 @@ final class Dash extends ViewGroup {
             int side = clamp(free, dp(120), Math.min(w - 2 * dp(28), dp(460)));
             int top = y + bar + Math.max(0, (free - side) / 2);
             put(sweep, cx - side / 2, top, side, side);
-            words(left, top + side + dp(6), column, row);
+            words(left, top + side + dp(6), column, row, gridTop);
             grid(left, gridTop, column, cell, gap);
         } else {
             // On its side: the button left, everything else right of it.
@@ -128,16 +128,17 @@ final class Dash extends ViewGroup {
             int row = dp(50), words = dp(72) + textHeight(sub, 1) + dp(8);
             int cell = clamp((h - bar - words - row - m - gap - dp(10)) / 2, dp(64), dp(116)), grid = 2 * cell + gap;
             int gridTop = y + h - m - grid;
-            words(left, y + bar + Math.max(0, (gridTop - y - bar - words - row - dp(10)) / 2), column, row);
+            words(left, y + bar + Math.max(0, (gridTop - y - bar - words - row - dp(10)) / 2), column, row, gridTop);
             grid(left, gridTop, column, cell, gap);
         }
     }
 
-    private void words(int left, int top, int width, int row) {
+    private void words(int left, int top, int width, int row, int end) {
         put(head, left, top, width, dp(66));
         int s = textHeight(sub, 2);
         put(sub, left, top + dp(72), width, s);
         int y = top + dp(72) + (sub.getLineCount() > 1 ? s : textHeight(sub, 1)) + dp(10);
+        y = Math.min(y, end - dp(56));      // two lines and Stop
         put(note, left, y, width, row);
         int wide = Math.max(dp(148), Math.round(stop.getPaint().measureText(stop.getText().toString())) + dp(56));
         put(stop, left + (width - wide) / 2, y, wide, dp(50));
@@ -169,6 +170,7 @@ final class Dash extends ViewGroup {
 
     void show(Now n, boolean animate) {
         run = null;
+        setKeepScreenOn(false);
         grains = n.dust();
         Context c = getContext();
         long bytes = n.bytes();
@@ -232,8 +234,12 @@ final class Dash extends ViewGroup {
         sweep.over(whole, c.getString(R.string.clean), animate);
         sweep.setContentDescription(c.getString(R.string.done) + ". " + c.getString(R.string.clean));
         String time = Look.time(c, r.took());
-        if (r.freed() >= 100_000) headline(Look.size(c, r.freed()), c.getString(R.string.freed_in, time), true);
-        else headline(c.getString(whole ? R.string.done : R.string.note_stopped), whole ? c.getString(R.string.done_in, time) : "", false);
+        // Below the result: Android preparing apps, with Stop. The button above is free for another cleanup meanwhile.
+        String more = r.tuning != null ? "\n" + c.getString(R.string.tuning, r.tuning, r.tuneAt + 1, r.tuneAll)
+                : r.tuned > 0 ? "\n" + c.getResources().getQuantityString(R.plurals.tuned, r.tuned, r.tuned) : "";
+        if (r.freed() >= 100_000) headline(Look.size(c, r.freed()), c.getString(R.string.freed_in, time) + more, true);
+        else headline(c.getString(whole ? R.string.done : R.string.note_stopped), whole ? c.getString(R.string.done_in, time) + more : "", false);
+        setKeepScreenOn(r.tuning != null);
         int bad = r.failures();
         String n = r.ended == Run.NO_SERVICE || r.ended == Run.NOT_ASKED ? c.getString(R.string.note_switch)
                 : r.ended == Run.SETTINGS_DIFFERENT ? c.getString(R.string.note_different)
@@ -242,7 +248,7 @@ final class Dash extends ViewGroup {
                 : bad > 0 ? c.getResources().getQuantityString(R.plurals.note_failed, bad, bad)
                 : r.ended == Run.STOPPED && r.freed() >= 100_000 ? c.getString(R.string.note_stopped)
                 : r.keptAwake > 0 ? c.getResources().getQuantityString(R.plurals.note_kept, r.keptAwake, r.keptAwake) : "";
-        row(false, n);
+        row(r.tuning != null, r.tuning != null ? "" : n.isEmpty() && r.noRoom ? c.getString(R.string.note_room) : n);
         cells(r);
     }
 

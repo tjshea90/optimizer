@@ -1,0 +1,26 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== slow
+      button at (300, 293)
+      fast: 29.3 s
+      slow: 60.5 s
+PASS  slow: every app was done  
+PASS  slow: Settings is never seen during a cleanup  628 pictures, 0 odd
+      (146 s)
+
+== idle
+      idle: 8.5 s
+PASS  half a minute with the tablet lying there: not one wake-up  {'Profile_Saver-8321': 3}
+      in half a minute of using the tablet: 86.1 ms of processor time, 229 wake-ups: {'om.tj.optimized-8297': (31.5, 101), 'Jit_thread_pool-8301': (14.9, 8), 'Binder:8297_3-8319': (8.4, 42), 'Binder:8297_4-8335': (31.3, 78)}
+PASS  nearly nothing while the tablet is used  2.9 ms for each change of the screen
+      Service[label=Optimized, feedbackType[]
+PASS  other apps are not told of a service that is on  
+      memory with the screen closed 22.9 MB
+PASS  no timer, no wake lock, no notification  
+      memory of the service alone, app never opened 5.4 MB
+      for comparison, an app with an empty service and one bare screen: 28.7 MB
+      memory with the home screen open 19.6 MB
+PASS  the open home screen stands still  0 hundredths of a second in 10 s
+      (140 s)
+
+all passed

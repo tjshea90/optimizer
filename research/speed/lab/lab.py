@@ -620,10 +620,11 @@ def part_storage():
     sh('input keyevent HOME')
 
     def fill(to):
-        sh('rm -f /data/local/tmp/fill')
-        n = disk(3) - to
-        if n > 0:
-            sh(f'fallocate -l {n}M /data/local/tmp/fill || dd if=/dev/zero of=/data/local/tmp/fill bs=1M count={n}', 400)
+        sh('rm -f /data/local/tmp/fill*')
+        n, i = disk(3) - to, 0
+        while n > 0:
+            sh(f'fallocate -l {min(n, 1000)}M /data/local/tmp/fill{i}', 400)
+            n, i = n - 1000, i + 1
     out = ['| free storage | ' + ' | '.join(p + (' (used today)' if p == used else ' (not used for 12 days)') for p in apps) + ' |', '|' + ' - |' * (len(apps) + 1)]
     for name, to, before in (('plenty', None, 'speed-profile'), ('under twice the low mark', int(low * 1.6), 'speed-profile'), ('under the low mark', int(low * .8), 'verify')):
         if to:
@@ -636,7 +637,7 @@ def part_storage():
         out.append(f'| {name}: {disk(3)} MB | ' + ' | '.join(f'{x} -> {status(p)} {odex(p):.1f} MB' for x, p in zip(a, apps)) + ' |')
         say(out[-1] + ' ' + r[-80:])
         say('        ' + ' / '.join(sh('logcat -d -v brief -s BackgroundDexOptService').splitlines()[:6])[:700])
-    sh('rm -f /data/local/tmp/fill')
+    sh('rm -f /data/local/tmp/fill*')
     say('\nRESULT storage\n' + '\n'.join(out))
 
 

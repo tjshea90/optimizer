@@ -1,0 +1,21 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1243504 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install thunderbird.apk 11 MB: Success 3 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe net.thunderbird.android
+
+== compile
+      just installed: net.thunderbird.android: speed-profile (install) 13.0 MB
+      net.thunderbird.android: profile 16217 bytes; the ordinary app sees: ['state a12 net.thunderbird.android x86 size=254964 level=speed-profile']
+      processors: 4 at 40 %; fixed work 540 ms
+      processors: 4 at 100 %; fixed work 211 ms
+      processors: 4 at 40 %; fixed work 536 ms
+      []; all processors 34070 ms, 901 s at the slowed speed; Android says quicken (unknown); the ordinary app sees []
+      asked once more, nothing new to do: []; all processors 37710 ms, 901 s
+      processors: 4 at 100 %; fixed work 247 ms
+      processors: 4 at 40 %; fixed work 495 ms

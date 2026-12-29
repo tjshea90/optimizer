@@ -47,3 +47,13 @@ and the owner's own app repositories. `[tablet]` = seen in a report from the rea
 - CCleaner's Play listing says only that Accessibility is used to "stop all background apps with just one tap". Its forum was down.
 - Avast Cleanup, from the same company, says in its FAQ (support.avast.com, Cleanup Premium FAQ): "Deep Clean and Sleep Mode navigate your device settings to clean cache and put apps to sleep. If this process is interrupted it may fail to complete", and that hidden cache cannot be removed "as a background process". So the pages of each app are opened, behind the cleaner's own screen (the last part is an inference).
 - The route without pages, `allocateBytes`: Android keeps min(10 % of the storage, 5 GB) of caches back, so on this tablet it frees nothing until the caches together pass that, and it picks the apps itself. Not used.
+
+## Tuning and sleep hints (version 1.1)
+The full speed research with its measurements is on the branch `claude/speed-research` (`research/speed/FINDINGS.md`). What the app rests on:
+- Any app may ask Android 10 to compile another one: `PackageManagerService.performDexOptMode` has no permission check, and an ordinary test app did it. Android skips the work when nothing is new (0.1 s). It never makes an app's machine code worse: a wholly compiled app stays as it is.
+- Without the owner's use since the last install or update there is no profile, so there is nothing to compile. An update throws profile and machine code away.
+- Measured there, processor slowed to about the tablet's level: Thunderbird opened in 1.19 instead of 1.41 s, YT Lite in 2.45 instead of 3.11 s, Telegram in 6.4 instead of 6.8 s, Brave in 15.7 instead of 6.4 s.
+- Why Brave: the machine code made from the owner's use is private to the app (file mode 0640), and isolated processes may not read it (a Chromium developer: only the shared compile gives a readable file, groups.google.com/a/chromium.org/g/android-webview-dev/c/qAKVw5jpYvU).
+- Below twice the low-storage mark (1 GB here) Android's nightly job takes machine code away again from apps that are not used.
+- "In the background" is what Android tells an app with Usage access: the time a foreground service ran (`UsageStats.getTotalTimeForegroundServiceUsed`) and the bytes sent and received while neither the app's screen nor such a service was there (`NetworkStatsManager`, state DEFAULT). What an app does without either is not visible to another app.
+- Sleep helped only when little memory was left (about 330 MB free: 27 switches between nine apps in 7.0 instead of 10.4 s); with the usual 480 MB the difference was within chance.

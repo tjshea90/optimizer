@@ -2,28 +2,25 @@
 
 Read `CLAUDE.md` first (the owner's request and every standing rule), then this, then `docs/DESIGN.md`.
 
-## Where it stands (2026-12-29, 22:00Z)
+## Where it stands (2026-12-29, 21:15Z)
 
-**Done**
-- The whole app, version 1.0, branch `claude/build-v1`: rules (`Visit`, `Leftovers`, `Keep`), the pressing part (`Presser`, `PressService`,
-  `Run`), the screens (`Dash`, `SweepView`, `Cell`, `SettingsActivity`, `AppsActivity`, `ReportActivity`), the icon. 30 unit tests, `Build` green.
-- The lab: eight runs, the last one all green. Whole cleanups, both browsers, the owner's launcher, the one-time set-up, a busy processor and memory at rest passed
-  (`docs/MEASURED.md`). An independent review found nine things; all are fixed.
-- Last found and fixed, all about leaving in an unlucky moment: Android brings the page that a service presses to the front
-  (`setFocusedActivity`), so a press just after Home undid Home. Now Android is asked right before every press whose screen is up
-  (`MainActivity.away`, `Presser.away`). Back while a page was still on its way is noticed too (`MainActivity.onResume`). While it waits, the service
-  is not listed to other apps (`PressService.listen`), so browsers do no extra work because of it.
+**Version 1.0** is on `claude/build-v1` (its own `HANDOFF.md` says how far): everything about cleaning is tested there.
 
-**In progress**: the whole lab once more on the commit to be released (run 16).
+**Version 1.1, this branch (`claude/tune`)**, chosen by the owner on 2026-12-29 from the speed research: tuning (never browsers, an undo beside each app)
+and sleep hints. The storage warning was not chosen: do not build it.
+
+**Done**: `Tune`, `Use`, `Run.tune`, the third list in `AppsActivity`, a row in Settings, the line and Stop below the result (`Dash.over`), unit tests
+(`TuneTest`, `UseTest`), the lab's parts `tune` (with Thunderbird and Brave) and `hints`, docs, release notes.
+
+**In progress**: first run of those two parts (lab run 17).
+
+**Exact next step**
+1. Fix what they find. Then the whole lab once on this branch, because `Run`, `Dash` and `AppsActivity` changed (rule 3 of the standing rules).
+2. When 1.0 is on `main`: merge `main` into this branch, bring it to `main`; `release.yml` publishes v1.1.
+3. Report to the owner. Only the tablet can show how much faster its own apps open.
 
 **Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.
 
-**Exact next step**
-1. When the lab is green: bring `claude/build-v1` to `main`. `release.yml` then publishes v1.0. Check the release's APK and certificate.
-2. Report to the owner: link, pictures, set-up steps in order, how long a cleanup takes, what each point does, what Android does not allow, what
-   only the real tablet can show (MediaTek's Settings pages, the speed).
-3. Then wait for what the owner sees on the tablet. The report in the app has a "Share" button; it says what Settings showed when a step failed.
+**Beside this**: branch `claude/speed-research` and the `speed-results-*` branches belong to another job. Leave them.
 
-**Beside this**: branch `claude/speed-research` and the `speed-results-*` branches belong to another job (what else could speed the tablet up). Leave them.
-
-**How to resume**: clone, `git checkout claude/build-v1`, read the three files above. The signing key: `docs/BUILD.md`.
+**How to resume**: clone, `git checkout claude/tune`, read the three files above. The signing key: `docs/BUILD.md`.

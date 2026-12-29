@@ -11,6 +11,13 @@ One button. The owner's six points, and what each really does on Android 10:
 | 5 Temp files | `.tmp`/`.temp` files nobody wrote to for a week, MediaTek's debug logs older than a day | `Leftovers` |
 | 6 Other waste | Folders of removed apps, previews of deleted pictures, folder notes of Windows and macOS, and (off until switched on) used installers | `Leftovers` |
 
+Since version 1.1 (chosen by the owner on 2026-12-29 from the speed research):
+
+| Addition | What it does | Who makes sure |
+|---|---|---|
+| Tuning | After a cleanup, Android is asked to turn the used parts of the ticked apps into machine code (`cmd package compile -m speed-profile`) | `Tune`, `Run.tune` |
+| Sleep hints | Beside each app in the sleep list: when it was opened last, and what it did in the background in the last seven days. Busy apps that were not opened for a week stand on top | `Use`, `AppsActivity` |
+
 The research behind it, with sources: `docs/RESEARCH.md`.
 
 ## The parts
@@ -39,6 +46,14 @@ The research behind it, with sources: `docs/RESEARCH.md`.
 6. **Files: only what is on the list above**, never through a link, each one checked again (size, time) right before it is deleted.
    `Android/media` is never touched. A folder of a removed app that may hold the owner's own files is left alone and named in Settings.
 7. **Every deletion rule has a test** in `LeftoversTest`, with the things that only look like rubbish beside it.
+
+8. **Tuning never stands in the way.** It starts when the result is on the screen and the cover has gone. Stop, another cleanup or leaving ends it
+   after the app in hand (that one Android finishes by itself, in the background). The screen stays on only while it runs.
+9. **Never tuned**: browsers, every app with an isolated helper process (`ServiceInfo.FLAG_ISOLATED_PROCESS`), Android's own apps. Checked when the
+   list is shown and again before each request, so a tick from before does not count. Brave opened more than twice as slowly after it.
+10. **Tuning only** what the owner ticked, with more than 1 GB free, once the app has been opened since its install or update, and at most once a day
+   for each app. Unticking takes it back (`-m quicken -f`).
+11. **A hint is only a hint.** Nothing is ticked by itself, and what Android did not write down is not guessed.
 
 ## Decisions
 

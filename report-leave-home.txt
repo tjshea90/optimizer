@@ -1,0 +1,21 @@
+   0.00  Optimized 1.0, 2026-12-29 18:37:37
+   0.00  clipboard: empty
+   0.00  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.01  apps: 3 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.36    App info asked for
+   0.81    Force stop pressed
+   0.91    OK pressed
+   1.10    Storage pressed
+   1.32    Clear cache pressed
+   1.38  com.tj.optimized.lab.one: 1194 ms
+   1.39    App info asked for
+   1.85    Storage pressed
+   2.05    Clear cache pressed
+   2.08  com.tj.optimized.lab.three: 691 ms
+   2.27    App info asked for
+   2.95  apps: over, the owner went somewhere else
+   2.95  com.tj.optimized.lab.one: sleep done, cache done 6160384 -&gt; 40960 B
+   2.95  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+   2.95  com.tj.optimized.lab.two: sleep not tried, cache not tried 6160384 -&gt; -1 B
+   2.96  over after 2955 ms, freed 12238848 B
+    

@@ -1,0 +1,38 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1261464 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install telegram.apk 93 MB: Success 5 s
+      install thunderbird.apk 11 MB: Success 2 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite net.thunderbird.android org.telegram.messenger.web
+
+== ram
+      apps: com.android.settings com.android.deskclock com.android.contacts com.android.calendar com.android.camera2 com.android.gallery3d com.android.documentsui org.telegram.messenger.web net.thunderbird.android
+      processors: 4 at 40 %; fixed work 310 ms
+      processors: 4 at 100 %; fixed work 114 ms
+
+RESULT ram (9 apps, 1 rounds, processors at 40 %)
+| | free before, MB | free after, MB | apps opened again: all together, ms | started from nothing | processor time, ms | free at the end, MB |
+| - | - | - | - | - | - | - |
+| left alone | 1035 (1035-1035) | 1032 (1032-1032) | 4071 (4071-4071) | 0 (0-0) | 9570 (9570-9570) | 1019 (1019-1019) |
+| RAM cleaned | 1020 (1020-1020) | 1366 (1366-1366) | 17872 (17872-17872) | 9 (9-9) | 22030 (22030-22030) | 1116 (1116-1116) |
+      (193 s)
+
+== sleep
+      apps: com.android.settings com.android.deskclock com.android.contacts com.android.calendar com.android.camera2 com.android.gallery3d com.android.documentsui org.telegram.messenger.web net.thunderbird.android; 5 stand-ins of 80 MB
+      processors: 4 at 40 %; fixed work 285 ms
+      awake: {'free': 879, 'idle': 100, 'ms': 7510, 'cold': 0, 'busy': 24670, 'fault': 26218, 'swin': 102, 'alive': 5}
+      asleep: {'free': 1332, 'idle': 3, 'ms': 7511, 'cold': 0, 'busy': 23520, 'fault': 208, 'swin': 1, 'alive': 0}
+      processors: 4 at 100 %; fixed work 112 ms
+
+RESULT sleep (1 rounds, processors at 40 %)
+| background apps | free, MB | processor time per idle second, ms | 27 switches together, ms | started from nothing | processor time, ms | page faults from storage | read back from compressed memory, MB | stand-ins alive at the end |
+| - | - | - | - | - | - | - | - | - |
+| awake | 879 (879-879) | 100 (100-100) | 7510 (7510-7510) | 0 (0-0) | 24670 (24670-24670) | 26218 (26218-26218) | 102 (102-102) | 5 (5-5) |
+| asleep | 1332 (1332-1332) | 3 (3-3) | 7511 (7511-7511) | 0 (0-0) | 23520 (23520-23520) | 208 (208-208) | 1 (1-1) | 0 (0-0) |
+      (346 s)

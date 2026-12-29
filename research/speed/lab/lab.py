@@ -174,7 +174,10 @@ def reason(p):
 
 def odex(p):
     d = os.path.dirname(sh(f'pm path {p}').split('\n')[0].replace('package:', ''))
-    return sum(int(x) for x in re.findall(r'\s(\d+)\s+\d{4}-\d\d-\d\d \d\d:\d\d\s+\S+\.(?:odex|vdex|art)', sh(f'ls -l {d}/oat/*/'))) / 1e6
+    f = sh(f'ls -l {d}/oat/*/')
+    if d.startswith('/system'):      # a system app that was compiled later keeps its machine code here
+        f = re.sub(r'\.dex', '.odex', sh(f"ls -l /data/dalvik-cache/*/system@{'@'.join(d.split('/')[2:])}@*")) + '\n' + ('' if 'classes' in sh(f"ls /data/dalvik-cache/*/ | grep {d.split('/')[-1]}@") else f)
+    return sum(int(x) for x in re.findall(r'\s(\d+)\s+\d{4}-\d\d-\d\d \d\d:\d\d\s+\S+\.(?:odex|vdex|art)', f)) / 1e6
 
 
 def here(*names):
@@ -214,7 +217,7 @@ BRAVE = 'com.brave.browser_beta'
 def part_compile():
     """Can an ordinary app have Android compile another app, and what does that bring?"""
     rounds, per = ROUNDS or 4, 4
-    apps = here(*BIG, BRAVE)
+    apps = here(*BIG, BRAVE, *os.environ.get('SYS', '').split(','))
     if BRAVE in apps:
         brave()
     say('      just installed: ' + '; '.join(f'{p}: {status(p)} ({reason(p)}) {odex(p):.1f} MB' for p in apps))

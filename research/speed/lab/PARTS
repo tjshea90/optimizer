@@ -1,6 +1,2 @@
-# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, BALLAST, APPS). Changing this file starts a run. (7)
-compile ROUNDS=4 APPS=ytlite
-compile ROUNDS=4 APPS=telegram
-compile ROUNDS=4 APPS=thunderbird
-compile ROUNDS=3 APPS=brave
-cache ROUNDS=6 APPS=ytlite,telegram,brave
+# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, BALLAST, SYS, APPS). Changing this file starts a run. (8)
+compile ROUNDS=4 SYS=com.android.settings APPS=none

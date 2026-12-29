@@ -1,0 +1,153 @@
+Active interfaces:
+  iface=radio0 ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=false}] 
+  iface=wlan0 ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=true}] 
+Active UID interfaces:
+  iface=radio0 ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=false}] 
+  iface=wlan0 ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=true}] 
+Top openSession callers (uid=count):
+  10117=1
+
+Dev stats:
+  Pending bytes: 98812
+  History since boot:
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=false}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798574400 rb=21102 rp=62 tb=23486 tp=50 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798574400 rb=9415 rp=30 tb=4762 tp=28 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=false}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798574400 rb=2000 rp=16 tb=1891 tp=17 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=true}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798574400 rb=20008 rp=54 tb=16148 tp=52 op=0
+Xt stats:
+  Pending bytes: 98812
+  History since boot:
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=false}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798574400 rb=21102 rp=62 tb=23486 tp=50 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798574400 rb=9415 rp=30 tb=4762 tp=28 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=false}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798574400 rb=2000 rp=16 tb=1891 tp=17 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=true}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798574400 rb=20008 rp=54 tb=16148 tp=52 op=0
+UID stats:
+  Pending bytes: 93952
+  History since boot:
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=false}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=40 rp=1 tb=76 tp=1 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=false}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=31070 rp=66 tb=11550 tp=22 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=false}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=375 rp=2 tb=135 tp=2 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=40 rp=1 tb=216 tp=3 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=76 rp=1 tb=76 tp=1 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=1260 rp=2 tb=1260 tp=2 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=591 rp=4 tb=259 tp=4 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=1073 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=5623 rp=15 tb=1706 tp=15 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=false}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=40 rp=1 tb=0 tp=0 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=false}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=279 rp=2 tb=135 tp=2 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=false}] uid=1073 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=1721 rp=14 tb=1716 tp=14 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=true}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=40 rp=1 tb=648 tp=8 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=true}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=27270 rp=66 tb=7750 tp=22 op=0
+UID tag stats:
+  Pending bytes: 10918
+  History since boot:
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=1000 set=DEFAULT tag=0xffffff41
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=76 rp=1 tb=76 tp=1 op=0
+  ident=[{type=MOBILE, subType=COMBINED, subscriberId=310260..., metered=true, defaultNetwork=true}] uid=1073 set=FOREGROUND tag=0xffffff81
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=5623 rp=15 tb=1706 tp=15 op=0
+  ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=false}] uid=1073 set=FOREGROUND tag=0xffffff81
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798574400 rb=1721 rp=14 tb=1716 tp=14 op=0
+NetworkFactories for: UntrustedWifiNetworkFactory WifiNetworkFactory TelephonyNetworkFactory[0] PhoneSwitcherNetworkRequstListener
+
+Active default network: 101
+
+Current Networks:
+  NetworkAgentInfo{ ni{[type: MOBILE[LTE], state: CONNECTED/CONNECTED, reason: connected, extra: epc.tmobile.com, failover: false, available: true, roaming: false]}  network{100}  nethandle{432902426637}  lp{{InterfaceName: radio0 LinkAddresses: [ fe80::bc8a:4cff:fedb:7869/64,10.0.2.15/24,fec0::bc8a:4cff:fedb:7869/64,fec0::391c:befc:fe31:34c0/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ ::/0 -> fe80::2 radio0,0.0.0.0/0 -> 10.0.2.2 radio0,fe80::/64 -> :: radio0,10.0.2.0/24 -> 0.0.0.0 radio0,fec0::/64 -> :: radio0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=51200Kbps LinkDnBandwidth>=102400Kbps Specifier: <1>]}  Score{50}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+    Requests: REQUEST:0 LISTEN:6 BACKGROUND_REQUEST:1 total:7
+      NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+      NetworkRequest [ LISTEN id=4, [] ]
+      NetworkRequest [ LISTEN id=5, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000] ]
+      NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000] ]
+      NetworkRequest [ LISTEN id=8, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000] ]
+      NetworkRequest [ LISTEN id=10, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED Uid: 1000] ]
+      NetworkRequest [ LISTEN id=13, [] ]
+    Lingered:
+  NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: (none), failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::15:b2ff:fe00:0/64,10.0.2.16/24,fec0::15:b2ff:fe00:0/64,fec0::a4ce:c84a:696b:c479/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0,::/0 -> fe80::2 wlan0,fec0::/64 -> :: wlan0,10.0.2.0/24 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 10.0.2.2 wlan0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:01:00, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SignalStrength: -30 SSID: "AndroidWifi"]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+    Requests: REQUEST:2 LISTEN:9 BACKGROUND_REQUEST:0 total:11
+      NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+      NetworkRequest [ LISTEN id=4, [] ]
+      NetworkRequest [ LISTEN id=5, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000] ]
+      NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000] ]
+      NetworkRequest [ REQUEST id=7, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+      NetworkRequest [ TRACK_DEFAULT id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 1000] ]
+      NetworkRequest [ LISTEN id=10, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED Uid: 1000] ]
+      NetworkRequest [ LISTEN id=11, [ Transports: WIFI Capabilities: NOT_VPN] ]
+      NetworkRequest [ TRACK_DEFAULT id=12, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10100] ]
+      NetworkRequest [ LISTEN id=13, [] ]
+      NetworkRequest [ LISTEN id=14, [ Transports: WIFI Capabilities: INTERNET&TRUSTED&NOT_VPN&FOREGROUND Uid: 1001] ]
+    Lingered:
+
+Restrict background: false
+
+Status for known UIDs:
+  
+Network Requests:
+  uid/pid:1000/3237 NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:1000/3237 NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:1000/3237 NetworkRequest [ LISTEN id=4, [] ]
+  uid/pid:1000/3237 NetworkRequest [ LISTEN id=5, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000] ]
+  uid/pid:1000/3237 NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000] ]
+  uid/pid:1000/3237 NetworkRequest [ REQUEST id=7, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:1000/3237 NetworkRequest [ LISTEN id=8, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000] ]
+  uid/pid:1000/3237 NetworkRequest [ TRACK_DEFAULT id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 1000] ]
+  uid/pid:1000/3237 NetworkRequest [ LISTEN id=10, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED Uid: 1000] ]
+  uid/pid:10100/3375 NetworkRequest [ LISTEN id=11, [ Transports: WIFI Capabilities: NOT_VPN] ]
+  uid/pid:10100/3375 NetworkRequest [ TRACK_DEFAULT id=12, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10100] ]
+  uid/pid:10100/3375 NetworkRequest [ LISTEN id=13, [] ]
+  uid/pid:1001/3561 NetworkRequest [ LISTEN id=14, [ Transports: WIFI Capabilities: INTERNET&TRUSTED&NOT_VPN&FOREGROUND Uid: 1001] ]
+
+mLegacyTypeTracker:
+  Supported types: 0 1 2 3 4 5 10 11 12 13 14 15 17
+  Current state:
+    1 NetworkAgentInfo [WIFI () - 101] CONNECTED/CONNECTED
+
+
+Tethering:
+  Configuration:
+    subId: 1
+    tetherableUsbRegexs: []
+    tetherableWifiRegexs: [wlan\d]

@@ -1,0 +1,15 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== hints
+      network: MOBILE WIFI
+PASS  minutes with a running service are told  Awake · opened today&#10;2 min in the background this week
+PASS  nothing is called unused yet  
+      01-06 20:51:07.440  5193  5217 I lab     : com.tj.optimized.lab.two loaded 3000000
+      way out: 10.0.2.2 dev wlan0 table wlan0 src 10.0.2.16 uid 0 
+      Android counted for 10120: 
+      lines: Awake · never opened | Awake · never opened | Awake · its alarms will not ring · never opened | Awake · never opened | Awake · never opened | Awake · never opened | Awake · never opened | Awake · opened today&#10;2 min in the background this week | Awake · never opened | Awake · opened today&#10;2 min in the background this week | Awake · never opened | Awake · never opened | Awake · never opened | Awake · never opened | Awake · never opened
+FAIL  a busy app that was not opened for a week stands on top  
+PASS  without Usage access: no hints, and a word on how to get them  
+      (203 s)
+
+1 failed: ['a busy app that was not opened for a week stands on top']

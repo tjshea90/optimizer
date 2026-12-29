@@ -1,0 +1,33 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== leave
+      screen (600, 1024)
+      button at (300, 293)
+      Stop at y 653
+PASS  stop: the cover came, and went by itself  1.0 s after it
+PASS  stop: the cleanup ended there     3.73  apps: over, stopped by hand
+PASS  stop: the other accessibility service is still connected  
+PASS  stop: no page of Settings is left open or comes later  []
+PASS  stop: Optimized shows what was done until then  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  home: the cover came, and went by itself  1.1 s after it
+PASS  home: the cleanup ended there     3.68  apps: over, the owner went somewhere else
+PASS  home: the other accessibility service is still connected  
+PASS  home: no page of Settings is left open or comes later  []
+PASS  home: the home screen is in front  com.android.launcher3/com.android.launcher3.Launcher
+PASS  back: the cover came, and went by itself  1.5 s after it
+PASS  back: the cleanup ended there     6.18  apps: over, stopped by hand
+PASS  back: the other accessibility service is still connected  
+PASS  back: no page of Settings is left open or comes later  []
+PASS  back: Optimized is in front  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  screen-off: the cover came, and went by itself  0.3 s after it
+PASS  screen-off: the cleanup ended there     2.89  apps: over, the screen went off
+PASS  screen-off: the other accessibility service is still connected  
+PASS  screen-off: no page of Settings is left open or comes later  []
+PASS  screen off: Optimized is in front when it is on again  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  another-app: the cover came, and went by itself  1.0 s after it
+PASS  another-app: the cleanup ended there     3.55  apps: over, the owner went somewhere else
+PASS  another-app: the other accessibility service is still connected  
+PASS  another-app: no page of Settings is left open or comes later  []
+      (119 s)
+
+all passed

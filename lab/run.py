@@ -229,7 +229,7 @@ def clean(name, limit=120, film=None):
     return r if ok else ''
 
 
-MORE = ['com.android.calendar', 'com.android.contacts', 'com.android.gallery3d', 'com.android.deskclock', 'com.android.camera2', 'com.android.dialer']
+MORE = ['com.android.calendar', 'com.android.contacts', 'com.android.gallery3d', 'com.android.deskclock', 'com.android.messaging', 'com.android.dialer']
 
 
 def pages():
@@ -474,6 +474,8 @@ def part_early():
         sh(f'input tap {x} {y}; {act}')
         time.sleep(9)
         check(f'{name}: nothing of it is seen any more', APP + '/' not in front() and 'settings' not in front() and not covered() and not pages(), f'{front()} {pages()}')
+        r = saved('report', 'text')
+        check(f'{name}: the press had started a cleanup, and it ended', 'apps: over' in r, next((l for l in r.splitlines() if 'apps: over' in l), 'no report'))
         shot(f'leave-{name}')
 
 
@@ -581,7 +583,11 @@ def part_idle():
     check('no timer, no wake lock, no notification', APP not in sh('dumpsys alarm | grep -v "^ *Top\\|u0a.*wakeups"') and APP not in sh('dumpsys power | grep WAKE_LOCK') and APP not in sh('dumpsys notification --noredact | grep NotificationRecord'))
     sh(f'am force-stop {APP}'); allow()
     time.sleep(3)
+    time.sleep(15)
     say(f'      memory of the service alone, app never opened {pss() or 0:.1f} MB')
+    empty = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {THREE}'))
+    open(f'{OUT}/meminfo.txt', 'w').write(sh(f'dumpsys meminfo {APP}') + '\n\n' + sh(f'dumpsys meminfo {THREE}'))
+    say(f'      for comparison, an app with an empty service and one bare screen: {int(empty.group(1)) / 1024 if empty else 0:.1f} MB')
     open_app()
     say(f'      memory with the home screen open {pss():.1f} MB')
     a = cpu() if (p := pid(APP)) else None
@@ -724,7 +730,7 @@ def part_launcher():
 # ------------------------------------------------------------------------------------------------
 
 say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale').replace('\n', ' | '))
-sh('settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1')
+sh('settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1')
 for name in os.environ.get('PARTS', 'look').split(','):
     say(f'\n== {name}')
     t = time.time()

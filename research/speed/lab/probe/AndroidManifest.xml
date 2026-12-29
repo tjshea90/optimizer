@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lab only: an ordinary app (targetSdk 29, no special permission) that tries what Optimized could do. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tj.optimized.probe" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="29" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <application android:label="Probe" android:allowBackup="false">
+        <activity android:name="com.tj.optimized.probe.Probe" android:exported="true" android:label="Probe">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <service android:name="com.tj.optimized.probe.Hog" android:exported="false" />
+        <receiver android:name="com.tj.optimized.probe.Tick" android:exported="false" />
+        <service android:name="com.tj.optimized.probe.Loud" android:exported="true" android:label="Loud" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/service" />
+        </service>
+        <service android:name="com.tj.optimized.probe.Quiet" android:exported="true" android:label="Quiet" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/service" />
+        </service>
+    </application>
+</manifest>

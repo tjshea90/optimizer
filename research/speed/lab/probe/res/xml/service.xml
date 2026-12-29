@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same as Optimized's press_service.xml: it listens to no event, but it is on. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="true" android:packageNames="com.android.settings" />

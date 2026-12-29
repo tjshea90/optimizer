@@ -1,0 +1,111 @@
+# Research only (branch claude/speed-research, never merged): measures on an Android 10 emulator set up like the tablet (Go: 2 GB, 4 cores,
+# low_ram, 600 x 1024 at 170 dpi, font 1.2) what could make it faster. Results go to branches speed-results-<run>-<parts>.
+name: Speed research
+run-name: Speed research
+
+on:
+  push:
+    branches: ['claude/speed-research']
+    paths: ['research/speed/lab/PARTS']
+
+permissions:
+  contents: write   # only to push the results branches
+
+jobs:
+  groups:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.g.outputs.list }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: g
+        run: echo "list=$(grep -v '^#' research/speed/lab/PARTS | jq -Rsc 'split("\n") | map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: The probe
+        run: |
+          (yes || true) | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install 'platforms;android-29' > /dev/null 2>&1 || true
+          bash research/speed/lab/build_probe.sh /tmp/apks
+      - name: Real apps to measure with, from their makers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/apks
+          assets() { gh api "repos/$1/releases?per_page=30" --jq '.[]|select(.prerelease|not)|.tag_name as $t|.assets[]|select(.name|test("apk$"))|[$t,.name,.browser_download_url]|@tsv' || true; }
+          assets tjshea90/yt-lite | head -5; U=$(assets tjshea90/yt-lite | head -1 | cut -f3); [ -z "$U" ] || curl -sSL -o ytlite.apk "$U"
+          assets thunderbird/thunderbird-android | head -8; U=$(assets thunderbird/thunderbird-android | grep -i 'thunderbird-[0-9]' | grep -vi beta | head -1 | cut -f3); [ -z "$U" ] || curl -sSL -o thunderbird.apk "$U"
+          assets android/nowinandroid | head -8; U=$(assets android/nowinandroid | grep -i demo | grep -i release | head -1 | cut -f3); [ -n "$U" ] || U=$(assets android/nowinandroid | head -1 | cut -f3); [ -z "$U" ] || curl -sSL -o nia.apk "$U"
+          assets brave/brave-browser | grep -i x86 | head -3; U=$(assets brave/brave-browser | grep BraveMonox86.apk | head -1 | cut -f3); [ -z "$U" ] || curl -sSL -o brave.apk "$U"
+          curl -sSL --max-time 200 -o telegram.apk https://telegram.org/dl/android/apk || true
+          for f in *.apk; do unzip -tqq "$f" > /dev/null 2>&1 || { echo "not an apk: $f"; mv "$f" "$f.bad"; }; done
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for f in *.apk; do echo "$f $("$BT/aapt2" dump badging "$f" | grep -E '^package|^native-code|^sdkVersion' | cut -c1-140 | tr '\n' ' ')"; done; ls -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: speed-apks
+          path: /tmp/apks/*.apk
+          retention-days: 3
+
+  lab:
+    needs: groups
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        line: ${{ fromJSON(needs.groups.outputs.list) }}
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd
+      ABI: x86        # the tablet's Android is 32-bit too
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: speed-apks
+          path: /tmp/apks
+      - name: What this one measures
+        run: |
+          set -- ${{ matrix.line }}
+          echo "PARTS=$1" >> "$GITHUB_ENV"; echo "NAME=$(echo "$1" | tr , -)" >> "$GITHUB_ENV"; shift
+          APPS=; for x in "$@"; do case $x in APPS=*) APPS=${x#APPS=};; *) echo "$x" >> "$GITHUB_ENV";; esac; done
+          if [ -n "$APPS" ]; then mkdir /tmp/other; mv /tmp/apks/*.apk /tmp/other/; for a in probe hog1 hog2 hog3 hog4 hog5 $(echo "$APPS" | tr , ' '); do mv "/tmp/other/$a.apk" /tmp/apks/ || true; done; fi
+          ls -l /tmp/apks
+      - name: Emulator image
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
+          (yes || true) | $SDKM/sdkmanager --licenses >/dev/null 2>&1 || true
+          $SDKM/sdkmanager --install emulator platform-tools "system-images;android-29;default;$ABI" >/dev/null
+          mkdir -p $ANDROID_AVD_HOME
+          echo no | $SDKM/avdmanager create avd -n go -k "system-images;android-29;default;$ABI" -d "Nexus 7 2013" --force
+          printf 'hw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=170\nhw.ramSize=2048\nhw.cpu.ncore=4\nhw.keyboard=yes\nhw.mainKeys=no\ndisk.dataPartition.size=6G\n' >> $ANDROID_AVD_HOME/go.avd/config.ini
+      - name: Start the emulator as an Android 10 Go tablet
+        run: |
+          nohup $ANDROID_HOME/emulator/emulator -avd go -gpu swiftshader_indirect -no-window -no-audio -no-snapshot -no-boot-anim -memory 2048 -cores 4 \
+            -skin 600x1024 > /tmp/emulator.log 2>&1 &
+          export PATH=$PATH:$ANDROID_HOME/platform-tools
+          timeout 240 adb wait-for-device
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
+          adb root; sleep 3; adb wait-for-device
+          # what the Go edition sets (build/target/board/go_defaults_common.prop), then Android's framework starts again with it
+          adb shell "setprop ro.config.low_ram true; setprop pm.dexopt.downgrade_after_inactive_days 10; setprop sys.boot_completed 0; stop"; sleep 2; adb shell start
+          for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 8
+          adb shell wm size 600x1024; adb shell wm density 170; adb shell settings put system font_scale 1.2
+          adb shell svc power stayon true; adb shell wm dismiss-keyguard
+          adb shell 'getprop ro.config.low_ram; cat /proc/swaps; uname -r; ls /proc/self/reclaim 2>&1'
+          tail -5 /tmp/emulator.log
+      - name: Measure
+        run: |
+          export PATH=$PATH:$ANDROID_HOME/platform-tools
+          python3 -u research/speed/lab/lab.py
+      - name: Keep the results
+        if: always()
+        run: |
+          mkdir -p out; cp /tmp/emulator.log out/ 2>/dev/null || true
+          cd out && git init -q -b r && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "Speed research ${{ github.run_id }} of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:speed-results-${{ github.run_number }}-${{ strategy.job-index }}-$NAME"

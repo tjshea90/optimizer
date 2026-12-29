@@ -1,0 +1,608 @@
+#!/usr/bin/env python3
+"""Measures, on an Android 10 Go emulator, what could make the tablet faster. Parts (comma list in PARTS):
+compile, quiet, ram, sleep, cache, page, storage, stay. Results: out/results.txt (tables), out/raw.csv (every sample).
+Everything it changes, it changes inside the emulator."""
+import glob, http.server, os, re, statistics as st, subprocess, threading, time, traceback
+os.makedirs('out', exist_ok=True)
+PROBE = 'com.tj.optimized.probe'
+HOGS = [f'com.tj.optimized.hog{i}' for i in range(1, 6)]
+SLOW = int(os.environ.get('SLOW') or 40)
+ROUNDS = int(os.environ.get('ROUNDS') or 0)
+lines = []
+
+
+def say(s=''):
+    print(s, flush=True)
+    lines.append(str(s))
+    open('out/results.txt', 'w').write('\n'.join(lines) + '\n')
+
+
+def raw(*a):
+    open('out/raw.csv', 'a').write(','.join(str(x) for x in a) + '\n')
+
+
+def adb(*a, timeout=120):
+    try:
+        r = subprocess.run(['adb', *a], capture_output=True, timeout=timeout)
+        return (r.stdout + r.stderr).decode('utf8', 'replace').replace('\r', '').strip()
+    except subprocess.TimeoutExpired:
+        return 'TIMEOUT'
+
+
+def sh(c, timeout=120):
+    return adb('shell', c, timeout=timeout)
+
+
+def until(f, secs, step=.5):
+    end = time.time() + secs
+    while time.time() < end:
+        v = f()
+        if v:
+            return v
+        time.sleep(step)
+    return None
+
+
+def num(k, s, d=None):
+    m = re.search(k, s, re.M)
+    return float(m[1]) if m else d
+
+
+def med(v, n=0):
+    v = [x for x in v if x is not None]
+    if not v:
+        return '-'
+    if len(v) < 4:
+        return f'{st.median(v):.{n}f} ({min(v):.{n}f}-{max(v):.{n}f})'
+    q = st.quantiles(v, n=4)
+    return f'{st.median(v):.{n}f} [{q[0]:.{n}f}-{q[2]:.{n}f}]'
+
+
+def shot(name):
+    with open(f'out/{name}.png', 'wb') as f:
+        f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+
+
+# ------------------------------------------------------------------ the emulator's processors, slowed from outside (the method of the Launcher repository's lab)
+CG = '/sys/fs/cgroup/speedlab'
+vcpus = []
+
+
+def root(c):
+    return subprocess.run(['sudo', 'bash', '-c', c], capture_output=True, text=True)
+
+
+def bench():
+    return sh('S=$(date +%s%N); i=0; while [ $i -lt 60000 ]; do i=$((i+1)); done; E=$(date +%s%N); echo $(((E-S)/1000000))')
+
+
+def throttle(q):
+    """q percent of each virtual processor's time; None = full speed."""
+    if not vcpus:
+        pid = subprocess.run(['pgrep', '-f', 'qemu-system'], capture_output=True, text=True).stdout.split()[0]
+        root(f'mkdir -p {CG}; echo {pid} > {CG}/cgroup.procs')
+        for t in glob.glob(f'/proc/{pid}/task/*'):
+            try:
+                g = int(open(t + '/stat').read().rsplit(')', 1)[1].split()[40])     # guest time: only a processor's thread has it
+            except (OSError, ValueError, IndexError):
+                continue
+            if g > 100:
+                vcpus.append(os.path.basename(t))
+        for i in range(len(vcpus)):
+            root(f'mkdir -p {CG}/v{i}; echo threaded > {CG}/v{i}/cgroup.type')
+        root(f'echo +cpu > {CG}/cgroup.subtree_control')
+        for i, t in enumerate(vcpus):
+            root(f'echo {t} > {CG}/v{i}/cgroup.threads')
+    for i in range(len(vcpus)):
+        root(f'echo "{"max" if q is None else q * 100} 10000" > {CG}/v{i}/cpu.max')
+    say(f'      processors: {len(vcpus)} at {q or 100} %; fixed work {bench()} ms')
+
+
+# ------------------------------------------------------------------ measuring
+ACT = {}
+
+
+def act(p):
+    if p not in ACT:
+        a = sh(f'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {p} | tail -1')
+        ACT[p] = a if '/' in a else None
+    return ACT[p]
+
+
+def busy():
+    """Milliseconds all processors together have worked since Android started."""
+    f = sh('head -1 /proc/stat').split()
+    return (sum(int(x) for x in f[1:4]) + int(f[6]) + int(f[7])) * 10
+
+
+def cpu(p):
+    """Main thread and all threads of an app, ms."""
+    r = sh(f"P=$(pidof {p} | cut -d' ' -f1); [ -n \"$P\" ] && {{ cut -d' ' -f1 /proc/$P/schedstat; cat /proc/$P/task/*/schedstat | awk '{{s+=$1}} END{{printf \"%d\", s}}'; }}").split()
+    return (int(r[0]) / 1e6, int(r[1]) / 1e6) if len(r) == 2 and r[0].isdigit() and r[1].isdigit() else (None, None)
+
+
+def start(p, wait=5, fresh=True):
+    if fresh:
+        sh(f'am force-stop {p}')
+        time.sleep(.8)
+    sh('logcat -c')
+    b = busy()
+    r = sh(f'am start -W -n {act(p)}')
+    time.sleep(wait)
+    m, a = cpu(p)
+    b = busy() - b
+    d = [int(x[0] or 0) * 1000 + int(x[1]) for x in
+         re.findall(r'Displayed \S+?(?: for user 0)?: \+(?:(\d+)s)?(\d+)ms', sh('logcat -d -v brief -s ActivityTaskManager ActivityManager'))]
+    t = num(r'TotalTime: (\d+)', r)
+    return dict(ms=max(d) if d else t, total=t, cold='LaunchState: COLD' in r, main=m, all=a, busy=b)
+
+
+def pss(p):
+    return (num(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {p}')) or 0) / 1024
+
+
+def probe(do, i, wait=600, **k):
+    """Asks the ordinary app to do something and returns the lines that it writes to the log."""
+    x = ''.join(f' --ez {a} {str(b).lower()}' if isinstance(b, bool) else f' --ei {a} {b}' if isinstance(b, int) else f' --es {a} {b}' for a, b in k.items())
+    sh(f'am start -n {PROBE}/{PROBE}.Probe --es do {do} --es id {i}{x}')
+    r = until(lambda: re.findall(rf'SPROBE.*?: ({do} {i} .*)', sh('logcat -d -s SPROBE')), wait, 1)
+    time.sleep(.5)
+    return re.findall(rf'SPROBE.*?: ({do} {i} .*)', sh('logcat -d -s SPROBE')) if r else []
+
+
+def dexopt(p):
+    return sh(f"dumpsys package dexopt | sed -n '/\\[{p}\\]/,/^  \\[/p'")
+
+
+def status(p):
+    return ' '.join(sorted(set(re.findall(r'\[status=([^\]]*)\]', dexopt(p))))) or '?'
+
+
+def reason(p):
+    return ' '.join(sorted(set(re.findall(r'\[reason=([^\]]*)\]', dexopt(p))))) or '?'
+
+
+def odex(p):
+    d = os.path.dirname(sh(f'pm path {p}').split('\n')[0].replace('package:', ''))
+    return sum(int(x) for x in re.findall(r'\s(\d+)\s+\d{4}-\d\d-\d\d \d\d:\d\d\s+\S+\.(?:odex|vdex|art)', sh(f'ls -l {d}/oat/*/'))) / 1e6
+
+
+def here(*names):
+    return [p for p in names if p in PK and act(p)]
+
+
+def install():
+    for a in sorted(glob.glob('/tmp/apks/*.apk')):
+        t = time.time()
+        r = adb('install', '-r', '-g', a, timeout=400)
+        say(f'      install {os.path.basename(a)} {os.path.getsize(a) >> 20} MB: {r.splitlines()[-1][:120] if r else "?"} {time.time() - t:.0f} s')
+
+
+def use(p):
+    """A little use of the app, so that Android collects a profile, and then makes it write the profile down."""
+    sh(f'am start -W -n {act(p)}')
+    time.sleep(9)
+    for _ in range(3):
+        sh('input swipe 300 800 300 250 200; sleep 1; input swipe 300 250 300 800 200; sleep 1')
+    sh('input swipe 500 500 80 500 200')
+    time.sleep(3)
+    sh(f'for i in $(pidof {p}); do kill -s USR1 $i; done')
+    time.sleep(3)
+    sh('input keyevent HOME')
+
+
+BIG = ['org.telegram.messenger.web', 'org.telegram.messenger', 'com.whatsapp', 'net.thunderbird.android', 'com.fsck.k9', 'io.github.tjshea90.ytlite',
+       'com.google.samples.apps.nowinandroid', 'com.google.samples.apps.nowinandroid.demo']
+
+
+# ------------------------------------------------------------------ the parts
+def part_compile():
+    """Can an ordinary app have Android compile another app, and what does that bring?"""
+    rounds, per = ROUNDS or 4, 4
+    apps = here(*BIG)
+    say('      just installed: ' + '; '.join(f'{p}: {status(p)} ({reason(p)}) {odex(p):.1f} MB' for p in apps))
+    for p in apps:
+        for _ in range(3):
+            use(p)
+            sh(f'am force-stop {p}')
+            time.sleep(1)
+        say(f'      {p}: profile {sh(f"stat -c %s /data/misc/profiles/cur/0/{p}/primary.prof")} bytes; the ordinary app sees: {probe("state", f"a{len(lines)}", 20, pkg=p)[:1]}')
+    table = ['| app | state | start to screen, ms | processor time in the first 5 s, ms | memory, MB | machine code, MB |', '|' + ' - |' * 6]
+    for n, p in enumerate(apps):
+        got = {'interpreted': [], 'compiled': [], 'whole': []}
+        size, mem = {}, {}
+        for r in range(rounds):
+            for s in (['interpreted', 'compiled'] if r % 2 == 0 else ['compiled', 'interpreted']):
+                sh(f'am force-stop {p}')
+                sh(f'cmd package compile -m verify -f {p}', 600)
+                if s == 'compiled':
+                    if r == 0:
+                        throttle(SLOW)
+                    b, t = busy(), time.time()
+                    x = probe('compile', f'c{n}{r}', 900, pkg=p, filter='speed-profile')
+                    if r == 0:
+                        say(f'      {x[:1]}; all processors {busy() - b} ms, {time.time() - t:.0f} s at the slowed speed; Android says {status(p)} ({reason(p)}); the ordinary app sees '
+                            f'{probe("state", f"b{n}{r}", 20, pkg=p)[:1]}')
+                        throttle(None)
+                size[s] = odex(p)
+                throttle(SLOW)
+                start(p)
+                for _ in range(per):
+                    d = start(p)
+                    got[s].append(d)
+                    raw('compile', p, s, r, d['ms'], d['main'], d['all'], d['busy'])
+                if r == 0:
+                    shot(f'compile-{p}-{s}')
+                mem[s] = pss(p)
+                throttle(None)
+        sh(f'cmd package compile -m verify -f {p}', 600)
+        b, t = busy(), time.time()
+        sh(f'cmd package compile -m speed -f {p}', 900)
+        say(f'      whole app compiled at full speed: {time.time() - t:.0f} s, processors {busy() - b} ms')
+        size['whole'] = odex(p)
+        throttle(SLOW)
+        start(p)
+        for _ in range(6):
+            d = start(p)
+            got['whole'].append(d)
+            raw('compile', p, 'whole', 9, d['ms'], d['main'], d['all'], d['busy'])
+        mem['whole'] = pss(p)
+        throttle(None)
+        for s in got:
+            table.append(f"| {p} | {s} | {med([x['ms'] for x in got[s]])} | {med([x['all'] for x in got[s]])} | {mem[s]:.0f} | {size[s]:.1f} |")
+            say(table[-1])
+        sh(f'am force-stop {p}')
+    say(f'\nRESULT compile ({rounds * per} starts per state, whole: 6; processors at {SLOW} %)\n' + '\n'.join(table))
+
+
+def bound():
+    return ''.join(re.findall(r'Bound services:\{[^\n]*', sh('dumpsys accessibility')))[:160]
+
+
+def part_quiet():
+    """Does an accessibility service that is on, but listens to nothing, slow other apps? And one that is on but not listed?"""
+    apps = here('com.google.samples.apps.nowinandroid', 'com.google.samples.apps.nowinandroid.demo', 'io.github.tjshea90.ytlite', 'net.thunderbird.android', 'com.android.settings')
+    arms = {'none': '', 'listed': f'{PROBE}/{PROBE}.Loud', 'unlisted': f'{PROBE}/{PROBE}.Quiet'}
+    for p in apps:
+        if p != 'com.android.settings':
+            say(f'      {p}: ' + sh(f'cmd package compile -m speed -f {p}', 900))
+        sh(f'am start -W -n {act(p)}')
+        time.sleep(8)
+        shot('quiet-' + p)
+        sh(f'am force-stop {p}')
+    throttle(SLOW)
+    table = ['| app | accessibility service | main thread, 12 swipes, ms | all threads, ms | slow frames, % | 90th percentile frame, ms | start to screen, ms |', '|' + ' - |' * 7]
+    order = list(arms)
+    for p in apps:
+        got = {a: [] for a in arms}
+        for r in range(ROUNDS or 9):
+            for a in order[r % 3:] + order[:r % 3]:
+                sh(f"settings put secure enabled_accessibility_services '{arms[a]}'; settings put secure accessibility_enabled {1 if arms[a] else 0}")
+                time.sleep(2.5)
+                if r == 0:
+                    say(f'      {a}: {bound()}')
+                d = start(p, 5)
+                m0, a0 = cpu(p)
+                sh(f'dumpsys gfxinfo {p} reset >/dev/null')
+                sh('for i in 1 2 3 4 5 6; do input swipe 300 820 300 260 180; input swipe 300 260 300 820 180; done; sleep 1', 90)
+                m1, a1 = cpu(p)
+                g = sh(f'dumpsys gfxinfo {p}')
+                if m0 is None or m1 is None:
+                    continue
+                x = dict(main=m1 - m0, all=a1 - a0, slow=num(r'Janky frames: \d+ \(([\d.]+)%', g), p90=num(r'90th percentile: (\d+)ms', g), ms=d['ms'])
+                got[a].append(x)
+                raw('quiet', p, a, r, *x.values())
+        for a in arms:
+            table.append(f'| {p} | {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('main', 'all', 'slow', 'p90', 'ms')) + ' |')
+            say(table[-1])
+        sh(f'am force-stop {p}')
+    throttle(None)
+    sh("settings put secure enabled_accessibility_services ''; settings put secure accessibility_enabled 0")
+    say(f'\nRESULT quiet ({ROUNDS or 9} rounds, processors at {SLOW} %)\n' + '\n'.join(table))
+
+
+def some():
+    return here('com.android.settings', 'com.android.deskclock', 'com.android.contacts', 'com.android.calendar', 'com.android.camera2', 'com.android.gallery3d', 'com.android.documentsui', *BIG)[:9]
+
+
+def mem():
+    return (num(r'MemAvailable:\s+(\d+)', sh('cat /proc/meminfo')) or 0) / 1024
+
+
+def part_ram():
+    """A "RAM cleaner": it ends all background apps. Then the same apps are opened again."""
+    apps = some()
+    say('      apps: ' + ' '.join(apps))
+    throttle(SLOW)
+    got = {'left alone': [], 'RAM cleaned': []}
+    for p in apps:
+        start(p, 3)
+    for r in range(ROUNDS or 8):
+        for a in (list(got) if r % 2 == 0 else list(got)[::-1]):
+            for p in apps:
+                start(p, 2, fresh=False)
+            sh('input keyevent HOME')
+            time.sleep(2)
+            m0 = mem()
+            if a == 'RAM cleaned':
+                probe('kill', f'k{r}', 20)
+                sh('input keyevent HOME')
+            time.sleep(3)
+            m1 = mem()
+            x = [start(p, 3, fresh=False) for p in apps]
+            d = dict(before=m0, after=m1, ms=sum(i['ms'] or 0 for i in x), cold=sum(i['cold'] for i in x), busy=sum(i['busy'] for i in x), end=mem())
+            got[a].append(d)
+            raw('ram', a, r, *d.values())
+    table = ['| | free before, MB | free after, MB | apps opened again: all together, ms | started from nothing | processor time, ms | free at the end, MB |', '|' + ' - |' * 7]
+    for a in got:
+        table.append(f'| {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('before', 'after', 'ms', 'cold', 'busy', 'end')) + ' |')
+    throttle(None)
+    say(f'\nRESULT ram ({len(apps)} apps, {ROUNDS or 8} rounds, processors at {SLOW} %)\n' + '\n'.join(table))
+
+
+def vm():
+    s = sh('cat /proc/vmstat')
+    return {k: num(rf'^{k} (\d+)', s) or 0 for k in ('pgmajfault', 'pswpin', 'pswpout')}
+
+
+def part_sleep():
+    """Apps that stay in the background with a service: awake against asleep (force stopped). Everything else the same."""
+    mb = int(os.environ.get('HOG_MB') or 80)
+    apps = some()
+    say(f'      apps: {" ".join(apps)}; 5 stand-ins of {mb} MB')
+    throttle(SLOW)
+    got = {'awake': [], 'asleep': []}
+    for r in range(ROUNDS or 4):
+        for a in (list(got) if r % 2 == 0 else list(got)[::-1]):
+            for p in apps + HOGS:
+                sh(f'am force-stop {p}')
+            for h in HOGS:
+                sh(f'am start -W -n {h}/{PROBE}.Probe --es do hog --ei mb {mb} --ez alarm true')
+                time.sleep(3)
+            sh('input keyevent HOME')
+            time.sleep(3)
+            if a == 'asleep':
+                for h in HOGS:
+                    sh(f'am force-stop {h}')
+            time.sleep(3)
+            m0, v, b = mem(), vm(), busy()
+            time.sleep(40)
+            idle = (busy() - b) / 40
+            for p in apps:
+                start(p, 2, fresh=False)
+            x = [start(p, 2, fresh=False) for _ in range(3) for p in apps]
+            w = vm()
+            d = dict(free=m0, idle=idle, ms=sum(i['ms'] or 0 for i in x), cold=sum(i['cold'] for i in x), busy=sum(i['busy'] for i in x), fault=w['pgmajfault'] - v['pgmajfault'],
+                     swin=(w['pswpin'] - v['pswpin']) / 256, alive=sum(bool(sh(f'pidof {h}')) for h in HOGS))
+            got[a].append(d)
+            raw('sleep', a, r, *d.values())
+            say(f'      {a}: ' + str({k: round(i) for k, i in d.items()}))
+    table = [f'| background apps | free, MB | processor time per idle second, ms | {3 * len(apps)} switches together, ms | started from nothing | processor time, ms | page faults from storage | '
+             'read back from compressed memory, MB | stand-ins alive at the end |', '|' + ' - |' * 9]
+    for a in got:
+        table.append(f'| {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('free', 'idle', 'ms', 'cold', 'busy', 'fault', 'swin', 'alive')) + ' |')
+    throttle(None)
+    say(f'\nRESULT sleep ({ROUNDS or 4} rounds, processors at {SLOW} %)\n' + '\n'.join(table))
+
+
+def clear(p):
+    """What Settings' "Clear cache" removes."""
+    for d in (f'/data/data/{p}/cache', f'/data/data/{p}/code_cache', f'/sdcard/Android/data/{p}/cache'):
+        sh(f'find {d} -mindepth 1 -delete')
+
+
+def part_cache():
+    """The first start after "Clear cache" against a start with the cache in place."""
+    apps = here(*BIG, 'com.brave.browser')
+    table = ['| app | cache | cache size, MB | start to screen, ms | processor time in the first 6 s, ms |', '|' + ' - |' * 5]
+    throttle(SLOW)
+    for p in apps:
+        for _ in range(3):
+            start(p, 8)
+        got = {'kept': [], 'cleared': []}
+        size = num(r'^(\d+)\s', sh(f'du -skc /data/data/{p}/cache /data/data/{p}/code_cache | tail -1')) or 0
+        for r in range(ROUNDS or 8):
+            for a in (list(got) if r % 2 == 0 else list(got)[::-1]):
+                sh(f'am force-stop {p}')
+                if a == 'cleared':
+                    clear(p)
+                d = start(p, 6)
+                got[a].append(d)
+                raw('cache', p, a, r, d['ms'], d['all'], d['busy'])
+                if a == 'cleared':
+                    start(p, 6)
+        for a in got:
+            table.append(f"| {p} | {a} | {size / 1024:.1f} | {med([x['ms'] for x in got[a]])} | {med([x['all'] for x in got[a]])} |")
+            say(table[-1])
+    throttle(None)
+    say(f'\nRESULT cache ({ROUNDS or 8} rounds, processors at {SLOW} %)\n' + '\n'.join(table))
+
+
+PAGE = ('<html><title>lab</title>' + ''.join(f'<link rel=stylesheet href=/c{i}.css>' for i in range(2)) + ''.join(f'<script src=/s{i}.js></script>' for i in range(5)) + '<body>'
+        + ''.join(f'<img width=100 height=80 src=/i{i}.bmp>' for i in range(30))
+        + "<script>onload=()=>setTimeout(()=>{const t=performance.timing;fetch('/done?ms='+(t.loadEventStart-t.navigationStart))},0)</script></body></html>")
+
+
+def picture(n):
+    px = bytes((n * 40 + k) % 256 for k in range(100 * 80 * 3))
+
+    def i4(x):
+        return x.to_bytes(4, 'little')
+    return b'BM' + i4(54 + len(px)) + i4(0) + i4(54) + i4(40) + i4(100) + i4(80) + b'\1\0\x18\0' + i4(0) + i4(len(px)) + bytes(16) + px
+
+
+class Site(http.server.BaseHTTPRequestHandler):
+    """A page like many: 5 scripts, 2 style sheets, 30 pictures, all of which a browser may keep. Every answer takes 120 ms and comes at about 8 Mbit/s, like a phone's hotspot."""
+    protocol_version = 'HTTP/1.1'
+    done, asked = [], []
+
+    def do_GET(self):
+        p, keep, typ, body = self.path, True, 'text/plain', b''
+        if p.startswith('/done'):
+            Site.done.append(float(p.split('=')[1]))
+            keep, body = False, b'ok'
+        elif p.startswith('/page'):
+            keep, typ, body = False, 'text/html', PAGE.encode()
+        elif p.endswith('.js'):
+            typ = 'text/javascript'
+            body = (f'var a{p[2]}=0;' + ''.join(f'function f{p[2]}_{i}(x){{return x*{i}+a{p[2]};}}\n' for i in range(4000)) + f'for(let i=0;i<4000;i++)a{p[2]}+=i;').encode()
+        elif p.endswith('.css'):
+            typ, body = 'text/css', ''.join(f'.c{i}{{color:#{i:06x};margin:{i % 9}px}}\n' for i in range(3000)).encode()
+        elif p.endswith('.bmp'):
+            typ, body = 'image/bmp', picture(int(p[2:-4]))
+        Site.asked.append(p)
+        time.sleep(.12 + len(body) / 1e6)
+        try:
+            self.send_response(200)
+            self.send_header('Content-Type', typ)
+            self.send_header('Content-Length', str(len(body)))
+            self.send_header('Cache-Control', 'max-age=864000' if keep else 'no-store')
+            self.end_headers()
+            self.wfile.write(body)
+        except OSError:
+            pass
+
+    def log_message(self, *a):
+        pass
+
+
+def part_page():
+    """The browser: a page seen before, with the browser's cache and after "Clear cache"."""
+    p = 'com.brave.browser'
+    if p not in PK:
+        say('      no Brave here')
+        return
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    adb('reverse', 'tcp:8123', 'tcp:8123')
+    for k in ('chrome-command-line', 'brave-command-line'):
+        sh(f"echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/{k}; chmod 644 /data/local/tmp/{k}")
+    start(p, 25)
+    shot('page-0')
+    for _ in range(6):
+        sh('uiautomator dump /sdcard/u.xml')
+        x, m = sh('cat /sdcard/u.xml'), None
+        for t in ('Continue', 'Not now', 'Skip', 'Next', 'No thanks', 'Maybe later', 'Start browsing', 'Got it'):
+            m = re.search(rf'text="{t}"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+            if m:
+                break
+        if not m:
+            break
+        a, b, c, d = map(int, m.groups())
+        sh(f'input tap {(a + c) // 2} {(b + d) // 2}')
+        time.sleep(3)
+
+    def go(n):
+        sh(f'am force-stop {p}')
+        time.sleep(1)
+        k, b = len(Site.done), busy()
+        Site.asked.clear()
+        sh(f'am start -W -a android.intent.action.VIEW -d http://127.0.0.1:8123/page{n} {p}')
+        until(lambda: len(Site.done) > k, 90, .3)
+        time.sleep(2)
+        return dict(ms=Site.done[-1] if len(Site.done) > k else None, asked=len(Site.asked), busy=busy() - b)
+    throttle(SLOW)
+    for _ in range(3):
+        go('w')
+    shot('page-1')
+    got = {'kept': [], 'cleared': []}
+    for r in range(ROUNDS or 8):
+        for a in (list(got) if r % 2 == 0 else list(got)[::-1]):
+            if a == 'cleared':
+                sh(f'am force-stop {p}')
+                clear(p)
+            d = go(f'{r}{a}')
+            got[a].append(d)
+            raw('page', a, r, *d.values())
+            if a == 'cleared':
+                go('again')
+    throttle(None)
+    say(f'\nRESULT page (Brave, 8 Mbit/s and 120 ms per request, {ROUNDS or 8} rounds, processors at {SLOW} %)\n| browser cache | page complete, ms | requests | processor time, ms |\n| - | - | - | - |\n'
+        + '\n'.join(f'| {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('ms', 'asked', 'busy')) + ' |' for a in got))
+
+
+def disk(col):
+    return int(int(sh('df -k /data | tail -1').split()[col]) / 1024)
+
+
+def part_storage():
+    """What Android's nightly compile does when storage is short. The nightly job is started by hand; the clock is moved 12 days ahead, so apps count as unused."""
+    apps = here(*BIG)[:4]
+    total = disk(1)
+    low = min(total * 5 // 100, 500)
+    say(f'      /data {total} MB, free {disk(3)} MB; Android calls it low under {low} MB; an app is unused after {sh("getprop pm.dexopt.downgrade_after_inactive_days")} days')
+    for p in apps:
+        use(p)
+    for p in apps:
+        sh(f'am force-stop {p}')
+        sh(f'cmd package compile -m speed-profile -f {p}', 600)
+    say('      compiled: ' + '; '.join(f'{p} {status(p)} {odex(p):.1f} MB' for p in apps))
+    sh('settings put global auto_time 0; date @$(($(date +%s)+12*86400)); am broadcast -a android.intent.action.TIME_SET')
+    say('      date now ' + sh('date'))
+    used = apps[0]
+    sh(f'am start -W -n {act(used)}')
+    time.sleep(5)
+    sh('input keyevent HOME')
+
+    def fill(to):
+        sh('rm -f /data/local/tmp/fill')
+        n = disk(3) - to
+        if n > 0:
+            sh(f'fallocate -l {n}M /data/local/tmp/fill || dd if=/dev/zero of=/data/local/tmp/fill bs=1M count={n}', 400)
+    out = ['| free storage | ' + ' | '.join(p + (' (used today)' if p == used else ' (not used for 12 days)') for p in apps) + ' |', '|' + ' - |' * (len(apps) + 1)]
+    for name, to, before in (('plenty', None, 'speed-profile'), ('under twice the low mark', int(low * 1.6), 'speed-profile'), ('under the low mark', int(low * .8), 'verify')):
+        if to:
+            fill(to)
+        for p in apps:
+            sh(f'cmd package compile -m {before} -f {p}', 600)
+        a = [f'{status(p)} {odex(p):.1f}' for p in apps]
+        sh('logcat -c')
+        r = sh('cmd package bg-dexopt-job', 900)
+        out.append(f'| {name}: {disk(3)} MB | ' + ' | '.join(f'{x} -> {status(p)} {odex(p):.1f} MB' for x, p in zip(a, apps)) + ' |')
+        say(out[-1] + ' ' + r[-80:])
+        say('        ' + ' / '.join(sh('logcat -d -v brief -s BackgroundDexOptService').splitlines()[:6])[:700])
+    sh('rm -f /data/local/tmp/fill')
+    say('\nRESULT storage\n' + '\n'.join(out))
+
+
+def part_stay():
+    """After nothing, a force stop, and Android's own "Background restriction": does an app with a service and an alarm run on, and does it come back once it was opened again?"""
+    sh(f'appops set {PROBE} GET_USAGE_STATS allow')
+    res, h = [], HOGS[0]
+    for name, front in (('foreground service', True), ('background service', False)):
+        for a in ('nothing', 'force stop', 'restricted'):
+            sh(f'am force-stop {h}; cmd appops set {h} RUN_ANY_IN_BACKGROUND {"ignore" if a == "restricted" else "allow"}; logcat -c')
+            seen = []
+            for again in (False, True):
+                sh(f'am start -W -n {h}/{PROBE}.Probe --es do hog --ei mb 40 --ez alarm true --ez front {str(front).lower()}')
+                time.sleep(4)
+                sh('input keyevent HOME; logcat -c')
+                if a == 'force stop' and not again:
+                    sh(f'am force-stop {h}')
+                time.sleep(150)
+                seen.append(f"runs {bool(sh(f'pidof {h}'))}, service {'Hog' in sh(f'dumpsys activity services {h}')}, alarms {len(re.findall('alarm', sh('logcat -d -s SPROBE')))}")
+            res.append(f'| {name} | {a} | {seen[0]} | {seen[1]} |')
+            say(res[-1])
+            if a == 'nothing' and front:
+                say('      what an app with Usage access sees: ' + ' / '.join(probe('usage', 'u1', 20))[:1800])
+    sh(f'cmd appops set {h} RUN_ANY_IN_BACKGROUND default; am force-stop {h}')
+    say('\nRESULT stay (150 s after leaving the app)\n| kind | what was done | then | after it was opened once more |\n| - | - | - | - |\n' + '\n'.join(res))
+
+
+# ------------------------------------------------------------------
+say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale; getprop pm.dexopt.install; '
+       'getprop pm.dexopt.bg-dexopt').replace('\n', ' | '))
+say(sh('grep -E "MemTotal|SwapTotal|MemAvailable" /proc/meminfo; df -h /data | tail -1').replace('\n', ' | '))
+sh('settings put global package_verifier_enable 0; settings put global hide_error_dialogs 1; settings put system screen_off_timeout 1800000; settings put global window_animation_scale 0; '
+   'settings put global transition_animation_scale 0; settings put global animator_duration_scale 0')
+install()
+PK = set(re.findall(r'package:(\S+)', sh('pm list packages')))
+say('      here: ' + ' '.join(sorted(re.findall(r'package:(\S+)', sh('pm list packages -3')))))
+for part in os.environ.get('PARTS', 'compile').split(','):
+    say(f'\n== {part}')
+    t0 = time.time()
+    try:
+        globals()['part_' + part]()
+    except Exception:
+        say(traceback.format_exc())
+    say(f'      ({time.time() - t0:.0f} s)')

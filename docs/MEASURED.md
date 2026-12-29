@@ -14,7 +14,7 @@ times faster than the tablet's. What happens carries over; seconds do not. Nothi
 | Timers, wake locks, notifications | none |
 | Other apps asking which accessibility services are on, between cleanups | Optimized is not listed |
 | Cache of one browser, asleep | 2.5 to 4 s |
-| Six to nine apps, sleep and cache | 9 to 16 s; 19 to 28 s with every core kept busy |
+| Six to nine apps, sleep and cache | 8 to 16 s; 19 to 31 s with every core kept busy |
 | Second cleanup right after | under 1 s for what is done already: it is not visited again |
 
 **On the tablet, expected:** the launcher's own measurements there say about 3.4 s until App info can be pressed the first time and 1.5 s for the

@@ -1,0 +1,44 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1256580 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install brave.apk 311 MB: Success 6 s
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      here: com.brave.browser_beta com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe
+
+== web
+      processors: 4 at 40 %; fixed work 450 ms
+      processors: 4 at 100 %; fixed work 179 ms
+
+RESULT web (Brave, a page of 3000 rows, 2 rounds, processors at 40 %)
+| accessibility service | page complete, ms | processor time until 5 s later, ms | processor time of 12 swipes, ms |
+| - | - | - | - |
+| none | 6344 (4962-7727) | 10640 (9600-11680) | 11465 (9800-13130) |
+| listed | 9760 (8590-10929) | 12125 (11260-12990) | 9665 (9110-10220) |
+| unlisted | 6119 (5137-7101) | 9910 (9090-10730) | 9965 (9630-10300) |
+      (218 s)
+
+== page
+Traceback (most recent call last):
+  File "/home/runner/work/optimizer/optimizer/research/speed/lab/lab.py", line 640, in <module>
+    globals()['part_' + part]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/optimizer/optimizer/research/speed/lab/lab.py", line 476, in part_page
+    p = brave()
+  File "/home/runner/work/optimizer/optimizer/research/speed/lab/lab.py", line 510, in brave
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
+  File "/usr/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use
+
+      (0 s)

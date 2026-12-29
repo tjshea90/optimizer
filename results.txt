@@ -1,0 +1,30 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browsers
+      browsers here: ['app.kestrel.browser.gecko.debug', 'com.brave.browser_beta']
+PASS  kestrel is there to be tested  
+PASS  brave is there to be tested  
+PASS  kestrel: the login cookie is set  (1798568885.667583, '/page2', 'login=tj-lab-user')
+      kestrel: 1629 files of its own, cache 112 files, 27340 kB
+      button at (300, 293)
+      kestrel-asleep: 7.1 s
+PASS  kestrel: cookies, history, logins, tabs: not one file changed  []
+PASS  kestrel: the cache is empty  0 files left;    4.24  app.kestrel.browser.gecko.debug: cache done 28012544 -&gt; 32768 B
+PASS  kestrel: still logged in  (1798568915.3811464, '/page3', 'login=tj-lab-user')
+PASS  kestrel: what the site stored is still there  ['/ls?kept%20stored']
+      kestrel-running: 2.7 s
+PASS  kestrel: left running, not stopped  
+PASS  kestrel: works on and is still logged in after a cleanup behind its back  (1798568931.6063087, '/page4', 'login=tj-lab-user')
+PASS  brave: the login cookie is set  (1798568975.115311, '/page2', 'login=tj-lab-user')
+      brave: 281 files of its own, cache 21 files, 1496 kB
+      brave-asleep: 4.4 s
+PASS  brave: cookies, history, logins, tabs: not one file changed  []
+FAIL  brave: the cache is empty  2 files left;    3.84  com.brave.browser_beta: cache done 73916416 -&gt; 72400896 B
+PASS  brave: still logged in  (1798568998.4252367, '/page3', 'login=tj-lab-user')
+PASS  brave: what the site stored is still there  ['/ls?kept%20stored']
+      brave-running: 2.7 s
+PASS  brave: left running, not stopped  
+PASS  brave: works on and is still logged in after a cleanup behind its back  (1798569011.8457708, '/page4', 'login=tj-lab-user')
+      (174 s)
+
+1 failed: ['brave: the cache is empty']

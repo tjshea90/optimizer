@@ -667,7 +667,7 @@ def part_stay():
     say('\nRESULT stay (150 s after leaving the app)\n| kind | what was done | then | after it was opened once more |\n| - | - | - | - |\n' + '\n'.join(res))
 
 
-CHECK = r'''for p in $(cmd package list packages -3 | cut -d: -f2); do f=$(pm path $p | head -1 | cut -d: -f2); f=${f%/*}/oat/arm/base.odex; if [ ! -e $f ]; then echo "none $p"; elif [ -r $f ]; then echo "NOT TUNED $p"; else echo "tuned $p"; fi; done'''
+CHECK = r'''(unset LD_PRELOAD LD_LIBRARY_PATH; C=/system/bin/cmd; for p in $($C package list packages -3 | cut -d: -f2); do f=$($C package path $p | head -1 | cut -d: -f2); f=${f%/*}/oat/arm/base.odex; if [ ! -e $f ]; then echo "unknown $p"; elif [ -r $f ]; then echo "NOT TUNED $p"; else echo "tuned $p"; fi; done)'''
 
 
 def part_check():

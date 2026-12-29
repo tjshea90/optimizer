@@ -46,7 +46,8 @@ final class Tune {
     }
 
     static int reason(PackageManager pm, ApplicationInfo i, Set<String> browsers) {
-        if ((i.flags & ApplicationInfo.FLAG_SYSTEM) != 0) return ANDROID;       // comes with its machine code
+        // What came with the tablet has its machine code. Its updates from the Play Store do not.
+        if ((i.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) == ApplicationInfo.FLAG_SYSTEM) return ANDROID;
         if (browsers.contains(i.packageName) || Keep.isBrowserToClear(i.packageName)) return BROWSER;
         try {
             PackageInfo p = pm.getPackageInfo(i.packageName, PackageManager.GET_SERVICES | PackageManager.MATCH_DISABLED_COMPONENTS);

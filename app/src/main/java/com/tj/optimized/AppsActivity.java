@@ -9,6 +9,7 @@ import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
 import android.util.LruCache;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -38,6 +39,8 @@ public final class AppsActivity extends Activity {
     private TextView about, empty;
     /** What has been asked for already, beside the names of the apps. */
     private boolean sizes, uses, tuning;
+    /** A finger was on the list: from then on no line changes its place by itself. */
+    private boolean touched;
     /** Apps whose machine code Android is throwing away at the moment. Outlives the screen, as the work does. */
     private static final Set<String> undoing = new HashSet<>();
     private static final ExecutorService undoer = Executors.newSingleThreadExecutor(r -> {
@@ -83,6 +86,12 @@ public final class AppsActivity extends Activity {
                 int side = Math.max(0, (MeasureSpec.getSize(w) - Page.dp(getContext(), 652)) / 2);
                 setPadding(side, 0, side, Page.dp(getContext(), 24));
                 super.onMeasure(w, h);
+            }
+
+            @Override
+            public boolean dispatchTouchEvent(MotionEvent e) {
+                touched = true;
+                return super.dispatchTouchEvent(e);
             }
         };
         list.setDivider(null);
@@ -150,7 +159,9 @@ public final class AppsActivity extends Activity {
         w.execute(() -> {
             r.run();
             runOnUiThread(() -> {
-                if (w == worker && !w.isShutdown() && all == found) lines.arrange();
+                if (w != worker || w.isShutdown() || all != found) return;
+                if (touched && !lines.list.isEmpty()) lines.notifyDataSetChanged();
+                else lines.arrange();
             });
         });
     }
@@ -177,6 +188,7 @@ public final class AppsActivity extends Activity {
         t.setOnClickListener(v -> {
             if (tab == which) return;
             tab = which;
+            touched = false;
             showTab();
             lines.arrange();
             details();

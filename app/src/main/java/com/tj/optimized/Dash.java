@@ -248,7 +248,7 @@ final class Dash extends ViewGroup {
                 : bad > 0 ? c.getResources().getQuantityString(R.plurals.note_failed, bad, bad)
                 : r.ended == Run.STOPPED && r.freed() >= 100_000 ? c.getString(R.string.note_stopped)
                 : r.keptAwake > 0 ? c.getResources().getQuantityString(R.plurals.note_kept, r.keptAwake, r.keptAwake) : "";
-        row(r.tuning != null, r.tuning != null ? "" : n.isEmpty() && r.noRoom ? c.getString(R.string.note_room) : n);
+        row(r.tuning != null, r.tuning != null ? "" : n.isEmpty() && r.noRoom && r.tuned == 0 ? c.getString(R.string.note_room) : n);
         cells(r);
     }
 

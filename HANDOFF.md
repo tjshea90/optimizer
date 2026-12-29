@@ -15,7 +15,7 @@ and sleep hints. The storage warning was not chosen: do not build it.
 **Done on it**: `Tune`, `Use`, `Run.tune`, the third list in `AppsActivity`, a row in Settings, the line and Stop below the result (`Dash.over`), unit
 tests (`TuneTest`, `UseTest`), the lab's parts `tune` (with Thunderbird and Brave) and `hints`, docs, release notes.
 
-**In progress**: first runs of those two parts (lab runs 17 and 19).
+**In progress**: first runs of those two parts (lab runs 17, 19 and 20). Own review fixed: a late "tuning" of the last cleanup showed over a new one; its report replaced the new report; updated system apps count as tunable.
 
 **Exact next step**
 1. Fix what they find. Then the whole lab once on this branch, because `Run`, `Dash` and `AppsActivity` changed (rule 3 of the standing rules).

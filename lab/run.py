@@ -852,7 +852,7 @@ def part_tune():
     tap('Tune for speed', 3)
     shot('tune-5-list')
     x = ui()
-    check('Brave cannot be ticked', 'Browser. Tuning would make it slower' in x or bool(sh('input swipe 300 850 300 200 400') or 'Browser. Tuning' in ui()))
+    check('Brave cannot be ticked', 'Browser. Tuning could slow it down' in x or bool(sh('input swipe 300 850 300 200 400') or 'Browser. Tuning' in ui()))
     tap('Thunderbird', .6)
     shot('tune-6-undoing')
     check('unticked: undone at once', bool(until(lambda: code(MAIL) != 'speed-profile', 60, 1)), code(MAIL))
@@ -909,7 +909,11 @@ def part_hints():
     threading.Thread(target=s.serve_forever, daemon=True).start()
     say('      network: ' + ' '.join(sorted(set(re.findall(r'type: (\w+)', sh('dumpsys connectivity'))))))
     adb('uninstall', TWO)
-    adb('install', '-r', '-t', '-g', '/tmp/apks/two.apk')       # never opened
+    # Installed eight days ago, and never opened. Android dates network use by the time of the network, so the clock goes back only for the install.
+    sh('settings put global auto_time 0; date @$(($(date +%s) - 8 * 86400))')
+    adb('install', '-r', '-t', '-g', '/tmp/apks/two.apk')
+    sh('date @$(($(date +%s) + 8 * 86400)); settings put global auto_time 1')
+    say('      two: ' + ' '.join(re.findall(r'(?:firstInstallTime|lastUpdateTime)=.*', sh(f'dumpsys package {TWO}'))) + ', now ' + sh('date').strip())
     choose()
     allow()
     sh(f'am start -W -n {ONE}/{APP}.lab.Screen'); time.sleep(2)
@@ -932,17 +936,14 @@ def part_hints():
     line = re.search(r'text="([^"]*in the background this week)"', x)
     check('minutes with a running service are told', bool(re.search(r'opened today(&#10;|\n)2 min in the background', x)), line.group(1) if line else 'no such line')
     check('nothing is called unused yet', 'Busy, but not opened' not in x)
-    # Eight days later, by the clock: an app nobody has opened since its install, that loads something every now and then.
-    sh('settings put global auto_time 0; date @$(($(date +%s) + 8 * 86400)); am broadcast -a android.intent.action.TIME_SET >/dev/null'); time.sleep(3)
+    # Now that app loads something, with nobody looking.
     adb('reverse', 'tcp:8124', 'tcp:8124')
     sh(f'dumpsys deviceidle whitelist +{TWO}; am startservice -n {TWO}/{APP}.lab.Awake --es load http://10.0.2.2:8124/big3')
     ok = until(lambda: f'{TWO} loaded' in sh('logcat -d -s lab'), 40, 1)
     say('      ' + (sh(f'logcat -d -s lab | grep "{TWO} loaded"').strip() if ok else 'nothing was loaded'))
     time.sleep(20)
     u = re.search(r'userId=(\d+)', sh(f'dumpsys package {TWO}')).group(1)
-    say('      way out: ' + sh('ip route get 10.0.2.2').strip().splitlines()[0])
-    open(f'{OUT}/netstats.txt', 'w').write(sh('dumpsys netstats detail; dumpsys connectivity | head -60'))
-    say(f'      Android counted for {u}: ' + ' | '.join(x.strip() for x in re.findall(rf'ident=.*uid={u} .*\n(?:.*\n){{1,3}}', sh('dumpsys netstats detail')))[:500])
+    say(f'      Android counted for {u}: ' + ' | '.join(' '.join(x.split()) for x in re.findall(rf'ident=.*uid={u} .*\n(?:.*\n){{1,3}}', sh('dumpsys netstats poll; dumpsys netstats detail')))[:500])
     x = sleep_list('hints-2')
     say('      lines: ' + ' | '.join(l for l in re.findall(r'text="([^"]+)"', x) if 'ackground' in l or 'opened' in l)[:600])
     check('a busy app that was not opened for a week stands on top', 'Busy, but not opened for a week' in x and bool(re.search(r'never opened(&#10;|\n)[\d.]+ .?B in the background this week', x)))
@@ -950,7 +951,6 @@ def part_hints():
     allow(usage=False)
     x = sleep_list('hints-3-no-permission')
     check('without Usage access: no hints, and a word on how to get them', 'in the background this week' not in x and 'switched on in the settings' in x)
-    sh('date @$(($(date +%s) - 8 * 86400)); settings put global auto_time 1')
 
 
 def part_late():

@@ -270,16 +270,19 @@ final class Run {
         synchronized (log) {
             report = log.toString();
         }
-        new Choice(c).setLast(System.currentTimeMillis(), freed(), exact(), report);
+        long now = System.currentTimeMillis();
+        new Choice(c).setLast(now, freed(), exact(), report);
         tell();
-        if (ended == ALL && MainActivity.isFront()) thread("tune", this::tune);
+        if (ended == ALL && MainActivity.isFront()) thread("tune", () -> tune(now));
     }
 
     /**
      * The cleanup is over and its result is on the screen. Now Android is asked, one app after the other, to prepare the apps that are ticked for
      * it. That ends with the app in hand when the owner presses Stop, starts another cleanup or leaves.
+     *
+     * @param mine when this cleanup was over; a later one has its own report.
      */
-    private void tune() {
+    private void tune(long mine) {
         Choice choice = new Choice(c);
         List<Apps.App> apps = Apps.toTune(c, choice);
         if (apps.isEmpty()) return;
@@ -293,9 +296,10 @@ final class Run {
             long from = SystemClock.elapsedRealtime();
             boolean ok = Tune.ask(a.pkg, true);
             note("tune " + a.pkg + ": " + (ok ? "" : "FAILED, ") + (SystemClock.elapsedRealtime() - from) + " ms");
-            if (!ok) continue;
-            done++;
+            if (!ok || Tune.state(a.info) == Tune.PLAIN) continue;      // nothing to go by yet: Android notes the use of an app a little later
             choice.setTunedAt(a.pkg, System.currentTimeMillis());
+            if (choice.tunes(a.pkg)) done++;
+            else if (Tune.ask(a.pkg, false)) choice.setTunedAt(a.pkg, 0);       // unticked meanwhile
         }
         if (!roomy) note("tune: less than 1 GB is free");
         int all = done;
@@ -304,7 +308,7 @@ final class Run {
         synchronized (log) {
             report = log.toString();
         }
-        choice.setReport(report);
+        if (choice.lastAt() == mine) choice.setReport(report);
         MAIN.post(() -> {
             noRoom = !room;
             tuning(null, apps.size(), apps.size(), all);
@@ -316,7 +320,7 @@ final class Run {
         tuneAt = at;
         tuneAll = all;
         tuned = done;
-        tell();
+        if (this == current) tell();
     }
 
     /** No app after the one in hand. That one Android finishes by itself, in the background. */
@@ -324,7 +328,7 @@ final class Run {
         if (tuneStopped) return;
         tuneStopped = true;
         tuning = null;
-        tell();
+        if (this == current) tell();
     }
 
     void stop() {

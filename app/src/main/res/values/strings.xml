@@ -168,8 +168,8 @@
     <string name="open_first">Open it once first</string>
     <string name="undoing">Undoing\u2026</string>
     <string name="head_never">Never tuned</string>
-    <string name="never_browser">Browser. Tuning would make it slower</string>
-    <string name="never_helpers">Has separate helper parts that tuning would slow down</string>
+    <string name="never_browser">Browser. Tuning could slow it down</string>
+    <string name="never_helpers">Has separate helper parts that tuning could slow down</string>
     <string name="warn_vpn">%s \u00b7 its VPN switches off</string>
     <string name="warn_alarm">%s \u00b7 its alarms will not ring</string>
     <string name="head_kept">Always awake</string>

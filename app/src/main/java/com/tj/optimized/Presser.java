@@ -212,7 +212,8 @@ final class Presser implements Runnable, Run.Listener {
             return;
         }
         if (visit == null && !nextJob()) {
-            finish(Run.ALL);
+            // Whoever went Home in the last moment is not called back for the result.
+            finish(look(run.jobs.get(run.jobs.size() - 1)).front == Screen.OTHER ? Run.LEFT : Run.ALL);
             return;
         }
         long now = SystemClock.uptimeMillis();

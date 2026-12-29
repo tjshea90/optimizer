@@ -279,6 +279,18 @@ final class Run {
         tell();
     }
 
+    /** A page of Settings is gone, and not because this app closed it: that was Back, even if the page had not been seen yet. */
+    void pageClosed() {
+        if (jobs == null || at < 0 || at >= jobs.size()) return;
+        try {
+            c.getPackageManager().getApplicationInfo(jobs.get(at).app.pkg, 0);
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return;         // the page of an app that has just been removed closes by itself
+        }
+        note("the page of " + jobs.get(at).app.pkg + " was closed");
+        stop();
+    }
+
     boolean hasLeft() {
         return left;
     }

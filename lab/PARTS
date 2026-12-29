@@ -3,7 +3,8 @@ look,setup
 clean,own,launcher
 leave
 early
+earlyslow
 odd
 slow,idle
 browsers
-# 8
+# 9

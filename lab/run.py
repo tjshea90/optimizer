@@ -471,17 +471,36 @@ def part_leave():
     middle('another-app', lambda: sh(f'am start -n com.android.camera2/com.android.camera.CameraLauncher; am start -n {THREE}/{APP}.lab.Screen'))
 
 
-def part_early():
+def busy():
+    """The processor kept busy, so that Settings is about as slow as on the tablet. Ends with calm()."""
+    p = subprocess.Popen(['adb', 'shell', 'for i in 1 2 3 4 5 6 7 8 9 10 11 12; do (while :; do :; done) & done; sleep 170; kill $(jobs -p)'])
+    time.sleep(2)
+    return p
+
+
+def calm(p):
+    p.kill()
+    sh('pkill -9 -f "while :"; for x in $(ps -A -o PID,NAME | grep " sh$" | awk "{print \\$1}"); do kill -9 $x; done')
+
+
+def part_earlyslow():
+    """The same on a slow tablet, where the first page of Settings takes seconds to come."""
+    part_early((('home', (.3, 1, 2, 3)), ('back', (.3, .8, 1.3, 2, 3)), ('app', (1,))), True)
+
+
+def part_early(when=(('home', (0, .1, .2, .35, .6)), ('back', (0, .1, .15, .2, .25, .3, .35, .6)), ('app', (0, .2))), slow=False):
     """The owner is gone again at once after the press, before the first page of Settings is there."""
     apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
-    home, app, back = 'input keyevent HOME', f'input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen', 'input keyevent BACK'
-    for name, act in (('home-0', home), ('home-0.1', 'sleep .1; ' + home), ('home-0.2', 'sleep .2; ' + home), ('home-0.35', 'sleep .35; ' + home), ('home-0.6', 'sleep .6; ' + home),
-                      ('back-0', back), ('back-0.1', 'sleep .1; ' + back), ('back-0.2', 'sleep .2; ' + back), ('back-0.35', 'sleep .35; ' + back), ('back-0.6', 'sleep .6; ' + back),
-                      ('app-0', app), ('app-0.2', 'sleep .2; ' + app)):
+    acts = {'home': 'input keyevent HOME', 'app': f'input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen', 'back': 'input keyevent BACK'}
+    for name, act in [(f'{n}-{t}', f'sleep {t}; {acts[n]}') for n, times in when for t in times]:
         fresh(**apps)
         x, y = button()
+        load = busy() if slow else None
         sh(f'input tap {x} {y}; {act}')
-        time.sleep(9)
+        time.sleep(12 if slow else 9)
+        if load:
+            calm(load)
+            time.sleep(1.5)
         ours = APP + '/' in front()
         check(f'{name}: nothing of it is seen any more', bool(front()) and ours == name.startswith('back') and 'settings' not in front() and not covered() and not pages(), f'{front()} {pages()}')
         r = saved('report', 'text')
@@ -541,12 +560,10 @@ def part_slow():
     fresh(**apps)
     clean('fast')
     fresh(**apps)
-    p = subprocess.Popen(['adb', 'shell', 'for i in 1 2 3 4 5 6 7 8 9 10 11 12; do (while :; do :; done) & done; sleep 170; kill $(jobs -p)'])
-    time.sleep(2)
+    p = busy()
     r = clean('slow', limit=160, film='slow')
     check('slow: every app was done', stopped(ONE) and stopped(TWO) and not files(ONE, True) and not files(TWO, True) and not files(THREE, True))
-    p.kill()
-    sh('pkill -9 -f "while :"; for x in $(ps -A -o PID,NAME | grep " sh$" | awk "{print \\$1}"); do kill -9 $x; done')
+    calm(p)
     film('slow')
     shot('slow-done')
 
@@ -730,7 +747,7 @@ def part_launcher():
     check('its accessibility service is on and was connected all along', svc.split('/')[0] in services() and bool(conn) and now == conn, f'{services()} connected {conn} -> {now}')
     film('launcher')
     # Home during a cleanup goes to the launcher at once.
-    fresh(cache=[ONE, TWO], sleep=[TWO])
+    fresh(cache=[ONE, TWO], sleep=[TWO], more=True)
     press(); until(covered, 10, .1); time.sleep(1.5)
     sh('input keyevent HOME')
     check('Home during a cleanup: the cover goes', bool(until(lambda: not covered(), 6, .15)))

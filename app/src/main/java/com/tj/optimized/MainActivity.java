@@ -45,11 +45,13 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     protected void onResume() {
         super.onResume();
         front = this;
+        boolean was = opened;
         opened = false;
         overridePendingTransition(0, 0);
         Runnable w = waiting;
         waiting = null;
         if (w != null) dash.post(w);        // after this screen has been drawn below the cover
+        else if (was && Run.isWorking()) Run.current.pageClosed();
     }
 
     @Override

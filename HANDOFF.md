@@ -10,10 +10,10 @@ Read `CLAUDE.md` first (the owner's request and every standing rule), then this,
 - It compiles with plain javac against Android 10; 28 unit tests pass; pictures of every screen were looked at (`tools/preview`).
 - The lab (`lab/run.py`, `lab.yml`) and the release workflow are written, never run yet.
 
-**Decided by the owner (2026-12-29)**: this repository becomes public (the owner switches it), with the signing key inside.
+**Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.
 
 **Exact next step**
-1. Once the repository is public (free runners): push, see that `Build` is green (lint included), then the lab (change `lab/PARTS`), fix what it finds.
+1. See that `Build` is green (lint included), then the lab (change `lab/PARTS`), fix what it finds.
 2. Write `docs/MEASURED.md`; an independent review; the release check; `docs/release-notes.md`; then `main`, which releases v1.0.
 3. Report to the owner: link, pictures, set-up steps in order, how long a cleanup takes, what each point does, what Android does not allow, what
    only the real tablet can show (MediaTek's Settings pages, the speed).

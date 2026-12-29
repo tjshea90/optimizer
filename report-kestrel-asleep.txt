@@ -1,0 +1,12 @@
+   0.00  Optimized 1.0, 2026-12-29 19:50:47
+   0.00  clipboard: empty
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.15  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+   0.67    App info asked for
+   4.46    Storage pressed
+   5.21    Clear cache pressed
+   5.36  app.kestrel.browser.gecko.debug: 4719 ms
+   5.73  apps: over, all visited
+   5.73  app.kestrel.browser.gecko.debug: cache done 23080960 -&gt; 32768 B
+   5.74  over after 5734 ms, freed 23048192 B
+    

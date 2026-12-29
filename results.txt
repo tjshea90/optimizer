@@ -1,0 +1,102 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1209460 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install brave.apk 311 MB: Success 6 s
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      here: com.brave.browser_beta com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe
+
+== browser
+      as installed: Success in 3 s at full speed; quicken (unknown) 0.9 MB; -rw-r--r-- 1 system all_a116 783656 2026-12-29 19:55 base.odex / -rw-r--r-- 1 system all_a116  84440 2026-12-29 19:57 base.vdex
+      processors: 4 at 40 %; fixed work 299 ms
+        12-29 19:57:22.546  6331  6334 W dex2oat : Accessing hidden method Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets; (blacklist, linking, denied)
+        12-29 19:57:22.547  6331  6334 W dex2oat : Accessing hidden method Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets; (blacklist, linking, denied)
+        12-29 19:57:22.547  6331  6334 W dex2oat : Accessing hidden method Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+        12-29 19:57:22.547  6331  6334 W dex2oat : Accessing hidden method Landroid/view/WindowInsets$Builder;->setVisible(IZ)Landroid/view/WindowInsets$Builder; (blacklist, linking, denied)
+        12-29 19:57:22.547  6331  6334 W dex2oat : Accessing hidden method Landroid/view/WindowInsets$Builder;->setInsets(ILandroid/graphics/Insets;)Landroid/view/WindowInsets$Builder; (blacklist, linking, denied)
+        12-29 19:57:22.547  6331  6334 W dex2oat : Accessing hidden method Landroid/view/WindowInsets;->isVisible(I)Z (blacklist, linking, denied)
+        12-29 19:57:22.593  6331  6331 W dex2oat : Accessing hidden method Landroid/view/Window;->getInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+        12-29 19:57:22.593  6331  6331 W dex2oat : Accessing hidden method Landroid/view/Window;->getInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+        12-29 19:57:22.593  6331  6331 W dex2oat : Accessing hidden method Landroid/view/WindowInsetsController;->hide(I)V (blacklist, linking, denied)
+        12-29 19:57:22.593  6331  6331 W dex2oat : Accessing hidden method Landroid/view/WindowInsets$Type;->systemGestures()I (blacklist, linking, denied)
+        12-29 19:57:22.593  6331  6331 W dex2oat : Accessing hidden method Landroid/view/WindowInsetsController;->show(I)V (blacklist, linking, denied)
+        12-29 19:57:22.593  6331  6331 W dex2oat : Accessing hidden method Landroid/view/WindowInsets$Type;->mandatorySystemGestures()I (blacklist, linking, denied)
+        12-29 19:57:22.593  6331  6331 W dex2oat : Accessing hidden method Landroid/view/WindowInsets$Type;->tappableElement()I (blacklist, linking, denied)
+        12-29 19:57:22.689  6331  6333 W dex2oat : Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+        12-29 19:57:22.689  6331  6333 W dex2oat : Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+        12-29 19:57:22.753  6331  6335 W dex2oat : Accessing hidden method Landroid/view/WindowInsets$Type;->systemBars()I (blacklist, linking, denied)
+        12-29 19:57:22.792  6331  6333 W dex2oat : Accessing hidden method Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+        12-29 19:57:22.792  6331  6333 W dex2oat : Accessing hidden method Landroid/view/WindowInsets$Type;->ime()I (blacklist, linking, denied)
+        12-29 19:57:22.792  6331  6333 W dex2oat : Accessing hidden method Landroid/view/WindowInsetsController;->show(I)V (blacklist, linking, denied)
+        12-29 19:57:23.845  6331  6331 I dex2oat : Explicit concurrent copying GC freed 85895(12MB) AllocSpace objects, 0(0B) LOS objects, 94% free, 83KB/1619KB, paused 400us total 23.409ms
+        12-29 19:57:24.835  6331  6331 I dex2oat : Explicit concurrent copying GC freed 61679(10193KB) AllocSpace objects, 0(0B) LOS objects, 91% free, 144KB/1680KB, paused 372us total 15.476ms
+        12-29 19:57:24.856  6331  6331 I dex2oat : dex2oat took 2.873s (10.267s cpu) (threads: 4) arena alloc=360KB (368872B) java alloc=144KB (148424B) native alloc=11MB (12503672B) free=997KB (1021320B)
+        12-29 19:57:27.205  3283  3312 W ActivityManager: Slow operation: 236ms so far, now at startProcess: returned from zygote!
+        12-29 19:57:27.205  3283  3312 W ActivityManager: Slow operation: 236ms so far, now at startProcess: done updating battery stats
+        12-29 19:57:27.205  3283  3312 W ActivityManager: Slow operation: 236ms so far, now at startProcess: building log message
+        12-29 19:57:27.205  3283  3312 W ActivityManager: Slow operation: 236ms so far, now at startProcess: starting to update pids map
+        12-29 19:57:27.205  3283  3312 W ActivityManager: 
+      as installed, round 0: [4628, 4649, 4543] ms, main thread [2368, 2157, 2214]; afterwards quicken (unknown) 0.9 MB, 146 MB of memory
+      processors: 4 at 100 %; fixed work 121 ms
+      from its profile: Success in 4 s at full speed; speed-profile (unknown) 5.0 MB; -rw-r----- 1 system all_a116 1581056 2026-12-29 19:58 base.art / -rw-r----- 1 system all_a116 3358216 2026-12-29 19:55 base.odex / -rw-r----- 1 system all_a116   84444 2026-12-29 19:58 base.vdex
+      processors: 4 at 40 %; fixed work 341 ms
+        12-29 19:58:43.998  7163  7163 I dex2oat : Explicit concurrent copying GC freed 123919(17MB) AllocSpace objects, 0(0B) LOS objects, 75% free, 1864KB/7459KB, paused 392us total 6.914ms
+        12-29 19:58:44.146  7163  7163 I dex2oat : dex2oat took 3.607s (11.122s cpu) (threads: 4) arena alloc=5826KB (5966808B) java alloc=1880KB (1926080B) native alloc=23MB (24729152B) free=1214KB (1243584B)
+        12-29 19:58:47.234  3283  3312 W ActivityManager: Slow operation: 1053ms so far, now at startProcess: returned from zygote!
+        12-29 19:58:47.234  3283  3312 W ActivityManager: Slow operation: 1053ms so far, now at startProcess: done updating battery stats
+        12-29 19:58:47.234  3283  3312 W ActivityManager: Slow operation: 1053ms so far, now at startProcess: building log message
+        12-29 19:58:47.234  3283  3312 W ActivityManager: Slow operation: 1053ms so far, now at startProcess: starting to update pids map
+        12-29 19:58:47.234  3283  3312 W ActivityManager: Slow operation: 1053ms so far, now at startProcess: done updating pids map
+        12-29 19:58:50.206  3283  3310 I ActivityTaskManager: Displayed com.brave.browser_beta/com.google.android.apps.chrome.Main: +4s643ms
+        12-29 19:58:51.305  7208  7235 W cr_DexFixer: Triggering dex compile. Reason=2
+        12-29 19:58:51.506  3283  3301 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=-3) on: /data/app/com.brave.browser_beta-MlY94uh1q5C6sXr2gQtkeQ==/base.apk pkg=com.brave.browser_beta isa=x86 dexoptFlags=boot_complete,public,enable_hidden_api_checks targetFilter=speed oatDir=/data/app/com.brave.browser_beta-MlY94uh1q5C6sXr2gQtkeQ==/oat classLoaderContext=PCL[]
+        12-29 19:58:51.516  7369  7369 W dex2oat : Unexpected CPU variant for X86 using defaults: x86
+        12-29 19:58:51.516  7369  7369 W dex2oat : Mismatch between dex2oat instruction set features to use (ISA: X86 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86 Feature string: ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) for the command line:
+        12-29 19:58:51.516  7369  7369 W dex2oat : /apex/com.android.runtime/bin/dex2oat --zip-fd=8 --zip-location=base.apk --input-vdex-fd=10 --output-vdex-fd=11 --oat-fd=9 --oat-location=/data/app/com.brave.browser_beta-MlY94uh1q5C6sXr2gQtkeQ==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.runtime/javalib/core-oj.jar:/apex/com.android.runtime/javalib/core-libart.jar:/apex/com.android.runtime/javalib/okhttp.jar:/apex/com.android.runtime/javalib/bouncycastle.jar:/apex/com.android.runtime/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/android.test.base.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed --swap-fd=12 --classpath-dir=/data/app/com.brave.browser_beta-MlY94uh1q5C6sXr2gQtkeQ== --class-loader-context=P
+        12-29 19:58:51.516  7369  7369 I dex2oat : /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=10 --output-vdex-fd=11 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed --classpath-dir=/data/app/com.brave.browser_beta-MlY94uh1q5C6sXr2gQtkeQ== --class-loader-context=PCL[] --generate-mini-debug-info --compilation-reason=unknown
+        12-29 19:58:51.517  7369  7369 I dex2oat : setting boot class path to /apex/com.android.runtime/javalib/core-oj.jar:/apex/com.android.runtime/javalib/core-libart.jar:/apex/com.android.runtime/javalib/okhttp.jar:/apex/com.android.runtime/javalib/bouncycastle.jar:/apex/com.android.runtime/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/android.test.base.jar
+        12-29 19:58:52.894  7369  7372 W dex2oat : Accessing hidden method Landroid/view/WindowInsetsController;->show(I)V (blacklist, linking, denied)
+        12-29 19:58:52.894  7369  7372 W dex2oat : Accessing hidden method Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+        12-29 19:58:52.895  7369  7372 W dex2oat : Accessing hidden method Landroid/view/WindowInsetsController;
+      from its profile, round 0: [12147, 7304, 4170] ms, main thread [6385, 4975, 1807]; afterwards speed (unknown) 66.1 MB, 188 MB of memory
+      processors: 4 at 100 %; fixed work 116 ms
+      shared: Success in 8 s at full speed; speed (unknown) 66.1 MB; -rw-r--r-- 1 system all_a116 66004272 2026-12-29 19:55 base.odex / -rw-r--r-- 1 system all_a116    84444 2026-12-29 20:00 base.vdex
+      processors: 4 at 40 %; fixed work 323 ms
+        12-29 20:00:16.852  7984  7984 I dex2oat : dex2oat took 7.433s (27.479s cpu) (threads: 4) arena alloc=7527KB (7708456B) java alloc=18MB (19430728B) native alloc=93MB (97696736B) free=1441KB (1475616B)
+        12-29 20:00:19.212  3283  3312 W ActivityManager: Slow operation: 235ms so far, now at startProcess: returned from zygote!
+        12-29 20:00:19.212  3283  3312 W ActivityManager: Slow operation: 235ms so far, now at startProcess: done updating battery stats
+        12-29 20:00:19.212  3283  3312 W ActivityManager: Slow operation: 235ms so far, now at startProcess: building log message
+        12-29 20:00:19.212  3283  3312 W ActivityManager: Slow operation: 235ms so far, now at startProcess: starting to update pids map
+        12-29 20:00:19.213  3283  3312 W ActivityManager: Slow operation: 236ms so far, now at startProcess: done updating pids map
+        12-29 20:00:23.222  3283  3310 I ActivityTaskManager: Displayed com.brave.browser_beta/com.google.android.apps.chrome.Main: +4s944ms
+      shared, round 0: [4495, 4863, 4406] ms, main thread [1907, 1852, 1644]; afterwards speed (unknown) 66.1 MB, 191 MB of memory
+      processors: 4 at 100 %; fixed work 117 ms
+      processors: 4 at 40 %; fixed work 281 ms
+      from its profile, round 1: [10478, 4237, 3722] ms, main thread [5731, 1862, 2058]; afterwards speed (unknown) 66.1 MB, 192 MB of memory
+      processors: 4 at 100 %; fixed work 120 ms
+      processors: 4 at 40 %; fixed work 289 ms
+      shared, round 1: [4298, 4571, 4813] ms, main thread [1798, 1804, 1839]; afterwards speed (unknown) 66.1 MB, 193 MB of memory
+      processors: 4 at 100 %; fixed work 122 ms
+      processors: 4 at 40 %; fixed work 295 ms
+      as installed, round 1: [4299, 4997, 4943] ms, main thread [2086, 2157, 1944]; afterwards quicken (unknown) 0.9 MB, 144 MB of memory
+      processors: 4 at 100 %; fixed work 115 ms
+      processors: 4 at 40 %; fixed work 274 ms
+      shared, round 2: [3962, 4805, 4228] ms, main thread [1766, 1673, 1716]; afterwards speed (unknown) 66.1 MB, 187 MB of memory
+      processors: 4 at 100 %; fixed work 115 ms
+      processors: 4 at 40 %; fixed work 285 ms
+      as installed, round 2: [4361, 4429, 1621] ms, main thread [2011, 2069, 0]; afterwards quicken (unknown) 0.9 MB, 0 MB of memory
+      processors: 4 at 100 %; fixed work 188 ms
+      processors: 4 at 40 %; fixed work 287 ms
+      from its profile, round 2: [9854, 4039, 4700] ms, main thread [5635, 1685, 1931]; afterwards speed (unknown) 66.1 MB, 190 MB of memory
+      processors: 4 at 100 %; fixed work 115 ms
+
+RESULT browser (9 starts per state, processors at 40 %)
+| Brave | start to screen, ms | main thread in the first 12 s, ms | all threads, ms |
+| - | - | - | - |
+| as installed | 4543 [4330-4796] | 2121 [2025-2200] | 8526 [8179-8975] |
+| from its profile | 4700 [4104-10166] | 2058 [1834-5683] | 7875 [7131-15064] |
+| shared | 4495 [4263-4809] | 1798 [1695-1845] | 7393 [6845-7813] |
+      (831 s)

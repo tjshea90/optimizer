@@ -1,0 +1,43 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1251264 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe
+
+== compile
+      just installed: com.android.settings: quicken (prebuilt) 0.2 MB
+      com.android.settings: profile 25 bytes; the ordinary app sees: ['state a11 com.android.settings x86 size=135844 level=quicken']
+      processors: 4 at 40 %; fixed work 427 ms
+      processors: 4 at 100 %; fixed work 243 ms
+      processors: 4 at 40 %; fixed work 419 ms
+      ['compile c00 com.android.settings speed-profile uid=10121 ms=12379 said=[Success rc=0]']; all processors 18340 ms, 13 s at the slowed speed; Android says speed-profile (unknown); the ordinary app sees ['state b00 com.android.settings x86 size=135844 level=quicken']
+      asked once more, nothing new to do: ['compile n00 com.android.settings speed-profile uid=10121 ms=109 said=[Success rc=0]']; all processors 390 ms, 2 s
+      processors: 4 at 100 %; fixed work 167 ms
+      processors: 4 at 40 %; fixed work 437 ms
+      processors: 4 at 100 %; fixed work 184 ms
+      processors: 4 at 40 %; fixed work 448 ms
+      processors: 4 at 100 %; fixed work 172 ms
+      processors: 4 at 40 %; fixed work 428 ms
+      processors: 4 at 100 %; fixed work 174 ms
+      processors: 4 at 40 %; fixed work 440 ms
+      processors: 4 at 100 %; fixed work 187 ms
+      processors: 4 at 40 %; fixed work 444 ms
+      processors: 4 at 100 %; fixed work 177 ms
+      whole app compiled at full speed: 3 s, processors 11570 ms
+      processors: 4 at 40 %; fixed work 427 ms
+      processors: 4 at 100 %; fixed work 167 ms
+| com.android.settings | as installed | 2870 [2346-3098] | 3221 [2965-3648] | 38 | 0.2 |
+| com.android.settings | compiled | 3056 [2570-3828] | 3461 [3195-3904] | 39 | 0.2 |
+| com.android.settings | whole | 2307 [2088-2895] | 2925 [2694-3249] | 48 | 17.3 |
+
+RESULT compile (12 starts per state, whole: 6; processors at 40 %)
+| app | state | start to screen, ms | processor time in the first 5 s, ms | memory, MB | machine code, MB |
+| - | - | - | - | - | - |
+| com.android.settings | as installed | 2870 [2346-3098] | 3221 [2965-3648] | 38 | 0.2 |
+| com.android.settings | compiled | 3056 [2570-3828] | 3461 [3195-3904] | 39 | 0.2 |
+| com.android.settings | whole | 2307 [2088-2895] | 2925 [2694-3249] | 48 | 17.3 |
+      (358 s)

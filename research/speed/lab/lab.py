@@ -214,7 +214,9 @@ BRAVE = 'com.brave.browser_beta'
 def part_compile():
     """Can an ordinary app have Android compile another app, and what does that bring?"""
     rounds, per = ROUNDS or 4, 4
-    apps = here(*BIG)
+    apps = here(*BIG, BRAVE)
+    if BRAVE in apps:
+        brave()
     say('      just installed: ' + '; '.join(f'{p}: {status(p)} ({reason(p)}) {odex(p):.1f} MB' for p in apps))
     for p in apps:
         for _ in range(3):

@@ -653,7 +653,7 @@ class Site(http.server.BaseHTTPRequestHandler):
             body = b''
             self.send_response(204)
         else:
-            body = os.urandom(300_000)
+            body = os.urandom(3_000_000 if self.path == '/big3' else 300_000)
             Site.seen.append((time.time(), self.path, None))
             self.send_response(200)
             self.send_header('Content-Type', 'image/png')
@@ -912,11 +912,11 @@ def part_hints():
     adb('install', '-r', '-t', '-g', '/tmp/apks/two.apk')       # never opened
     choose()
     allow()
-    sh(f'am start -W -n {THREE}/{APP}.lab.Screen'); time.sleep(2)
+    sh(f'am start -W -n {ONE}/{APP}.lab.Screen'); time.sleep(2)
     sh('input keyevent HOME')
-    sh(f'am start-foreground-service -n {THREE}/{APP}.lab.Awake --ei show 1')
+    sh(f'am start-foreground-service -n {ONE}/{APP}.lab.Awake --ei show 1')
     time.sleep(130)
-    sh(f'am startservice -n {THREE}/{APP}.lab.Awake --ei show 0'); time.sleep(2)
+    sh(f'am startservice -n {ONE}/{APP}.lab.Awake --ei show 0'); time.sleep(2)
 
     def sleep_list(name):
         sh(f'am force-stop {APP}; dumpsys usagestats flush')
@@ -935,11 +935,14 @@ def part_hints():
     # Eight days later, by the clock: an app nobody has opened since its install, that loads something every now and then.
     sh('settings put global auto_time 0; date @$(($(date +%s) + 8 * 86400)); am broadcast -a android.intent.action.TIME_SET >/dev/null'); time.sleep(3)
     adb('reverse', 'tcp:8124', 'tcp:8124')
-    sh(f'dumpsys deviceidle whitelist +{TWO}; am startservice -n {TWO}/{APP}.lab.Awake --es load http://10.0.2.2:8124/big')
+    sh(f'dumpsys deviceidle whitelist +{TWO}; am startservice -n {TWO}/{APP}.lab.Awake --es load http://10.0.2.2:8124/big3')
     ok = until(lambda: f'{TWO} loaded' in sh('logcat -d -s lab'), 40, 1)
     say('      ' + (sh(f'logcat -d -s lab | grep "{TWO} loaded"').strip() if ok else 'nothing was loaded'))
     time.sleep(20)
-    sh('dumpsys netstats --poll >/dev/null; dumpsys netstats poll >/dev/null'); time.sleep(3)
+    u = re.search(r'userId=(\d+)', sh(f'dumpsys package {TWO}')).group(1)
+    say('      way out: ' + sh('ip route get 10.0.2.2').strip().splitlines()[0])
+    open(f'{OUT}/netstats.txt', 'w').write(sh('dumpsys netstats detail; dumpsys connectivity | head -60'))
+    say(f'      Android counted for {u}: ' + ' | '.join(x.strip() for x in re.findall(rf'ident=.*uid={u} .*\n(?:.*\n){{1,3}}', sh('dumpsys netstats detail')))[:500])
     x = sleep_list('hints-2')
     say('      lines: ' + ' | '.join(l for l in re.findall(r'text="([^"]+)"', x) if 'ackground' in l or 'opened' in l)[:600])
     check('a busy app that was not opened for a week stands on top', 'Busy, but not opened for a week' in x and bool(re.search(r'never opened(&#10;|\n)[\d.]+ .?B in the background this week', x)))

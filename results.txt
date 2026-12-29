@@ -1,0 +1,11 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== slow
+      button at (300, 293)
+      fast: 11.0 s
+      slow: 22.8 s
+PASS  slow: every app was done  
+PASS  slow: Settings is never seen during a cleanup  394 pictures, 0 odd
+      (67 s)
+
+all passed

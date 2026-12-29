@@ -1,0 +1,56 @@
+   0.00  Optimized 1.0, 2026-12-29 19:43:56
+   0.00  clipboard: empty
+   0.05  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.27  apps: 9 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.68    App info asked for
+   3.93    Force stop pressed
+   5.07    OK pressed
+   6.83  com.android.calendar: 4713 ms
+   6.96    App info asked for
+   9.36    Force stop pressed
+  10.01    OK pressed
+  10.23  com.android.deskclock: 3102 ms
+  10.92    App info asked for
+  13.19    Force stop pressed
+  14.42    OK pressed
+  14.98  com.android.contacts: 4256 ms
+  14.98    App info asked for
+  16.00    Force stop pressed
+  16.29    OK pressed
+  16.92  com.android.gallery3d: 1709 ms
+  16.95    App info asked for
+  17.84    Force stop pressed
+  18.20    OK pressed
+  18.72    Storage pressed
+  19.75    Clear cache pressed
+  19.80  com.tj.optimized.lab.one: 2832 ms
+  19.88    App info asked for
+  21.10    Storage pressed
+  22.22    Clear cache pressed
+  24.68  com.tj.optimized.lab.three: 4690 ms
+  24.75    App info asked for
+  25.56    Force stop pressed
+  25.76    OK pressed
+  26.24    Storage pressed
+  26.82    Clear cache pressed
+  30.12  com.tj.optimized.lab.two: 5374 ms
+  30.24    App info asked for
+  31.97    Force stop pressed
+  32.24    OK pressed
+  32.86  com.android.messaging: 2157 ms
+  32.87    App info asked for
+  34.90    Force stop pressed
+  35.37    OK pressed
+  35.80  com.android.dialer: 2661 ms
+  36.37  apps: over, all visited
+  36.37  com.android.calendar: sleep done, 
+  36.37  com.android.deskclock: sleep done, 
+  36.37  com.android.contacts: sleep done, 
+  36.37  com.android.gallery3d: sleep done, 
+  36.37  com.tj.optimized.lab.one: sleep done, cache done 6160384 -&gt; 40960 B
+  36.37  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+  36.37  com.tj.optimized.lab.two: sleep done, cache done 6160384 -&gt; 40960 B
+  36.37  com.android.messaging: sleep done, 
+  36.37  com.android.dialer: sleep done, 
+  36.37  over after 36371 ms, freed 18358272 B
+    

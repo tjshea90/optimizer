@@ -1,0 +1,21 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== homes
+      button at (300, 293)
+PASS  launcher3 after 0.50 s  com.android.launcher3/com.android.launcher3.Launcher [] 1.98  apps: over, the owner went somewhere else
+PASS  launcher3 after 0.87 s  com.android.launcher3/com.android.launcher3.Launcher [] 1.69  apps: over, the owner went somewhere else
+PASS  launcher3 after 1.24 s  com.android.launcher3/com.android.launcher3.Launcher [] 2.26  apps: over, the owner went somewhere else
+PASS  launcher3 after 1.61 s  com.android.launcher3/com.android.launcher3.Launcher [] 2.69  apps: over, the owner went somewhere else
+PASS  launcher3 after 1.98 s  com.android.launcher3/com.android.launcher3.Launcher [] 3.03  apps: over, the owner went somewhere else
+PASS  launcher3 after 2.35 s  com.android.launcher3/com.android.launcher3.Launcher [] 2.82  apps: over, the owner went somewhere else
+PASS  launcher3 after 2.72 s  com.android.launcher3/com.android.launcher3.Launcher [] 3.74  apps: over, the owner went somewhere else
+PASS  launcher3 after 3.09 s  com.android.launcher3/com.android.launcher3.Launcher [] 3.79  apps: over, the owner went somewhere else
+FAIL  launcher3 after 3.46 s  com.tj.optimized/com.tj.optimized.MainActivity [] 7.66  apps: over, all visited
+PASS  launcher3 after 3.83 s  com.android.launcher3/com.android.launcher3.Launcher [] 4.28  apps: over, the owner went somewhere else
+PASS  launcher3 after 4.20 s  com.android.launcher3/com.android.launcher3.Launcher [] 5.02  apps: over, the owner went somewhere else
+PASS  launcher3 after 4.57 s  com.android.launcher3/com.android.launcher3.Launcher [] 5.37  apps: over, the owner went somewhere else
+FAIL  launcher3 after 4.94 s  com.tj.optimized/com.tj.optimized.MainActivity [] 7.73  apps: over, all visited
+PASS  launcher3 after 5.31 s  com.android.launcher3/com.android.launcher3.Launcher [] 6.24  apps: over, the owner went somewhere else
+      (296 s)
+
+2 failed: ['launcher3 after 3.46 s', 'launcher3 after 4.94 s']

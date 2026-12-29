@@ -1,0 +1,22 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== homeslauncher
+      home com.tj.launcher/.RouterActivity: Success
+      button at (300, 293)
+PASS  com.tj.launcher after 0.50 s  com.tj.launcher/com.android.launcher3.Launcher [] 2.03  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 0.87 s  com.tj.launcher/com.android.launcher3.Launcher [] 2.26  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 1.24 s  com.tj.launcher/com.android.launcher3.Launcher [] 2.07  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 1.61 s  com.tj.launcher/com.android.launcher3.Launcher [] 2.56  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 1.98 s  com.tj.launcher/com.android.launcher3.Launcher [] 3.13  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 2.35 s  com.tj.launcher/com.android.launcher3.Launcher [] 3.20  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 2.72 s  com.tj.launcher/com.android.launcher3.Launcher [] 3.76  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 3.09 s  com.tj.launcher/com.android.launcher3.Launcher [] 3.72  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 3.46 s  com.tj.launcher/com.android.launcher3.Launcher [] 3.90  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 3.83 s  com.tj.launcher/com.android.launcher3.Launcher [] 5.20  apps: over, the owner went somewhere else
+FAIL  com.tj.launcher after 4.20 s  com.android.settings/com.android.settings.applications.InstalledAppDetails ['com.android.settings/.applications.InstalledAppDetails'] no report
+PASS  com.tj.launcher after 4.57 s  com.tj.launcher/com.android.launcher3.Launcher [] 6.03  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 4.94 s  com.tj.launcher/com.android.launcher3.Launcher [] 6.22  apps: over, the owner went somewhere else
+PASS  com.tj.launcher after 5.31 s  com.tj.launcher/com.android.launcher3.Launcher [] 6.01  apps: over, the owner went somewhere else
+      (324 s)
+
+1 failed: ['com.tj.launcher after 4.20 s']

@@ -774,12 +774,33 @@ def part_saver():
                 b1, (m1, a1) = busy(), cpu(app)
                 got.setdefault(('nothing changed', '-'), []).append((b1 - b0, None if None in (m0, m1) else m1 - m0, None if None in (a0, a1) else a1 - a0, 0, False))
         rows.append((front, top, got))
+    # what the owner would notice: an app opened right after the switch (Launcher does that when it goes back to its own side)
+    opened = {}
+    apps = [p for p in ('com.tj.tiklive', 'io.github.tjshea90.ytlite', 'com.android.settings') if p in PK]
+    for r in range((ROUNDS or 6) + 2):
+        for app in apps:
+            ways = ['as Android does it', 'theme left alone', 'no switch']
+            for way in ways[r % 3:] + ways[:r % 3]:
+                sh('settings delete global battery_saver_constants' if way.startswith('as') else 'settings put global battery_saver_constants enable_night_mode=false')
+                sh(f'settings put global low_power 1; am force-stop {app}')
+                sh(fronts['home screen'])
+                time.sleep(7)
+                go = f'am start -W -n {act(app)}'
+                b0 = busy()
+                o = sh(go if way == 'no switch' else f'settings put global low_power 0; {go}')
+                ms = num(r'TotalTime: (\d+)', o)
+                time.sleep(4)
+                opened.setdefault((app, way), []).append((ms, busy() - b0))
+                raw('saver-open', app, way, r, ms, busy() - b0)
     sh('settings put global low_power 0; settings delete global battery_saver_constants')
     say(f'\nRESULT saver (processors at {SLOW} %; the six seconds after the change)')
     for front, top, got in rows:
         say(f'\n{front} ({top})\n| Battery Saver goes | way | all processor time, ms | main thread of the app, ms | whole app, ms | screens built again | theme changed |\n| - | - | - | - | - | - | - |')
         for (way, on), v in sorted(got.items(), key=lambda x: (x[0][1], x[0][0])):
             say(f'| {on} | {way} | {med([x[0] for x in v])} | {med([x[1] for x in v])} | {med([x[2] for x in v])} | {sum(x[3] for x in v)} in {len(v)} | {sum(x[4] for x in v)} in {len(v)} |')
+    say('\n| an app opened right after Battery Saver went off | way | start to screen, ms | all processor time until 4 s later, ms |\n| - | - | - | - |')
+    for (app, way), v in opened.items():
+        say(f'| {app} | {way} | {med([x[0] for x in v])} | {med([x[1] for x in v])} |')
     a, b = [set(x.strip() for x in pol.get(k, '').splitlines()) for k in ('as Android does it', 'theme left alone')]
     say('\nBattery Saver policy, only as Android does it: ' + ' ; '.join(sorted(a - b))[:900] + '\nonly with the theme left alone: ' + ' ; '.join(sorted(b - a))[:900])
     throttle(None)

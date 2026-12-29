@@ -20,5 +20,32 @@ Source read: Android 10 `android-10.0.0_r47` (frameworks/base, build), LineageOS
 14. **Free storage and speed**: a fuller disk costs a phone about 20 % of its reading speed on ext4 and little else (HotStorage 2019, https://www.usenix.org/conference/hotstorage19); the two lines in point 3 matter more.
 15. **Memory cleaners**: Android's own guide says that free memory is wasted memory and that apps are kept so that switching back is quick (https://developer.android.com/topic/performance/memory-overview). Measured below.
 
+## Measured (Android 10 emulators, Go settings, 2 GB, four processors at 40 %; medians)
+Raw numbers: branches `speed-results-<run>-<index>-<part>`; the runs named here are the valid ones (runs 1 and 2 broke in the set-up; the compile parts of 3, 7 and 8 never compiled, because the test app was only brought to the front).
+
+**An ordinary app compiles another app** (runs 11, 12; targetSdk 29, no permission): `cmd package compile -m speed-profile -f <pkg>` answers Success. Asked again without `-f` and with nothing new: 0.1 s. Afterwards the machine code file is private (mode 0640), so "exists but is not readable" means "tuned from a profile".
+
+| app | start to screen | processor time in the first 5 s | memory | machine code | first compile, slowed |
+| - | - | - | - | - | - |
+| Thunderbird, as installed / tuned / whole | 1406 / 1192 / 1202 ms | 4156 / 2814 / 2789 ms | 42 / 53 / 78 MB | 12 / 27 / 62 MB | 14 s |
+| Telegram | 6762 / 6369 / 6139 ms | 18267 / 16896 / 15669 ms | 74 / 71 / 153 MB | 27 / 32 / 129 MB | 24 s |
+| YT Lite (24 starts) | 3111 / 2451 / 2646 ms | 3864 / 2672 / 2830 ms | 35 / 60 / 56 MB | 0.2 / 36 / 33 MB | 21 s |
+| Settings (its profile stayed empty) | 2870 / 3056 / 2307 ms | 3221 / 3461 / 2925 ms | 38 / 39 / 48 MB | 0.2 / 0.2 / 17 MB | 12 s |
+| **Brave** | **6441 / 15713 ms** | 11857 / 16354 ms | | 0.9 / 5.2 MB | 35 s |
+
+Brave: the private file can't be read by its isolated processes; "only the shared compile will result in a world readable file" (https://groups.google.com/a/chromium.org/g/android-webview-dev/c/qAKVw5jpYvU). **Rule: never tune an app that declares a service with `isolatedProcess` (ServiceInfo.FLAG_ISOLATED_PROCESS).** Brave has 6, Telegram 2, Thunderbird and YT Lite 0.
+
+**Storage and Android's nightly compile** (run 10): plenty free: nothing changes. Under twice the low mark: apps not used for 12 days lose their machine code (35.3 -> 0.2 MB, 26.8 -> 11.5 MB), the used one keeps it. Under the low mark: nothing is compiled at all.
+
+**RAM cleaner** (run 6, 6 rounds, 9 apps, 670 MB available): apps opened again in 6.4 s left alone, 27.5 s after the cleaning; processor time 14.2 against 32.1 s; the 260 MB it freed were in use again afterwards.
+
+**Sleep** (runs 6 and 9; five stand-ins of 80 MB awake against force stopped; 27 switches between 9 apps, 6 rounds each): 480 MB available: 5.4 against 5.0 s and 13.6 against 12.1 s (two machines). 310 to 350 MB available: 14.6 against 5.7 s and 8.8 against 7.9 s; all twelve rounds together 10.4 against 7.0 s.
+
+**Clear cache** (runs 7 and 4): no app started reliably faster. Brave's next start 1.42 -> 1.83 s, processor time 5.9 -> 8.1 s; a page seen before 4.4 -> 5.2 s, 2 -> 40 requests.
+
+**An accessibility service that is on but listens to nothing** (runs 4 and 5; 12 paired rounds each): Brave opening a page of 3000 rows: +1.0 s processor time against a service with feedbackType 0, in 12 of 12 rounds; page complete 8.6 against 6.5 s on one machine, no difference on the other. Scrolling YT Lite's settings page and Android's Settings: no reliable difference.
+
+**Force stop against Background restriction** (run 3): force stop: no process, no alarms until the app is opened, afterwards as before. RUN_ANY_IN_BACKGROUND=ignore: a stand-in with a service or an alarm every minute went on (Android applies it only once an app has been idle for a minute).
+
 ## Log
 - 2026-12-29 lab written; runs 1 and 2 broke in the set-up; run 3 = trial of every part; run 4 = browser parts; run 5 = accessibility part; run 6 = memory and sleep with the memory filled up to the tablet's level.

@@ -210,7 +210,7 @@ def use(p):
     sh('input keyevent HOME')
 
 
-BIG = ['org.telegram.messenger.web', 'org.telegram.messenger', 'com.whatsapp', 'net.thunderbird.android', 'com.fsck.k9', 'io.github.tjshea90.ytlite',
+BIG = ['org.telegram.messenger.web', 'org.telegram.messenger', 'net.thunderbird.android', 'com.fsck.k9', 'io.github.tjshea90.ytlite',
        'com.google.samples.apps.nowinandroid.demo']
 BRAVE = 'com.brave.browser_beta'
 

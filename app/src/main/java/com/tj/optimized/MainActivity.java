@@ -18,11 +18,13 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private static Runnable waiting;
     /** A page of Settings was asked for since this screen was last in front: it can be on its way still. */
     private boolean opened;
-    private long openedAt;
+    private volatile long openedAt;
+    private volatile int task;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        task = getTaskId();
         dash = new Dash(this, this);
         setContentView(dash);
     }
@@ -164,7 +166,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     @Override
     public boolean open(Intent page) {
         if (isDestroyed() || isFinishing()) return false;
-        if (!onTop()) {
+        if (up() == Screen.OTHER) {
             if (Run.isWorking()) Run.current.ownerLeft();
             return true;
         }
@@ -187,7 +189,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
             if (w != null) w.run();
             return;
         }
-        if (!onTop()) {                     // the owner went Home in this very moment, and is not called back
+        if (up() == Screen.OTHER) {                     // the owner went Home in this very moment, and is not called back
             Runnable w = waiting;
             waiting = null;
             if (w != null) w.run();
@@ -197,20 +199,17 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
         startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
     }
 
-    /**
-     * False when Home was pressed, or another app came up, like an alarm or a call. Android says so at once, long before that screen has drawn
-     * itself and is seen as the window in front; a page opened in between would come up over it. (Of the tasks an app is told of its own and the
-     * home screen, the one in front first; of other apps' screens only their coming and going.)
-     */
+    /** Any thread. Of the tasks an app is told of its own and the home screen, the one in front first; of other apps' screens their coming and going. */
+    @Override
     @SuppressWarnings("deprecation")
-    private boolean onTop() {
-        try {
+    public int up() {
+        int up = Apps.up(this, openedAt);
+        if (up != Screen.OURS) return up;
+        try {       // last, because Home counts here from the first moment
             List<ActivityManager.RunningTaskInfo> t = getSystemService(ActivityManager.class).getRunningTasks(1);
-            if (!t.isEmpty() && t.get(0).taskId != getTaskId()) return false;
-            String up = Apps.cameUp(this, openedAt);
-            return up == null || up.equals(getPackageName()) || up.equals(Presser.SETTINGS);
+            return t.isEmpty() || t.get(0).taskId == task ? Screen.OURS : Screen.OTHER;
         } catch (RuntimeException e) {
-            return true;
+            return Screen.OURS;
         }
     }
 

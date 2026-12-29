@@ -213,7 +213,7 @@ final class Presser implements Runnable, Run.Listener {
         }
         if (visit == null && !nextJob()) {
             // Whoever went Home in the last moment is not called back for the result.
-            finish(look(run.jobs.get(run.jobs.size() - 1)).front == Screen.OTHER ? Run.LEFT : Run.ALL);
+            finish(look(run.jobs.get(run.jobs.size() - 1)).front == Screen.OTHER || away() ? Run.LEFT : Run.ALL);
             return;
         }
         long now = SystemClock.uptimeMillis();
@@ -223,6 +223,10 @@ final class Presser implements Runnable, Run.Listener {
         int what = visit.next(s, now);
         if (visit.backedOut()) {
             finish(Run.STOPPED);
+            return;
+        }
+        if (what != Visit.NOTHING && what != Visit.END && away()) {
+            finish(Run.LEFT);
             return;
         }
         act(what, job);
@@ -271,6 +275,20 @@ final class Presser implements Runnable, Run.Listener {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Asked right before every press: has the owner gone, although it cannot be seen yet? Android brings the page that is pressed to the front
+     * (AccessibilityManagerService calls setFocusedActivity), so a press in that moment would undo Home.
+     */
+    private boolean away() {
+        Run.Host h = run.host;
+        int up = h == null ? Screen.OURS : h.up();
+        for (int i = 0; up == Screen.NOBODY && i < 10; i++) {
+            SystemClock.sleep(40);
+            up = h.up();
+        }
+        return up == Screen.OTHER;
     }
 
     private void visitOver(Run.Job j, long now) {

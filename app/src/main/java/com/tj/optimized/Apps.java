@@ -151,17 +151,24 @@ final class Apps {
         }
     }
 
-    /** The app whose screen came up last since this moment (as the clock counts), or null when none did, or without "Usage access". */
-    static String cameUp(Context c, long since) {
-        String last = null;
+    /**
+     * Whose screen is up, by what Android noted since this moment (as the clock counts): {@link Screen#OURS} for this app or Settings, also when
+     * nothing was noted or without "Usage access"; {@link Screen#OTHER}; or {@link Screen#NOBODY} when ours is going and the next one not there yet.
+     */
+    static int up(Context c, long since) {
+        int up = Screen.OURS;
         if (canMeasure(c)) try {
             UsageEvents all = c.getSystemService(UsageStatsManager.class).queryEvents(since, System.currentTimeMillis() + 1_000);
             UsageEvents.Event e = new UsageEvents.Event();
-            while (all != null && all.getNextEvent(e)) if (e.getEventType() == UsageEvents.Event.ACTIVITY_RESUMED) last = e.getPackageName();
+            while (all != null && all.getNextEvent(e)) {
+                boolean ours = c.getPackageName().equals(e.getPackageName()) || Presser.SETTINGS.equals(e.getPackageName());
+                if (e.getEventType() == UsageEvents.Event.ACTIVITY_RESUMED) up = ours ? Screen.OURS : Screen.OTHER;
+                else if (e.getEventType() == UsageEvents.Event.ACTIVITY_PAUSED && ours) up = Screen.NOBODY;
+            }
         } catch (RuntimeException e) {
-            return null;
+            return Screen.OURS;
         }
-        return last;
+        return up;
     }
 
     // ---------------------------------------------------------------------------------------------- sizes

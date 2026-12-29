@@ -35,6 +35,12 @@ final class Run {
         /** Closes this screen and whatever is on top of it, because the owner has gone elsewhere. */
         void leave();
 
+        /**
+         * {@link Screen#OTHER} when the owner went Home or another app came up, like an alarm or a call. Android notes that at once, long before
+         * that screen has drawn itself and can be seen as the window in front. {@link Screen#NOBODY}: something is changing, ask again.
+         */
+        int up();
+
         /** Where this screen sits on the display, so that the cover lies exactly over it. */
         Rect place();
     }

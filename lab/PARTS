@@ -3,4 +3,8 @@ homes
 calls
 homeslauncher
 leave
-# 12
+early
+earlyslow
+clean,own,launcher
+slow,idle
+# 13

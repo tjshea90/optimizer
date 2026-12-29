@@ -99,7 +99,7 @@ jobs:
           U=https://github.com/tjshea90/Launcher; curl -sI $U | head -1
           T=$(curl -sI $U/releases/latest | tr -d '\r' | sed -n 's/^location: .*tag\///ip'); echo "tag $T"
           curl -s $U/releases/expanded_assets/$T | grep -o 'href="[^"]*\.apk"' | head
-          A=$(curl -s $U/releases/expanded_assets/$T | grep -o 'href="[^"]*\.apk"' | head -1 | cut -d'"' -f2)
+          A=$(curl -s $U/releases/expanded_assets/$T | grep -o 'href="[^"]*/Launcher-v[^"]*\.apk"' | head -1 | cut -d'"' -f2)
           [ -n "$A" ] && curl -sSL -o /tmp/apks/launcher.apk "https://github.com$A"; ls -l /tmp/apks
       - name: Emulator image
         run: |

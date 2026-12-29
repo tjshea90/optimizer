@@ -334,14 +334,12 @@ final class Presser implements Runnable, Run.Listener {
         s.front = pkg.isEmpty() ? Screen.NOBODY : pkg.equals(SETTINGS) ? Screen.SETTINGS : pkg.equals(service.getPackageName()) ? Screen.OURS : Screen.OTHER;
         if (s.front != Screen.SETTINGS) return s;
 
-        List<AccessibilityNodeInfo> title = root.findAccessibilityNodeInfosByViewId("android:id/alertTitle");
-        if (!title.isEmpty()) {     // a question is up: only "Force stop?" is ever answered, and only with its OK
-            if (is(title.get(0), sAsk)) {
-                List<AccessibilityNodeInfo> b = root.findAccessibilityNodeInfosByViewId("android:id/button1");
-                if (!b.isEmpty() && is(b.get(0), sOk) && b.get(0).isEnabled()) {
-                    ok = b.get(0);
-                    s.asks = true;
-                }
+        // A question is up: only "Force stop?" is ever answered, and only with its OK. (The title's id depends on who built the dialog.)
+        List<AccessibilityNodeInfo> yes = root.findAccessibilityNodeInfosByViewId("android:id/button1");
+        if (!yes.isEmpty() || !root.findAccessibilityNodeInfosByViewId(SETTINGS + ":id/alertTitle").isEmpty()) {
+            if (!yes.isEmpty() && text(root, sAsk) != null && is(yes.get(0), sOk) && yes.get(0).isEnabled()) {
+                ok = yes.get(0);
+                s.asks = true;
             }
             return s;
         }

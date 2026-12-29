@@ -513,7 +513,7 @@ def part_idle():
     """What it costs when nobody uses it."""
     fresh(cache=[ONE, TWO], sleep=[TWO])
     clean('idle')
-    sh('input keyevent HOME'); time.sleep(6)
+    sh('input keyevent HOME'); time.sleep(20)
     p = pid(APP)
 
     def cpu():
@@ -521,7 +521,8 @@ def part_idle():
         return int(s[11]) + int(s[12]) if len(s) > 12 else None
 
     def wakes():
-        return sum(int(l.split()[2]) for l in sh(f'cat /proc/{p}/task/*/schedstat').splitlines() if len(l.split()) == 3)
+        s = sh(f'for t in /proc/{p}/task/*; do echo "$(cat $t/comm | tr " " _)-${{t##*/}} $(cat $t/schedstat)"; done')
+        return {l.split()[0]: (int(l.split()[1]) / 1e6, int(l.split()[3])) for l in s.splitlines() if len(l.split()) == 4 and l.split()[3].isdigit()}
 
     def pss():
         m = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {APP}'))
@@ -533,8 +534,10 @@ def part_idle():
         sh('am start -W -a android.settings.SETTINGS; input swipe 300 800 300 300 200; input swipe 300 300 300 800 200; input keyevent HOME; input keyevent APP_SWITCH; input keyevent HOME')
         time.sleep(4)
     b, w2 = cpu(), wakes()
-    say(f'      processor time in a minute of using the tablet: {(b or 0) - (a or 0)} hundredths of a second, {w2 - w} wake-ups')
-    check('it does nothing between two cleanups', a is not None and b is not None and b - a <= 1, f'{a} -> {b}')
+    d = {t: (round(ms - w.get(t, (0, 0))[0], 1), n - w.get(t, (0, 0))[1]) for t, (ms, n) in w2.items() if n > w.get(t, (0, 0))[1]}
+    ms = sum(x for x, _ in d.values())
+    say(f'      in half a minute of using the tablet: {ms:.1f} ms of processor time, {sum(n for _, n in d.values())} wake-ups: {d}')
+    check('it does nothing between two cleanups', a is not None and b is not None and ms < 25, f'{a} -> {b}')
     d = sh('dumpsys accessibility')
     m = re.search(r'Service\[label=Optimized[^\]]*\]', d)
     say(f'      {m.group(0)[:300] if m else "service not listed"}')

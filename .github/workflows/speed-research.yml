@@ -36,9 +36,15 @@ jobs:
           assets() { gh api "repos/$1/releases?per_page=30" --jq '.[]|select(.prerelease|not)|.tag_name as $t|.assets[]|select(.name|test("apk$"))|[$t,.name,.browser_download_url]|@tsv' || true; }
           assets tjshea90/yt-lite | head -5; U=$(assets tjshea90/yt-lite | head -1 | cut -f3); [ -z "$U" ] || curl -sSL -o ytlite.apk "$U"
           assets thunderbird/thunderbird-android | head -8; U=$(assets thunderbird/thunderbird-android | grep -i 'thunderbird-[0-9]' | grep -vi beta | head -1 | cut -f3); [ -z "$U" ] || curl -sSL -o thunderbird.apk "$U"
-          assets android/nowinandroid | head -8; U=$(assets android/nowinandroid | grep -i demo | grep -i release | head -1 | cut -f3); [ -n "$U" ] || U=$(assets android/nowinandroid | head -1 | cut -f3); [ -z "$U" ] || curl -sSL -o nia.apk "$U"
           assets brave/brave-browser | grep -i x86 | head -3; U=$(assets brave/brave-browser | grep BraveMonox86.apk | head -1 | cut -f3); [ -z "$U" ] || curl -sSL -o brave.apk "$U"
           curl -sSL --max-time 200 -o telegram.apk https://telegram.org/dl/android/apk || true
+          # YT Lite carries code for the tablet's processor only; its screens work without it
+          if [ -f ytlite.apk ]; then
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            keytool -genkeypair -keystore /tmp/lab.jks -storepass lablab -alias lab -keyalg RSA -validity 1000 -dname CN=lab 2>/dev/null
+            zip -q -d ytlite.apk 'lib/*' 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF' || true
+            "$BT/zipalign" -f -p 4 ytlite.apk /tmp/y.apk; "$BT/apksigner" sign --v4-signing-enabled false --ks /tmp/lab.jks --ks-pass pass:lablab --out ytlite.apk /tmp/y.apk
+          fi
           for f in *.apk; do unzip -tqq "$f" > /dev/null 2>&1 || { echo "not an apk: $f"; mv "$f" "$f.bad"; }; done
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           for f in *.apk; do echo "$f $("$BT/aapt2" dump badging "$f" | grep -E '^package|^native-code|^sdkVersion' | cut -c1-140 | tr '\n' ' ')"; done; ls -l
@@ -96,7 +102,7 @@ jobs:
           for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 8
           adb shell wm size 600x1024; adb shell wm density 170; adb shell settings put system font_scale 1.2
           adb shell svc power stayon true; adb shell wm dismiss-keyguard
-          adb shell 'getprop ro.config.low_ram; cat /proc/swaps; uname -r; ls /proc/self/reclaim 2>&1'
+          adb shell 'getprop ro.config.low_ram; cat /proc/swaps; uname -r; ls /proc/self/reclaim 2>&1; true'
           tail -5 /tmp/emulator.log
       - name: Measure
         run: |

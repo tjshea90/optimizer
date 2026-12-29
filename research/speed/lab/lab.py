@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Measures, on an Android 10 Go emulator, what could make the tablet faster. Parts (comma list in PARTS):
-compile, quiet, ram, sleep, cache, page, storage, stay. Results: out/results.txt (tables), out/raw.csv (every sample).
+compile, quiet, web, ram, sleep, cache, page, storage, stay. Results: out/results.txt (tables), out/raw.csv (every sample).
 Everything it changes, it changes inside the emulator."""
 import glob, http.server, os, re, statistics as st, subprocess, threading, time, traceback
 os.makedirs('out', exist_ok=True)
@@ -192,7 +192,8 @@ def use(p):
 
 
 BIG = ['org.telegram.messenger.web', 'org.telegram.messenger', 'com.whatsapp', 'net.thunderbird.android', 'com.fsck.k9', 'io.github.tjshea90.ytlite',
-       'com.google.samples.apps.nowinandroid', 'com.google.samples.apps.nowinandroid.demo']
+       'com.google.samples.apps.nowinandroid.demo']
+BRAVE = 'com.brave.browser_beta'
 
 
 # ------------------------------------------------------------------ the parts
@@ -261,7 +262,7 @@ def bound():
 
 def part_quiet():
     """Does an accessibility service that is on, but listens to nothing, slow other apps? And one that is on but not listed?"""
-    apps = here('com.google.samples.apps.nowinandroid', 'com.google.samples.apps.nowinandroid.demo', 'io.github.tjshea90.ytlite', 'net.thunderbird.android', 'com.android.settings')
+    apps = here('com.google.samples.apps.nowinandroid.demo', 'io.github.tjshea90.ytlite', 'net.thunderbird.android', 'com.android.settings')
     arms = {'none': '', 'listed': f'{PROBE}/{PROBE}.Loud', 'unlisted': f'{PROBE}/{PROBE}.Quiet'}
     for p in apps:
         if p != 'com.android.settings':
@@ -393,7 +394,7 @@ def clear(p):
 
 def part_cache():
     """The first start after "Clear cache" against a start with the cache in place."""
-    apps = here(*BIG, 'com.brave.browser')
+    apps = here(*BIG, BRAVE)
     table = ['| app | cache | cache size, MB | start to screen, ms | processor time in the first 6 s, ms |', '|' + ' - |' * 5]
     throttle(SLOW)
     for p in apps:
@@ -443,6 +444,10 @@ class Site(http.server.BaseHTTPRequestHandler):
             keep, body = False, b'ok'
         elif p.startswith('/page'):
             keep, typ, body = False, 'text/html', PAGE.encode()
+        elif p.startswith('/long'):
+            keep, typ = False, 'text/html'
+            body = ('<html><title>lab</title><body>' + ''.join(f'<div><h4>Row {i}</h4><p>Some words about <a href=/x{i}>number {i}</a> and <b>more</b>.</p><button>Press {i}</button></div>' for i in range(3000))
+                    + PAGE[PAGE.index('<script>onload'):]).encode()
         elif p.endswith('.js'):
             typ = 'text/javascript'
             body = (f'var a{p[2]}=0;' + ''.join(f'function f{p[2]}_{i}(x){{return x*{i}+a{p[2]};}}\n' for i in range(4000)) + f'for(let i=0;i<4000;i++)a{p[2]}+=i;').encode()
@@ -451,7 +456,7 @@ class Site(http.server.BaseHTTPRequestHandler):
         elif p.endswith('.bmp'):
             typ, body = 'image/bmp', picture(int(p[2:-4]))
         Site.asked.append(p)
-        time.sleep(.12 + len(body) / 1e6)
+        time.sleep(0 if p.startswith('/long') else .12 + len(body) / 1e6)
         try:
             self.send_response(200)
             self.send_header('Content-Type', typ)
@@ -468,29 +473,7 @@ class Site(http.server.BaseHTTPRequestHandler):
 
 def part_page():
     """The browser: a page seen before, with the browser's cache and after "Clear cache"."""
-    p = 'com.brave.browser'
-    if p not in PK:
-        say('      no Brave here')
-        return
-    s = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
-    threading.Thread(target=s.serve_forever, daemon=True).start()
-    adb('reverse', 'tcp:8123', 'tcp:8123')
-    for k in ('chrome-command-line', 'brave-command-line'):
-        sh(f"echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/{k}; chmod 644 /data/local/tmp/{k}")
-    start(p, 25)
-    shot('page-0')
-    for _ in range(6):
-        sh('uiautomator dump /sdcard/u.xml')
-        x, m = sh('cat /sdcard/u.xml'), None
-        for t in ('Continue', 'Not now', 'Skip', 'Next', 'No thanks', 'Maybe later', 'Start browsing', 'Got it'):
-            m = re.search(rf'text="{t}"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
-            if m:
-                break
-        if not m:
-            break
-        a, b, c, d = map(int, m.groups())
-        sh(f'input tap {(a + c) // 2} {(b + d) // 2}')
-        time.sleep(3)
+    p = brave()
 
     def go(n):
         sh(f'am force-stop {p}')
@@ -519,6 +502,58 @@ def part_page():
     throttle(None)
     say(f'\nRESULT page (Brave, 8 Mbit/s and 120 ms per request, {ROUNDS or 8} rounds, processors at {SLOW} %)\n| browser cache | page complete, ms | requests | processor time, ms |\n| - | - | - | - |\n'
         + '\n'.join(f'| {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('ms', 'asked', 'busy')) + ' |' for a in got))
+
+
+def brave():
+    """Starts the web server and takes Brave past its welcome pages."""
+    p = BRAVE
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    adb('reverse', 'tcp:8123', 'tcp:8123')
+    for k in ('chrome-command-line', 'brave-command-line'):
+        sh(f"echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/{k}; chmod 644 /data/local/tmp/{k}")
+    start(p, 25)
+    shot('page-0')
+    for _ in range(6):
+        sh('uiautomator dump /sdcard/u.xml')
+        x, m = sh('cat /sdcard/u.xml'), None
+        for t in ('Continue', 'Not now', 'Skip', 'Next', 'No thanks', 'Maybe later', 'Start browsing', 'Got it'):
+            m = re.search(rf'text="{t}"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+            if m:
+                break
+        if not m:
+            break
+        a, b, c, d = map(int, m.groups())
+        sh(f'input tap {(a + c) // 2} {(b + d) // 2}')
+        time.sleep(3)
+    return p
+
+
+def part_web():
+    """The same question as in part_quiet, for the browser: a long page is loaded and scrolled."""
+    p = brave()
+    arms = {'none': '', 'listed': f'{PROBE}/{PROBE}.Loud', 'unlisted': f'{PROBE}/{PROBE}.Quiet'}
+    throttle(SLOW)
+    got, order = {a: [] for a in arms}, list(arms)
+    for r in range(ROUNDS or 9):
+        for a in order[r % 3:] + order[:r % 3]:
+            sh(f"settings put secure enabled_accessibility_services '{arms[a]}'; settings put secure accessibility_enabled {1 if arms[a] else 0}; am force-stop {p}")
+            time.sleep(2.5)
+            k, b0 = len(Site.done), busy()
+            sh(f'am start -W -a android.intent.action.VIEW -d http://127.0.0.1:8123/long{r}{a} {p}')
+            until(lambda: len(Site.done) > k, 90, .3)
+            time.sleep(5)
+            b1 = busy()
+            sh('for i in 1 2 3 4 5 6; do input swipe 300 820 300 260 180; input swipe 300 260 300 820 180; done; sleep 1', 90)
+            x = dict(ms=Site.done[-1] if len(Site.done) > k else None, load=b1 - b0, scroll=busy() - b1)
+            got[a].append(x)
+            raw('web', a, r, *x.values())
+        if r == 0:
+            shot('web')
+    throttle(None)
+    sh("settings put secure enabled_accessibility_services ''; settings put secure accessibility_enabled 0")
+    say(f'\nRESULT web (Brave, a page of 3000 rows, {ROUNDS or 9} rounds, processors at {SLOW} %)\n| accessibility service | page complete, ms | processor time until 5 s later, ms | processor time of 12 swipes, ms |\n| - | - | - | - |\n'
+        + '\n'.join(f'| {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('ms', 'load', 'scroll')) + ' |' for a in got))
 
 
 def disk(col):

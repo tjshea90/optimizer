@@ -1,6 +1,6 @@
-# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, APPS). Changing this file starts a run. (2)
-quiet ROUNDS=2 APPS=nia,ytlite
-compile ROUNDS=1 APPS=ytlite,telegram
-ram,sleep ROUNDS=1
-storage,stay APPS=nia,ytlite,thunderbird
-page ROUNDS=2 APPS=brave
+# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, APPS). Changing this file starts a run. (3)
+quiet ROUNDS=2 APPS=ytlite,thunderbird
+compile ROUNDS=1 APPS=ytlite,telegram,thunderbird
+ram,sleep ROUNDS=1 APPS=ytlite,telegram,thunderbird
+storage,stay APPS=ytlite,thunderbird,telegram
+web,page ROUNDS=2 APPS=brave

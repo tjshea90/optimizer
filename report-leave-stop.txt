@@ -1,0 +1,21 @@
+   0.00  Optimized 1.1, 2026-12-29 23:48:06
+   0.00  clipboard: empty
+   0.00  who is in front: Android tells always
+   0.08  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.09  apps: 9 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.46    App info asked for
+   2.08    Force stop pressed
+   2.55    OK pressed
+   3.25  com.android.calendar: 2379 ms
+   3.38  apps: over, stopped by hand
+   3.38  com.android.calendar: sleep done, 
+   3.38  com.android.deskclock: sleep not tried, 
+   3.38  com.android.contacts: sleep not tried, 
+   3.38  com.android.gallery3d: sleep not tried, 
+   3.38  com.tj.optimized.lab.one: sleep not tried, cache not tried 6160384 -&gt; -1 B
+   3.38  com.tj.optimized.lab.three: cache not tried 6160384 -&gt; -1 B
+   3.38  com.tj.optimized.lab.two: sleep not tried, cache not tried 6160384 -&gt; -1 B
+   3.38  com.android.messaging: sleep not tried, 
+   3.38  com.android.dialer: sleep not tried, 
+   3.38  over after 3381 ms, freed 0 B
+    

@@ -96,7 +96,7 @@ jobs:
           export PATH=$PATH:$ANDROID_HOME/platform-tools
           timeout 240 adb wait-for-device
           for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
-          adb root; sleep 3; adb wait-for-device
+          for i in 1 2 3 4 5 6; do adb root && break; sleep 4; done; sleep 3; adb wait-for-device
           # what the Go edition sets (build/target/board/go_defaults_common.prop), then Android's framework starts again with it
           adb shell "setprop ro.config.low_ram true; setprop pm.dexopt.downgrade_after_inactive_days 10; setprop sys.boot_completed 0; stop"; sleep 2; adb shell start
           for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 8

@@ -1,0 +1,12 @@
+   0.01  Optimized 1.0, 2026-12-29 18:33:58
+   0.01  clipboard: empty
+   0.03  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]; left alone, own files inside: [com.gone.music]
+   0.08  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+   0.39    App info asked for
+   0.97    Force stop pressed
+   9.87  com.tj.optimized.lab.two: 9483 ms, Android's question before a force stop did not come up
+   9.88    page: [Force stop?] [If you force stop an app, it may misbeha] [CANCEL c] [OK c]
+  10.12  apps: over, all visited
+  10.13  com.tj.optimized.lab.two: sleep FAILED,  (Android's question before a force stop did not come up)
+  10.15  over after 10135 ms, freed 0 B
+    

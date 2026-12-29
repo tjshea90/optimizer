@@ -1,0 +1,76 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== clean
+      cache files before: {'com.tj.optimized.lab.one': 18, 'com.tj.optimized.lab.two': 18, 'com.tj.optimized.lab.three': 18}; kept files: [5, 5, 5]
+FAIL  there is something to paste first  
+      button at (300, 300)
+      clean: 17.3 s
+PASS  the caches of the ticked apps are empty  0, 0 files left
+PASS  an app that was not ticked keeps its cache  
+PASS  b.one: logins, history, files unchanged  
+PASS  b.two: logins, history, files unchanged  
+PASS  three: logins, history, files unchanged  
+FAIL  the app to sleep is asleep  
+PASS  the other apps are not  
+PASS  the app with an accessibility service was ticked for sleep, but left awake  
+PASS  Settings itself was not put to sleep  
+PASS  the other accessibility service is still on and connected  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper:com.tj.optimized/com.tj.optimized.PressService
+PASS  gone: Android/data/com.gone.app  
+PASS  gone: mtklog/mobilelog/main_log  
+PASS  gone: Download/old.tmp  
+PASS  gone: Documents/Thumbs.db  
+PASS  gone: Pictures/.thumbnails/999999.jpg  
+PASS  kept: Android/data/com.gone.music/files/song.mp3  
+PASS  kept: mtklog/mobilelog/new_log  
+PASS  kept: Download/young.tmp  
+PASS  kept: Download/book.pdf  
+PASS  kept: DCIM/Camera/a.jpg  
+PASS  kept: Documents/letter.odt  
+PASS  the cover is gone  
+PASS  Optimized is in front again  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  nothing can be pasted or seen  ('false', 'null', '')
+FAIL  the app opens and works after it  
+PASS  a sleeping app wakes up when it is opened  
+Traceback (most recent call last):
+  File "/home/runner/work/optimizer/optimizer/lab/run.py", line 691, in <module>
+    globals()['part_' + name]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/optimizer/optimizer/lab/run.py", line 353, in part_clean
+    film('clean')
+    ~~~~^^^^^^^^^
+  File "/home/runner/work/optimizer/optimizer/lab/run.py", line 364, in film
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', p, '-vsync', '0', f'{d}/%05d.png'])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+
+FAIL  clean ran to its end  FileNotFoundError(2, 'No such file or directory')
+      (35 s)
+
+== own
+PASS  off before  
+      own: 10.5 s
+FAIL  it worked      
+PASS  off again, the other service untouched  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper
+PASS  accessibility itself stays on for the other one  
+      services of ours still there: 2, process 7890 (Android ends it when it needs the memory)
+      own-alone: 10.6 s
+      with no other service: list 'null', on 0
+FAIL  works when no other service is there  
+      (403 s)
+
+6 failed: ['there is something to paste first', 'the app to sleep is asleep', 'the app opens and works after it', 'clean ran to its end', 'it worked', 'works when no other service is there']

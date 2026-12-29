@@ -1,0 +1,7 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== launcher
+FAIL  the launcher is there to be tested  
+      (2 s)
+
+1 failed: ['the launcher is there to be tested']

@@ -756,6 +756,34 @@ def part_launcher():
     shot('launcher-2-home')
 
 
+def part_homes(home='launcher3'):
+    """Home at every moment of a longer cleanup: it always wins, and nothing comes up over the launcher afterwards."""
+    for k in range(14):
+        t = .5 + k * .37
+        fresh(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
+        was = saved('last_at')
+        x, y = button()
+        sh(f'input tap {x} {y}; sleep {t:.2f}; input keyevent HOME')
+        went = until(lambda: not covered(), 5, .1)
+        time.sleep(7)       # Android holds a page back for five seconds when it is asked for right after Home
+        r = saved('report', 'text')
+        check(f'Home after {t:.2f} s', bool(went) and home in front() and not pages() and saved('last_at') != was, f"{front()} {pages()} {next((l.strip() for l in r.splitlines() if 'apps: over' in l), 'no report')}")
+        if home not in front():
+            shot(f'homes-{t:.2f}')
+            open(f'{OUT}/report-homes-{t:.2f}.txt', 'w').write(r)
+
+
+def part_homeslauncher():
+    """The same with the owner's launcher as the home screen."""
+    global HELPER
+    home = sh('cmd package resolve-activity --brief -c android.intent.category.HOME -a android.intent.action.MAIN com.tj.launcher').strip().splitlines()[-1]
+    say(f'      home {home}: ' + sh(f'cmd package set-home-activity {home}').strip())
+    HELPER = 'com.tj.launcher/com.tj.launcher.TjAccessibilityService'
+    fresh(cache=[ONE])
+    sh('input keyevent HOME'); time.sleep(5)
+    part_homes('com.tj.launcher')
+
+
 # ------------------------------------------------------------------------------------------------
 
 say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale').replace('\n', ' | '))

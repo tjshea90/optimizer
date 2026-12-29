@@ -2,17 +2,18 @@
 
 Read `CLAUDE.md` first (the owner's request and every standing rule), then this, then `docs/DESIGN.md`.
 
-## Where it stands (2026-12-29, 20:15Z)
+## Where it stands (2026-12-29, 20:55Z)
 
 **Done**
 - The whole app, version 1.0, branch `claude/build-v1`: rules (`Visit`, `Leftovers`, `Keep`), the pressing part (`Presser`, `PressService`,
   `Run`), the screens (`Dash`, `SweepView`, `Cell`, `SettingsActivity`, `AppsActivity`, `ReportActivity`), the icon. 30 unit tests, `Build` green.
 - The lab: eight runs, the last one all green. Whole cleanups, both browsers, the owner's launcher, the one-time set-up, a busy processor and memory at rest passed
   (`docs/MEASURED.md`). An independent review found nine things; all are fixed.
-- Last found and fixed: Back while the first page of Settings was still on its way was not noticed (`MainActivity.onResume`), nor Home or Back in the same instant as the button (a page of Settings came after the owner had left). While it waits, the
-  service is no longer listed to other apps (`PressService.listen`), so browsers do no extra work because of it.
+- Last found and fixed, all about leaving in an unlucky moment: Home while the next app's page was being asked for was undone by that page
+  (`MainActivity.onTop`); Back while a page was still on its way was not noticed (`MainActivity.onResume`); Home or Back in the same instant as the
+  button. While it waits, the service is not listed to other apps (`PressService.listen`), so browsers do no extra work because of it.
 
-**In progress**: the whole lab once more on the commit to be released (run 10).
+**In progress**: the whole lab once more on the commit to be released (run 11).
 
 **Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.
 

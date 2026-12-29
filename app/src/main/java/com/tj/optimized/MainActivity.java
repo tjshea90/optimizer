@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
+import java.util.List;
 
 /** The home screen: the button, what it would clean, and what it has cleaned. The pages in Settings open and close on top of it. */
 public final class MainActivity extends Activity implements Run.Listener, Run.Host, Dash.Taps {
@@ -161,6 +162,10 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     @Override
     public boolean open(Intent page) {
         if (isDestroyed() || isFinishing()) return false;
+        if (!onTop()) {
+            if (Run.isWorking()) Run.current.ownerLeft();
+            return true;
+        }
         try {
             opened = true;
             startActivity(page);
@@ -179,7 +184,28 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
             if (w != null) w.run();
             return;
         }
+        if (!onTop()) {                     // the owner went Home in this very moment, and is not called back
+            Runnable w = waiting;
+            waiting = null;
+            if (w != null) w.run();
+            leave();
+            return;
+        }
         startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+    }
+
+    /**
+     * False when Home was pressed. Android says so at once, long before the launcher has drawn itself and is seen as the window in front; a page
+     * opened in between would come up over it. (An app is told of its own tasks and of the home screen, the one in front first.)
+     */
+    @SuppressWarnings("deprecation")
+    private boolean onTop() {
+        try {
+            List<ActivityManager.RunningTaskInfo> t = getSystemService(ActivityManager.class).getRunningTasks(1);
+            return t.isEmpty() || t.get(0).taskId == getTaskId();
+        } catch (RuntimeException e) {
+            return true;
+        }
     }
 
     /** The owner is somewhere else: this task, with a page of Settings on top of it, goes from the list of recent apps. */

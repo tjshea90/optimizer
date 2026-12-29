@@ -148,6 +148,7 @@
     <string name="keep_admin">Device admin, Android does not allow it</string>
     <string name="keep_web">Shows web pages inside other apps</string>
     <string name="keep_wallpaper">Draws your live wallpaper</string>
+    <string name="keep_assistant">The assistant you chose</string>
     <string name="keep_system">Part of Android</string>
     <string name="loading">Loading your apps\u2026</string>
 

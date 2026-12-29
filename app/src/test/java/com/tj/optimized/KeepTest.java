@@ -17,6 +17,7 @@ public class KeepTest {
         f.admins.add("com.find.tablet");
         f.web = "org.other.webview";
         f.wallpaper = "com.moving.picture";
+        f.assistants.add("com.listens.always");
         return f;
     }
 
@@ -35,6 +36,7 @@ public class KeepTest {
         assertEquals(Keep.SYSTEM, reason("com.android.webview"));
         assertEquals(Keep.WEB, reason("org.other.webview"));
         assertEquals(Keep.WALLPAPER, reason("com.moving.picture"));
+        assertEquals(Keep.ASSISTANT, reason("com.listens.always"));
         assertEquals(Keep.SYSTEM, reason("com.android.systemui"));
         assertEquals(Keep.SYSTEM, reason("com.android.providers.media"));
         assertEquals(Keep.SYSTEM, Keep.reason("some.vendor.thing", 1000, false, tablet()));

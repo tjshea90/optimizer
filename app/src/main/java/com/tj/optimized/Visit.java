@@ -13,7 +13,7 @@ final class Visit {
 
     /** Settings starting cold took the real tablet 3.4 s; twice that and more, then the page is asked for once again. */
     static final long PAGE_MS = 9_000, GREY_MS = 2_500, ASK_MS = 9_000, STOP_MS = 8_000, STORAGE_MS = 12_000, COMPUTING_MS = 30_000,
-            EMPTY_MS = 1_500, CLEARING_MS = 90_000, AGAIN_MS = 4_000, REFUSED_MS = 400;
+            EMPTY_MS = 1_500, CLEARING_MS = 90_000, AGAIN_MS = 4_000, REFUSED_MS = 400, CLEAR_AGAIN_MS = 15_000;
 
     private static final int OPENING = 0, ASKED = 1, STOPPING = 2, TO_STORAGE = 3, CLEARING = 4, OVER = 5;
 
@@ -205,7 +205,8 @@ final class Visit {
             return end();
         }
         if (now - phaseAt >= CLEARING_MS) return cacheFailed("clearing its cache took over a minute and a half");
-        if (refused && s.page && s.clear == Screen.ON && again(now)) return repeat(now, PRESS_CLEAR);
+        // Turning the tablet builds the page anew, and the new one does not know that its cache is being cleared. A second press does no harm.
+        if (s.page && s.clear == Screen.ON && (refused ? again(now) : presses < 3 && now - lastPress >= CLEAR_AGAIN_MS)) return repeat(now, PRESS_CLEAR);
         return NOTHING;
     }
 

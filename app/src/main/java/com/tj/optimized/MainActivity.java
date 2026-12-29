@@ -11,8 +11,6 @@ import android.os.Bundle;
 public final class MainActivity extends Activity implements Run.Listener, Run.Host, Dash.Taps {
     private Dash dash;
     private Now now;
-    /** A result stays on the screen until the owner has left it. */
-    private boolean resultSeen;
 
     /** The screen in front, if it is this one; and who waits for it to be there again. */
     private static MainActivity front;
@@ -35,7 +33,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     @Override
     protected void onStart() {
         super.onStart();
-        if (Run.current != null && !(Run.current.state == Run.OVER && resultSeen)) {
+        if (Run.current != null) {
             Run.current.add(this);
             dash.show(Run.current, false);
         } else look();
@@ -69,9 +67,9 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     protected void onStop() {
         if (now != null) now.stop();
         now = null;
-        if (Run.current != null && Run.current.state == Run.OVER) {
+        if (Run.current != null && Run.current.state == Run.OVER) {     // a result stays until the owner has left it
             Run.current.remove(this);
-            resultSeen = true;
+            Run.current = null;
         }
         super.onStop();
     }
@@ -80,6 +78,10 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     protected void onDestroy() {
         if (Run.current != null) Run.current.remove(this);
         super.onDestroy();
+    }
+
+    static boolean isFront() {
+        return front != null;
     }
 
     private void look() {
@@ -107,7 +109,6 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private void start(boolean withApps) {
         if (now != null) now.stop();
         now = null;
-        resultSeen = false;
         Run r = Run.start(this, this, withApps);
         r.add(this);
         dash.show(r, true);
@@ -127,7 +128,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     @Override
     public void note() {
         Run r = Run.current;
-        boolean report = r != null && r.state == Run.OVER && !resultSeen && (r.failures() > 0 || r.ended == Run.SETTINGS_DIFFERENT);
+        boolean report = r != null && r.state == Run.OVER && (r.failures() > 0 || r.ended == Run.SETTINGS_DIFFERENT);
         startActivity(new Intent(this, report ? ReportActivity.class : SettingsActivity.class));
     }
 

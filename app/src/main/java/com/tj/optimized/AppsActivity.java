@@ -302,7 +302,7 @@ public final class AppsActivity extends Activity {
 
         private String words(Apps.App a, boolean locked) {
             if (locked) {
-                int[] why = {0, 0, R.string.keep_home, R.string.keep_keyboard, R.string.keep_access, R.string.keep_admin, R.string.keep_web, R.string.keep_system, R.string.keep_wallpaper};
+                int[] why = {0, 0, R.string.keep_home, R.string.keep_keyboard, R.string.keep_access, R.string.keep_admin, R.string.keep_web, R.string.keep_system, R.string.keep_wallpaper, R.string.keep_assistant};
                 return getString(why[a.keep]);
             }
             if (!sleep) return a.cache == Apps.UNKNOWN ? "" : a.cache < Apps.EMPTY ? getString(R.string.cache_empty) : Look.size(getContext(), a.cache);

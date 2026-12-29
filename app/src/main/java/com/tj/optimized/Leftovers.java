@@ -71,6 +71,8 @@ final class Leftovers {
         final long[] bytes = new long[KINDS];
         /** Folders of removed apps that hold what looks like the owner's own files: left alone. */
         final List<String> kept = new ArrayList<>();
+        /** Stopped before everything was looked at or deleted. */
+        boolean cut;
 
         void add(Item i) {
             files[i.kind]++;
@@ -235,8 +237,12 @@ final class Leftovers {
     Sum delete(Gone tell) {
         Sum gone = new Sum();
         gone.kept.addAll(found.kept);
+        gone.cut = stop;
         for (Item i : items) {
-            if (stop) break;
+            if (stop) {
+                gone.cut = true;
+                break;
+            }
             if (i.changed == -1) {
                 deleteEmptyFolders(i.file);
                 continue;

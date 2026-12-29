@@ -10,14 +10,14 @@ import java.util.Set;
  * Asked when the list is shown and again right before the press, because a keyboard or a service can be switched on in between.
  */
 final class Keep {
-    static final int FREE = 0, SELF = 1, HOME = 2, KEYBOARD = 3, ACCESS = 4, ADMIN = 5, WEB = 6, SYSTEM = 7, WALLPAPER = 8;
+    static final int FREE = 0, SELF = 1, HOME = 2, KEYBOARD = 3, ACCESS = 4, ADMIN = 5, WEB = 6, SYSTEM = 7, WALLPAPER = 8, ASSISTANT = 9;
 
     /** The tablet's facts of this moment. Filled by {@link Apps#facts}. */
     static final class Facts {
         String self = "";
         /** Android would not answer one of the questions: then nothing is put to sleep. */
         boolean unknown;
-        final Set<String> home = new HashSet<>(), keyboards = new HashSet<>(), access = new HashSet<>(), admins = new HashSet<>();
+        final Set<String> home = new HashSet<>(), keyboards = new HashSet<>(), access = new HashSet<>(), admins = new HashSet<>(), assistants = new HashSet<>();
         String web = "";
         /** The app that draws a live wallpaper; a force stop takes the wallpaper away for good. */
         String wallpaper = "";
@@ -45,6 +45,7 @@ final class Keep {
         if (f.admins.contains(app)) return ADMIN;
         if (app.equals(f.web)) return WEB;
         if (app.equals(f.wallpaper)) return WALLPAPER;
+        if (f.assistants.contains(app)) return ASSISTANT;        // a force stop takes the choice of assistant away
         if (persistent || uid < 10_000 || app.startsWith("com.android.providers.")) return SYSTEM;
         return FREE;
     }

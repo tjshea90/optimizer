@@ -61,6 +61,10 @@ final class Apps {
             f.access.addAll(Keep.packagesIn(Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)));
             List<ComponentName> admins = c.getSystemService(DevicePolicyManager.class).getActiveAdmins();
             if (admins != null) for (ComponentName a : admins) f.admins.add(a.getPackageName());
+            for (String key : new String[] {"voice_interaction_service", "assistant"}) {
+                ComponentName a = component(Settings.Secure.getString(c.getContentResolver(), key));
+                if (a != null) f.assistants.add(a.getPackageName());
+            }
             PackageInfo web = WebView.getCurrentWebViewPackage();
             if (web != null) f.web = web.packageName;
             WallpaperInfo paper = WallpaperManager.getInstance(c).getWallpaperInfo();
@@ -161,8 +165,12 @@ final class Apps {
     static long toClear(Context c, Choice choice, ApplicationInfo i) {
         long now = cache(c, i);
         if (now == UNKNOWN) return now;
-        long rest = choice.rest(i.packageName);
-        return Math.max(0, now - rest);
+        return without(now, choice.rest(i.packageName));
+    }
+
+    /** Less than the rest means that the rest has gone meanwhile: then all of it can be cleared. */
+    static long without(long now, long rest) {
+        return now < rest ? now : now - rest;
     }
 
     /** The app's cache in bytes as Android counts it, or {@link #UNKNOWN}. */

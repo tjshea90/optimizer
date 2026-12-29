@@ -185,7 +185,7 @@ final class Run {
             }
             if (choice.clears(a.pkg)) {
                 if (measure) j.before = Apps.cache(c, a.info);
-                if (j.before != Apps.UNKNOWN && j.before - choice.rest(a.pkg) < Apps.EMPTY) alreadyEmpty++;
+                if (j.before != Apps.UNKNOWN && Apps.without(j.before, choice.rest(a.pkg)) < Apps.EMPTY) alreadyEmpty++;
                 else j.cache = true;
             }
             if (j.sleep || j.cache) out.add(j);
@@ -198,12 +198,14 @@ final class Run {
     private void jobsFound(List<Job> found) {
         jobs = found;
         if (jobs.isEmpty()) appsOver(ALL);
+        else if (!MainActivity.isFront()) appsOver(LEFT);
         else if (stopAsked) appsOver(STOPPED);
         else {
             if (!Access.isOn(c) && !Access.switchOn(c)) appsOver(NO_SERVICE);
             else PressService.whenReady(4_000, s -> {
                 if (s == null) appsOver(NO_SERVICE);
                 else if (stopAsked) appsOver(STOPPED);
+                else if (!MainActivity.isFront()) appsOver(LEFT);
                 else s.begin(this);
             });
         }
@@ -234,29 +236,21 @@ final class Run {
     }
 
     private void finishIfDone() {
-        if (!appsDone || files == null || state == OVER || measuring) return;
-        measuring = true;
-        thread("result", () -> {
-            boolean measure = Apps.canMeasure(c);
-            Choice choice = new Choice(c);
-            for (Job j : jobs) if (measure && j.cleared == Visit.DONE) {
-                j.after = Apps.cache(c, j.app.info);
-                if (j.after != Apps.UNKNOWN) choice.setRest(j.app.pkg, j.after < Apps.EMPTY ? 0 : j.after);
-            }
-            for (Job j : jobs) note(j.app.pkg + ": " + (j.sleep ? "sleep " + WORD[j.slept] + ", " : "") + (j.cache ? "cache " + WORD[j.cleared] + " "
+        if (!appsDone || files == null || state == OVER) return;
+        for (Job j : jobs) note(j.app.pkg + ": " + (j.sleep ? "sleep " + WORD[j.slept] + ", " : "") + (j.cache ? "cache " + WORD[j.cleared] + " "
                     + j.before + " -> " + j.after + " B" : "") + (j.why.isEmpty() ? "" : " (" + j.why + ")"));
-            MAIN.post(this::over);
-        });
+        over();
     }
 
     private static final String[] WORD = {"not tried", "done", "nothing to do", "FAILED"};
-    private boolean measuring;
 
     private void over() {
         endedUp = SystemClock.elapsedRealtime();
         state = OVER;
         host = null;
-        clipEmpty = clearClipboard(c) || clipEmpty;
+        PressService s = PressService.self;
+        if (s != null) s.goIfBorrowed();        // it can have come too late to be of use
+        if (MainActivity.isFront()) clipEmpty = clearClipboard(c);      // when the owner is elsewhere, a new copy there is theirs
         note("over after " + (endedUp - startedUp) + " ms, freed " + freed() + " B");
         String report;
         synchronized (log) {

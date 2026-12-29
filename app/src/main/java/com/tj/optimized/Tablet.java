@@ -13,7 +13,10 @@ import android.provider.MediaStore;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 /** Answers the leftover finder's questions about this tablet, and keeps Android's list of files in step with what was deleted. */
 final class Tablet implements Leftovers.World, Leftovers.Gone {
@@ -51,10 +54,22 @@ final class Tablet implements Leftovers.World, Leftovers.Gone {
             pm.getPackageInfo(packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES | PackageManager.MATCH_DISABLED_COMPONENTS);
             return true;
         } catch (PackageManager.NameNotFoundException e) {
-            return false;
+            return spelledOtherwise(packageName);
         } catch (RuntimeException e) {
             return true;
         }
+    }
+
+    private Set<String> all;
+
+    /** The shared storage does not tell Com.App from com.app, so a folder made by hand can carry an installed app's name in other letters. */
+    private boolean spelledOtherwise(String name) {
+        if (all == null) {
+            Set<String> s = new HashSet<>();
+            for (PackageInfo p : pm.getInstalledPackages(PackageManager.MATCH_UNINSTALLED_PACKAGES)) s.add(p.packageName.toLowerCase(Locale.ROOT));
+            all = s;
+        }
+        return all.contains(name.toLowerCase(Locale.ROOT));
     }
 
     @Override

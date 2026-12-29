@@ -17,7 +17,7 @@ public class VisitTest {
         long comingAt, stopAt, clearAt;
         boolean running = true, stopped, full = true, rowBelow;
         int pageMs = 600, askMs = 200, stopMs = 300, storageMs = 500, computeMs = 400, clearMs = 300;
-        boolean opens = true, dialogComes = true, comesBack, protectedApp, ignoresFirstRow, ignoresFirstForce, refusesFirst;
+        boolean opens = true, dialogComes = true, comesBack, protectedApp, ignoresFirstRow, ignoresFirstForce, refusesFirst, turned;
         int refused;
         long storageAt;
         final List<Integer> did = new ArrayList<>();
@@ -90,7 +90,11 @@ public class VisitTest {
                     break;
                 case Visit.PRESS_CLEAR:
                     assertEquals("Clear cache is pressed on the storage page only", STORAGE, page);
-                    clearAt = now + clearMs;
+                    if (clearAt == 0) clearAt = now + clearMs;
+                    if (turned) {       // the page is built anew: its button stays on, whatever becomes of the cache
+                        turned = false;
+                        clearAt = 0;
+                    }
                     break;
                 default:
                     throw new AssertionError("unknown action " + what);
@@ -152,7 +156,7 @@ public class VisitTest {
         s.stopMs = 4_000;
         s.storageMs = 3_500;
         s.computeMs = 9_000;
-        s.clearMs = 20_000;
+        s.clearMs = 12_000;
         Visit v = new Visit(true, true);
         run(v, s);
         assertEquals(Visit.DONE, v.sleep);
@@ -192,6 +196,23 @@ public class VisitTest {
         run(v, s);
         assertEquals(Visit.DONE, v.sleep);
         assertEquals(Visit.DONE, v.cache);
+    }
+
+    @Test
+    public void turnedWhileItClears() {
+        Settings s = new Settings();
+        s.turned = true;
+        Visit v = new Visit(false, true);
+        assertTrue(run(v, s) < 20_000);
+        assertEquals(Visit.DONE, v.cache);
+    }
+
+    @Test
+    public void whatCannotBeClearedIsNotCountedAgain() {
+        assertEquals(1_000, Apps.without(73_000, 72_000));
+        assertEquals(0, Apps.without(72_000, 72_000));
+        assertEquals("the rest itself has gone", 60_000, Apps.without(60_000, 72_000));
+        assertEquals(5, Apps.without(5, 0));
     }
 
     @Test

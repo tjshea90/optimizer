@@ -58,7 +58,7 @@ final class Presser implements Runnable, Run.Listener {
     private AccessibilityNodeInfo force, ok, row, clear, list;
 
     // Settings' own wording, read from its resources, so it is right in every language and on MediaTek's version.
-    private final String sForce, sAsk, sOk, sRow, sRowOld, sClear, sComputing;
+    private final String sForce, sAsk, sOk, sRow, sClear, sComputing;
 
     // The main thread's own.
     private Dash cover;
@@ -74,21 +74,27 @@ final class Presser implements Runnable, Run.Listener {
         sForce = says("force_stop", "Force stop");
         sAsk = says("force_stop_dlg_title", "Force stop?");
         sOk = says("dlg_ok", "OK");
-        sRow = says("storage_settings_for_app", "Storage & cache");
-        sRowOld = says("storage_settings", "Storage");
+        String storage = text("storage_settings_for_app");
+        sRow = storage != null ? storage : says("storage_settings", "Storage");
         sClear = says("clear_cache_btn_text", "Clear cache");
         sComputing = says("computing_size", "Computing\u2026");
     }
 
     private String says(String name, String otherwise) {
+        String s = text(name);
+        if (s != null) return s;
+        run.note("Settings has no text " + name + ", taking \"" + otherwise + "\"");
+        return otherwise;
+    }
+
+    private String text(String name) {
         try {
             Resources r = pm.getResourcesForApplication(SETTINGS);
             int id = r.getIdentifier(name, "string", SETTINGS);
-            if (id != 0) return r.getString(id).trim();
-        } catch (PackageManager.NameNotFoundException | RuntimeException ignored) {
+            return id == 0 ? null : r.getString(id).trim();
+        } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+            return null;
         }
-        run.note("Settings has no text " + name + ", taking \"" + otherwise + "\"");
-        return otherwise;
     }
 
     // ---------------------------------------------------------------------------------------------- the cover (main thread)
@@ -211,7 +217,7 @@ final class Presser implements Runnable, Run.Listener {
         long now = SystemClock.uptimeMillis();
         Run.Job job = run.jobs.get(at);
         Screen s = look(job);
-        if (left(s, now)) return;
+        if (left(s, now) || s.front == Screen.OTHER) return;        // nothing is opened or pressed while something else is in front
         int what = visit.next(s, now);
         if (visit.backedOut()) {
             finish(Run.STOPPED);
@@ -271,6 +277,10 @@ final class Presser implements Runnable, Run.Listener {
         if (!visit.why.isEmpty()) j.why = visit.why;
         boolean worked = visit.sleep == Visit.DONE || visit.cache == Visit.DONE || visit.sleep == Visit.ALREADY || visit.cache == Visit.ALREADY;
         run.note(j.app.pkg + ": " + (now - visitFrom) + " ms" + (visit.why.isEmpty() ? "" : ", " + visit.why));
+        if (j.cleared == Visit.DONE && j.before != Apps.UNKNOWN) {
+            j.after = Apps.cache(service, j.app.info);      // now, before a running app fills it again
+            if (j.after != Apps.UNKNOWN) new Choice(service).setRest(j.app.pkg, j.after < Apps.EMPTY ? 0 : j.after);
+        }
         if (j.failed()) dump();
         anyWorked |= worked;
         failedInARow = worked ? 0 : failedInARow + 1;
@@ -356,7 +366,6 @@ final class Presser implements Runnable, Run.Listener {
         force = button(root, sForce);
         if (force != null) s.force = force.isEnabled() ? Screen.ON : Screen.GREY;
         row = clickable(text(root, sRow));
-        if (row == null) row = clickable(text(root, sRowOld));
         s.row = row != null;
         if (row == null) list = scrolling(root, 0);
         return s;

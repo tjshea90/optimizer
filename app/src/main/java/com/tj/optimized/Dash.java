@@ -228,7 +228,7 @@ final class Dash extends ViewGroup {
 
     private void over(Run r, boolean animate) {
         Context c = getContext();
-        boolean whole = r.ended == Run.ALL || r.ended == Run.NOT_ASKED;
+        boolean whole = (r.ended == Run.ALL || r.ended == Run.NOT_ASKED) && !r.files.cut;
         sweep.over(whole, c.getString(R.string.clean), animate);
         sweep.setContentDescription(c.getString(R.string.done) + ". " + c.getString(R.string.clean));
         String time = Look.time(c, r.took());
@@ -253,6 +253,7 @@ final class Dash extends ViewGroup {
         cells[CLIP].show(c.getString(r.clipEmpty ? R.string.clip_emptied : R.string.clip_failed), r.clipEmpty ? Cell.DONE : Cell.FAILED, tappable(r));
         if (!r.canSeeFiles) cells[FILES].show(c.getString(R.string.files_no_permission), Cell.SETUP, tappable(r));
         else if (r.files == null) cells[FILES].show(c.getString(R.string.searching), Cell.ACTIVE, false);
+        else if (r.files.cut && r.files.files() == 0) cells[FILES].show(c.getString(R.string.skipped), Cell.SKIPPED, tappable(r));
         else cells[FILES].show(r.files.files() == 0 ? c.getString(R.string.files_none) : c.getString(R.string.size_gone, files(r.files)), Cell.DONE, tappable(r));
     }
 
@@ -276,8 +277,9 @@ final class Dash extends ViewGroup {
         } else if (!over && settled < all) {
             cell.show(c.getString(R.string.n_of_m, Math.min(all, settled + 1), all), Cell.ACTIVE, false);
         } else {
-            String v = done == 0 && failed == 0 ? c.getString(settled == 0 ? R.string.skipped : sleep ? R.string.all_sleeping : R.string.all_empty)
+            String v = settled == 0 ? c.getString(R.string.skipped)
                     : settled < all || failed > 0 ? c.getString(R.string.n_of_m, done + nothing, all)
+                    : done == 0 ? c.getString(sleep ? R.string.all_sleeping : R.string.all_empty)
                     : !sleep && r.exact() && over ? c.getString(R.string.size_gone, Look.size(c, r.cacheFreed()))
                     : c.getString(sleep ? R.string.n_asleep : R.string.n_cleared, done);
             cell.show(v, failed > 0 ? Cell.FAILED : settled == 0 ? Cell.SKIPPED : Cell.DONE, tappable(r));

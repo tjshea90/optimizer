@@ -197,7 +197,9 @@ public class LeftoversTest {
         File a = file("Download/a.tmp", 50, 8 * Leftovers.DAY);
         Leftovers l = finder();
         l.stop = true;
-        assertEquals(0, l.search(true).delete(null).files());
+        Leftovers.Sum gone = l.search(true).delete(null);
+        assertEquals(0, gone.files());
+        assertTrue(gone.cut);
         assertTrue(a.exists());
     }
 

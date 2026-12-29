@@ -141,7 +141,7 @@ public final class SettingsActivity extends Activity {
         last.name.setText(c.lastAt() == 0 ? getText(R.string.report_none)
                 : DateUtils.getRelativeDateTimeString(this, c.lastAt(), DateUtils.MINUTE_IN_MILLIS, DateUtils.WEEK_IN_MILLIS, 0));
         last.says(c.lastAt() == 0 ? "" : getText(R.string.report_text));
-        last.end(c.lastAt() == 0 ? null : Page.end(this, Look.size(this, c.lastBytes()), Look.INK));
+        last.end(c.lastAt() == 0 || !c.lastExact() ? null : Page.end(this, Look.size(this, c.lastBytes()), Look.INK));
         last.setEnabled(c.lastAt() != 0);
         look();
     }

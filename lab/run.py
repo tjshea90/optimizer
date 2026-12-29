@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The emulator lab: real cleanups on an Android 10 Go emulator, and a look at what is gone and what is still there.
 
-Run by .github/workflows/lab.yml. Parts (comma list in PARTS): look, setup, clean, own, leave, odd, slow, idle, browsers, launcher.
+Run by .github/workflows/lab.yml. Parts (comma list in PARTS): look, setup, clean, own, leave, early, odd, slow, idle, browsers, launcher.
 Everything is written to out/: results.txt, the app's own reports, pictures and short films.
 """
 import http.server, os, re, subprocess, sys, threading, time
@@ -120,7 +120,7 @@ def files(p, cache):
     else:
         c = f"find /data/data/{p} /sdcard/Android/data/{p} \\( " + ' -o '.join(f"-path {t}" for t in three) + " \\) -prune -o -type f -print"
     s = sh(f"{c} 2>/dev/null | tr '\\n' '\\0' | xargs -0 -n 50 md5sum 2>/dev/null", timeout=120)
-    return {l[34:]: l[:32] for l in s.splitlines() if len(l) > 34 and re.match(r'^[0-9a-f]{32} ', l)}
+    return {l[34:]: l[:32] for l in s.splitlines() if re.match(r'^[0-9a-f]{32}  /', l)}
 
 
 # ------------------------------------------------------------------------------------------------ the apps
@@ -150,7 +150,8 @@ def allow(usage=True, storage=True, service=True, helper=True, own=False):
 
 
 def fill(p, mb=6):
-    sh(f'am start -W -n {p}/{APP}.lab.Screen --ei fill {mb}')
+    sh('logcat -c')
+    sh(f'am start -W --activity-clear-task -n {p}/{APP}.lab.Screen --ei fill {mb}')
     until(lambda: f'{p} filled {mb}' in sh('logcat -d -s lab'), 60, .5)
 
 
@@ -228,15 +229,27 @@ def clean(name, limit=120, film=None):
     return r if ok else ''
 
 
-def fresh(cache=(), sleep=(), cache_not=(), **k):
+MORE = ['com.android.calendar', 'com.android.contacts', 'com.android.gallery3d', 'com.android.deskclock', 'com.android.camera2', 'com.android.dialer']
+
+
+def pages():
+    """Pages of Settings that are still open somewhere."""
+    return re.findall(r'Hist #\d+: ActivityRecord\{\S+ u0 (com\.android\.settings/\S+)', sh('dumpsys activity activities'))
+
+
+def fresh(cache=(), sleep=(), cache_not=(), more=False, **k):
     """Apps full and running, the choice made, everything allowed, the clipboard full, the home screen of the app in front."""
-    sh('logcat -c')
+    if more:        # a longer cleanup: Android's own apps are woken, to be put to sleep too
+        for p in MORE:
+            sh(f'monkey -p {p} -c android.intent.category.LAUNCHER 1')
+        sleep = list(sleep) + MORE
+    sh('am force-stop com.android.settings')
     allow_args = {a: k.pop(a) for a in list(k) if a in ('usage', 'storage', 'service', 'helper', 'own')}
     for p in (ONE, TWO, THREE):
         fill(p)
     choose(cache, sleep, cache_not, **k)
     allow(**allow_args)
-    sh(f"am start -W -n {ONE}/{APP}.lab.Screen --es copy secret123")
+    sh(f"am start -W --activity-clear-task -n {ONE}/{APP}.lab.Screen --es copy secret123")
     time.sleep(1.5)
     open_app()
 
@@ -244,7 +257,7 @@ def fresh(cache=(), sleep=(), cache_not=(), **k):
 def paste():
     """What another app can paste now."""
     sh('logcat -c')
-    sh(f'am start -W -n {THREE}/{APP}.lab.Screen')
+    sh(f'am start -W --activity-clear-task -n {THREE}/{APP}.lab.Screen')
     until(lambda: 'clip has=' in sh('logcat -d -s lab'), 8, .3)
     m = re.findall(r'clip has=(\w+) text=(.*?) pasted=\[(.*?)\]', sh('logcat -d -s lab'))
     return m[-1] if m else None
@@ -350,7 +363,7 @@ def part_clean():
     check('Optimized is in front again', APP + '/' in front(), front())
     c = paste()
     check('nothing can be pasted or seen', c is not None and c[0] == 'false' and c[1] == 'null' and c[2] == '', str(c))
-    check('the app opens and works after it', 'filled' in sh('logcat -d -s lab') and bool(pid(THREE)))
+    check('the app opens and works after it', 'filled 0' in sh('logcat -d -s lab') and bool(pid(THREE)))
     sh(f'am start -W -n {TWO}/{APP}.lab.Screen'); time.sleep(1)
     check('a sleeping app wakes up when it is opened', not stopped(TWO) and bool(pid(TWO)))
     film('clean')
@@ -401,7 +414,7 @@ def part_own():
 
 def part_leave():
     """The owner stops it, or goes somewhere else, in the middle of a cleanup: the cover goes, and nothing more is pressed."""
-    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO])
+    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
 
     def middle(name, act, wait=1.6):
         fresh(**apps)
@@ -421,6 +434,8 @@ def part_leave():
         check(f'{name}: the cover came, and went by itself', bool(ok and gone), f'{s:.1f} s after it')
         check(f'{name}: the cleanup ended there', bool(end), next((l for l in r.splitlines() if 'apps: over' in l), 'no end'))
         check(f'{name}: the other accessibility service is still connected', HELPER in services() and helper_bound())
+        time.sleep(5)       # Android holds back pages asked for right after Home for five seconds
+        check(f'{name}: no page of Settings is left open or comes later', not pages(), str(pages()))
         return r
 
     x, y = 300, 0
@@ -450,9 +465,21 @@ def part_leave():
     middle('another-app', lambda: sh(f'am start -n com.android.camera2/com.android.camera.CameraLauncher; am start -n {THREE}/{APP}.lab.Screen'))
 
 
+def part_early():
+    """The owner is gone again at once after the press, before the first page of Settings is there."""
+    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
+    for name, act in (('home-at-once', 'input keyevent HOME'), ('app-at-once', f'input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen'), ('back-at-once', 'input keyevent BACK')):
+        fresh(**apps)
+        x, y = button()
+        sh(f'input tap {x} {y}; {act}')
+        time.sleep(9)
+        check(f'{name}: nothing of it is seen any more', APP + '/' not in front() and 'settings' not in front() and not covered() and not pages(), f'{front()} {pages()}')
+        shot(f'leave-{name}')
+
+
 def part_odd():
     """Things go wrong in the middle of a cleanup: the cover never stays."""
-    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO])
+    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
 
     def middle(name, act, wait=1.6, ends=True):
         fresh(**apps)
@@ -498,7 +525,7 @@ def part_odd():
 
 def part_slow():
     """The processor kept busy, so that Settings is about as slow as on the tablet; more apps, and time per app."""
-    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO])
+    apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
     fresh(**apps)
     clean('fast')
     fresh(**apps)
@@ -531,6 +558,11 @@ def part_idle():
         m = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {APP}'))
         return int(m.group(1)) / 1024 if m else None
 
+    w = wakes()
+    time.sleep(30)
+    w2 = wakes()
+    d = {t: n - w.get(t, (0, 0))[1] for t, (_, n) in w2.items() if n > w.get(t, (0, 0))[1]}
+    check('half a minute with the tablet lying there: not one wake-up', sum(d.values()) <= 1, str(d))
     a, w = cpu(), wakes()
     # An ordinary minute of somebody using the tablet, Settings included.
     for _ in range(5):
@@ -540,7 +572,8 @@ def part_idle():
     d = {t: (round(ms - w.get(t, (0, 0))[0], 1), n - w.get(t, (0, 0))[1]) for t, (ms, n) in w2.items() if n > w.get(t, (0, 0))[1]}
     ms = sum(x for x, _ in d.values())
     say(f'      in half a minute of using the tablet: {ms:.1f} ms of processor time, {sum(n for _, n in d.values())} wake-ups: {d}')
-    check('it does nothing between two cleanups', a is not None and b is not None and ms < 25, f'{a} -> {b}')
+    # Android tells every accessibility service when a window changes, whether it listens or not; that is all that is left.
+    check('nearly nothing while the tablet is used', a is not None and b is not None and ms < 100, f'{ms / 30:.1f} ms for each change of the screen')
     d = sh('dumpsys accessibility')
     m = re.search(r'Service\[label=Optimized[^\]]*\]', d)
     say(f'      {m.group(0)[:300] if m else "service not listed"}')

@@ -1,0 +1,13 @@
+   0.00  Optimized 1.0, 2026-12-29 20:24:32
+   0.00  clipboard: empty
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.06  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+   0.20    App info asked for
+   1.26    Storage pressed
+   1.58    Clear cache pressed
+   1.77  com.brave.browser_beta: 1563 ms
+   1.83  asked whose screen is up: 4 times, 13 ms
+   2.02  apps: over, all visited
+   2.02  com.brave.browser_beta: cache done 74870784 -&gt; 72482816 B
+   2.02  over after 2017 ms, freed 2387968 B
+    

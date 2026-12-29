@@ -46,37 +46,8 @@ jobs:
           path: /tmp/apks
           retention-days: 3
 
-  # Kestrel as an x86_64 build, made from its own public sources; only when the group "browsers" is asked for.
-  kestrel:
-    needs: groups
-    if: contains(needs.groups.outputs.list, 'browsers')
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    continue-on-error: true
-    steps:
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: actions/cache@v4
-        id: apk
-        with:
-          path: /tmp/kestrel
-          key: kestrel-x86_64-2
-      - if: steps.apk.outputs.cache-hit != 'true'
-        run: |
-          git clone -q --depth 1 https://github.com/tjshea90/Browser /tmp/src && cd /tmp/src
-          ./gradlew :geckoapp:assembleDebug -PgeckoAbi=x86_64 --console=plain -q
-          mkdir -p /tmp/kestrel; cp $(find geckoapp/build/outputs/apk -name '*.apk' | head -1) /tmp/kestrel/kestrel.apk; ls -l /tmp/kestrel
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kestrel
-          path: /tmp/kestrel/kestrel.apk
-          retention-days: 3
-
   lab:
-    needs: [groups, kestrel]
-    if: always() && needs.groups.result == 'success'
+    needs: groups
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -92,12 +63,27 @@ jobs:
         with:
           name: lab-apks
           path: /tmp/apks
-      - uses: actions/download-artifact@v5
+      # Kestrel as an x86_64 build, made from its own public sources; the version is the one of the day the cache was filled.
+      - uses: actions/setup-java@v5
         if: contains(matrix.parts, 'browsers')
-        continue-on-error: true
         with:
-          name: kestrel
-          path: /tmp/apks
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/cache@v4
+        id: kestrel
+        if: contains(matrix.parts, 'browsers')
+        with:
+          path: /tmp/kestrel
+          key: kestrel-x86_64-2
+      - name: Kestrel
+        if: contains(matrix.parts, 'browsers') && steps.kestrel.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 https://github.com/tjshea90/Browser /tmp/src && cd /tmp/src
+          ./gradlew :geckoapp:assembleDebug -PgeckoAbi=x86_64 --console=plain -q
+          mkdir -p /tmp/kestrel; cp $(find geckoapp/build/outputs/apk -name '*.apk' | head -1) /tmp/kestrel/kestrel.apk
+      - if: contains(matrix.parts, 'browsers')
+        run: ls -l /tmp/kestrel; cp /tmp/kestrel/kestrel.apk /tmp/apks/ || true
       - name: Brave, from its own releases
         if: contains(matrix.parts, 'browsers')
         env:

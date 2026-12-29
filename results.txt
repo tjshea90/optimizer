@@ -1,0 +1,13 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== early
+      button at (300, 293)
+PASS  home-at-once: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-at-once: the press had started a cleanup, and it ended     1.24  apps: over, the owner went somewhere else
+FAIL  app-at-once: nothing of it is seen any more   ['com.android.settings/.applications.InstalledAppDetails', 'com.android.settings/.SubSettings', 'com.android.settings/.applications.InstalledAppDetails']
+FAIL  app-at-once: the press had started a cleanup, and it ended  no report
+FAIL  back-at-once: nothing of it is seen any more   ['com.android.settings/.applications.InstalledAppDetails', 'com.android.settings/.SubSettings', 'com.android.settings/.applications.InstalledAppDetails']
+FAIL  back-at-once: the press had started a cleanup, and it ended  no report
+      (72 s)
+
+4 failed: ['app-at-once: nothing of it is seen any more', 'app-at-once: the press had started a cleanup, and it ended', 'back-at-once: nothing of it is seen any more', 'back-at-once: the press had started a cleanup, and it ended']

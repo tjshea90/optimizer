@@ -48,6 +48,8 @@ jobs:
           for f in *.apk; do unzip -tqq "$f" > /dev/null 2>&1 || { echo "not an apk: $f"; mv "$f" "$f.bad"; }; done
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           for f in *.apk; do echo "$f $("$BT/aapt2" dump badging "$f" | grep -E '^package|^native-code|^sdkVersion' | cut -c1-140 | tr '\n' ' ')"; done; ls -l
+          # apps with sandboxed helper processes (browsers): tuning from a profile is wrong for them
+          for f in *.apk; do echo "isolated-process services in $f: $("$BT/aapt2" dump xmltree --file AndroidManifest.xml "$f" | grep -c 'isolatedProcess.*=true')"; done
       - uses: actions/upload-artifact@v4
         with:
           name: speed-apks

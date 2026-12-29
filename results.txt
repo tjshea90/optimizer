@@ -1,0 +1,37 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== early
+      button at (300, 293)
+PASS  home-0: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-0: the press had started a cleanup, and it ended     0.81  apps: over, the owner went somewhere else
+PASS  home-0.1: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-0.1: the press had started a cleanup, and it ended     0.74  apps: over, the owner went somewhere else
+PASS  home-0.2: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-0.2: the press had started a cleanup, and it ended     1.29  apps: over, the owner went somewhere else
+PASS  home-0.35: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-0.35: the press had started a cleanup, and it ended     1.56  apps: over, the owner went somewhere else
+PASS  home-0.6: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-0.6: the press had started a cleanup, and it ended     1.60  apps: over, the owner went somewhere else
+PASS  back-0: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0: the press had started a cleanup, and it ended     0.57  apps: over, stopped by hand
+PASS  back-0.1: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0.1: the press had started a cleanup, and it ended     0.52  apps: over, stopped by hand
+PASS  back-0.15: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0.15: the press had started a cleanup, and it ended     0.55  apps: over, stopped by hand
+FAIL  back-0.2: nothing of it is seen any more   ['com.android.settings/.SubSettings', 'com.android.settings/.applications.InstalledAppDetails']
+FAIL  back-0.2: the press had started a cleanup, and it ended  no report
+PASS  back-0.25: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0.25: the press had started a cleanup, and it ended     2.32  apps: over, stopped by hand
+PASS  back-0.3: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0.3: the press had started a cleanup, and it ended     2.28  apps: over, stopped by hand
+PASS  back-0.35: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0.35: the press had started a cleanup, and it ended     2.22  apps: over, stopped by hand
+PASS  back-0.6: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0.6: the press had started a cleanup, and it ended     2.21  apps: over, stopped by hand
+PASS  app-0: nothing of it is seen any more  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen []
+PASS  app-0: the press had started a cleanup, and it ended     0.69  apps: over, the owner went somewhere else
+PASS  app-0.2: nothing of it is seen any more  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen []
+PASS  app-0.2: the press had started a cleanup, and it ended     0.70  apps: over, the owner went somewhere else
+      (319 s)
+
+2 failed: ['back-0.2: nothing of it is seen any more', 'back-0.2: the press had started a cleanup, and it ended']

@@ -1,0 +1,22 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1256572 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install brave.apk 311 MB: Success 3 s
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      here: com.brave.browser_beta com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe
+
+== web
+      processors: 4 at 40 %; fixed work 347 ms
+      processors: 4 at 100 %; fixed work 214 ms
+
+RESULT web (Brave, a page of 3000 rows, 6 rounds, processors at 40 %)
+| accessibility service | page complete, ms | processor time until 5 s later, ms | processor time of 12 swipes, ms |
+| - | - | - | - |
+| none | 1909 [1294-2024] | 5340 [4892-5692] | 7725 [6732-8212] |
+| listed | 1584 [894-2118] | 5925 [5668-6452] | 7375 [6738-8040] |
+| unlisted | 1548 [833-1728] | 5420 [5035-5608] | 6750 [6228-7500] |
+      (399 s)

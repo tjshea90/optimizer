@@ -330,10 +330,21 @@ def mem():
     return (num(r'MemAvailable:\s+(\d+)', sh('cat /proc/meminfo')) or 0) / 1024
 
 
+def ballast(on):
+    """The emulator's Android is smaller than the tablet's. BALLAST MB of memory that cannot be compressed bring the free memory down to what the tablet has (median 481 MB)."""
+    n = int(os.environ.get('BALLAST') or 0)
+    if on and n:
+        sh(f'dd if=/dev/urandom of=/dev/ballast bs=1M count={n}', 300)
+        say(f'      ballast {sh("ls -l /dev/ballast").split()[4]} bytes, free {mem():.0f} MB')
+    elif not on:
+        sh('rm -f /dev/ballast')
+
+
 def part_ram():
     """A "RAM cleaner": it ends all background apps. Then the same apps are opened again."""
     apps = some()
     say('      apps: ' + ' '.join(apps))
+    ballast(True)
     throttle(SLOW)
     got = {'left alone': [], 'RAM cleaned': []}
     for p in apps:
@@ -358,6 +369,7 @@ def part_ram():
     for a in got:
         table.append(f'| {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('before', 'after', 'ms', 'cold', 'busy', 'end')) + ' |')
     throttle(None)
+    ballast(False)
     say(f'\nRESULT ram ({len(apps)} apps, {ROUNDS or 8} rounds, processors at {SLOW} %)\n' + '\n'.join(table))
 
 
@@ -371,6 +383,7 @@ def part_sleep():
     mb = int(os.environ.get('HOG_MB') or 80)
     apps = some()
     say(f'      apps: {" ".join(apps)}; 5 stand-ins of {mb} MB')
+    ballast(True)
     throttle(SLOW)
     got = {'awake': [], 'asleep': []}
     for r in range(ROUNDS or 4):
@@ -403,6 +416,7 @@ def part_sleep():
     for a in got:
         table.append(f'| {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('free', 'idle', 'ms', 'cold', 'busy', 'fault', 'swin', 'alive')) + ' |')
     throttle(None)
+    ballast(False)
     say(f'\nRESULT sleep ({ROUNDS or 4} rounds, processors at {SLOW} %)\n' + '\n'.join(table))
 
 

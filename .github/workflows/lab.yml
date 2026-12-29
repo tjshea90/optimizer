@@ -118,7 +118,11 @@ jobs:
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
           SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
           yes | $SDKM/sdkmanager --licenses >/dev/null 2>&1 || true
-          $SDKM/sdkmanager --install emulator platform-tools "system-images;android-29;default;$ABI" >/dev/null
+          # A download now and then breaks off or hangs.
+          for i in 1 2 3; do
+            timeout 300 $SDKM/sdkmanager --install emulator platform-tools "system-images;android-29;default;$ABI" >/dev/null && break
+            [ $i = 3 ] && exit 1; sleep 10
+          done
           mkdir -p $ANDROID_AVD_HOME
           echo no | $SDKM/avdmanager create avd -n go -k "system-images;android-29;default;$ABI" -d "Nexus 7 2013" --force
           printf 'hw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=170\nhw.ramSize=2048\nhw.cpu.ncore=4\nhw.keyboard=yes\nhw.mainKeys=no\ndisk.dataPartition.size=4G\n' >> $ANDROID_AVD_HOME/go.avd/config.ini
@@ -129,7 +133,7 @@ jobs:
           export PATH=$PATH:$ANDROID_HOME/platform-tools
           timeout 240 adb wait-for-device
           for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
-          adb root; sleep 3; adb wait-for-device
+          for i in 1 2 3 4 5; do adb root && break; sleep 5; done; sleep 3; adb wait-for-device
           if [ "$(adb shell getprop ro.config.low_ram | tr -d '\r')" != true ]; then
             adb shell setprop ro.config.low_ram true; adb shell setprop sys.boot_completed 0; adb shell stop; sleep 2; adb shell start
             for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 8

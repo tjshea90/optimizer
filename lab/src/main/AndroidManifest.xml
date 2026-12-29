@@ -2,8 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
-    <application android:label="${label}" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light">
+    <application android:label="${label}" android:allowBackup="false" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.Light">
         <activity android:name="com.tj.optimized.lab.Screen" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

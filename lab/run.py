@@ -131,11 +131,11 @@ def files(p, cache):
 
 # ------------------------------------------------------------------------------------------------ the apps
 
-def choose(cache=(), sleep=(), cache_not=(), installers=False):
+def choose(cache=(), sleep=(), cache_not=(), installers=False, tune=()):
     """The owner's choice, as the app itself saves it."""
     sh(f'am force-stop {APP}')
     s = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
-    for k, v in (('cache', cache), ('sleep', sleep), ('cache_not', cache_not)):
+    for k, v in (('cache', cache), ('sleep', sleep), ('cache_not', cache_not), ('tune', tune)):
         s += f'<set name="{k}">' + ''.join(f'<string>{a}</string>' for a in v) + '</set>\n'
     s += f'<boolean name="installers" value="{str(installers).lower()}" />\n</map>\n'
     open('/tmp/choice.xml', 'w').write(s)
@@ -764,6 +764,190 @@ def part_launcher():
     time.sleep(1)
     check('and the launcher is in front', 'com.tj.launcher' in front(), front())
     shot('launcher-2-home')
+
+
+MAIL, BRAVE = 'net.thunderbird.android', 'com.brave.browser_beta'
+
+
+def code(p):
+    """How far Android has turned this app into machine code, in its own words."""
+    return ' '.join(sorted(set(re.findall(r'\[status=([^\]]*)\]', re.search(rf'\[{re.escape(p)}\]\n((?:\s+.*\n?)*?)(?=\s*\[[\w.]+\]\n|\Z)', sh('dumpsys package dexopt')).group(1))))) if f'[{p}]' in sh('dumpsys package dexopt') else '?'
+
+
+def use(p):
+    """A little use of the app, so that Android learns which parts of it are needed, and then makes it write that down."""
+    a = sh(f'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {p} | tail -1').strip()
+    sh(f'am start -W -n {a}')
+    time.sleep(8)
+    for _ in range(3):
+        sh('input swipe 300 800 300 250 200; sleep 1; input swipe 300 250 300 800 200; sleep 1')
+    sh(f'for i in $(pidof {p}); do kill -s USR1 $i; done')
+    time.sleep(3)
+    sh('input keyevent HOME')
+    return a
+
+
+def tuned_lines():
+    return [l.strip() for l in saved('report', 'text').splitlines() if ' tune ' in l or 'tune:' in l]
+
+
+def part_tune():
+    """Tuning: only ticked apps, never a browser, after the cleanup and not in its way; Stop, leaving, undo, little storage."""
+    have = sh('pm list packages')
+    check('the mail app is there', MAIL in have)
+    check('Brave is there', BRAVE in have)
+    allow()
+    choose(cache=[ONE], sleep=[TWO], tune=[MAIL, BRAVE, ONE, 'com.android.calendar'])
+    say(f'      as installed: mail {code(MAIL)}, Brave {code(BRAVE)}, one {code(ONE)}')
+    # Never opened: nothing Android could go by.
+    open_app()
+    clean('tune-0-unopened')
+    time.sleep(5)
+    check('an app that was never opened is left alone', code(MAIL) != 'speed-profile' and MAIL not in ' '.join(tuned_lines()), f'{code(MAIL)} {tuned_lines()}')
+    start = use(MAIL)
+    use(BRAVE)
+    before = code(BRAVE)
+
+    def starts(n=6):
+        d = []
+        for _ in range(n):
+            sh(f'am force-stop {MAIL}'); time.sleep(1.5)
+            d.append(int(re.search(r'TotalTime: (\d+)', sh(f'am start -W -n {start}')).group(1)))
+            time.sleep(2)
+        sh(f'am force-stop {MAIL}; input keyevent HOME')
+        return sorted(d)
+
+    a = starts()
+    fill(ONE)
+    sh(f'am start -n {TWO}/{APP}.lab.Screen'); time.sleep(2)
+    open_app()
+    p = busy()
+    t = time.time()
+    clean('tune-1')
+    result = time.time() - t
+    time.sleep(1)
+    shot('tune-1-after-the-cleanup')
+    was = code(MAIL)
+    r = saved('report', 'text')
+    check('the result is there before the tuning is done', was != 'speed-profile' and stopped(TWO) and not files(ONE, True), f'{result:.1f} s, mail {was}')
+    check('the screen is free: the cover has gone', not covered() and APP in front(), front())
+    until(lambda: any(ONE in l for l in tuned_lines()) and any(MAIL in l for l in tuned_lines()), 160, 1)
+    calm(p)
+    say(f'      cleanup {result:.1f} s; ' + '; '.join(tuned_lines()))
+    shot('tune-2-tuned')
+    check('the mail app is tuned', code(MAIL) == 'speed-profile', code(MAIL))
+    check('Brave is not touched, though it was ticked', code(BRAVE) == before and BRAVE not in ' '.join(tuned_lines()), f'{before} -> {code(BRAVE)}')
+    check("Android's own app is not touched", 'calendar' not in ' '.join(tuned_lines()))
+    b = starts()
+    say(f'      mail app, start to screen: {a} ms before, {b} ms tuned')
+    open_app()
+    clean('tune-3-again')
+    time.sleep(6)
+    check('nothing is asked for again on the same day', not tuned_lines(), str(tuned_lines()))
+    check('nothing is left running', 'tune' not in sh(f'for t in /proc/{pid(APP)}/task/*; do cat $t/comm; done').split(), sh(f'for t in /proc/{pid(APP)}/task/*; do cat $t/comm; done').replace('\n', ' '))
+    # The list, and the undo.
+    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+    sh('input swipe 300 850 300 200 400'); time.sleep(1.2)
+    shot('tune-4-settings')
+    tap('Tune for speed', 3)
+    shot('tune-5-list')
+    x = ui()
+    check('Brave cannot be ticked', 'Browser. Tuning would make it slower' in x or bool(sh('input swipe 300 850 300 200 400') or 'Browser. Tuning' in ui()))
+    tap('Thunderbird', .6)
+    shot('tune-6-undoing')
+    check('unticked: undone at once', bool(until(lambda: code(MAIL) != 'speed-profile', 60, 1)), code(MAIL))
+    time.sleep(2)
+    shot('tune-7-undone')
+    check('and forgotten', f'tuned {MAIL}' not in sh(f'cat /data/data/{APP}/shared_prefs/choice.xml'))
+    # Stop ends it after the app in hand; so does going away.
+    for how in ('stop', 'home', 'clean again'):
+        sh(f'cmd package compile -m quicken -f {ONE}; cmd package compile -m quicken -f {MAIL}')
+        use(ONE)
+        choose(tune=[ONE, TWO, THREE, MAIL])
+        for q in (TWO, THREE):
+            sh(f'cmd package compile -m quicken -f {q}; am start -n {q}/{APP}.lab.Screen'); time.sleep(1.5)
+        open_app()
+        p = busy()
+        press()
+        until(lambda: any('tune ' in l for l in tuned_lines()) or find('Stop'), 20, .2)
+        if how == 'stop':
+            tap('Stop', .1)
+        elif how == 'home':
+            sh('input keyevent HOME')
+        else:
+            press()
+        time.sleep(1)
+        n = [q[-5:] for q in (ONE, TWO, THREE, MAIL) if code(q) == 'speed-profile']
+        time.sleep(1)
+        calm(p)
+        time.sleep(25)
+        m = [q[-5:] for q in (ONE, TWO, THREE, MAIL) if code(q) == 'speed-profile']
+        say(f'      {how}: tuned then {n}, half a minute later {m}')
+        shot(f'tune-8-{how}')
+        if how != 'clean again':
+            check(f'{how}: at most the app in hand is finished', len(m) <= len(n) + 1 and len(m) < 4, f'{n} {m}')
+        else:
+            check('a second cleanup meanwhile works, and tuning goes on after it', len(m) == 4 and 'all visited' in saved('report', 'text'), f'{n} {m}')
+    # Little storage: a gigabyte has to stay free.
+    sh(f'cmd package compile -m quicken -f {MAIL}')
+    choose(cache=[ONE], tune=[MAIL])
+    fill(ONE)
+    free = int(sh('df -k /data | tail -1').split()[3])
+    sh(f'fallocate -l {max(0, free - 900000)}k /data/local/tmp/full')
+    say('      free: ' + sh('df -h /data | tail -1'))
+    open_app()
+    clean('tune-9-little-room')
+    time.sleep(4)
+    shot('tune-9-little-room')
+    check('with less than 1 GB free it cleans, but tunes nothing', code(MAIL) != 'speed-profile' and not files(ONE, True) and 'less than 1 GB' in saved('report', 'text'), f'{code(MAIL)} {tuned_lines()}')
+    sh('rm -f /data/local/tmp/full')
+
+
+def part_hints():
+    """The hints beside the apps to put to sleep: when they were opened, what they did unseen."""
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 8124), Site)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    say('      network: ' + ' '.join(sorted(set(re.findall(r'type: (\w+)', sh('dumpsys connectivity'))))))
+    adb('uninstall', TWO)
+    adb('install', '-r', '-t', '-g', '/tmp/apks/two.apk')       # never opened
+    choose()
+    allow()
+    sh(f'am start -W -n {THREE}/{APP}.lab.Screen'); time.sleep(2)
+    sh('input keyevent HOME')
+    sh(f'am start-foreground-service -n {THREE}/{APP}.lab.Awake --ei show 1')
+    time.sleep(130)
+    sh(f'am startservice -n {THREE}/{APP}.lab.Awake --ei show 0'); time.sleep(2)
+
+    def sleep_list(name):
+        sh(f'am force-stop {APP}; dumpsys usagestats flush')
+        sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+        tap('Put to sleep', 4)
+        shot(name)
+        x = ui()
+        sh('input swipe 300 850 300 250 400'); time.sleep(1.5)
+        shot(name + '-below')
+        return x + ui()
+
+    x = sleep_list('hints-1')
+    line = re.search(r'text="([^"]*in the background this week)"', x)
+    check('minutes with a running service are told', bool(re.search(r'opened today(&#10;|\n)2 min in the background', x)), line.group(1) if line else 'no such line')
+    check('nothing is called unused yet', 'Busy, but not opened' not in x)
+    # Eight days later, by the clock: an app nobody has opened since its install, that loads something every now and then.
+    sh('settings put global auto_time 0; date @$(($(date +%s) + 8 * 86400)); am broadcast -a android.intent.action.TIME_SET >/dev/null'); time.sleep(3)
+    adb('reverse', 'tcp:8124', 'tcp:8124')
+    sh(f'dumpsys deviceidle whitelist +{TWO}; am startservice -n {TWO}/{APP}.lab.Awake --es load http://10.0.2.2:8124/big')
+    ok = until(lambda: f'{TWO} loaded' in sh('logcat -d -s lab'), 40, 1)
+    say('      ' + (sh(f'logcat -d -s lab | grep "{TWO} loaded"').strip() if ok else 'nothing was loaded'))
+    time.sleep(20)
+    sh('dumpsys netstats --poll >/dev/null; dumpsys netstats poll >/dev/null'); time.sleep(3)
+    x = sleep_list('hints-2')
+    say('      lines: ' + ' | '.join(l for l in re.findall(r'text="([^"]+)"', x) if 'ackground' in l or 'opened' in l)[:600])
+    check('a busy app that was not opened for a week stands on top', 'Busy, but not opened for a week' in x and bool(re.search(r'never opened(&#10;|\n)[\d.]+ .?B in the background this week', x)))
+    # Without the permission the list works, and says what is missing.
+    allow(usage=False)
+    x = sleep_list('hints-3-no-permission')
+    check('without Usage access: no hints, and a word on how to get them', 'in the background this week' not in x and 'switched on in the settings' in x)
+    sh('date @$(($(date +%s) - 8 * 86400)); settings put global auto_time 1')
 
 
 def part_late():

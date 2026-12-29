@@ -1,0 +1,16 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== idle
+      button at (300, 293)
+      idle: 7.3 s
+      in half a minute of using the tablet: 41.0 ms of processor time, 195 wake-ups: {'om.tj.optimized-5099': (12.7, 86), 'Jit_thread_pool-5105': (6.5, 5), 'Binder:5099_1-5118': (0.2, 1), 'Binder:5099_3-5120': (12.9, 69), 'Profile_Saver-5121': (1.0, 2), 'Binder:5099_4-5138': (7.7, 32)}
+FAIL  it does nothing between two cleanups  367 -> 371
+      Service[label=Optimized, feedbackType[FEEDBACK_GENERIC]
+      memory with the screen closed 19.4 MB
+PASS  no timer, no wake lock, no notification  
+      memory of the service alone, app never opened 5.9 MB
+      memory with the home screen open 19.0 MB
+PASS  the open home screen stands still  0 hundredths of a second in 10 s
+      (86 s)
+
+1 failed: ['it does nothing between two cleanups']

@@ -1,0 +1,16 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== look
+      cold start [8, 9, 1118, 1150] ms
+PASS  the launcher stand-in is locked awake  
+      (48 s)
+
+== setup
+      button at (300, 293)
+PASS  the list of accessibility services opens  com.android.settings/com.android.settings.Settings$AccessibilitySettingsActivity
+PASS  the service is on, the other one still too  com.tj.optimized/com.tj.optimized.PressService:com.tj.optimized.lab.three/com.tj.optimized.lab.Helper
+PASS  usage access opens at Optimized itself  com.android.settings/com.android.settings.Settings$AppUsageAccessSettingsActivity
+PASS  both permissions are there  
+      (49 s)
+
+all passed

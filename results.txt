@@ -1,0 +1,17 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== launcher
+      home com.tj.launcher/.RouterActivity: Success
+PASS  the launcher is the home screen  com.tj.launcher/com.android.launcher3.Launcher
+      button at (300, 293)
+      launcher: 11.7 s
+PASS  the cleanup worked     8.62  apps: over, all visited
+PASS  the launcher was ticked for sleep and left awake  
+PASS  the launcher runs on, the same as before  4903 -> 4903
+PASS  its accessibility service is on and connected  com.tj.launcher/com.tj.launcher.TjAccessibilityService:com.tj.optimized/com.tj.optimized.PressService connected False -> False
+PASS  launcher: Settings is never seen during a cleanup  124 pictures, 0 odd
+PASS  Home during a cleanup: the cover goes  
+PASS  and the launcher is in front  com.tj.launcher/com.android.launcher3.Launcher
+      (53 s)
+
+all passed

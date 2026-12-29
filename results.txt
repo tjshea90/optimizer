@@ -1,0 +1,47 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1226216 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install telegram.apk 93 MB: Success 6 s
+      install thunderbird.apk 11 MB: Success 2 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite net.thunderbird.android org.telegram.messenger.web
+
+== compile
+      just installed: org.telegram.messenger.web: speed-profile (install) 30.4 MB; net.thunderbird.android: speed-profile (install) 13.0 MB; io.github.tjshea90.ytlite: speed-profile (install) 0.2 MB
+      org.telegram.messenger.web: profile 12585 bytes; the ordinary app sees: ['state a14 org.telegram.messenger.web x86 size=547572 level=speed-profile']
+      net.thunderbird.android: profile 14798 bytes; the ordinary app sees: []
+      io.github.tjshea90.ytlite: profile 5470 bytes; the ordinary app sees: []
+      processors: 4 at 40 %; fixed work 303 ms
+      processors: 4 at 100 %; fixed work 177 ms
+      processors: 4 at 40 %; fixed work 301 ms
+      []; all processors 54740 ms, 901 s at the slowed speed; Android says verify (unknown); the ordinary app sees []
+      processors: 4 at 100 %; fixed work 121 ms
+      processors: 4 at 40 %; fixed work 300 ms
+      processors: 4 at 100 %; fixed work 175 ms
+      whole app compiled at full speed: 31 s, processors 83300 ms
+      processors: 4 at 40 %; fixed work 482 ms
+      processors: 4 at 100 %; fixed work 181 ms
+| org.telegram.messenger.web | interpreted | 4618 [4316-4835] | - | 72 | 26.0 |
+| org.telegram.messenger.web | compiled | 4562 [4268-4639] | - | 76 | 26.0 |
+| org.telegram.messenger.web | whole | 4699 [4549-4762] | - | 154 | 129.4 |
+      processors: 4 at 40 %; fixed work 288 ms
+      processors: 4 at 100 %; fixed work 124 ms
+      processors: 4 at 40 %; fixed work 290 ms
+      []; all processors 18690 ms, 902 s at the slowed speed; Android says verify (unknown); the ordinary app sees []
+      processors: 4 at 100 %; fixed work 116 ms
+      processors: 4 at 40 %; fixed work 287 ms
+      processors: 4 at 100 %; fixed work 113 ms
+      whole app compiled at full speed: 5 s, processors 17790 ms
+      processors: 4 at 40 %; fixed work 280 ms
+      processors: 4 at 100 %; fixed work 115 ms
+| net.thunderbird.android | interpreted | 1143 [1088-1270] | - | 42 | 11.5 |
+| net.thunderbird.android | compiled | 1142 [1062-1278] | - | 41 | 11.5 |
+| net.thunderbird.android | whole | 1014 [906-1099] | 2038 (1962-2113) | 87 | 61.8 |
+      processors: 4 at 40 %; fixed work 273 ms
+      processors: 4 at 100 %; fixed work 114 ms
+      processors: 4 at 40 %; fixed work 279 ms

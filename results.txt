@@ -1,0 +1,29 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== look
+      cold start [25, 1139, 1260, 1325] ms
+FAIL  the launcher stand-in and the keyboard are locked awake  
+      (50 s)
+
+== setup
+      button at (300, 293)
+      not on the screen: SET IT UP
+      not on the screen: Set it up
+      not on the screen: Press the buttons for you
+FAIL  the list of accessibility services opens  com.tj.optimized/com.tj.optimized.MainActivity
+      not on the screen: Use service
+      not on the screen: Off
+      not on the screen: ALLOW
+      not on the screen: Allow
+      not on the screen: OK
+PASS  the service is on, the other one still too  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper
+      not on the screen: See how big caches are
+FAIL  usage access opens at Optimized itself  com.tj.optimized/com.tj.optimized.MainActivity
+      not on the screen: Permit usage access
+      not on the screen: See leftover files
+      not on the screen: ALLOW
+      not on the screen: Allow
+FAIL  both permissions are there  
+      (207 s)
+
+4 failed: ['the launcher stand-in and the keyboard are locked awake', 'the list of accessibility services opens', 'usage access opens at Optimized itself', 'both permissions are there']

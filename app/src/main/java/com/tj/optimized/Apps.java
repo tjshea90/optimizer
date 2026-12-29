@@ -6,6 +6,8 @@ import android.app.WallpaperManager;
 import android.app.admin.DevicePolicyManager;
 import android.app.usage.StorageStats;
 import android.app.usage.StorageStatsManager;
+import android.app.usage.UsageEvents;
+import android.app.usage.UsageStatsManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -147,6 +149,19 @@ final class Apps {
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
+    }
+
+    /** The app whose screen came up last since this moment (as the clock counts), or null when none did, or without "Usage access". */
+    static String cameUp(Context c, long since) {
+        String last = null;
+        if (canMeasure(c)) try {
+            UsageEvents all = c.getSystemService(UsageStatsManager.class).queryEvents(since, System.currentTimeMillis() + 1_000);
+            UsageEvents.Event e = new UsageEvents.Event();
+            while (all != null && all.getNextEvent(e)) if (e.getEventType() == UsageEvents.Event.ACTIVITY_RESUMED) last = e.getPackageName();
+        } catch (RuntimeException e) {
+            return null;
+        }
+        return last;
     }
 
     // ---------------------------------------------------------------------------------------------- sizes

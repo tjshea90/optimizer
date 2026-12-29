@@ -18,6 +18,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private static Runnable waiting;
     /** A page of Settings was asked for since this screen was last in front: it can be on its way still. */
     private boolean opened;
+    private long openedAt;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -129,6 +130,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private void start(boolean withApps) {
         if (now != null) now.stop();
         now = null;
+        openedAt = System.currentTimeMillis();
         Run r = Run.start(this, this, withApps);
         r.add(this);
         dash.show(r, true);
@@ -168,6 +170,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
         }
         try {
             opened = true;
+            openedAt = System.currentTimeMillis();
             startActivity(page);
             overridePendingTransition(0, 0);
             return true;
@@ -195,14 +198,17 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     }
 
     /**
-     * False when Home was pressed. Android says so at once, long before the launcher has drawn itself and is seen as the window in front; a page
-     * opened in between would come up over it. (An app is told of its own tasks and of the home screen, the one in front first.)
+     * False when Home was pressed, or another app came up, like an alarm or a call. Android says so at once, long before that screen has drawn
+     * itself and is seen as the window in front; a page opened in between would come up over it. (Of the tasks an app is told of its own and the
+     * home screen, the one in front first; of other apps' screens only their coming and going.)
      */
     @SuppressWarnings("deprecation")
     private boolean onTop() {
         try {
             List<ActivityManager.RunningTaskInfo> t = getSystemService(ActivityManager.class).getRunningTasks(1);
-            return t.isEmpty() || t.get(0).taskId == getTaskId();
+            if (!t.isEmpty() && t.get(0).taskId != getTaskId()) return false;
+            String up = Apps.cameUp(this, openedAt);
+            return up == null || up.equals(getPackageName()) || up.equals(Presser.SETTINGS);
         } catch (RuntimeException e) {
             return true;
         }

@@ -438,7 +438,7 @@ def part_leave():
         time.sleep(1)
         shot(f'leave-{name}')
         check(f'{name}: the cover came, and went by itself', bool(ok and gone), f'{s:.1f} s after it')
-        check(f'{name}: the cleanup ended there', bool(end), next((l for l in r.splitlines() if 'apps: over' in l), 'no end'))
+        check(f'{name}: the cleanup ended there', bool(end) and 'all visited' not in r, next((l for l in r.splitlines() if 'apps: over' in l), 'no end'))
         check(f'{name}: the other accessibility service is still connected', HELPER in services() and helper_bound())
         time.sleep(5)       # Android holds back pages asked for right after Home for five seconds
         check(f'{name}: no page of Settings is left open or comes later', not pages(), str(pages()))
@@ -501,6 +501,11 @@ def part_early(when=(('home', (0, .1, .2, .35, .6)), ('back', (0, .1, .15, .2, .
         if load:
             calm(load)
             time.sleep(1.5)
+        if name.startswith('back') and covered():
+            say(f'      {name}: this Back was lost between two windows; once more')
+            open(f'{OUT}/lost-{name}.txt', 'w').write(sh('logcat -d -v time -b main,system,events'))
+            sh('input keyevent BACK')
+            time.sleep(6)
         ours = APP + '/' in front()
         check(f'{name}: nothing of it is seen any more', bool(front()) and ours == name.startswith('back') and 'settings' not in front() and not covered() and not pages(), f'{front()} {pages()}')
         r = saved('report', 'text')
@@ -756,18 +761,23 @@ def part_launcher():
     shot('launcher-2-home')
 
 
-def part_homes(home='launcher3'):
+def part_calls():
+    """Another app comes up at every moment of a longer cleanup, as an alarm or a call does: it always wins."""
+    part_homes('lab.three', f'am start -n {THREE}/{APP}.lab.Screen')
+
+
+def part_homes(home='launcher3', act='input keyevent HOME'):
     """Home at every moment of a longer cleanup: it always wins, and nothing comes up over the launcher afterwards."""
     for k in range(14):
         t = .5 + k * .37
         fresh(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
         was = saved('last_at')
         x, y = button()
-        sh(f'input tap {x} {y}; sleep {t:.2f}; input keyevent HOME')
+        sh(f'input tap {x} {y}; sleep {t:.2f}; {act}')
         went = until(lambda: not covered(), 5, .1)
         time.sleep(7)       # Android holds a page back for five seconds when it is asked for right after Home
         r = saved('report', 'text')
-        check(f'Home after {t:.2f} s', bool(went) and home in front() and not pages() and saved('last_at') != was, f"{front()} {pages()} {next((l.strip() for l in r.splitlines() if 'apps: over' in l), 'no report')}")
+        check(f'{home} after {t:.2f} s', bool(went) and home in front() and not pages() and saved('last_at') != was, f"{front()} {pages()} {next((l.strip() for l in r.splitlines() if 'apps: over' in l), 'no report')}")
         if home not in front():
             shot(f'homes-{t:.2f}')
             open(f'{OUT}/report-homes-{t:.2f}.txt', 'w').write(r)

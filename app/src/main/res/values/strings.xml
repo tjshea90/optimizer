@@ -59,7 +59,7 @@
     <string name="doing_cache">Clearing its cache</string>
 
     <string name="freed_in">freed in %s</string>
-    <string name="done_in">done in %s</string>
+    <string name="done_in">in %s</string>
     <string name="done">Done</string>
     <plurals name="seconds">
         <item quantity="one">%d second</item>

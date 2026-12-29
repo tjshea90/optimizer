@@ -1,0 +1,30 @@
+compile,com.brave.browser_beta,as installed,0,5748,2733.792818,11582.480976,7150
+compile,com.brave.browser_beta,as installed,0,5748,2809.370206,11723.025847,7620
+compile,com.brave.browser_beta,as installed,0,5783,2641.434865,11545.791097,7140
+compile,com.brave.browser_beta,as installed,0,6768,2661.606999,12224.611369,7230
+compile,com.brave.browser_beta,compiled,0,16303,7904.060835,16318.66679,22090
+compile,com.brave.browser_beta,compiled,0,16303,7556.364948,16998.817915,22860
+compile,com.brave.browser_beta,compiled,0,16184,7552.455589,18711.237877,22620
+compile,com.brave.browser_beta,compiled,0,14017,5894.740271,12234.600677,22430
+compile,com.brave.browser_beta,compiled,1,None,8384.641812,15769.815781,21450
+compile,com.brave.browser_beta,compiled,1,16077,7408.875389,17673.134468,21780
+compile,com.brave.browser_beta,compiled,1,14877,6896.025754,16320.516755,21160
+compile,com.brave.browser_beta,compiled,1,14877,6040.265878,13148.408591,21980
+compile,com.brave.browser_beta,as installed,1,7105,3124.26747,12943.712806,8160
+compile,com.brave.browser_beta,as installed,1,6263,2884.688483,11526.340067,8040
+compile,com.brave.browser_beta,as installed,1,6512,2700.718599,11991.435217,7910
+compile,com.brave.browser_beta,as installed,1,6715,2787.36855,12202.024027,8010
+compile,com.brave.browser_beta,as installed,2,6370,2949.394502,13515.79018,8580
+compile,com.brave.browser_beta,as installed,2,6815,2790.506894,11642.202723,7990
+compile,com.brave.browser_beta,as installed,2,7716,2841.526392,13527.966337,8450
+compile,com.brave.browser_beta,as installed,2,6330,3129.989237,11585.957217,7570
+compile,com.brave.browser_beta,compiled,2,None,8339.589943,18447.32759,21060
+compile,com.brave.browser_beta,compiled,2,16136,7580.747286,17026.112761,21240
+compile,com.brave.browser_beta,compiled,2,15349,7606.899368,16386.682821,21970
+compile,com.brave.browser_beta,compiled,2,15349,1254.919847,1322.282858,193570
+compile,com.brave.browser_beta,whole,9,None,None,None,7500
+compile,com.brave.browser_beta,whole,9,1821,None,None,7150
+compile,com.brave.browser_beta,whole,9,None,None,None,6790
+compile,com.brave.browser_beta,whole,9,14729,3630.560679,15786.075304,21580
+compile,com.brave.browser_beta,whole,9,1529,1051.185692,4199.203877,7010
+compile,com.brave.browser_beta,whole,9,7270,2959.168891,13999.371478,11000

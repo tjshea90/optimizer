@@ -1,0 +1,27 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1242548 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install telegram.apk 93 MB: Success 8 s
+      install thunderbird.apk 11 MB: Success 4 s
+      install ytlite.apk 7 MB: Success 2 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite net.thunderbird.android org.telegram.messenger.web
+
+== check
+
+RESULT check (compiled: org.telegram.messenger.web; only used: ['net.thunderbird.android', 'io.github.tjshea90.ytlite'])
+tuned io.github.tjshea90.ytlite
+NOT TUNED net.thunderbird.android
+tuned org.telegram.messenger.web
+NOT TUNED com.tj.optimized.hog1
+NOT TUNED com.tj.optimized.hog2
+NOT TUNED com.tj.optimized.hog3
+NOT TUNED com.tj.optimized.hog4
+NOT TUNED com.tj.optimized.hog5
+NOT TUNED com.tj.optimized.probe
+-- in the ordinary app domain: runcon: exec sh: Permission denied
+      (89 s)

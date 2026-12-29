@@ -21,7 +21,7 @@ Source read: Android 10 `android-10.0.0_r47` (frameworks/base, build), LineageOS
 15. **Memory cleaners**: Android's own guide says that free memory is wasted memory and that apps are kept so that switching back is quick (https://developer.android.com/topic/performance/memory-overview). Measured below.
 
 ## Measured (Android 10 emulators, Go settings, 2 GB, four processors at 40 %; medians)
-Raw numbers: branches `speed-results-<run>-<index>-<part>`; the runs named here are the valid ones (runs 1 and 2 broke in the set-up; the compile parts of 3, 7 and 8 never compiled, because the test app was only brought to the front).
+Raw numbers: `results/` (copied from the branches `speed-results-<run>-<index>-<part>`); the runs named here are the valid ones (runs 1 and 2 broke in the set-up; the compile parts of 3, 7 and 8 never compiled, because the test app was only brought to the front).
 
 **An ordinary app compiles another app** (runs 11, 12; targetSdk 29, no permission): `cmd package compile -m speed-profile -f <pkg>` answers Success. Asked again without `-f` and with nothing new: 0.1 s. Afterwards the machine code file is private (mode 0640), so "exists but is not readable" means "tuned from a profile".
 

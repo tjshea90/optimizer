@@ -1,0 +1,33 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1218964 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install brave.apk 311 MB: Success 5 s
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install telegram.apk 93 MB: Success 5 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.brave.browser_beta com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite org.telegram.messenger.web
+
+== cache
+      processors: 4 at 40 %; fixed work 271 ms
+| org.telegram.messenger.web | kept | 0.1 | 4230 [3754-4773] | 12342 [10815-13519] |
+| org.telegram.messenger.web | cleared | 0.1 | 4352 [3711-4943] | 13630 [11449-14298] |
+| io.github.tjshea90.ytlite | kept | 0.0 | 2594 [2244-2863] | 2685 [2356-3224] |
+| io.github.tjshea90.ytlite | cleared | 0.0 | 1957 [1843-3406] | 2193 [1947-3545] |
+| com.brave.browser_beta | kept | 26.0 | 1421 [966-2202] | 5863 [5525-6928] |
+| com.brave.browser_beta | cleared | 26.0 | 1830 [1307-2484] | 8066 [6588-8949] |
+      processors: 4 at 100 %; fixed work 144 ms
+
+RESULT cache (6 rounds, processors at 40 %)
+| app | cache | cache size, MB | start to screen, ms | processor time in the first 6 s, ms |
+| - | - | - | - | - |
+| org.telegram.messenger.web | kept | 0.1 | 4230 [3754-4773] | 12342 [10815-13519] |
+| org.telegram.messenger.web | cleared | 0.1 | 4352 [3711-4943] | 13630 [11449-14298] |
+| io.github.tjshea90.ytlite | kept | 0.0 | 2594 [2244-2863] | 2685 [2356-3224] |
+| io.github.tjshea90.ytlite | cleared | 0.0 | 1957 [1843-3406] | 2193 [1947-3545] |
+| com.brave.browser_beta | kept | 26.0 | 1421 [966-2202] | 5863 [5525-6928] |
+| com.brave.browser_beta | cleared | 26.0 | 1830 [1307-2484] | 8066 [6588-8949] |
+      (661 s)

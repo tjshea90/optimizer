@@ -1,0 +1,31 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1277128 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install telegram.apk 93 MB: Success 3 s
+      install thunderbird.apk 11 MB: Success 1 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite net.thunderbird.android org.telegram.messenger.web
+
+== storage
+      /data 5951 MB, free 5725 MB; Android calls it low under 297 MB; an app is unused after 10 days
+      compiled: org.telegram.messenger.web speed-profile 32.2 MB; net.thunderbird.android speed-profile 26.8 MB; io.github.tjshea90.ytlite speed-profile 35.3 MB
+      date now Sun Jan 10 19:34:06 UTC 2027
+| plenty: 5626 MB | speed-profile 32.2 -> speed-profile 32.2 MB | speed-profile 26.8 -> speed-profile 26.8 MB | speed-profile 35.3 -> speed-profile 35.3 MB | Success
+        --------- beginning of main / I/BackgroundDexOptService( 3559): Performing idle optimizations / D/BackgroundDexOptService( 3559): Unsused Packages com.android.ons,com.android.storagemanager,com.android.printspooler,android.ext.services,com.android.pacprocessor,com.android.permissioncontroller,com.android.wallpaper.livepicker,com.android.systemui.emulation.pixel_2_xl,com.android.theme.icon_pack.circular.themepicker,com.android.internal.systemui.navbar.gestural_narrow_back,com.android.providers.telephony,com.android.contacts,com.tj.optimized.hog1,com.android.deskclock,com.android.dreams.phototable,com.tj.optimized.hog5,com.tj.optimized.hog4,com.tj.optimized.hog3,com.tj.optimized.hog2,com.andro
+| under twice the low mark: 532 MB | speed-profile 32.2 -> speed-profile 32.2 MB | speed-profile 26.8 -> verify 11.5 MB | speed-profile 35.3 -> verify 0.2 MB | Success
+        --------- beginning of main / I/BackgroundDexOptService( 3559): Performing idle optimizations / D/BackgroundDexOptService( 3559): Unsused Packages com.android.ons,com.android.storagemanager,com.android.printspooler,android.ext.services,com.android.pacprocessor,com.android.permissioncontroller,com.android.wallpaper.livepicker,com.android.systemui.emulation.pixel_2_xl,com.android.theme.icon_pack.circular.themepicker,com.android.internal.systemui.navbar.gestural_narrow_back,com.android.providers.telephony,com.android.contacts,com.tj.optimized.hog1,com.android.deskclock,com.android.dreams.phototable,com.tj.optimized.hog5,com.tj.optimized.hog4,com.tj.optimized.hog3,com.tj.optimized.hog2,com.andro
+| under the low mark: 243 MB | verify 26.0 -> verify 26.0 MB | verify 11.5 -> verify 11.5 MB | verify 0.2 -> verify 0.2 MB | Success
+        --------- beginning of main / I/BackgroundDexOptService( 3559): Performing idle optimizations / D/BackgroundDexOptService( 3559): Unsused Packages com.android.ons,com.android.storagemanager,com.android.printspooler,android.ext.services,com.android.pacprocessor,com.android.permissioncontroller,com.android.wallpaper.livepicker,com.android.systemui.emulation.pixel_2_xl,com.android.theme.icon_pack.circular.themepicker,com.android.internal.systemui.navbar.gestural_narrow_back,com.android.providers.telephony,com.android.contacts,com.tj.optimized.hog1,com.android.deskclock,com.android.dreams.phototable,com.tj.optimized.hog5,com.tj.optimized.hog4,com.tj.optimized.hog3,com.tj.optimized.hog2,com.andro
+
+RESULT storage
+| free storage | org.telegram.messenger.web (used today) | net.thunderbird.android (not used for 12 days) | io.github.tjshea90.ytlite (not used for 12 days) |
+| - | - | - | - |
+| plenty: 5626 MB | speed-profile 32.2 -> speed-profile 32.2 MB | speed-profile 26.8 -> speed-profile 26.8 MB | speed-profile 35.3 -> speed-profile 35.3 MB |
+| under twice the low mark: 532 MB | speed-profile 32.2 -> speed-profile 32.2 MB | speed-profile 26.8 -> verify 11.5 MB | speed-profile 35.3 -> verify 0.2 MB |
+| under the low mark: 243 MB | verify 26.0 -> verify 26.0 MB | verify 11.5 -> verify 11.5 MB | verify 0.2 -> verify 0.2 MB |
+      (120 s)

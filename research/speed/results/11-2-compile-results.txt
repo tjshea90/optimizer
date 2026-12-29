@@ -1,0 +1,44 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1241576 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install thunderbird.apk 11 MB: Success 3 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe net.thunderbird.android
+
+== compile
+      just installed: net.thunderbird.android: speed-profile (install) 13.0 MB
+      net.thunderbird.android: profile 14967 bytes; the ordinary app sees: ['state a12 net.thunderbird.android x86 size=254964 level=speed-profile']
+      processors: 4 at 40 %; fixed work 439 ms
+      processors: 4 at 100 %; fixed work 169 ms
+      processors: 4 at 40 %; fixed work 410 ms
+      ['compile c00 net.thunderbird.android speed-profile uid=10121 ms=13825 said=[Success rc=0]']; all processors 15960 ms, 15 s at the slowed speed; Android says speed-profile (unknown); the ordinary app sees ['state b00 net.thunderbird.android FAILED java.io.FileNotFoundException: /data/app/net.thunderbird.android-eBp4Tizh5V0G5A-9Y_jmpA==/oat/x86/base.odex: open failed: EACCES (Permission denied)']
+      asked once more, nothing new to do: ['compile n00 net.thunderbird.android speed-profile uid=10121 ms=82 said=[Success rc=0]']; all processors 310 ms, 2 s
+      processors: 4 at 100 %; fixed work 168 ms
+      processors: 4 at 40 %; fixed work 449 ms
+      processors: 4 at 100 %; fixed work 175 ms
+      processors: 4 at 40 %; fixed work 432 ms
+      processors: 4 at 100 %; fixed work 170 ms
+      processors: 4 at 40 %; fixed work 442 ms
+      processors: 4 at 100 %; fixed work 169 ms
+      processors: 4 at 40 %; fixed work 436 ms
+      processors: 4 at 100 %; fixed work 175 ms
+      processors: 4 at 40 %; fixed work 409 ms
+      processors: 4 at 100 %; fixed work 175 ms
+      whole app compiled at full speed: 7 s, processors 22830 ms
+      processors: 4 at 40 %; fixed work 414 ms
+      processors: 4 at 100 %; fixed work 175 ms
+| net.thunderbird.android | as installed | 1406 [1346-1500] | 4156 [3951-4607] | 42 | 12.4 |
+| net.thunderbird.android | compiled | 1192 [1096-1305] | 2814 [2673-3171] | 53 | 26.9 |
+| net.thunderbird.android | whole | 1202 [1129-1449] | 2789 [2579-3197] | 78 | 61.8 |
+
+RESULT compile (12 starts per state, whole: 6; processors at 40 %)
+| app | state | start to screen, ms | processor time in the first 5 s, ms | memory, MB | machine code, MB |
+| - | - | - | - | - | - |
+| net.thunderbird.android | as installed | 1406 [1346-1500] | 4156 [3951-4607] | 42 | 12.4 |
+| net.thunderbird.android | compiled | 1192 [1096-1305] | 2814 [2673-3171] | 53 | 26.9 |
+| net.thunderbird.android | whole | 1202 [1129-1449] | 2789 [2579-3197] | 78 | 61.8 |
+      (404 s)

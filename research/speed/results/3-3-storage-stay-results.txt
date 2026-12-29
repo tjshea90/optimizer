@@ -1,0 +1,51 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1231320 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install telegram.apk 93 MB: Success 4 s
+      install thunderbird.apk 11 MB: Success 1 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite net.thunderbird.android org.telegram.messenger.web
+
+== storage
+      /data 5951 MB, free 5726 MB; Android calls it low under 297 MB; an app is unused after 10 days
+      compiled: org.telegram.messenger.web speed-profile 32.2 MB; net.thunderbird.android speed-profile 26.7 MB; io.github.tjshea90.ytlite speed-profile 35.1 MB
+      date now Sun Jan 10 18:54:53 UTC 2027
+| plenty: 5626 MB | speed-profile 32.2 -> speed-profile 32.2 MB | speed-profile 26.7 -> speed-profile 26.7 MB | speed-profile 35.1 -> speed-profile 35.1 MB | Success
+        --------- beginning of main / I/BackgroundDexOptService( 3428): Performing idle optimizations / D/BackgroundDexOptService( 3428): Unsused Packages com.android.ons,com.android.storagemanager,com.android.printspooler,android.ext.services,com.android.pacprocessor,com.android.permissioncontroller,com.android.wallpaper.livepicker,com.android.systemui.emulation.pixel_2_xl,com.android.theme.icon_pack.circular.themepicker,com.android.internal.systemui.navbar.gestural_narrow_back,com.android.providers.telephony,com.android.contacts,com.tj.optimized.hog1,com.android.deskclock,com.android.dreams.phototable,com.tj.optimized.hog5,com.tj.optimized.hog4,com.tj.optimized.hog3,com.tj.optimized.hog2,com.andro
+| under twice the low mark: 4571 MB | speed-profile 32.2 -> speed-profile 32.2 MB | speed-profile 26.7 -> speed-profile 26.7 MB | speed-profile 35.1 -> speed-profile 35.1 MB | Success
+        --------- beginning of main / I/BackgroundDexOptService( 3428): Performing idle optimizations / D/BackgroundDexOptService( 3428): Unsused Packages com.android.ons,com.android.storagemanager,com.android.printspooler,android.ext.services,com.android.pacprocessor,com.android.permissioncontroller,com.android.wallpaper.livepicker,com.android.systemui.emulation.pixel_2_xl,com.android.theme.icon_pack.circular.themepicker,com.android.internal.systemui.navbar.gestural_narrow_back,com.android.providers.telephony,com.android.contacts,com.tj.optimized.hog1,com.android.deskclock,com.android.dreams.phototable,com.tj.optimized.hog5,com.tj.optimized.hog4,com.tj.optimized.hog3,com.tj.optimized.hog2,com.andro
+| under the low mark: 4333 MB | verify 26.0 -> speed-profile 32.4 MB | verify 11.5 -> speed-profile 26.7 MB | verify 0.2 -> speed-profile 35.1 MB | Success
+        --------- beginning of main / I/BackgroundDexOptService( 3428): Performing idle optimizations / D/BackgroundDexOptService( 3428): Unsused Packages com.android.ons,com.android.storagemanager,com.android.printspooler,android.ext.services,com.android.pacprocessor,com.android.permissioncontroller,com.android.wallpaper.livepicker,com.android.systemui.emulation.pixel_2_xl,com.android.theme.icon_pack.circular.themepicker,com.android.internal.systemui.navbar.gestural_narrow_back,com.android.providers.telephony,com.android.contacts,com.tj.optimized.hog1,com.android.deskclock,com.android.dreams.phototable,com.tj.optimized.hog5,com.tj.optimized.hog4,com.tj.optimized.hog3,com.tj.optimized.hog2,com.andro
+
+RESULT storage
+| free storage | org.telegram.messenger.web (used today) | net.thunderbird.android (not used for 12 days) | io.github.tjshea90.ytlite (not used for 12 days) |
+| - | - | - | - |
+| plenty: 5626 MB | speed-profile 32.2 -> speed-profile 32.2 MB | speed-profile 26.7 -> speed-profile 26.7 MB | speed-profile 35.1 -> speed-profile 35.1 MB |
+| under twice the low mark: 4571 MB | speed-profile 32.2 -> speed-profile 32.2 MB | speed-profile 26.7 -> speed-profile 26.7 MB | speed-profile 35.1 -> speed-profile 35.1 MB |
+| under the low mark: 4333 MB | verify 26.0 -> speed-profile 32.4 MB | verify 11.5 -> speed-profile 26.7 MB | verify 0.2 -> speed-profile 35.1 MB |
+      (144 s)
+
+== stay
+| foreground service | nothing | runs True, service True, alarms 2 | runs True, service True, alarms 3 |
+      what an app with Usage access sees: usage u1 io.github.tjshea90.ytlite service=0s visible=24s lastVisible=377s ago / usage u1 net.thunderbird.android service=0s visible=24s lastVisible=402s ago / usage u1 org.telegram.messenger.web service=0s visible=34s lastVisible=359s ago / usage u1 com.android.launcher3 service=0s visible=387s lastVisible=0s ago / usage u1 com.android.provision service=0s visible=0s lastVisible=469s ago / usage u1 com.android.sdksetup service=0s visible=0s lastVisible=470s ago / usage u1 com.tj.optimized.hog1 service=0s visible=9s lastVisible=150s ago / usage u1 com.android.settings service=0s visible=3s lastVisible=469s ago / usage u1 end 29
+| foreground service | force stop | runs False, service False, alarms 0 | runs True, service True, alarms 2 |
+| foreground service | restricted | runs True, service True, alarms 2 | runs True, service True, alarms 3 |
+| background service | nothing | runs True, service True, alarms 2 | runs True, service True, alarms 3 |
+| background service | force stop | runs False, service False, alarms 0 | runs True, service True, alarms 2 |
+| background service | restricted | runs True, service True, alarms 2 | runs True, service True, alarms 3 |
+
+RESULT stay (150 s after leaving the app)
+| kind | what was done | then | after it was opened once more |
+| - | - | - | - |
+| foreground service | nothing | runs True, service True, alarms 2 | runs True, service True, alarms 3 |
+| foreground service | force stop | runs False, service False, alarms 0 | runs True, service True, alarms 2 |
+| foreground service | restricted | runs True, service True, alarms 2 | runs True, service True, alarms 3 |
+| background service | nothing | runs True, service True, alarms 2 | runs True, service True, alarms 3 |
+| background service | force stop | runs False, service False, alarms 0 | runs True, service True, alarms 2 |
+| background service | restricted | runs True, service True, alarms 2 | runs True, service True, alarms 3 |
+      (1859 s)

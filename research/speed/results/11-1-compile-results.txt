@@ -1,0 +1,44 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1230436 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install telegram.apk 93 MB: Success 8 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe org.telegram.messenger.web
+
+== compile
+      just installed: org.telegram.messenger.web: speed-profile (install) 30.4 MB
+      org.telegram.messenger.web: profile 12783 bytes; the ordinary app sees: ['state a12 org.telegram.messenger.web x86 size=547572 level=speed-profile']
+      processors: 4 at 40 %; fixed work 532 ms
+      processors: 4 at 100 %; fixed work 397 ms
+      processors: 4 at 40 %; fixed work 563 ms
+      ['compile c00 org.telegram.messenger.web speed-profile uid=10121 ms=23940 said=[Success rc=0]']; all processors 33400 ms, 25 s at the slowed speed; Android says speed-profile (unknown); the ordinary app sees ['state b00 org.telegram.messenger.web FAILED java.io.FileNotFoundException: /data/app/org.telegram.messenger.web-qdxR7Ej4b5N2KIPvxmFHGw==/oat/x86/base.odex: open failed: EACCES (Permission denied)']
+      asked once more, nothing new to do: ['compile n00 org.telegram.messenger.web speed-profile uid=10121 ms=114 said=[Success rc=0]']; all processors 560 ms, 1 s
+      processors: 4 at 100 %; fixed work 207 ms
+      processors: 4 at 40 %; fixed work 555 ms
+      processors: 4 at 100 %; fixed work 455 ms
+      processors: 4 at 40 %; fixed work 541 ms
+      processors: 4 at 100 %; fixed work 412 ms
+      processors: 4 at 40 %; fixed work 567 ms
+      processors: 4 at 100 %; fixed work 443 ms
+      processors: 4 at 40 %; fixed work 539 ms
+      processors: 4 at 100 %; fixed work 365 ms
+      processors: 4 at 40 %; fixed work 541 ms
+      processors: 4 at 100 %; fixed work 314 ms
+      whole app compiled at full speed: 61 s, processors 154010 ms
+      processors: 4 at 40 %; fixed work 870 ms
+      processors: 4 at 100 %; fixed work 415 ms
+| org.telegram.messenger.web | as installed | 6762 [6313-7703] | 18267 [17043-19555] | 74 | 27.0 |
+| org.telegram.messenger.web | compiled | 6369 [6077-6631] | 16896 [16486-18113] | 71 | 32.3 |
+| org.telegram.messenger.web | whole | 6139 [5858-6179] | 15669 [15110-16125] | 153 | 129.4 |
+
+RESULT compile (12 starts per state, whole: 6; processors at 40 %)
+| app | state | start to screen, ms | processor time in the first 5 s, ms | memory, MB | machine code, MB |
+| - | - | - | - | - | - |
+| org.telegram.messenger.web | as installed | 6762 [6313-7703] | 18267 [17043-19555] | 74 | 27.0 |
+| org.telegram.messenger.web | compiled | 6369 [6077-6631] | 16896 [16486-18113] | 71 | 32.3 |
+| org.telegram.messenger.web | whole | 6139 [5858-6179] | 15669 [15110-16125] | 153 | 129.4 |
+      (751 s)

@@ -1,0 +1,44 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1267716 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install ytlite.apk 7 MB: Success 2 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite
+
+== compile
+      just installed: io.github.tjshea90.ytlite: speed-profile (install) 0.2 MB
+      io.github.tjshea90.ytlite: profile 13476 bytes; the ordinary app sees: ['state a12 io.github.tjshea90.ytlite FAILED java.io.FileNotFoundException: /data/app/io.github.tjshea90.ytlite-kCvuaoVRIcoE0H7VNjOuAg==/oat/x86/base.odex: open failed: EACCES (Permission denied)']
+      processors: 4 at 40 %; fixed work 560 ms
+      processors: 4 at 100 %; fixed work 217 ms
+      processors: 4 at 40 %; fixed work 547 ms
+      ['compile c00 io.github.tjshea90.ytlite speed-profile uid=10121 ms=20914 said=[Success rc=0]']; all processors 29460 ms, 22 s at the slowed speed; Android says speed-profile (unknown); the ordinary app sees ['state b00 io.github.tjshea90.ytlite FAILED java.io.FileNotFoundException: /data/app/io.github.tjshea90.ytlite-kCvuaoVRIcoE0H7VNjOuAg==/oat/x86/base.odex: open failed: EACCES (Permission denied)']
+      asked once more, nothing new to do: ['compile n00 io.github.tjshea90.ytlite speed-profile uid=10121 ms=117 said=[Success rc=0]']; all processors 280 ms, 2 s
+      processors: 4 at 100 %; fixed work 232 ms
+      processors: 4 at 40 %; fixed work 548 ms
+      processors: 4 at 100 %; fixed work 217 ms
+      processors: 4 at 40 %; fixed work 553 ms
+      processors: 4 at 100 %; fixed work 218 ms
+      processors: 4 at 40 %; fixed work 574 ms
+      processors: 4 at 100 %; fixed work 232 ms
+      processors: 4 at 40 %; fixed work 548 ms
+      processors: 4 at 100 %; fixed work 217 ms
+      processors: 4 at 40 %; fixed work 561 ms
+      processors: 4 at 100 %; fixed work 225 ms
+      whole app compiled at full speed: 5 s, processors 17040 ms
+      processors: 4 at 40 %; fixed work 543 ms
+      processors: 4 at 100 %; fixed work 217 ms
+| io.github.tjshea90.ytlite | as installed | 3111 [3038-3198] | 3864 [3647-3975] | 35 | 0.2 |
+| io.github.tjshea90.ytlite | compiled | 2382 [2214-2496] | 2600 [2417-2855] | 60 | 35.8 |
+| io.github.tjshea90.ytlite | whole | 2672 [2650-2875] | 2946 [2862-3280] | 56 | 33.0 |
+
+RESULT compile (12 starts per state, whole: 6; processors at 40 %)
+| app | state | start to screen, ms | processor time in the first 5 s, ms | memory, MB | machine code, MB |
+| - | - | - | - | - | - |
+| io.github.tjshea90.ytlite | as installed | 3111 [3038-3198] | 3864 [3647-3975] | 35 | 0.2 |
+| io.github.tjshea90.ytlite | compiled | 2382 [2214-2496] | 2600 [2417-2855] | 60 | 35.8 |
+| io.github.tjshea90.ytlite | whole | 2672 [2650-2875] | 2946 [2862-3280] | 56 | 33.0 |
+      (483 s)

@@ -1,0 +1,21 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== calls2
+      button at (300, 293)
+PASS  lab.three after 0.68 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 1.66  apps: over, the owner went somewhere else
+PASS  lab.three after 1.05 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 1.80  apps: over, the owner went somewhere else
+PASS  lab.three after 1.42 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 1.75  apps: over, the owner went somewhere else
+PASS  lab.three after 1.79 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 2.41  apps: over, the owner went somewhere else
+PASS  lab.three after 2.16 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 2.81  apps: over, the owner went somewhere else
+PASS  lab.three after 2.53 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 2.71  apps: over, the owner went somewhere else
+PASS  lab.three after 2.90 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 3.18  apps: over, the owner went somewhere else
+PASS  lab.three after 3.27 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 3.46  apps: over, the owner went somewhere else
+PASS  lab.three after 3.64 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 4.33  apps: over, the owner went somewhere else
+PASS  lab.three after 4.01 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 4.72  apps: over, the owner went somewhere else
+PASS  lab.three after 4.38 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 5.24  apps: over, the owner went somewhere else
+PASS  lab.three after 4.75 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 5.55  apps: over, the owner went somewhere else
+PASS  lab.three after 5.12 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 5.83  apps: over, the owner went somewhere else
+PASS  lab.three after 5.49 s  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen [] 5.63  apps: over, the owner went somewhere else
+      (287 s)
+
+all passed

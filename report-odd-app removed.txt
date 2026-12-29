@@ -1,0 +1,40 @@
+   0.00  Optimized 1.0, 2026-12-29 20:33:05
+   0.00  clipboard: empty
+   0.00  who is in front: Android tells always
+   0.00  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.02  apps: 6 to visit, 3 asleep already, 0 caches empty already, 0 kept awake
+   0.48    App info asked for
+   2.23    Force stop pressed
+   2.75    OK pressed
+   3.33  com.android.calendar: 2415 ms
+   3.38    App info asked for
+   3.94    Force stop pressed
+   4.11    OK pressed
+   4.53  com.android.gallery3d: 885 ms
+   4.56    App info asked for
+   4.99    Force stop pressed
+   5.32    OK pressed
+   5.75    Storage pressed
+   6.21    Clear cache pressed
+   6.29  com.tj.optimized.lab.one: 1671 ms
+   6.33    App info asked for
+   6.96    Storage pressed
+   7.31    Clear cache pressed
+   7.40  com.tj.optimized.lab.three: 1022 ms
+   7.45    App info asked for
+  16.51    App info asked for
+  25.61  com.tj.optimized.lab.two: 18195 ms, its page in Settings did not open
+  25.63    in front: com.tj.optimized
+  25.83    App info asked for
+  26.46    Force stop pressed
+  26.63    OK pressed
+  26.93  com.android.messaging: 852 ms
+  27.13  apps: over, all visited
+  27.13  com.android.calendar: sleep done, 
+  27.13  com.android.gallery3d: sleep done, 
+  27.13  com.tj.optimized.lab.one: sleep done, cache done 6160384 -&gt; 40960 B
+  27.13  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+  27.13  com.tj.optimized.lab.two: sleep FAILED, cache FAILED 6160384 -&gt; -1 B (its page in Settings did not open)
+  27.13  com.android.messaging: sleep done, 
+  27.13  over after 27130 ms, freed 12238848 B
+    

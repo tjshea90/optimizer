@@ -224,6 +224,9 @@ def part_compile():
                     if r == 0:
                         say(f'      {x[:1]}; all processors {busy() - b} ms, {time.time() - t:.0f} s at the slowed speed; Android says {status(p)} ({reason(p)}); the ordinary app sees '
                             f'{probe("state", f"b{n}{r}", 20, pkg=p)[:1]}')
+                        b, t = busy(), time.time()
+                        x = probe('compile', f'n{n}{r}', 900, pkg=p, filter='speed-profile', force=False)
+                        say(f'      asked once more, nothing new to do: {x[:1]}; all processors {busy() - b} ms, {time.time() - t:.0f} s')
                         throttle(None)
                 size[s] = odex(p)
                 throttle(SLOW)
@@ -435,7 +438,7 @@ def picture(n):
 class Site(http.server.BaseHTTPRequestHandler):
     """A page like many: 5 scripts, 2 style sheets, 30 pictures, all of which a browser may keep. Every answer takes 120 ms and comes at about 8 Mbit/s, like a phone's hotspot."""
     protocol_version = 'HTTP/1.1'
-    done, asked = [], []
+    done, asked, up = [], [], None
 
     def do_GET(self):
         p, keep, typ, body = self.path, True, 'text/plain', b''
@@ -507,8 +510,9 @@ def part_page():
 def brave():
     """Starts the web server and takes Brave past its welcome pages."""
     p = BRAVE
-    s = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
-    threading.Thread(target=s.serve_forever, daemon=True).start()
+    if not Site.up:
+        Site.up = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
+        threading.Thread(target=Site.up.serve_forever, daemon=True).start()
     adb('reverse', 'tcp:8123', 'tcp:8123')
     for k in ('chrome-command-line', 'brave-command-line'):
         sh(f"echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/{k}; chmod 644 /data/local/tmp/{k}")

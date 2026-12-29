@@ -60,7 +60,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 10
       matrix:
         line: ${{ fromJSON(needs.groups.outputs.list) }}
     env:

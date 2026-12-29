@@ -1,0 +1,56 @@
+   0.00  Optimized 1.0, 2026-12-29 18:58:00
+   0.00  clipboard: empty
+   0.04  apps: 9 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.07  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.47    App info asked for
+   2.15    Force stop pressed
+   2.58    OK pressed
+   2.95  com.android.calendar: 2424 ms
+   2.97    App info asked for
+   3.65    Force stop pressed
+   3.90    OK pressed
+   4.28  com.android.camera2: 1014 ms
+   4.30    App info asked for
+   4.90    Force stop pressed
+   5.21    OK pressed
+   5.59  com.android.deskclock: 995 ms
+   5.61    App info asked for
+   6.08    Force stop pressed
+   6.18    OK pressed
+   6.70  com.android.contacts: 594 ms
+   6.72    App info asked for
+   7.25    Force stop pressed
+   7.38    OK pressed
+   7.75  com.android.gallery3d: 680 ms
+   7.77    App info asked for
+   8.19    Force stop pressed
+   8.31    OK pressed
+   8.60    Storage pressed
+   8.93    Clear cache pressed
+   9.01  com.tj.optimized.lab.one: 1170 ms
+   9.05    App info asked for
+   9.59    Storage pressed
+   9.98    Clear cache pressed
+  10.10  com.tj.optimized.lab.three: 1038 ms
+  10.28    App info asked for
+  10.82    Force stop pressed
+  11.01    OK pressed
+  11.48    Storage pressed
+  11.79    Clear cache pressed
+  11.99  com.tj.optimized.lab.two: 1663 ms
+  12.19    App info asked for
+  12.87    Force stop pressed
+  13.11    OK pressed
+  13.36  com.android.dialer: 977 ms
+  13.50  apps: over, all visited
+  13.50  com.android.calendar: sleep done, 
+  13.50  com.android.camera2: sleep done, 
+  13.50  com.android.deskclock: sleep done, 
+  13.50  com.android.contacts: sleep done, 
+  13.50  com.android.gallery3d: sleep done, 
+  13.50  com.tj.optimized.lab.one: sleep done, cache done 6160384 -&gt; 40960 B
+  13.50  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+  13.50  com.tj.optimized.lab.two: sleep done, cache done 6160384 -&gt; 40960 B
+  13.50  com.android.dialer: sleep done, 
+  13.50  over after 13500 ms, freed 18358272 B
+    

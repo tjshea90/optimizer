@@ -1,8 +1,13 @@
 package com.tj.optimized;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import org.junit.Test;
 
 public class TuneTest {
@@ -23,5 +28,20 @@ public class TuneTest {
         assertTrue("tuned by Android, never by this app", Tune.due(NOW, NOW - 9 * DAY, NOW - HOUR, true, 0, true));
         assertTrue("updated since", Tune.due(NOW, NOW - 2 * HOUR, NOW - HOUR, true, NOW - 3 * HOUR, false));
         assertTrue("the clock was set back", Tune.due(NOW, NOW - 9 * DAY, NOW - HOUR, true, NOW + DAY, true));
+    }
+
+    @Test
+    public void whatAnInstallLeavesBehindIsNotTuned() throws IOException {
+        File app = Files.createTempDirectory("app").toFile(), apk = new File(app, "base.apk"), oat = new File(app, "oat/arm/base.odex");
+        assertEquals("no such file", Tune.UNKNOWN, Tune.state(apk));
+        assertTrue(oat.getParentFile().mkdirs());
+        assertEquals("Android writes this at every install, and compiles nothing", Tune.PLAIN, says(apk, oat, "speed-profile"));
+        assertEquals(Tune.PLAIN, says(apk, oat, "quicken"));
+        assertEquals("compiled whole", Tune.TUNED, says(apk, oat, "speed"));
+    }
+
+    private static int says(File apk, File oat, String filter) throws IOException {
+        Files.write(oat.toPath(), ("\177ELF...classpath\0PCL[]\0compiler-filter\0" + filter + "\0concurrent-copying\0true\0").getBytes(StandardCharsets.ISO_8859_1));
+        return Tune.state(apk);
     }
 }

@@ -67,7 +67,7 @@ final class Run {
     static final int ALL = 0, NO_SERVICE = 1, STOPPED = 2, LEFT = 3, SCREEN_OFF = 4, SETTINGS_DIFFERENT = 5, NOT_ASKED = 6;
 
     /** The run that goes on, or the last one of this process. Main thread only. */
-    static Run current;
+    static volatile Run current;
 
     static final Handler MAIN = new Handler(Looper.getMainLooper());
 
@@ -77,7 +77,7 @@ final class Run {
     final long started = System.currentTimeMillis();
     private final long startedUp = SystemClock.elapsedRealtime();
     private long endedUp;
-    int state = WORKING;
+    volatile int state = WORKING;
 
     List<Job> jobs;                 // null until they are known
     int at = -1;                    // the job being worked on
@@ -111,7 +111,8 @@ final class Run {
     }
 
     static boolean isWorking() {
-        return current != null && current.state == WORKING;
+        Run r = current;
+        return r != null && r.state == WORKING;
     }
 
     /** @param withApps false when the owner chose to go on without the accessibility service. */
@@ -273,7 +274,7 @@ final class Run {
         long now = System.currentTimeMillis();
         new Choice(c).setLast(now, freed(), exact(), report);
         tell();
-        if (ended == ALL && MainActivity.isFront()) thread("tune", () -> tune(now));
+        if (ended == ALL && !stopAsked && MainActivity.isFront()) thread("tune", () -> tune(now));
     }
 
     /**
@@ -294,12 +295,10 @@ final class Run {
             int n = i, before = done;
             MAIN.post(() -> tuning(a.label, n, apps.size(), before));
             long from = SystemClock.elapsedRealtime();
-            boolean ok = Tune.ask(a.pkg, true);
-            note("tune " + a.pkg + ": " + (ok ? "" : "FAILED, ") + (SystemClock.elapsedRealtime() - from) + " ms");
-            if (!ok || Tune.state(a.info) == Tune.PLAIN) continue;      // nothing to go by yet: Android notes the use of an app a little later
-            choice.setTunedAt(a.pkg, System.currentTimeMillis());
-            if (choice.tunes(a.pkg)) done++;
-            else if (Tune.ask(a.pkg, false)) choice.setTunedAt(a.pkg, 0);       // unticked meanwhile
+            boolean ok = Tune.tune(choice, a);
+            note("tune " + a.pkg + ": " + (ok ? "" : "FAILED or nothing to go by yet, ") + (SystemClock.elapsedRealtime() - from) + " ms");
+            if (ok && choice.tunes(a.pkg)) done++;
+            else if (ok) Tune.undo(c, a.pkg);       // unticked meanwhile
         }
         if (!roomy) note("tune: less than 1 GB is free");
         int all = done;

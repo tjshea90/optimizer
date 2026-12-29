@@ -18,7 +18,7 @@ final class Use {
 
     /** When its screen was last seen; 0 when Android remembers no time. */
     long opened;
-    /** Over the last seven days: its screen in front; a service of it running for the owner to know of; bytes over Wi-Fi without either. */
+    /** Over the last seven days: its screen in front; a service of it running, as its notice says, without its screen; bytes over Wi-Fi without either. */
     long front, background, bytes;
 
     /** @return null without "Usage access". */
@@ -33,9 +33,10 @@ final class Use {
             if (s.getTotalTimeVisible() > 0 || s.getTotalTimeInForeground() > 0) u.opened = Math.max(u.opened, Math.max(s.getLastTimeVisible(), s.getLastTimeUsed()));
         }
         for (UsageStats s : m.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, now - WEEK_MS, now + 1_000)) {
+            if (s.getFirstTimeStamp() < now - WEEK_MS) continue;        // the day that had begun before
             Use u = of(out, s.getPackageName());
             u.front += s.getTotalTimeInForeground();
-            u.background += s.getTotalTimeForegroundServiceUsed();
+            u.background += Math.max(0, s.getTotalTimeForegroundServiceUsed() - s.getTotalTimeVisible());
         }
         return out;
     }

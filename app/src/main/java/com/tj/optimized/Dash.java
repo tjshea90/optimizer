@@ -2,6 +2,7 @@ package com.tj.optimized;
 
 import android.content.Context;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
@@ -83,6 +84,8 @@ final class Dash extends ViewGroup {
             sweep.setOnClickListener(v -> taps.clean());
             gear.setOnClickListener(v -> taps.gear());
             note.setOnClickListener(v -> taps.note());
+            sub.setOnClickListener(v -> taps.note());
+            sub.setClickable(false);
             for (int i = 0; i < 4; i++) {
                 int which = i;
                 cells[i].setOnClickListener(v -> taps.cell(which));
@@ -221,7 +224,7 @@ final class Dash extends ViewGroup {
         if (r.stopAsked()) headline(c.getString(R.string.stopping), "", false);
         else if (r.jobs == null) headline(c.getString(R.string.working), c.getString(R.string.working_apps), false);
         else if (r.at >= 0 && r.at < r.jobs.size()) {
-            headline(r.jobs.get(r.at).app.label, c.getString(r.onCache ? R.string.doing_cache : R.string.doing_sleep), false);
+            headline(r.jobs.get(r.at).app.label, c.getString(!r.onCache ? R.string.doing_sleep : Tune.busy() ? R.string.doing_wait : R.string.doing_cache), false);
         } else if (r.at < 0) headline(c.getString(R.string.working), c.getString(R.string.working_apps), false);
         else headline(c.getString(R.string.working), c.getString(r.files == null ? R.string.working_files : R.string.working_end), false);
         row(!r.stopAsked(), "");
@@ -234,12 +237,6 @@ final class Dash extends ViewGroup {
         sweep.over(whole, c.getString(R.string.clean), animate);
         sweep.setContentDescription(c.getString(R.string.done) + ". " + c.getString(R.string.clean));
         String time = Look.time(c, r.took());
-        // Below the result: Android preparing apps, with Stop. The button above is free for another cleanup meanwhile.
-        String more = r.tuning != null ? "\n" + c.getString(R.string.tuning, r.tuning, r.tuneAt + 1, r.tuneAll)
-                : r.tuned > 0 ? "\n" + c.getResources().getQuantityString(R.plurals.tuned, r.tuned, r.tuned) : "";
-        if (r.freed() >= 100_000) headline(Look.size(c, r.freed()), c.getString(R.string.freed_in, time) + more, true);
-        else headline(c.getString(whole ? R.string.done : R.string.note_stopped), whole ? c.getString(R.string.done_in, time) + more : "", false);
-        setKeepScreenOn(r.tuning != null);
         int bad = r.failures();
         String n = r.ended == Run.NO_SERVICE || r.ended == Run.NOT_ASKED ? c.getString(R.string.note_switch)
                 : r.ended == Run.SETTINGS_DIFFERENT ? c.getString(R.string.note_different)
@@ -248,7 +245,22 @@ final class Dash extends ViewGroup {
                 : bad > 0 ? c.getResources().getQuantityString(R.plurals.note_failed, bad, bad)
                 : r.ended == Run.STOPPED && r.freed() >= 100_000 ? c.getString(R.string.note_stopped)
                 : r.keptAwake > 0 ? c.getResources().getQuantityString(R.plurals.note_kept, r.keptAwake, r.keptAwake) : "";
-        row(r.tuning != null, r.tuning != null ? "" : n.isEmpty() && r.noRoom && r.tuned == 0 ? c.getString(R.string.note_room) : n);
+        // Below the result: Android tuning apps, with Stop. The button above is free for another cleanup meanwhile. A word to the owner goes first.
+        boolean tuning = r.tuning != null, told = tuning && !n.isEmpty();
+        SpannableStringBuilder small = new SpannableStringBuilder(whole ? c.getString(r.freed() >= 100_000 ? R.string.freed_in : R.string.done_in, time)
+                : r.freed() >= 100_000 ? c.getString(R.string.freed_in, time) : "");
+        if (told) {
+            int from = small.append("\n").length();
+            small.append(n);
+            small.setSpan(new ForegroundColorSpan(Look.AMBER), from, small.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            small.setSpan(new RelativeSizeSpan(.94f), from, small.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        } else if (tuning) small.append("\n").append(c.getString(R.string.tuning, r.tuning, r.tuneAt + 1, r.tuneAll));
+        else if (r.tuned > 0) small.append("\n").append(c.getResources().getQuantityString(R.plurals.tuned, r.tuned, r.tuned));
+        if (r.freed() >= 100_000) headline(Look.size(c, r.freed()), small, true);
+        else headline(c.getString(whole ? R.string.done : R.string.note_stopped), small, false);
+        sub.setClickable(told && taps != null);
+        setKeepScreenOn(tuning);
+        row(tuning, tuning ? "" : n.isEmpty() && r.noRoom && r.tuned == 0 ? c.getString(R.string.note_room) : n);
         cells(r);
     }
 
@@ -294,7 +306,7 @@ final class Dash extends ViewGroup {
 
     // ---------------------------------------------------------------------------------------------- the lines of text
 
-    private void headline(String big, String small, boolean amount) {
+    private void headline(String big, CharSequence small, boolean amount) {
         CharSequence h = big;
         if (amount) {       // "312 MB": the unit small and soft beside the number
             int cut = 0;
@@ -311,6 +323,7 @@ final class Dash extends ViewGroup {
         head.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size);
         if (!TextUtils.equals(head.getText().toString(), big)) head.setText(h);
         if (!TextUtils.equals(sub.getText(), small)) sub.setText(small);
+        sub.setClickable(false);
     }
 
     /** Under the big line there is Stop while it works, and otherwise a word to the owner if one is needed. */

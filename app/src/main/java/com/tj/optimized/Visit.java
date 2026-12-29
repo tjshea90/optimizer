@@ -199,6 +199,7 @@ final class Visit {
             cache = DONE;
             return end();
         }
+        if (s.held) phaseAt = lastPress = now;
         if (now - phaseAt >= CLEARING_MS) return cacheFailed("clearing its cache took over a minute and a half");
         // Turning the tablet builds the page anew, and the new one does not know that its cache is being cleared. A second press does no harm.
         if (s.page && s.clear == Screen.ON && (refused ? again(now) : presses < 3 && now - lastPress >= CLEAR_AGAIN_MS)) return repeat(now, PRESS_CLEAR);

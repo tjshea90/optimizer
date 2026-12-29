@@ -81,6 +81,7 @@
         <item quantity="other">%d apps were left awake, because the tablet needs them now</item>
     </plurals>
 
+    <string name="doing_wait">Waiting until Android has finished tuning</string>
     <string name="tuning">Tuning %1$s, %2$d of %3$d</string>
     <plurals name="tuned">
         <item quantity="one">%d app tuned</item>
@@ -141,7 +142,7 @@
     <string name="pick_cache_text">Only temporary files go. Logins, cookies, history, open tabs and settings stay. The next start of a cleared app can take a little longer.</string>
     <string name="pick_sleep_text">A sleeping app does nothing until you open it again: no notifications, messages, alarms, music or downloads. Its data stays.</string>
     <string name="pick_sleep_measure">With \"See how big caches are\" switched on in the settings, this list also shows which apps run without you using them.</string>
-    <string name="pick_tune_text">Android prepares the parts of an app that you use, so the app opens a little faster. This runs after a cleanup, about half a minute for each new app. Untick an app to undo it.</string>
+    <string name="pick_tune_text">Android prepares the parts of an app that you use, so the app opens a little faster. This runs after a cleanup while you stay on its result, about half a minute for each new app. Untick an app to undo it.</string>
     <string name="all">All</string>
     <string name="none">None</string>
     <string name="tab_cache">Cache</string>
@@ -155,8 +156,9 @@
     <string name="opened_days">opened %d days ago</string>
     <string name="opened_long">not opened for over two months</string>
     <string name="opened_never">never opened</string>
-    <string name="unseen">%s in the background this week</string>
-    <string name="unseen_both">%1$s and %2$s</string>
+    <string name="unseen">Background this week: %s</string>
+    <string name="unseen_both">%1$s, %2$s</string>
+    <string name="loaded">%s loaded</string>
     <string name="min">%d min</string>
     <string name="hours">%d h</string>
     <string name="head_unused">Busy, but not opened for a week</string>

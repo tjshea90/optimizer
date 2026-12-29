@@ -7,7 +7,7 @@ import java.util.Set;
 
 /** What the owner has chosen, and the last result. Kept in one small file. */
 final class Choice {
-    private static final String CACHE = "cache", CACHE_NOT = "cache_not", SLEEP = "sleep", INSTALLERS = "installers", TUNE = "tune", TUNED_AT = "tuned ";
+    private static final String CACHE = "cache", CACHE_NOT = "cache_not", SLEEP = "sleep", INSTALLERS = "installers", TUNE = "tune", TUNED_AT = "tuned ", OURS = "ours ";
     private static final String LAST_AT = "last_at", LAST_BYTES = "last_bytes", LAST_EXACT = "last_exact", REPORT = "report", BORROWED = "borrowed", REST = "rest ";
 
     private final SharedPreferences prefs;
@@ -79,8 +79,17 @@ final class Choice {
     }
 
     void setTunedAt(String app, long at) {
-        if (at == 0) prefs.edit().remove(TUNED_AT + app).apply();
-        else prefs.edit().putLong(TUNED_AT + app, at).apply();
+        prefs.edit().putLong(TUNED_AT + app, at).apply();
+    }
+
+    /** Since when the app's machine code is this app's doing, 0 when it is not. Only that is ever undone. */
+    long ours(String app) {
+        return prefs.getLong(OURS + app, 0);
+    }
+
+    void setOurs(String app, long at) {
+        if (at == 0) prefs.edit().remove(OURS + app).apply();
+        else prefs.edit().putLong(OURS + app, at).apply();
     }
 
     boolean installers() {

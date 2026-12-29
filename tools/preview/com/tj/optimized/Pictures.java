@@ -164,6 +164,11 @@ public class Pictures {
         r.tuneAll = 3;
         d.show(r, false);
         save(d, 600, 948, "over-tuning");
+        r.keptAwake = 2;
+        d.show(r, false);
+        save(d, 600, 948, "over-tuning-told");
+        save(d, 1024, 524, "over-tuning-told-side");
+        r.keptAwake = 0;
         r.tuning = null;
         r.tuned = 3;
         d.show(r, false);

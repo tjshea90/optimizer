@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import org.junit.Test;
 
@@ -17,7 +18,7 @@ public class VisitTest {
         long comingAt, stopAt, clearAt;
         boolean running = true, stopped, full = true, rowBelow;
         int pageMs = 600, askMs = 200, stopMs = 300, storageMs = 500, computeMs = 400, clearMs = 300;
-        boolean opens = true, dialogComes = true, comesBack, protectedApp, ignoresFirstRow, ignoresFirstForce, refusesFirst, turned;
+        boolean opens = true, dialogComes = true, comesBack, protectedApp, ignoresFirstRow, ignoresFirstForce, refusesFirst, turned, held;
         int refused;
         long storageAt;
         final List<Integer> did = new ArrayList<>();
@@ -43,6 +44,7 @@ public class VisitTest {
         Screen look(long now) {
             Screen s = new Screen();
             s.stopped = stopped;
+            s.held = held && clearAt > 0;
             s.front = page == NONE ? Screen.OURS : page == HOME ? Screen.OTHER : Screen.SETTINGS;
             if (page == INFO) {
                 s.page = true;
@@ -205,6 +207,17 @@ public class VisitTest {
         Visit v = new Visit(false, true);
         assertTrue(run(v, s) < 20_000);
         assertEquals(Visit.DONE, v.cache);
+    }
+
+    @Test
+    public void waitsAsLongAsAndroidTunesAnApp() {
+        Settings s = new Settings();
+        s.held = true;
+        s.clearMs = 200_000;
+        Visit v = new Visit(false, true);
+        run(v, s);
+        assertEquals(Visit.DONE, v.cache);
+        assertEquals("pressed once", 1, Collections.frequency(s.did, Visit.PRESS_CLEAR));
     }
 
     @Test

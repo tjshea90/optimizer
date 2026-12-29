@@ -18,6 +18,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Has Android turn the parts of an app that its owner really uses into machine code, so that the app opens faster. Android does this by
@@ -58,9 +59,15 @@ final class Tune {
         return CAN;
     }
 
-    /** The machine code made from the owner's use is closed to other apps; what an install leaves behind is not. */
+    /**
+     * The machine code made from the owner's use is closed to other apps; what an install leaves behind is not, and says "speed-profile" even
+     * though nothing has been compiled yet, for want of a profile.
+     */
     static int state(ApplicationInfo i) {
-        File apk = new File(i.sourceDir == null ? "" : i.sourceDir);
+        return state(new File(i.sourceDir == null ? "" : i.sourceDir));
+    }
+
+    static int state(File apk) {
         String name = apk.getName().replace(".apk", ".odex");
         for (String kind : new String[] {"arm", "arm64", "x86", "x86_64"}) {
             File f = new File(apk.getParentFile(), "oat/" + kind + "/" + name);
@@ -69,7 +76,7 @@ final class Tune {
             byte[] head = new byte[32 * 1024];
             try (FileInputStream in = new FileInputStream(f)) {
                 int n = Math.max(0, in.read(head));
-                return new String(head, 0, n, StandardCharsets.ISO_8859_1).contains("compiler-filter\0speed") ? TUNED : PLAIN;
+                return new String(head, 0, n, StandardCharsets.ISO_8859_1).contains("compiler-filter\0speed\0") ? TUNED : PLAIN;
             } catch (IOException e) {
                 return UNKNOWN;
             }
@@ -87,6 +94,13 @@ final class Tune {
         return !isTuned || tuned < installed || now - tuned >= AGAIN_MS || tuned > now;
     }
 
+    /** How many times Android is at work for this app at the moment. It clears no app's cache meanwhile, but lets that wait. */
+    private static final AtomicInteger asking = new AtomicInteger();
+
+    static boolean busy() {
+        return asking.get() > 0;
+    }
+
     /**
      * Waits until Android is through: half a minute the first time, a tenth of a second when it finds nothing new. It works in the background
      * of the tablet, and goes on when nobody waits any more.
@@ -94,6 +108,7 @@ final class Tune {
      * @param on false throws the machine code away again; the app is then as it was after its install.
      */
     static boolean ask(String app, boolean on) {
+        asking.incrementAndGet();
         try {
             Process p = (on ? new ProcessBuilder("/system/bin/cmd", "package", "compile", "-m", "speed-profile", app)
                     : new ProcessBuilder("/system/bin/cmd", "package", "compile", "-m", "quicken", "-f", app)).redirectErrorStream(true).start();
@@ -110,7 +125,37 @@ final class Tune {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             return false;
+        } finally {
+            asking.decrementAndGet();
         }
+    }
+
+    /**
+     * Has an app tuned that its owner has ticked. That this app did it is written down before, in case it is ended in between. What Android had
+     * tuned by itself stays Android's: it gets only the newest profile, and no undo.
+     *
+     * @return the app is tuned now.
+     */
+    static boolean tune(Choice choice, Apps.App a) {
+        long now = System.currentTimeMillis();
+        boolean was = a.tuned == TUNED;
+        if (!was) choice.setOurs(a.pkg, now);
+        boolean ok = ask(a.pkg, true);
+        if (!ok || state(a.info) == PLAIN) {        // refused, or nothing to go by yet: Android notes the use of an app a little later
+            if (!was) choice.setOurs(a.pkg, 0);
+            return false;
+        }
+        choice.setTunedAt(a.pkg, now);
+        return true;
+    }
+
+    /** Takes back what this app has had done, unless the owner has ticked the app again. In the way of a cleanup it waits for another time. */
+    static void undo(Context c, String app) {
+        Choice choice = new Choice(c);
+        long ours = choice.ours(app);
+        if (ours == 0 || choice.tunes(app)) return;
+        if (installed(c, app) > ours) choice.setOurs(app, 0);       // updated or removed since: Android has thrown it away itself
+        else if (!Run.isWorking() && ask(app, false)) choice.setOurs(app, 0);
     }
 
     static long installed(Context c, String app) {

@@ -3,6 +3,7 @@ package com.tj.optimized;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
@@ -41,6 +42,8 @@ public final class AppsActivity extends Activity {
     private boolean sizes, uses, tuning;
     /** A finger was on the list: from then on no line changes its place by itself. */
     private boolean touched;
+    /** The list on the screen, or null. */
+    private static AppsActivity shown;
     /** Apps whose machine code Android is throwing away at the moment. Outlives the screen, as the work does. */
     private static final Set<String> undoing = new HashSet<>();
     private static final ExecutorService undoer = Executors.newSingleThreadExecutor(r -> {
@@ -121,7 +124,8 @@ public final class AppsActivity extends Activity {
     protected void onStart() {
         super.onStart();
         ExecutorService w = worker = Executors.newFixedThreadPool(2);
-        sizes = uses = tuning = false;
+        sizes = uses = tuning = touched = false;
+        shown = this;
         w.execute(() -> {
             List<Apps.App> found = Apps.all(this);
             runOnUiThread(() -> show(w, found));
@@ -150,7 +154,7 @@ public final class AppsActivity extends Activity {
             tuning = true;
             more(w, found, () -> {
                 Apps.addTuning(this, found);
-                for (Apps.App a : found) if (a.tuned == Tune.TUNED && !choice.tunes(a.pkg) && choice.tunedAt(a.pkg) != 0) runOnUiThread(() -> undo(a));
+                for (Apps.App a : found) if (choice.ours(a.pkg) != 0 && !choice.tunes(a.pkg)) runOnUiThread(() -> undo(getApplicationContext(), a.info));       // one that was cut short
             });
         }
     }
@@ -169,6 +173,7 @@ public final class AppsActivity extends Activity {
     @Override
     protected void onStop() {
         worker.shutdownNow();
+        if (shown == this) shown = null;
         super.onStop();
     }
 
@@ -233,7 +238,7 @@ public final class AppsActivity extends Activity {
         else if (tab == SLEEP) choice.setSleeps(a.pkg, on);
         else {
             choice.setTunes(a.pkg, on);
-            if (!on && choice.tunedAt(a.pkg) != 0) undo(a);
+            if (!on && choice.ours(a.pkg) != 0) undo(getApplicationContext(), a.info);
         }
     }
 
@@ -243,19 +248,16 @@ public final class AppsActivity extends Activity {
         lines.notifyDataSetChanged();
     }
 
-    /** Takes back what was done for this app. An undo that was cut short is done when the list is opened again. */
-    private void undo(Apps.App a) {
-        if (!undoing.add(a.pkg)) return;
-        lines.notifyDataSetChanged();
-        Context c = getApplicationContext();
+    private static void undo(Context c, ApplicationInfo i) {
+        if (!undoing.add(i.packageName)) return;
         undoer.execute(() -> {
-            boolean ok = Tune.ask(a.pkg, false);
-            if (ok) new Choice(c).setTunedAt(a.pkg, 0);
-            int now = Tune.state(a.info);
+            Tune.undo(c, i.packageName);
+            int now = Tune.state(i);
             Run.MAIN.post(() -> {
-                undoing.remove(a.pkg);
-                a.tuned = now;
-                lines.notifyDataSetChanged();
+                undoing.remove(i.packageName);
+                if (shown == null || shown.all == null) return;
+                for (Apps.App a : shown.all) if (a.pkg.equals(i.packageName)) a.tuned = now;
+                shown.lines.notifyDataSetChanged();
             });
         });
     }
@@ -407,14 +409,14 @@ public final class AppsActivity extends Activity {
             return a.use == null ? now : now + useWords(a.use);
         }
 
-        /** " · opened 12 days ago", and below it "3 h and 34 MB in the background this week" */
+        /** " · opened 12 days ago", and below it "Background this week: 3 h, 34 MB loaded" */
         private String useWords(Use u) {
             int days = Use.daysAgo(u.opened, System.currentTimeMillis());
             String s = " \u00b7 " + (days < 0 ? getString(R.string.opened_never) : days == 0 ? getString(R.string.opened_today) : days == 1 ? getString(R.string.opened_yesterday)
                     : days <= 60 ? getString(R.string.opened_days, days) : getString(R.string.opened_long));
             long min = u.background / 60_000;
             String time = u.background < Use.SOME_MS ? "" : min < 60 ? getString(R.string.min, min) : getString(R.string.hours, (min + 30) / 60);
-            String size = u.bytes < Use.SOME_BYTES ? "" : Look.size(getContext(), u.bytes);
+            String size = u.bytes < Use.SOME_BYTES ? "" : getString(R.string.loaded, Look.size(getContext(), u.bytes));
             if (time.isEmpty() && size.isEmpty()) return s;
             return s + "\n" + getString(R.string.unseen, time.isEmpty() ? size : size.isEmpty() ? time : getString(R.string.unseen_both, time, size));
         }
@@ -423,7 +425,7 @@ public final class AppsActivity extends Activity {
             if (locked) return getString(a.tune == Tune.BROWSER ? R.string.never_browser : R.string.never_helpers);
             if (undoing.contains(a.pkg)) return getString(R.string.undoing);
             boolean is = a.tuned == Tune.TUNED;
-            if (!on) return getString(is && choice.tunedAt(a.pkg) == 0 ? R.string.is_tuned_android : R.string.is_plain);
+            if (!on) return getString(is && choice.ours(a.pkg) == 0 ? R.string.is_tuned_android : R.string.is_plain);
             if (is) return getString(R.string.is_tuned);
             return getString(a.use != null && a.use.opened < a.installed ? R.string.open_first : R.string.will_tune);
         }

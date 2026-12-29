@@ -348,6 +348,7 @@ final class Presser implements Runnable, Run.Listener {
         Screen s = new Screen();
         force = ok = row = clear = list = null;
         s.stopped = Apps.isStopped(service, j.app.pkg);
+        s.held = Tune.busy();
         AccessibilityNodeInfo root = service.getRootInActiveWindow();
         String pkg = root == null || root.getPackageName() == null ? "" : root.getPackageName().toString();
         if (!pkg.equals(SETTINGS)) {

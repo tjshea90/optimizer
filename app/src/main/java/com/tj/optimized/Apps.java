@@ -21,6 +21,8 @@ import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.WebView;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -45,7 +47,7 @@ final class Apps {
         int warning;
         /** {@link Tune}'s words: may it be tuned, and is it. Only filled for the list of apps to tune. */
         int tune = Tune.ANDROID, tuned;
-        /** When it was installed or last updated. */
+        /** When it was installed or last updated. Only filled for the list of apps to tune. */
         long installed;
         /** What Android wrote down about its use; null when nobody may know. */
         Use use;
@@ -139,9 +141,9 @@ final class Apps {
         for (App a : apps) {
             Use u = uses.get(a.pkg);
             if (u == null) u = new Use();
-            u.bytes = bytes.getOrDefault(a.info.uid, 0L);
-            a.installed = Tune.installed(c, a.pkg);
-            a.unused = !a.stopped && a.keep == Keep.FREE && u.unused(now, a.installed);
+            String[] same = c.getPackageManager().getPackagesForUid(a.info.uid);
+            if (same != null && same.length == 1) u.bytes = bytes.getOrDefault(a.info.uid, 0L);      // counted by user id: several apps can share one
+            a.unused = !a.stopped && a.keep == Keep.FREE && u.unused(now, firstInstalled(c, a.pkg));
             a.use = u;
         }
     }
@@ -150,10 +152,21 @@ final class Apps {
     static void addTuning(Context c, List<App> apps) {
         PackageManager pm = c.getPackageManager();
         Set<String> browsers = Tune.browsers(pm);
-        for (App a : apps) {
-            a.tune = Tune.reason(pm, a.info, browsers);
-            a.tuned = a.tune == Tune.CAN ? Tune.state(a.info) : Tune.UNKNOWN;
+        int[] tune = new int[apps.size()];
+        for (int k = 0; k < tune.length; k++) {
+            App a = apps.get(k);
+            tune[k] = Tune.reason(pm, a.info, browsers);
+            a.tuned = tune[k] == Tune.CAN ? Tune.state(a.info) : Tune.UNKNOWN;
             a.installed = Tune.installed(c, a.pkg);
+        }
+        for (int k = 0; k < tune.length; k++) apps.get(k).tune = tune[k];       // all at once: a list on the screen shows them all or none
+    }
+
+    private static long firstInstalled(Context c, String app) {
+        try {
+            return c.getPackageManager().getPackageInfo(app, 0).firstInstallTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return Long.MAX_VALUE;
         }
     }
 
@@ -170,7 +183,10 @@ final class Apps {
             Use u = uses == null ? null : uses.get(a.pkg);
             return a.tune != Tune.CAN || !Tune.due(now, a.installed, u == null ? 0 : u.opened, uses != null, choice.tunedAt(a.pkg), a.tuned == Tune.TUNED);
         });
-        out.sort((x, y) -> x.label.compareToIgnoreCase(y.label));
+        // The ones that need it most first, in case the owner does not stay for all.
+        Map<String, Long> at = new HashMap<>();
+        for (App a : out) at.put(a.pkg, a.tuned == Tune.TUNED ? choice.tunedAt(a.pkg) + 1 : 0);
+        out.sort(Comparator.comparing((App a) -> at.get(a.pkg)).thenComparing(a -> a.label, String.CASE_INSENSITIVE_ORDER));
         return out;
     }
 

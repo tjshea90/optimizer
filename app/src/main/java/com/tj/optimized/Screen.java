@@ -22,4 +22,6 @@ final class Screen {
     boolean computing;
     /** Android's own mark on the app: stopped until somebody opens it. */
     boolean stopped;
+    /** Android is tuning an app for this one, and clears no cache until it is through. */
+    boolean held;
 }

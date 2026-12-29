@@ -1,0 +1,37 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== tune
+PASS  the mail app is there  
+PASS  Brave is there  
+      as installed: mail speed-profile, Brave speed-profile, one run-from-apk
+      button at (300, 293)
+      tune-0-unopened: 122.7 s, NO END
+FAIL  an app that was never opened is left alone  speed-profile []
+      tune-1: 121.1 s, NO END
+FAIL  the result is there before the tuning is done  121.2 s, mail speed-profile
+PASS  the screen is free: the cover has gone  com.tj.optimized/com.tj.optimized.MainActivity
+      cleanup 121.2 s; 
+PASS  the mail app is tuned  speed-profile
+PASS  Brave is not touched, though it was ticked  speed-profile -> speed-profile
+PASS  Android's own app is not touched  
+      mail app, start to screen: [745, 869, 892, 911, 1022, 1361] ms before, [738, 839, 862, 897, 933, 971] ms tuned
+      tune-3-again: 120.2 s, NO END
+PASS  nothing is asked for again on the same day  []
+PASS  nothing is left running  om.tj.optimized Jit thread pool Signal Catcher ADB-JDWP Connec HeapTaskDaemon ReferenceQueueD FinalizerDaemon FinalizerWatchd Binder:4878_1 Binder:4878_2 Binder:4878_3 Profile Saver RenderThread queued-work-loo Binder:4878_4 
+PASS  Brave cannot be ticked  
+FAIL  unticked: undone at once  speed-profile
+PASS  and forgotten  
+      not on the screen: Stop
+      stop: tuned then [], half a minute later []
+PASS  stop: at most the app in hand is finished  [] []
+      home: tuned then [], half a minute later []
+PASS  home: at most the app in hand is finished  [] []
+      clean again: tuned then [], half a minute later []
+FAIL  a second cleanup meanwhile works, and tuning goes on after it  [] []
+      free: /dev/block/vdc 5.8G  977M  4.8G  17% /data
+
+      tune-9-little-room: 120.2 s, NO END
+FAIL  with less than 1 GB free it cleans, but tunes nothing  quicken []
+      (1121 s)
+
+5 failed: ['an app that was never opened is left alone', 'the result is there before the tuning is done', 'unticked: undone at once', 'a second cleanup meanwhile works, and tuning goes on after it', 'with less than 1 GB free it cleans, but tunes nothing']

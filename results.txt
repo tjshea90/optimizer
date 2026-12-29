@@ -1,0 +1,27 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== earlyslow
+      button at (300, 293)
+PASS  home-0.3: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-0.3: the press had started a cleanup, and it ended     1.96  apps: over, the owner went somewhere else
+PASS  home-1: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-1: the press had started a cleanup, and it ended     5.00  apps: over, the owner went somewhere else
+PASS  home-2: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-2: the press had started a cleanup, and it ended     4.59  apps: over, the owner went somewhere else
+PASS  home-3: nothing of it is seen any more  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  home-3: the press had started a cleanup, and it ended     5.51  apps: over, the owner went somewhere else
+PASS  back-0.3: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0.3: the press had started a cleanup, and it ended     4.77  apps: over, stopped by hand
+PASS  back-0.8: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-0.8: the press had started a cleanup, and it ended     3.67  apps: over, stopped by hand
+PASS  back-1.3: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-1.3: the press had started a cleanup, and it ended     3.81  apps: over, stopped by hand
+PASS  back-2: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-2: the press had started a cleanup, and it ended     3.80  apps: over, stopped by hand
+PASS  back-3: nothing of it is seen any more  com.tj.optimized/com.tj.optimized.MainActivity []
+PASS  back-3: the press had started a cleanup, and it ended     5.96  apps: over, stopped by hand
+PASS  app-1: nothing of it is seen any more  com.tj.optimized.lab.three/com.tj.optimized.lab.Screen []
+PASS  app-1: the press had started a cleanup, and it ended     3.78  apps: over, the owner went somewhere else
+      (311 s)
+
+all passed

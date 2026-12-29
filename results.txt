@@ -1,0 +1,18 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1320280 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite
+
+== compile
+      just installed: io.github.tjshea90.ytlite: speed-profile (install) 0.2 MB
+      io.github.tjshea90.ytlite: profile 9365 bytes; the ordinary app sees: ['state a12 io.github.tjshea90.ytlite FAILED java.io.FileNotFoundException: /data/app/io.github.tjshea90.ytlite-9dwc71BQgkEwqmFz7eNqrg==/oat/x86/base.odex: open failed: EACCES (Permission denied)']
+      processors: 4 at 40 %; fixed work 334 ms
+      processors: 4 at 100 %; fixed work 140 ms
+      processors: 4 at 40 %; fixed work 356 ms
+      []; all processors 13140 ms, 901 s at the slowed speed; Android says quicken (unknown); the ordinary app sees []

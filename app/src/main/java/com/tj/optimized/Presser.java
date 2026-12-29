@@ -148,7 +148,7 @@ final class Presser implements Runnable, Run.Listener {
     @Override
     public void onRun(Run r) {
         if (cover != null) cover.show(r, true);
-        if (r.stopAsked()) lookSoon();
+        if (r.stopAsked() || r.hasLeft()) lookSoon();
     }
 
     /** The tablet was turned, or its look was changed: the cover is laid out anew, over everything but the bar with Back and Home. */
@@ -203,8 +203,8 @@ final class Presser implements Runnable, Run.Listener {
             finish(Run.NO_SERVICE);
             return;
         }
-        if (run.stopAsked()) {
-            finish(Run.STOPPED);
+        if (run.hasLeft() || run.stopAsked()) {
+            finish(run.hasLeft() ? Run.LEFT : Run.STOPPED);
             return;
         }
         if (!power.isInteractive() || guard.isKeyguardLocked()) {
@@ -312,11 +312,12 @@ final class Presser implements Runnable, Run.Listener {
     /** App info of this app, on top of our own screen and in its task, in place of the pages of the app before. */
     private void open(Run.Job j) {
         Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", j.app.pkg, null)).setPackage(SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_NO_USER_ACTION);
         before.addAll(seen);
         seen.clear();
         opened = false;
         Run.MAIN.post(() -> {
+            if (run.hasLeft() || run.stopAsked()) return;
             Run.Host h = run.host;
             if (h != null && h.open(new Intent(i).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))) return;
             try {

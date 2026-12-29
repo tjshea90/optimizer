@@ -2,7 +2,6 @@
 leave
 early
 odd
-slow,idle
-clean,own
-launcher
-# 6
+slow
+clean,own,launcher
+# 7

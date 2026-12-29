@@ -88,7 +88,7 @@ final class Run {
     Leftovers.Sum files;            // null while it searches
     private volatile Leftovers search;
     private boolean appsDone;
-    private volatile boolean stopAsked;
+    private volatile boolean stopAsked, left;
     private final List<Listener> listeners = new ArrayList<>();
     private final StringBuilder log = new StringBuilder();
 
@@ -198,14 +198,14 @@ final class Run {
     private void jobsFound(List<Job> found) {
         jobs = found;
         if (jobs.isEmpty()) appsOver(ALL);
-        else if (!MainActivity.isFront()) appsOver(LEFT);
+        else if (left || !MainActivity.isFront()) appsOver(LEFT);
         else if (stopAsked) appsOver(STOPPED);
         else {
             if (!Access.isOn(c) && !Access.switchOn(c)) appsOver(NO_SERVICE);
             else PressService.whenReady(4_000, s -> {
                 if (s == null) appsOver(NO_SERVICE);
                 else if (stopAsked) appsOver(STOPPED);
-                else if (!MainActivity.isFront()) appsOver(LEFT);
+                else if (left || !MainActivity.isFront()) appsOver(LEFT);
                 else s.begin(this);
             });
         }
@@ -270,6 +270,17 @@ final class Run {
 
     boolean stopAsked() {
         return stopAsked;
+    }
+
+    /** The owner went Home: no more pages are opened. */
+    void ownerLeft() {
+        if (left || state == OVER) return;
+        left = true;
+        tell();
+    }
+
+    boolean hasLeft() {
+        return left;
     }
 
     // ---------------------------------------------------------------------------------------------- the figures

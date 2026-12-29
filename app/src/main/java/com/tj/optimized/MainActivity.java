@@ -15,6 +15,8 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     /** The screen in front, if it is this one; and who waits for it to be there again. */
     private static MainActivity front;
     private static Runnable waiting;
+    /** A page of Settings was asked for since this screen was last in front: it can be on its way still. */
+    private boolean opened;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -43,6 +45,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     protected void onResume() {
         super.onResume();
         front = this;
+        opened = false;
         overridePendingTransition(0, 0);
         Runnable w = waiting;
         waiting = null;
@@ -62,6 +65,13 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     public void onBackPressed() {
         if (Run.isWorking()) Run.current.stop();
         else super.onBackPressed();
+    }
+
+    /** Home, before the first page of Settings is there. (The pages are opened with NO_USER_ACTION, so they do not count as leaving.) */
+    @Override
+    protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (Run.isWorking()) Run.current.ownerLeft();
     }
 
     @Override
@@ -150,6 +160,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     public boolean open(Intent page) {
         if (isDestroyed() || isFinishing()) return false;
         try {
+            opened = true;
             startActivity(page);
             overridePendingTransition(0, 0);
             return true;
@@ -160,7 +171,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
 
     @Override
     public void comeBack() {
-        if (front == this) {        // nothing is on top of it
+        if (front == this && !opened) {     // nothing is on top of it, or will be in a moment
             Runnable w = waiting;
             waiting = null;
             if (w != null) w.run();

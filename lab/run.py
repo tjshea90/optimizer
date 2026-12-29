@@ -474,8 +474,10 @@ def part_leave():
 def part_early():
     """The owner is gone again at once after the press, before the first page of Settings is there."""
     apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
-    for name, act in (('home-at-once', 'input keyevent HOME'), ('app-at-once', f'input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen'),
-                      ('app-a-moment-later', f'sleep .5; input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen'), ('home-a-moment-later', 'sleep .5; input keyevent HOME'), ('back-at-once', 'input keyevent BACK')):
+    home, app, back = 'input keyevent HOME', f'input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen', 'input keyevent BACK'
+    for name, act in (('home-0', home), ('home-0.1', 'sleep .1; ' + home), ('home-0.2', 'sleep .2; ' + home), ('home-0.35', 'sleep .35; ' + home), ('home-0.6', 'sleep .6; ' + home),
+                      ('back-0', back), ('back-0.1', 'sleep .1; ' + back), ('back-0.2', 'sleep .2; ' + back), ('back-0.35', 'sleep .35; ' + back), ('back-0.6', 'sleep .6; ' + back),
+                      ('app-0', app), ('app-0.2', 'sleep .2; ' + app)):
         fresh(**apps)
         x, y = button()
         sh(f'input tap {x} {y}; {act}')

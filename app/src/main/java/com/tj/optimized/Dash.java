@@ -138,10 +138,10 @@ final class Dash extends ViewGroup {
         int s = textHeight(sub, 2);
         put(sub, left, top + dp(72), width, s);
         int y = top + dp(72) + (sub.getLineCount() > 1 ? s : textHeight(sub, 1)) + dp(10);
-        y = Math.min(y, end - dp(56));      // two lines and Stop
+        y = Math.min(y, end - dp(50));      // two lines and Stop: closer together
         put(note, left, y, width, row);
         int wide = Math.max(dp(148), Math.round(stop.getPaint().measureText(stop.getText().toString())) + dp(56));
-        put(stop, left + (width - wide) / 2, y, wide, dp(50));
+        put(stop, left + (width - wide) / 2, y, wide, Math.min(dp(50), end - dp(5) - y));
     }
 
     private void grid(int left, int top, int width, int cell, int gap) {

@@ -1,0 +1,1 @@
+for p in $(cmd package list packages -3 | cut -d: -f2); do f=$(pm path $p | head -1 | cut -d: -f2); f=${f%/*}/oat/x86/base.odex; if [ ! -e $f ]; then echo "none $p"; elif [ -r $f ]; then echo "NOT TUNED $p"; else echo "tuned $p"; fi; done

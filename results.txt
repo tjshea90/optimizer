@@ -1,0 +1,44 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1241784 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install brave.apk 311 MB: Success 7 s
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      here: com.brave.browser_beta com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe
+
+== compile
+      just installed: com.brave.browser_beta: speed-profile (install) 0.9 MB
+      com.brave.browser_beta: profile 17493 bytes; the ordinary app sees: ['state a12 com.brave.browser_beta x86 size=783656 level=speed-profile']
+      processors: 4 at 40 %; fixed work 587 ms
+      processors: 4 at 100 %; fixed work 224 ms
+      processors: 4 at 40 %; fixed work 542 ms
+      ['compile c00 com.brave.browser_beta speed-profile uid=10122 ms=34787 said=[Success rc=0]']; all processors 48040 ms, 36 s at the slowed speed; Android says speed-profile (unknown); the ordinary app sees ['state b00 com.brave.browser_beta FAILED java.io.FileNotFoundException: /data/app/com.brave.browser_beta-mnxVY1Vu_y44TyPuMIu6uA==/oat/x86/base.odex: open failed: EACCES (Permission denied)']
+      asked once more, nothing new to do: ['compile n00 com.brave.browser_beta speed-profile uid=10122 ms=110 said=[Success rc=0]']; all processors 470 ms, 2 s
+      processors: 4 at 100 %; fixed work 209 ms
+      processors: 4 at 40 %; fixed work 542 ms
+      processors: 4 at 100 %; fixed work 620 ms
+      processors: 4 at 40 %; fixed work 537 ms
+      processors: 4 at 100 %; fixed work 399 ms
+      processors: 4 at 40 %; fixed work 535 ms
+      processors: 4 at 100 %; fixed work 204 ms
+      processors: 4 at 40 %; fixed work 522 ms
+      processors: 4 at 100 %; fixed work 208 ms
+      processors: 4 at 40 %; fixed work 576 ms
+      processors: 4 at 100 %; fixed work 1470 ms
+      whole app compiled at full speed: 0 s, processors 30 ms
+      processors: 4 at 40 %; fixed work 532 ms
+      processors: 4 at 100 %; fixed work 207 ms
+| com.brave.browser_beta | as installed | 6441 [5903-6803] | 11857 [11583-12764] | 140 | 0.9 |
+| com.brave.browser_beta | compiled | 15713 [14877-16214] | 16354 [13804-17511] | 0 | 5.2 |
+| com.brave.browser_beta | whole | 4546 [1602-12864] | 13999 (4199-15786) | 152 | 0.0 |
+
+RESULT compile (12 starts per state, whole: 6; processors at 40 %)
+| app | state | start to screen, ms | processor time in the first 5 s, ms | memory, MB | machine code, MB |
+| - | - | - | - | - | - |
+| com.brave.browser_beta | as installed | 6441 [5903-6803] | 11857 [11583-12764] | 140 | 0.9 |
+| com.brave.browser_beta | compiled | 15713 [14877-16214] | 16354 [13804-17511] | 0 | 5.2 |
+| com.brave.browser_beta | whole | 4546 [1602-12864] | 13999 (4199-15786) | 152 | 0.0 |
+      (934 s)

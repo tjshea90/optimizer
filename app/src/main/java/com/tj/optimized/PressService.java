@@ -66,12 +66,17 @@ public final class PressService extends AccessibilityService {
         watching = true;
         long from = SystemClock.uptimeMillis();
         Run.MAIN.postDelayed(new Runnable() {
+            private boolean came;
+
             @Override
             public void run() {
-                boolean came = self != null && !Run.isWorking() && Presser.isPageOf(getRootInActiveWindow(), app);
-                if (came) performGlobalAction(GLOBAL_ACTION_BACK);
-                if (!came && self != null && !Run.isWorking() && SystemClock.uptimeMillis() - from < 8_000) {
-                    Run.MAIN.postDelayed(this, 250);
+                boolean mine = self != null && !Run.isWorking(), there = mine && Presser.isPageOf(getRootInActiveWindow(), app);
+                if (there) {
+                    performGlobalAction(GLOBAL_ACTION_BACK);
+                    came = true;        // and one look more: a Back that meets a page still on its way up is lost
+                }
+                if (mine && (there || !came) && SystemClock.uptimeMillis() - from < 8_000) {
+                    Run.MAIN.postDelayed(this, there ? 1_000 : 250);
                     return;
                 }
                 watching = false;

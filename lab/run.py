@@ -1018,9 +1018,11 @@ def part_late():
             check('a page was asked for in the moment of Home', False, r)
             continue
         say(f'      own {own}, Home after {t} s')
+        gone_at = time.time()
         time.sleep(3.2)
         info(ONE)
         until(lambda: 'settings' in front(), 5, .1)
+        say(f'      its page came {time.time() - gone_at:.1f} s after the cover went; {services()}; ' + ' | '.join(l.strip() for l in r.splitlines() if 'app' in l.lower())[:700])
         check(f'own {own}: a page that comes late is closed again', bool(until(lambda: front() and 'settings' not in front() and not pages(), 5, .2)), f'{front()} {pages()}')
         time.sleep(8)
         check(f'own {own}: the service is as it was before', (f'{APP}/' in services()) != own, services())

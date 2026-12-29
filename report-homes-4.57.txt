@@ -1,0 +1,47 @@
+   0.00  Optimized 1.0, 2026-12-29 20:26:02
+   0.00  clipboard: empty
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.12  apps: 7 to visit, 2 asleep already, 0 caches empty already, 0 kept awake
+   0.51    App info asked for
+   2.69    Force stop pressed
+   3.17    OK pressed
+   3.71  com.android.calendar: 2785 ms
+   3.75    App info asked for
+   4.43    Force stop pressed
+   4.63    OK pressed
+   4.69  com.android.deskclock: 905 ms
+   4.87    App info asked for
+   6.32    Force stop pressed
+   6.45    OK pressed
+   6.54  com.android.contacts: 1643 ms
+   7.01    App info asked for
+   8.12    Force stop pressed
+   8.39    OK pressed
+   8.83    Storage pressed
+   9.43    Clear cache pressed
+   9.52  com.tj.optimized.lab.one: 2772 ms
+   9.58    App info asked for
+  10.32    Storage pressed
+  10.81    Clear cache pressed
+  10.96  com.tj.optimized.lab.three: 1404 ms
+  11.05    App info asked for
+  11.69    Force stop pressed
+  11.88    OK pressed
+  12.33    Storage pressed
+  12.69    Clear cache pressed
+  12.77  com.tj.optimized.lab.two: 1662 ms
+  12.83    App info asked for
+  14.00    Force stop pressed
+  14.17    OK pressed
+  14.66  com.android.dialer: 1503 ms
+  14.71  asked whose screen is up: 26 times, 247 ms
+  14.88  apps: over, all visited
+  14.88  com.android.calendar: sleep done, 
+  14.88  com.android.deskclock: sleep done, 
+  14.88  com.android.contacts: sleep done, 
+  14.88  com.tj.optimized.lab.one: sleep done, cache done 6160384 -&gt; 40960 B
+  14.88  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+  14.88  com.tj.optimized.lab.two: sleep done, cache done 6160384 -&gt; 40960 B
+  14.88  com.android.dialer: sleep done, 
+  14.89  over after 14883 ms, freed 18358272 B
+    

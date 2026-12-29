@@ -1,0 +1,100 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 302493 Realtime: 302493
+
+** MEMINFO in pid 8658 [com.tj.optimized] **
+                   Pss  Private  Private     Swap     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap     1022      920        0        0     3716     2872      843
+  Dalvik Heap      856      472        0        0     1515     1003      512
+ Dalvik Other      213      212        0        0                           
+        Stack       28       28        0        0                           
+    Other dev        4        0        4        0                           
+     .so mmap      417       24        0        0                           
+    .jar mmap      579        0        0        0                           
+    .apk mmap      792        0       88        0                           
+    .dex mmap       20        4       16        0                           
+    .oat mmap      449        0        0        0                           
+    .art mmap      967      548        4        0                           
+   Other mmap       26       20        0        0                           
+      Unknown      380      348        0        0                           
+        TOTAL     5753     2576      112        0     5231     3875     1355
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:     1024
+         Native Heap:      920
+                Code:      132
+               Stack:       28
+            Graphics:        0
+       Private Other:      584
+              System:     3065
+ 
+               TOTAL:     5753      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:        0         ViewRootImpl:        0
+         AppContexts:        3           Activities:        0
+              Assets:        2        AssetManagers:        0
+       Local Binders:        3        Proxy Binders:       24
+       Parcel memory:        2         Parcel count:        8
+    Death Recipients:        0      OpenSSL Sockets:        0
+            WebViews:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+
+
+Applications Memory Usage (in Kilobytes):
+Uptime: 302555 Realtime: 302555
+
+** MEMINFO in pid 4923 [com.tj.optimized.lab.three] **
+                   Pss  Private  Private     Swap     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap     9555     9496        0        0    24792    15972     8819
+  Dalvik Heap      844      784        0        0     1717     1205      512
+ Dalvik Other      232      232        0        0                           
+        Stack       48       48        0        0                           
+       Ashmem        2        0        0        0                           
+    Other dev       12        0       12        0                           
+     .so mmap     2082      140        0        0                           
+    .jar mmap     1867        0        0        0                           
+    .apk mmap      837        0       12        0                           
+    .ttf mmap       24        0        0        0                           
+    .dex mmap        2        0        0        0                           
+    .oat mmap      104        0        0        0                           
+    .art mmap     6140     5964        0        0                           
+   Other mmap      162       40        0        0                           
+      Unknown      681      660        0        0                           
+        TOTAL    22592    17364       24        0    26509    17177     9331
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:     6748
+         Native Heap:     9496
+                Code:      152
+               Stack:       48
+            Graphics:        0
+       Private Other:      944
+              System:     5204
+ 
+               TOTAL:    22592      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:       13         ViewRootImpl:        1
+         AppContexts:        8           Activities:        1
+              Assets:        2        AssetManagers:        0
+       Local Binders:       15        Proxy Binders:       34
+       Parcel memory:        5         Parcel count:       22
+    Death Recipients:        0      OpenSSL Sockets:        0
+            WebViews:        0
+ 
+ SQL
+         MEMORY_USED:       86
+  PAGECACHE_OVERFLOW:       56          MALLOC_SIZE:      117
+ 

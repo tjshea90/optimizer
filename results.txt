@@ -1,0 +1,21 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== homes
+      button at (300, 293)
+PASS  launcher3 after 0.50 s  com.android.launcher3/com.android.launcher3.Launcher [] 1.64  apps: over, the owner went somewhere else
+PASS  launcher3 after 0.87 s  com.android.launcher3/com.android.launcher3.Launcher [] 1.81  apps: over, the owner went somewhere else
+PASS  launcher3 after 1.24 s  com.android.launcher3/com.android.launcher3.Launcher [] 2.30  apps: over, the owner went somewhere else
+PASS  launcher3 after 1.61 s  com.android.launcher3/com.android.launcher3.Launcher [] 2.69  apps: over, the owner went somewhere else
+PASS  launcher3 after 1.98 s  com.android.launcher3/com.android.launcher3.Launcher [] 3.08  apps: over, the owner went somewhere else
+PASS  launcher3 after 2.35 s  com.android.launcher3/com.android.launcher3.Launcher [] 3.49  apps: over, the owner went somewhere else
+PASS  launcher3 after 2.72 s  com.android.launcher3/com.android.launcher3.Launcher [] 3.16  apps: over, the owner went somewhere else
+PASS  launcher3 after 3.09 s  com.android.launcher3/com.android.launcher3.Launcher [] 4.39  apps: over, the owner went somewhere else
+PASS  launcher3 after 3.46 s  com.android.launcher3/com.android.launcher3.Launcher [] 4.36  apps: over, the owner went somewhere else
+PASS  launcher3 after 3.83 s  com.android.launcher3/com.android.launcher3.Launcher [] 4.94  apps: over, the owner went somewhere else
+PASS  launcher3 after 4.20 s  com.android.launcher3/com.android.launcher3.Launcher [] 5.08  apps: over, the owner went somewhere else
+PASS  launcher3 after 4.57 s  com.android.launcher3/com.android.launcher3.Launcher [] 5.48  apps: over, the owner went somewhere else
+PASS  launcher3 after 4.94 s  com.android.launcher3/com.android.launcher3.Launcher [] 6.02  apps: over, the owner went somewhere else
+PASS  launcher3 after 5.31 s  com.android.launcher3/com.android.launcher3.Launcher [] 6.40  apps: over, the owner went somewhere else
+      (323 s)
+
+all passed

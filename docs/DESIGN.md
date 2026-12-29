@@ -52,7 +52,9 @@ The research behind it, with sources: `docs/RESEARCH.md`.
 9. **Never tuned**: browsers, every app with an isolated helper process (`ServiceInfo.FLAG_ISOLATED_PROCESS`), Android's own apps. Checked when the
    list is shown and again before each request, so a tick from before does not count. Brave opened more than twice as slowly after it.
 10. **Tuning only** what the owner ticked, with more than 1 GB free, once the app has been opened since its install or update, and at most once a day
-   for each app. Unticking takes it back (`-m quicken -f`).
+   for each app. Unticking takes it back (`-m quicken -f`), but only what this app has had done (`Choice.ours`, written before the request): what
+   Android tuned by itself stays. Android holds one lock for a compile and for clearing a cache, so a cache that waits for a tuning in hand is not
+   given up (`Screen.held`), and an undo that would meet a cleanup is left for the next time the list is opened.
 11. **A hint is only a hint.** Nothing is ticked by itself, and what Android did not write down is not guessed.
 
 ## Decisions

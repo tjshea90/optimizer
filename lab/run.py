@@ -109,7 +109,13 @@ def services():
 
 
 def helper_bound():
-    return 'Lab Three' in ''.join(re.findall(r'Bound services:\{.*', sh('dumpsys accessibility'))) or HELPER.split('/')[0] in sh('dumpsys activity services ' + HELPER)
+    """The running service of the other app that Android is connected to, by its number: the same number later means it never stopped."""
+    d = sh('dumpsys activity services ' + HELPER.split('/')[0])
+    for r in re.split(r'\n(?=\s*\* ServiceRecord\{)', d):
+        m = re.match(r'\s*\* ServiceRecord\{(\w+) u0 [^}]*' + re.escape(HELPER.split('.')[-1]), r)
+        if m and 'received=true' in r and 'ConnectionRecord' in r:
+            return m.group(1)
+    return None
 
 
 def files(p, cache):
@@ -711,14 +717,14 @@ def part_launcher():
     sh('input keyevent HOME'); time.sleep(5)
     shot('launcher-1-home')
     check('the launcher is the home screen', 'com.tj.launcher' in front(), front())
-    p, conn = pid('com.tj.launcher'), 'com.tj.launcher' in ''.join(re.findall(r'Bound services:\{[^\n]*', sh('dumpsys accessibility')))
+    p, conn = pid('com.tj.launcher'), helper_bound()
     open_app()
     r = clean('launcher', film='launcher')
     check('the cleanup worked', stopped(TWO) and not files(ONE, True) and not files(TWO, True), next((l for l in r.splitlines() if 'apps: over' in l), ''))
     check('the launcher was ticked for sleep and left awake', not stopped('com.tj.launcher') and '1 kept awake' in r)
     check('the launcher runs on, the same as before', pid('com.tj.launcher') == p, f"{p} -> {pid('com.tj.launcher')}")
-    now = 'com.tj.launcher' in ''.join(re.findall(r'Bound services:\{[^\n]*', sh('dumpsys accessibility')))
-    check('its accessibility service is on and connected', svc.split('/')[0] in services() and now == conn, f'{services()} connected {conn} -> {now}')
+    now = helper_bound()
+    check('its accessibility service is on and was connected all along', svc.split('/')[0] in services() and bool(conn) and now == conn, f'{services()} connected {conn} -> {now}')
     film('launcher')
     # Home during a cleanup goes to the launcher at once.
     fresh(cache=[ONE, TWO], sleep=[TWO])

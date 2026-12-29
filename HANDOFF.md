@@ -2,20 +2,25 @@
 
 Read `CLAUDE.md` first (the owner's request and every standing rule), then this, then `docs/DESIGN.md`.
 
-## Where it stands (2026-12-29, 18:00Z)
+## Where it stands (2026-12-29, 19:40Z)
 
 **Done**
-- The whole app is written, version 1.0, branch `claude/build-v1`: rules (`Visit`, `Leftovers`, `Keep`), the pressing part (`Presser`,
-  `PressService`, `Run`), the screens (`Dash`, `SweepView`, `Cell`, `SettingsActivity`, `AppsActivity`, `ReportActivity`), the icon.
-- It compiles with plain javac against Android 10; 28 unit tests pass; pictures of every screen were looked at (`tools/preview`).
-- The lab (`lab/run.py`, `lab.yml`) and the release workflow are written, never run yet.
+- The whole app, version 1.0, branch `claude/build-v1`: rules (`Visit`, `Leftovers`, `Keep`), the pressing part (`Presser`, `PressService`,
+  `Run`), the screens (`Dash`, `SweepView`, `Cell`, `SettingsActivity`, `AppsActivity`, `ReportActivity`), the icon. 30 unit tests, `Build` green.
+- The lab: six runs. Whole cleanups, both browsers, the owner's launcher, the one-time set-up, a busy processor and memory at rest passed
+  (`docs/MEASURED.md`). An independent review found nine things; all are fixed.
+- Last found and fixed: Back in the first moment of a cleanup closed Optimized instead of stopping the cleanup.
+
+**In progress**: the lab once more with that fix (`leave`, `early`, `odd`, `slow`, `idle`, `clean`, `own`, `launcher`).
 
 **Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.
 
 **Exact next step**
-1. See that `Build` is green (lint included), then the lab (change `lab/PARTS`), fix what it finds.
-2. Write `docs/MEASURED.md`; an independent review; the release check; `docs/release-notes.md`; then `main`, which releases v1.0.
-3. Report to the owner: link, pictures, set-up steps in order, how long a cleanup takes, what each point does, what Android does not allow, what
+1. When the lab is green: bring `claude/build-v1` to `main`. `release.yml` then publishes v1.0. Check the release's APK and certificate.
+2. Report to the owner: link, pictures, set-up steps in order, how long a cleanup takes, what each point does, what Android does not allow, what
    only the real tablet can show (MediaTek's Settings pages, the speed).
+3. Then wait for what the owner sees on the tablet. The report in the app has a "Share" button; it says what Settings showed when a step failed.
+
+**Beside this**: branch `claude/speed-research` and the `speed-results-*` branches belong to another job (what else could speed the tablet up). Leave them.
 
 **How to resume**: clone, `git checkout claude/build-v1`, read the three files above. The signing key: `docs/BUILD.md`.

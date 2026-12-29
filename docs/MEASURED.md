@@ -14,7 +14,7 @@ times faster than the tablet's. What happens carries over; seconds do not. Nothi
 | Timers, wake locks, notifications | none |
 | Other apps asking which accessibility services are on, between cleanups | Optimized is not listed |
 | Cache of one browser, asleep | 2.5 to 4 s |
-| Six to nine apps, sleep and cache | 8 to 16 s; 19 to 31 s with every core kept busy |
+| Six to nine apps, sleep and cache | 8 to 29 s, depending on the machine; 16 to 60 s with every core kept busy |
 | Second cleanup right after | under 1 s for what is done already: it is not visited again |
 
 **On the tablet, expected:** the launcher's own measurements there say about 3.4 s until App info can be pressed the first time and 1.5 s for the
@@ -23,6 +23,11 @@ two presses and the wait, so roughly 4 to 6 s for each app that is really visite
 **What came through unchanged:** every file of the test apps, Kestrel and Brave outside their caches (compared by checksum), a cookie login, a
 site's own storage, another app's accessibility service, the owner's launcher as the home screen with its service on.
 
+**Leaving in the middle:** Home was pressed at 14 moments of a cleanup with Android's own home screen, at 14 with the owner's launcher, and another app came
+up at 14: every time the cleanup ended there and nothing came up over the new screen. Android brings the page that a service presses to the front, so
+before every press the app asks Android which screen is up.
+
 **Known limits**
+- A Back that falls exactly between two of Android's pages is lost by Android; the next one counts, and so does Stop.
 - Brave keeps about 72 MB that Android counts as cache and "Clear cache" does not remove. The app notes what is left and does not promise it again.
 - A cleanup that is left with Home, Back, another app or the power button ends there; what was done until then stays done.

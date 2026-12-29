@@ -1,0 +1,12 @@
+   0.00  Optimized 1.0, 2026-12-29 19:12:35
+   0.00  clipboard: empty
+   0.18  apps: 1 to visit, 0 asleep already, 2 caches empty already, 2 kept awake
+   0.19  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]; left alone, own files inside: [com.gone.music]
+   0.37    App info asked for
+   1.17    Force stop pressed
+   1.35    OK pressed
+   1.68  com.tj.optimized.lab.two: 1259 ms
+   1.81  apps: over, all visited
+   1.81  com.tj.optimized.lab.two: sleep done, 
+   1.81  over after 1809 ms, freed 0 B
+    

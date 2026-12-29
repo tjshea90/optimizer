@@ -717,6 +717,74 @@ def part_check():
     say('-- in the ordinary app domain: ' + sh(f'su {uid:.0f} runcon u:r:untrusted_app:s0:c512,c768 sh /data/local/tmp/check.sh 2>&1 | head -12', 200))
 
 
+SAVER_HOME = 'com.tj.launcher'
+
+
+def part_saver():
+    """Battery Saver on and off, with the home screen (or another app) in front: how much work does the change itself make, and how much of it is
+    the dark theme that Android 10 switches together with it? Key: enable_night_mode in the global setting battery_saver_constants."""
+    sh('dumpsys battery unplug; dumpsys battery set level 60; settings put global low_power_sticky 0; settings put global low_power 0')
+    sh(f'pm grant {SAVER_HOME} android.permission.WRITE_SECURE_SETTINGS; cmd package set-home-activity {SAVER_HOME}/{SAVER_HOME}.RouterActivity')
+    sh('settings put secure ui_night_mode 1')
+    time.sleep(3)
+    throttle(SLOW)
+
+    def night():
+        return (re.search(r'-(notnight|night)-', sh('am get-config')) or [None, '?'])[1]
+
+    def policy():
+        d = sh('dumpsys power')
+        i = d.find('Battery saver policy')
+        return d[i:i + 6000]
+
+    fronts = {'home screen': f'am start -W -n {SAVER_HOME}/com.android.launcher3.Launcher'}
+    if 'com.tj.tiklive' in PK:
+        fronts['TikLive player screen'] = 'am start -W -n com.tj.tiklive/.PlayerActivity'
+    fronts['Android settings'] = 'am start -W -a android.settings.SETTINGS'
+    rows, pol = [], {}
+    for front, go in fronts.items():
+        got = {}
+        for r in range(ROUNDS or 6):
+            for way in (('as Android does it', 'theme left alone') if r % 2 == 0 else ('theme left alone', 'as Android does it')):
+                sh('settings put global low_power 0')
+                sh('settings delete global battery_saver_constants' if way.startswith('as') else 'settings put global battery_saver_constants enable_night_mode=false')
+                sh(go)
+                time.sleep(7)
+                top = sh("dumpsys activity activities | grep -m1 mResumedActivity | grep -oE '[a-zA-Z0-9_.]+/[a-zA-Z0-9_.]+'")
+                app = top.split('/')[0]
+                for on in (1, 0):
+                    sh('logcat -b events -c')
+                    n0, b0, (m0, a0) = night(), busy(), cpu(app)
+                    t = time.time()
+                    sh(f'settings put global low_power {on}; sleep 6')
+                    b1, (m1, a1) = busy(), cpu(app)
+                    ev = sh('logcat -b events -d')
+                    rel = len(re.findall(r'am_relaunch(?:_resume)?_activity.*' + re.escape(app), ev))
+                    n1 = night()
+                    key = (way, 'on' if on else 'off')
+                    got.setdefault(key, []).append((b1 - b0, None if None in (m0, m1) else m1 - m0, None if None in (a0, a1) else a1 - a0, rel, n0 != n1))
+                    raw('saver', front, way, on, r, b1 - b0, m0, m1, a0, a1, rel, n0, n1, f'{time.time() - t:.1f}')
+                    if r == 0:
+                        shot(f'saver-{front.split()[0].lower()}-{"as" if way.startswith("as") else "left"}-{on}')
+                        if on:
+                            pol[way] = policy()
+                # the same six seconds with nothing changed
+                b0, (m0, a0) = busy(), cpu(app)
+                sh('settings get global low_power; sleep 6')
+                b1, (m1, a1) = busy(), cpu(app)
+                got.setdefault(('nothing changed', '-'), []).append((b1 - b0, None if None in (m0, m1) else m1 - m0, None if None in (a0, a1) else a1 - a0, 0, False))
+        rows.append((front, top, got))
+    sh('settings put global low_power 0; settings delete global battery_saver_constants')
+    say(f'\nRESULT saver (processors at {SLOW} %; the six seconds after the change)')
+    for front, top, got in rows:
+        say(f'\n{front} ({top})\n| Battery Saver goes | way | all processor time, ms | main thread of the app, ms | whole app, ms | screens built again | theme changed |\n| - | - | - | - | - | - | - |')
+        for (way, on), v in sorted(got.items(), key=lambda x: (x[0][1], x[0][0])):
+            say(f'| {on} | {way} | {med([x[0] for x in v])} | {med([x[1] for x in v])} | {med([x[2] for x in v])} | {sum(x[3] for x in v)} in {len(v)} | {sum(x[4] for x in v)} in {len(v)} |')
+    a, b = [set(x.strip() for x in pol.get(k, '').splitlines()) for k in ('as Android does it', 'theme left alone')]
+    say('\nBattery Saver policy, only as Android does it: ' + ' ; '.join(sorted(a - b))[:900] + '\nonly with the theme left alone: ' + ' ; '.join(sorted(b - a))[:900])
+    throttle(None)
+
+
 # ------------------------------------------------------------------
 say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale; getprop pm.dexopt.install; '
        'getprop pm.dexopt.bg-dexopt').replace('\n', ' | '))

@@ -462,7 +462,13 @@ def part_leave():
     check('stop: Optimized shows what was done until then', APP + '/' in front(), front())
     middle('home', lambda: sh('input keyevent HOME'))
     check('home: the home screen is in front', APP not in front() and 'settings' not in front(), front())
-    middle('back', lambda: sh('input keyevent BACK; sleep .4; input keyevent BACK'))
+
+    def back():     # once; a Back that Android loses between two windows is pressed again, as anybody would
+        sh('input keyevent BACK')
+        if not until(lambda: not covered(), 3, .15):
+            say('      Back pressed once more')
+            sh('input keyevent BACK')
+    middle('back', back)
     check('back: Optimized is in front', APP + '/' in front(), front())
     middle('screen-off', lambda: sh('input keyevent POWER'))
     sh('input keyevent WAKEUP; wm dismiss-keyguard'); time.sleep(2)
@@ -773,7 +779,8 @@ def part_homes(home='launcher3', act='input keyevent HOME'):
         fresh(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
         was = saved('last_at')
         x, y = button()
-        sh(f'input tap {x} {y}; sleep {t:.2f}; {act}')
+        sh('logcat -G 8M; logcat -c')
+        sh(f'input tap {x} {y}; sleep {t:.2f}; log -t lab leaving; {act}; log -t lab left')
         went = until(lambda: not covered(), 5, .1)
         time.sleep(7)       # Android holds a page back for five seconds when it is asked for right after Home
         r = saved('report', 'text')
@@ -781,6 +788,7 @@ def part_homes(home='launcher3', act='input keyevent HOME'):
         if home not in front():
             shot(f'homes-{t:.2f}')
             open(f'{OUT}/report-homes-{t:.2f}.txt', 'w').write(r)
+            open(f'{OUT}/log-homes-{t:.2f}.txt', 'w').write(sh('logcat -d -v time -b main,system,events', 60))
 
 
 def part_homeslauncher():

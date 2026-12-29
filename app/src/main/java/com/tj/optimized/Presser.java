@@ -345,6 +345,7 @@ final class Presser implements Runnable, Run.Listener {
             }
         }
         s.front = pkg.isEmpty() ? Screen.NOBODY : pkg.equals(SETTINGS) ? Screen.SETTINGS : pkg.equals(service.getPackageName()) ? Screen.OURS : Screen.OTHER;
+        if (s.front == Screen.OTHER && otherFrom == 0) run.note("  in front: " + pkg);
         if (s.front != Screen.SETTINGS) return s;
 
         // A question is up: only "Force stop?" is ever answered, and only with its OK. (The title's id depends on who built the dialog.)

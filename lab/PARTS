@@ -1,16 +1,14 @@
 # A commit on a claude/... branch that changes this file starts the lab with these parts. Comma: same emulator. New line or space: another one.
-tune
-hints
-calls
-calls2
+late,late
 late,leave
+calls
 homes
 homeslauncher
+homeslauncher2
+homeslauncher3
 early
-earlyslow
-odd
+browsers
 slow,idle
 clean,own,launcher
-browsers
-look,setup
-# 21
+odd
+# 22

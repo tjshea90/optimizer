@@ -1060,7 +1060,17 @@ def part_homes(home='launcher3', act='input keyevent HOME', first=.5):
             open(f'{OUT}/log-homes-{t:.2f}.txt', 'w').write(sh('logcat -d -v time -b main,system,events', 60))
 
 
-def part_homeslauncher():
+def part_homeslauncher2():
+    """The same at other moments."""
+    part_homeslauncher(.62)
+
+
+def part_homeslauncher3():
+    """And at others."""
+    part_homeslauncher(.75)
+
+
+def part_homeslauncher(first=.5):
     """The same with the owner's launcher as the home screen."""
     global HELPER
     home = sh('cmd package resolve-activity --brief -c android.intent.category.HOME -a android.intent.action.MAIN com.tj.launcher').strip().splitlines()[-1]
@@ -1068,7 +1078,7 @@ def part_homeslauncher():
     HELPER = 'com.tj.launcher/com.tj.launcher.TjAccessibilityService'
     fresh(cache=[ONE])
     sh('input keyevent HOME'); time.sleep(5)
-    part_homes('com.tj.launcher')
+    part_homes('com.tj.launcher', first=first)
 
 
 # ------------------------------------------------------------------------------------------------

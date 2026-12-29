@@ -28,6 +28,9 @@ up at 14: every time the cleanup ended there and nothing came up over the new sc
 before every press the app asks Android which screen is up.
 
 **Known limits**
+- Between that question and the press or the opening of a page lie a few milliseconds (3 and 16 in the two cases out of about 130 where it was hit). An owner's
+  Home in that gap is noticed at the next press, from the time Android wrote on the home screen, where Android writes one (it does with the owner's
+  launcher). Another app that comes up by itself in that gap is covered until the cleanup is over or stopped.
 - A Back that falls exactly between two of Android's pages is lost by Android; the next one counts, and so does Stop.
 - Brave keeps about 72 MB that Android counts as cache and "Clear cache" does not remove. The app notes what is left and does not promise it again.
 - A cleanup that is left with Home, Back, another app or the power button ends there; what was done until then stays done.

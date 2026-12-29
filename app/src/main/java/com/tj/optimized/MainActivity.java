@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.SystemClock;
+import java.lang.reflect.Field;
 import java.util.List;
 
 /** The home screen: the button, what it would clean, and what it has cleaned. The pages in Settings open and close on top of it. */
@@ -22,6 +23,8 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private int task;
     /** This Android marks the task in front, as Android 10 does: seen when the button was pressed, with this screen surely in front. */
     private volatile boolean tellsAll;
+    /** When the button was pressed. */
+    private volatile long since = Long.MAX_VALUE;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -135,6 +138,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private void start(boolean withApps) {
         if (now != null) now.stop();
         now = null;
+        since = SystemClock.elapsedRealtime();
         tellsAll = front() == Screen.OURS;
         Run r = Run.start(this, this, withApps);
         r.note("who is in front: Android tells " + (tellsAll ? "always" : "only after Home"));
@@ -215,10 +219,13 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
         try {
             long now = SystemClock.elapsedRealtime();
             // An app is told of its own tasks and of the home screen, and whichever is in front is marked with the time of this very question.
-            List<ActivityManager.RunningTaskInfo> t = getSystemService(ActivityManager.class).getRunningTasks(1);
+            List<ActivityManager.RunningTaskInfo> t = getSystemService(ActivityManager.class).getRunningTasks(6);
             if (t.isEmpty()) return Screen.OURS;
             if (t.get(0).taskId != task) return Screen.OTHER;
-            return ActivityManager.RunningTaskInfo.class.getField("lastActiveTime").getLong(t.get(0)) >= now ? Screen.OURS : Screen.NOBODY;
+            Field at = ActivityManager.RunningTaskInfo.class.getField("lastActiveTime");
+            // Home in the very milliseconds of a press: the press brought its page back up. A home screen that was used since the start tells.
+            for (ActivityManager.RunningTaskInfo i : t) if (i.taskId != task && at.getLong(i) > since) return Screen.OTHER;
+            return at.getLong(t.get(0)) >= now ? Screen.OURS : Screen.NOBODY;
         } catch (ReflectiveOperationException | RuntimeException e) {
             return Screen.NOBODY;
         }

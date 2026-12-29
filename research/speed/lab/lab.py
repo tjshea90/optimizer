@@ -670,6 +670,37 @@ def part_stay():
 CHECK = r'''(unset LD_PRELOAD LD_LIBRARY_PATH; C=/system/bin/cmd; for p in $($C package list packages -3 | cut -d: -f2); do f=$($C package path $p | head -1 | cut -d: -f2); f=${f%/*}/oat/arm/base.odex; if [ ! -e $f ]; then echo "unknown $p"; elif [ -r $f ]; then echo "NOT TUNED $p"; else echo "tuned $p"; fi; done)'''
 
 
+def part_browser():
+    """Brave started much slower after a compile from its profile. Which state is good for it, and why? "shared" is what Chromium asks Android for by itself."""
+    p = brave()
+    for _ in range(3):
+        use(p)
+    arms = {'as installed': '-m quicken', 'from its profile': '-m speed-profile', 'shared': '-r shared'}
+    got, order = {a: [] for a in arms}, list(arms)
+    d = os.path.dirname(sh(f'pm path {p}').split('\n')[0].replace('package:', ''))
+    for r in range(ROUNDS or 3):
+        for a in order[r % 3:] + order[:r % 3]:
+            sh(f'am force-stop {p}')
+            t = time.time()
+            x = sh(f'cmd package compile {arms[a]} -f {p}', 900)
+            t = time.time() - t
+            if r == 0:
+                say(f'      {a}: {x} in {t:.0f} s at full speed; {status(p)} ({reason(p)}) {odex(p):.1f} MB; ' + ' / '.join(sh(f'ls -l {d}/oat/*/').splitlines()[1:]))
+            throttle(SLOW)
+            start(p, 15)
+            if r == 0:
+                shot('browser-' + a.split()[-1])
+                say('        ' + '\n        '.join(sh("logcat -d | grep -iE 'DexFixer|dex2oat|dexopt| art | oat|OatFile|ActivityTaskManager: Displayed|Verification of|Slow' | head -30").splitlines())[:4500])
+            for _ in range(3):
+                x = start(p, 12)
+                got[a].append(x)
+                raw('browser', a, r, x['ms'], x['main'], x['all'], x['busy'])
+            say(f'      {a}, round {r}: {[x["ms"] for x in got[a][-3:]]} ms, main thread {[round(x["main"] or 0) for x in got[a][-3:]]}; afterwards {status(p)} ({reason(p)}) {odex(p):.1f} MB, {pss(p):.0f} MB of memory')
+            throttle(None)
+    say(f'\nRESULT browser ({3 * (ROUNDS or 3)} starts per state, processors at {SLOW} %)\n| Brave | start to screen, ms | main thread in the first 12 s, ms | all threads, ms |\n| - | - | - | - |\n'
+        + '\n'.join(f'| {a} | ' + ' | '.join(med([x[k] for x in got[a]]) for k in ('ms', 'main', 'all')) + ' |' for a in got))
+
+
 def part_check():
     """The one line for the owner's terminal app: which apps still have no machine code of their own? Tried as an ordinary app's user."""
     apps = here(*BIG)

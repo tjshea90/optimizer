@@ -1,2 +1,3 @@
-# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, BALLAST, SYS, APPS). Changing this file starts a run. (14)
-check APPS=ytlite,thunderbird,telegram
+# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, BALLAST, SYS, APPS). Changing this file starts a run. (15)
+browser ROUNDS=3 APPS=brave
+browser ROUNDS=3 APPS=brave

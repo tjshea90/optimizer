@@ -57,6 +57,13 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
         dash.show(now, false);
     }
 
+    /** Back while it cleans means stop, not away. */
+    @Override
+    public void onBackPressed() {
+        if (Run.isWorking()) Run.current.stop();
+        else super.onBackPressed();
+    }
+
     @Override
     protected void onPause() {
         if (front == this) front = null;

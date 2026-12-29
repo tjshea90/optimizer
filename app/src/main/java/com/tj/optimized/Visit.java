@@ -46,11 +46,6 @@ final class Visit {
         return wantCache && (!wantSleep || sleep != WAITING);
     }
 
-    /** The page has been there. If it is gone later although nobody asked for that, the owner has left it. */
-    boolean pageSeen() {
-        return pageAt > 0;
-    }
-
     /** Settings did not take the last press: it may be repeated soon. One that was taken is only repeated when nothing came of it for long. */
     void refused() {
         refused = true;

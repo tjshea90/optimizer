@@ -35,7 +35,7 @@ import java.util.Set;
 final class Presser implements Runnable, Run.Listener {
     static final String SETTINGS = "com.android.settings";
     private static final int TICK_MS = 150, SOON_MS = 25;
-    private static final long LEFT_MS = 700, BACK_MS = 900;
+    private static final long LEFT_MS = 300, BACK_MS = 900;
 
     private final PressService service;
     private final Run run;
@@ -53,7 +53,8 @@ final class Presser implements Runnable, Run.Listener {
     private final Set<Integer> seen = new HashSet<>(), before = new HashSet<>();    // window numbers of this visit, and of all earlier ones
     private long otherFrom, oursFrom;
     private int failedInARow;
-    private boolean anyWorked, closing;
+    private boolean closing;
+    private boolean opened;                 // a new page of Settings has been in front since the last one was asked for
     private volatile boolean soon, gone;
     private AccessibilityNodeInfo force, ok, row, clear, list;
 
@@ -258,7 +259,7 @@ final class Presser implements Runnable, Run.Listener {
     private boolean left(Screen s, long now) {
         if (s.front != Screen.OTHER) otherFrom = 0;
         else if (otherFrom == 0) otherFrom = now;
-        if (s.front != Screen.OURS || !visit.pageSeen()) oursFrom = 0;
+        if (s.front != Screen.OURS || !opened) oursFrom = 0;
         else if (oursFrom == 0) oursFrom = now;
         if (otherFrom != 0 && now - otherFrom >= LEFT_MS) {
             finish(Run.LEFT);
@@ -282,7 +283,6 @@ final class Presser implements Runnable, Run.Listener {
             if (j.after != Apps.UNKNOWN) new Choice(service).setRest(j.app.pkg, j.after < Apps.EMPTY ? 0 : j.after);
         }
         if (j.failed()) dump();
-        anyWorked |= worked;
         failedInARow = worked ? 0 : failedInARow + 1;
         visit = null;
         if (failedInARow >= 3) finish(Run.SETTINGS_DIFFERENT);     // never minutes of waiting on pages that are not what we know
@@ -315,6 +315,7 @@ final class Presser implements Runnable, Run.Listener {
                 .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
         before.addAll(seen);
         seen.clear();
+        opened = false;
         Run.MAIN.post(() -> {
             Run.Host h = run.host;
             if (h != null && h.open(new Intent(i).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))) return;
@@ -354,6 +355,7 @@ final class Presser implements Runnable, Run.Listener {
             return s;
         }
         if (before.contains(root.getWindowId())) return s;          // still a page of the app before
+        opened = true;
         if (!names(root, j.app.label)) return s;
         seen.add(root.getWindowId());
         s.page = true;

@@ -468,12 +468,14 @@ def part_leave():
 def part_early():
     """The owner is gone again at once after the press, before the first page of Settings is there."""
     apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
-    for name, act in (('home-at-once', 'input keyevent HOME'), ('app-at-once', f'input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen'), ('back-at-once', 'input keyevent BACK')):
+    for name, act in (('home-at-once', 'input keyevent HOME'), ('app-at-once', f'input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen'),
+                      ('app-a-moment-later', f'sleep .5; input keyevent HOME; am start -n {THREE}/{APP}.lab.Screen'), ('home-a-moment-later', 'sleep .5; input keyevent HOME'), ('back-at-once', 'input keyevent BACK')):
         fresh(**apps)
         x, y = button()
         sh(f'input tap {x} {y}; {act}')
         time.sleep(9)
-        check(f'{name}: nothing of it is seen any more', APP + '/' not in front() and 'settings' not in front() and not covered() and not pages(), f'{front()} {pages()}')
+        ours = APP + '/' in front()
+        check(f'{name}: nothing of it is seen any more', bool(front()) and ours == name.startswith('back') and 'settings' not in front() and not covered() and not pages(), f'{front()} {pages()}')
         r = saved('report', 'text')
         check(f'{name}: the press had started a cleanup, and it ended', 'apps: over' in r, next((l for l in r.splitlines() if 'apps: over' in l), 'no report'))
         shot(f'leave-{name}')
@@ -564,7 +566,8 @@ def part_idle():
     time.sleep(30)
     w2 = wakes()
     d = {t: n - w.get(t, (0, 0))[1] for t, (_, n) in w2.items() if n > w.get(t, (0, 0))[1]}
-    check('half a minute with the tablet lying there: not one wake-up', sum(d.values()) <= 1, str(d))
+    own = {t: n for t, n in d.items() if not t.startswith('Profile_Saver')}       # that one is Android's own, once after the start of any app
+    check('half a minute with the tablet lying there: not one wake-up', sum(own.values()) <= 1, str(d))
     a, w = cpu(), wakes()
     # An ordinary minute of somebody using the tablet, Settings included.
     for _ in range(5):

@@ -34,6 +34,7 @@ Raw numbers: branches `speed-results-<run>-<index>-<part>`; the runs named here 
 | **Brave** | **6441 / 15713 ms** | 11857 / 16354 ms | | 0.9 / 5.2 MB | 35 s |
 
 Brave: the private file can't be read by its isolated processes; "only the shared compile will result in a world readable file" (https://groups.google.com/a/chromium.org/g/android-webview-dev/c/qAKVw5jpYvU). **Rule: never tune an app that declares a service with `isolatedProcess` (ServiceInfo.FLAG_ISOLATED_PROCESS).** Brave has 6, Telegram 2, Thunderbird and YT Lite 0.
+Run 15 (18 starts per state, two machines): when Brave stays open, its own `DexFixer` ("Triggering dex compile. Reason=2") has Android compile the whole app again as a readable file; the starts until then took 7 to 12 s instead of 4.5 s, afterwards 3.7 to 4.7 s: as before, with 45 MB more memory and 66 MB of machine code. `compile -r shared` from the start: 4495 against 4543 ms, main thread 15 % less work, the same extra memory. Nothing to gain: leave browsers alone.
 
 **Storage and Android's nightly compile** (run 10): plenty free: nothing changes. Under twice the low mark: apps not used for 12 days lose their machine code (35.3 -> 0.2 MB, 26.8 -> 11.5 MB), the used one keeps it. Under the low mark: nothing is compiled at all.
 

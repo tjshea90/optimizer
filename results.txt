@@ -1,0 +1,49 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1221032 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install probe.apk 0 MB: Success 0 s
+      install thunderbird.apk 11 MB: Success 1 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe io.github.tjshea90.ytlite net.thunderbird.android
+
+== quiet
+      io.github.tjshea90.ytlite: Success
+      net.thunderbird.android: Success
+      processors: 4 at 40 %; fixed work 451 ms
+      none: Bound services:{}
+      listed: Bound services:{Service[label=Loud, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=, notificationTimeout=0]}
+      unlisted: Bound services:{Service[label=Quiet, feedbackType[], capabilities=1, eventTypes=, notificationTimeout=0]}
+| io.github.tjshea90.ytlite | none | - | - | - | - | - |
+| io.github.tjshea90.ytlite | listed | - | - | - | - | - |
+| io.github.tjshea90.ytlite | unlisted | - | - | - | - | - |
+      none: Bound services:{}
+      listed: Bound services:{Service[label=Loud, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=, notificationTimeout=0]}
+      unlisted: Bound services:{Service[label=Quiet, feedbackType[], capabilities=1, eventTypes=, notificationTimeout=0]}
+| net.thunderbird.android | none | - | - | - | - | - |
+| net.thunderbird.android | listed | - | - | - | - | - |
+| net.thunderbird.android | unlisted | - | - | - | - | - |
+      none: Bound services:{}
+      listed: Bound services:{Service[label=Loud, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=, notificationTimeout=0]}
+      unlisted: Bound services:{Service[label=Quiet, feedbackType[], capabilities=1, eventTypes=, notificationTimeout=0]}
+| com.android.settings | none | - | - | - | - | - |
+| com.android.settings | listed | - | - | - | - | - |
+| com.android.settings | unlisted | - | - | - | - | - |
+      processors: 4 at 100 %; fixed work 183 ms
+
+RESULT quiet (2 rounds, processors at 40 %)
+| app | accessibility service | main thread, 12 swipes, ms | all threads, ms | slow frames, % | 90th percentile frame, ms | start to screen, ms |
+| - | - | - | - | - | - | - |
+| io.github.tjshea90.ytlite | none | - | - | - | - | - |
+| io.github.tjshea90.ytlite | listed | - | - | - | - | - |
+| io.github.tjshea90.ytlite | unlisted | - | - | - | - | - |
+| net.thunderbird.android | none | - | - | - | - | - |
+| net.thunderbird.android | listed | - | - | - | - | - |
+| net.thunderbird.android | unlisted | - | - | - | - | - |
+| com.android.settings | none | - | - | - | - | - |
+| com.android.settings | listed | - | - | - | - | - |
+| com.android.settings | unlisted | - | - | - | - | - |
+      (354 s)

@@ -884,7 +884,8 @@ def part_tune():
     tap('Thunderbird', .6)
     shot('tune-6-undoing')
     check('unticked: undone at once', bool(until(lambda: code(MAIL) != 'speed-profile', 60, 1)), code(MAIL))
-    time.sleep(2)
+    until(lambda: f'ours {MAIL}' not in prefs(), 30, .5)       # a slow machine is still at it
+    time.sleep(.5)
     shot('tune-7-undone')
     check('and forgotten', f'ours {MAIL}' not in prefs() and 'Tuned by Android' not in ui())
     # What Android has tuned by itself stays as it is, ticked and unticked.

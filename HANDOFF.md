@@ -1,5 +1,7 @@
 # Handoff
 
+**Before any audit, code change or build: read [`TABLET_SPEC.md`](TABLET_SPEC.md), the measured hardware and Android limits of the tablet.** This tablet is the only device the app is for.
+
 Read `CLAUDE.md` first (the owner's request and every standing rule), then this, then `docs/DESIGN.md`.
 
 ## Where it stands (2026-12-30, 00:25Z)

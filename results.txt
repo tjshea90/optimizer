@@ -1,0 +1,15 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== hints
+      network: MOBILE WIFI
+      two: firstInstallTime=2026-12-22 00:10:02 lastUpdateTime=2026-12-22 00:10:02, now Wed Dec 30 00:10:02 UTC 2026
+PASS  minutes with a running service are told  Awake · opened today&#10;Background this week: 2 min
+PASS  nothing is called unused yet  
+      12-30 00:12:33.846  5447  5471 I lab     : com.tj.optimized.lab.two loaded 3000000
+      Android counted for 10120: ident=[{type=WIFI, subType=COMBINED, networkId="AndroidWifi", metered=false, defaultNetwork=true}] uid=10120 set=DEFAULT tag=0x0 NetworkStatsHistory: bucketDuration=7200 st=1798588800 rb=3084216 rp=2101 tb=29168 tp=724 op=0 UID tag stats:
+      lines: Busy, but not opened for a week | Awake · never opened&#10;Background this week: 3.1 MB loaded | Awake · never opened | Awake · never opened | Awake · its alarms will not ring · never opened | Awake · never opened | Awake · never opened | Awake · never opened | Awake · never opened | Awake · never opened | Awake · opened today&#10;Background this week: 2 min | Awake · never opened | Awake · never opened | Awake · never opened | Awake · never opened
+PASS  a busy app that was not opened for a week stands on top  
+PASS  without Usage access: no hints, and a word on how to get them  
+      (199 s)
+
+all passed

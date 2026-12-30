@@ -798,21 +798,23 @@ def tuned_lines():
     return [l.strip() for l in saved('report', 'text').splitlines() if ' tune ' in l or 'tune:' in l]
 
 
+def pick(**k):
+    choose(**k)
+    allow()         # stopping an app switches its service off
+
+
+def to_result():
+    was = saved('last_at')
+    press()
+    return bool(until(lambda: saved('last_at') != was, 100, .2))
+
+
 def part_tune():
-    """Tuning: only ticked apps, never a browser, after the cleanup and not in its way; Stop, leaving, undo, little storage."""
+    """Tuning: only ticked apps, never a browser, after the cleanup and not in its way; undo."""
     have = sh('pm list packages')
     check('the mail apps are there', MAIL in have and K9 in have)
     check('Brave is there', BRAVE in have)
     prefs = lambda: sh(f'cat /data/data/{APP}/shared_prefs/choice.xml')
-
-    def pick(**k):
-        choose(**k)
-        allow()         # stopping an app switches its service off
-
-    def to_result():
-        was = saved('last_at')
-        press()
-        return bool(until(lambda: saved('last_at') != was, 100, .2))
 
     pick(cache=[ONE], sleep=[TWO], tune=[MAIL, BRAVE, ONE, 'com.android.calendar'])
     say(f'      as installed: mail {code(MAIL)}, Brave {code(BRAVE)}, one {code(ONE)}')
@@ -899,9 +901,12 @@ def part_tune():
     tap('Thunderbird', 8)
     shot('tune-7-android')
     check("Android's own tuning is never undone", not mine and MAIL not in re.sub(r'(?s)<string name="report">.*?</string>|<long[^>]*>', '', prefs()) and code(MAIL) == 'speed-profile' and 'Tuned by Android' in ui(), f'{mine} {code(MAIL)}')
-    # Stop ends it after the app in hand; so does going away.
+
+
+def part_tunestop(ways=('stop', 'home')):
+    """Stop ends it after the app in hand; so does going away."""
     use(K9)
-    for how in ('stop', 'home', 'clean again', 'clean again and stop'):
+    for how in ways:
         sh(f'cmd package compile -m quicken -f {MAIL}; cmd package compile -m quicken -f {K9}')
         use(MAIL)
         fill(ONE)
@@ -943,9 +948,17 @@ def part_tune():
             check('and the tuning goes on after it', any(MAIL in x for x in l) and code(MAIL) == code(K9) == 'speed-profile', str(l))
         elif how != 'clean again and stop':
             check(f'{how}: only the app in hand is finished', ended and was != 'speed-profile' and len(l) == 1 and K9 in l[0] and code(K9) == 'speed-profile' != code(MAIL), str(l))
-    # Little storage: a gigabyte has to stay free.
-    sh(f'cmd package compile -m quicken -f {MAIL}')
+
+
+def part_tuneagain():
+    """Another cleanup while Android tunes: it waits for the app in hand, can be stopped meanwhile, and the tuning goes on after it."""
+    part_tunestop(('clean again', 'clean again and stop'))
+
+
+def part_tunefull():
+    """Little storage: a gigabyte has to stay free."""
     use(MAIL)
+    sh(f'cmd package compile -m quicken -f {MAIL}')
     fill(ONE)
     pick(cache=[ONE], tune=[MAIL])
     free = int(sh('df -k /data | tail -1').split()[3])

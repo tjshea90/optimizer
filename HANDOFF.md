@@ -19,7 +19,7 @@ tests (`TuneTest`, `UseTest`), the lab's parts `tune` (with Thunderbird and Brav
 green. An independent review found twelve things in the new parts; all fixed. Two rare ones were older than 1.1 and are fixed too: Home in the milliseconds
 of a press, and a Back lost on a late page. What is left of that gap is under "Known limits" in `docs/MEASURED.md`.
 
-**In progress**: lab run 23 (`tune` with two mail apps) and 24 (the parts that the last small changes touch).
+**In progress**: lab run 25 (tuning, now in four parts beside each other) and 24 (the parts that the last small changes touch).
 
 **Exact next step**
 1. When both are green: this branch to `main` (`git checkout main && git merge --ff-only claude/tune && git push`); `release.yml` publishes v1.1.

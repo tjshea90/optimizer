@@ -1,0 +1,26 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1260460 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install launcher.apk 9 MB: Success 1 s
+      install probe.apk 0 MB: Success 0 s
+      install tiklive.apk 1 MB: Success 0 s
+      here: com.tj.launcher com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe com.tj.tiklive
+
+== look
+      processors: 4 at 40 %; fixed work 443 ms
+
+RESULT look (processors at 40 %; seen on the screen itself)
+| app | way | home gone, ms | final picture, ms | built twice |
+| - | - | - | - | - |
+| com.android.settings | as Android does it | 691 [496-1396] | 3276 [2679-3668] | 0 of 6 |
+| com.android.settings | theme left alone | 391 [346-513] | 3364 [2517-3889] | 0 of 6 |
+| com.android.settings | no switch | 334 [199-414] | 2646 [2583-2784] | 0 of 6 |
+| com.tj.tiklive | as Android does it | 2249 [2107-2302] | 2249 [2107-2302] | 0 of 6 |
+| com.tj.tiklive | theme left alone | 413 [274-561] | 1604 [1447-1931] | 0 of 6 |
+| com.tj.tiklive | no switch | 397 [292-464] | 1584 [1488-1938] | 0 of 6 |
+      processors: 4 at 100 %; fixed work 175 ms
+      (683 s)

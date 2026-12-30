@@ -1,0 +1,64 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | speed-profile | speed-profile
+MemTotal:        2040208 kB | MemAvailable:    1275276 kB | SwapTotal:       1530152 kB | /dev/block/vdc 5.8G   27M  5.7G   1% /data
+      install hog1.apk 0 MB: Success 0 s
+      install hog2.apk 0 MB: Success 0 s
+      install hog3.apk 0 MB: Success 0 s
+      install hog4.apk 0 MB: Success 0 s
+      install hog5.apk 0 MB: Success 0 s
+      install launcher.apk 9 MB: Success 1 s
+      install probe.apk 0 MB: Success 0 s
+      install tiklive.apk 1 MB: Success 0 s
+      install ytlite.apk 7 MB: Success 1 s
+      here: com.tj.launcher com.tj.optimized.hog1 com.tj.optimized.hog2 com.tj.optimized.hog3 com.tj.optimized.hog4 com.tj.optimized.hog5 com.tj.optimized.probe com.tj.tiklive io.github.tjshea90.ytlite
+
+== saver
+      processors: 4 at 40 %; fixed work 357 ms
+
+RESULT saver (processors at 40 %; the six seconds after the change)
+
+home screen (com.tj.launcher/com.android.launcher3.Launcher
+Failed to write while dumping service activity: Broken pipe)
+| Battery Saver goes | way | all processor time, ms | main thread of the app, ms | whole app, ms | screens built again | theme changed |
+| - | - | - | - | - | - | - |
+| - | nothing changed | 260 [182-318] | 0 [0-0] | -2 [-5--1] | 0 in 12 | 0 in 12 |
+| off | as Android does it | 870 [808-2958] | 55 [38-67] | 155 [130-168] | 6 in 6 | 6 in 6 |
+| off | theme left alone | 365 [220-428] | 1 [0-1] | 1 [1-3] | 0 in 6 | 0 in 6 |
+| on | as Android does it | 890 [775-1610] | 57 [39-78] | 151 [130-224] | 6 in 6 | 6 in 6 |
+| on | theme left alone | 365 [208-455] | 1 [1-1] | 3 [1-4] | 0 in 6 | 0 in 6 |
+
+TikLive player screen (com.tj.tiklive/.PlayerActivity
+Failed to write while dumping service activity: Broken pipe)
+| Battery Saver goes | way | all processor time, ms | main thread of the app, ms | whole app, ms | screens built again | theme changed |
+| - | - | - | - | - | - | - |
+| - | nothing changed | 410 [372-588] | 1 [0-2] | 2 [0-17] | 0 in 12 | 0 in 12 |
+| off | as Android does it | 1075 [955-1225] | 29 [25-33] | 208 [159-284] | 6 in 6 | 6 in 6 |
+| off | theme left alone | 490 [368-748] | 0 [0-0] | -3 [-6-0] | 0 in 6 | 0 in 6 |
+| on | as Android does it | 1160 [1108-1195] | 39 [27-47] | 234 [201-310] | 6 in 6 | 6 in 6 |
+| on | theme left alone | 425 [312-690] | 0 [0-0] | -3 [-7-2] | 0 in 6 | 0 in 6 |
+
+Android settings (com.android.settings/.homepage.SettingsHomepageActivity
+Failed to write while dumping service activity: Broken pipe)
+| Battery Saver goes | way | all processor time, ms | main thread of the app, ms | whole app, ms | screens built again | theme changed |
+| - | - | - | - | - | - | - |
+| - | nothing changed | 605 [295-778] | 0 [0-0] | 0 [0-0] | 0 in 12 | 0 in 12 |
+| off | as Android does it | 1825 [1742-2005] | 132 [119-150] | 851 [805-1041] | 6 in 6 | 6 in 6 |
+| off | theme left alone | 645 [318-962] | 0 [0-0] | 28 [26-37] | 0 in 6 | 0 in 6 |
+| on | as Android does it | 1915 [1682-2110] | 132 [120-155] | 995 [851-1181] | 6 in 6 | 6 in 6 |
+| on | theme left alone | 510 [438-728] | 0 [0-1] | 23 [12-31] | 0 in 6 | 0 in 6 |
+
+| an app opened right after Battery Saver went off | way | start to screen, ms | all processor time until 4 s later, ms |
+| - | - | - | - |
+| com.tj.tiklive | as Android does it | - | 1955 [1532-2168] |
+| com.tj.tiklive | theme left alone | 1062 [964-1837] | 1535 [1220-1722] |
+| com.tj.tiklive | no switch | 1468 [1108-2074] | 1410 [1340-1798] |
+| io.github.tjshea90.ytlite | as Android does it | 170 [152-1536] | 2115 [2040-2312] |
+| io.github.tjshea90.ytlite | theme left alone | 1648 [1565-1789] | 2060 [1812-2665] |
+| io.github.tjshea90.ytlite | no switch | 1488 [1450-1689] | 1915 [1685-2270] |
+| com.android.settings | as Android does it | 3868 [154-7571] | 2680 [2460-2798] |
+| com.android.settings | theme left alone | 214 [176-257] | 2165 [2062-2348] |
+| com.android.settings | no switch | 222 [196-250] | 2255 [1992-2555] |
+
+Battery Saver policy, only as Android does it: enable_night_mode=true
+only with the theme left alone: value: enable_night_mode=false
+      processors: 4 at 100 %; fixed work 140 ms
+      (1820 s)

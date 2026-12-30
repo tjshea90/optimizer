@@ -972,6 +972,32 @@ def part_tunefull():
     sh('rm -f /data/local/tmp/full')
 
 
+def part_update():
+    """This version goes over the one that is out: every choice stays, the service stays on, and a cleanup works without setting anything up again."""
+    old = '/tmp/out-now/' + os.listdir('/tmp/out-now')[0]
+    v = lambda: re.search(r'versionName=(\S+)', sh(f'dumpsys package {APP}')).group(1)
+    adb('uninstall', APP)
+    say(f'      {os.path.basename(old)}: ' + adb('install', old).strip()[-60:])
+    before = v()
+    choose(cache=[ONE], sleep=[TWO])
+    allow()
+    fill(ONE); fill(TWO)
+    open_app()
+    clean('update-0-before')
+    was = sh(f'cat /data/data/{APP}/shared_prefs/choice.xml')
+    say('      over it: ' + adb('install', '-r', '/tmp/apks/optimized.apk').strip()[-60:])
+    time.sleep(3)
+    check('it goes over the version that is out', v() != before, f'{before} -> {v()}')
+    check('the choices are the same', sh(f'cat /data/data/{APP}/shared_prefs/choice.xml') == was)
+    check('the service is on and connected', bool(re.search(r'label=Optimized', sh('dumpsys accessibility'))) and APP in services(), services())
+    check('both permissions are still there', 'allow' in sh(f'appops get {APP} GET_USAGE_STATS') and 'WRITE_EXTERNAL_STORAGE: granted=true' in sh(f'dumpsys package {APP}'))
+    fill(ONE); fill(TWO)
+    open_app()
+    r = clean('update-1-after')
+    check('a cleanup works', 'all visited' in r and not files(ONE, True) and stopped(TWO))
+    shot('update-1-after')
+
+
 def part_hints():
     """The hints beside the apps to put to sleep: when they were opened, what they did unseen."""
     s = http.server.ThreadingHTTPServer(('127.0.0.1', 8124), Site)

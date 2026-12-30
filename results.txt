@@ -1,0 +1,43 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== tune
+PASS  the mail app is there  
+PASS  Brave is there  
+      as installed: mail speed-profile (empty), Brave speed-profile (empty), one run-from-apk
+PASS  a new app is not called tuned  
+      button at (300, 293)
+      tune-0-unopened: 2.8 s
+PASS  an app that was never opened is left alone  speed-profile (empty) []
+      tune-1: 11.2 s
+PASS  the result is there before the tuning is done  11.5 s, mail speed-profile (empty)
+PASS  the screen is free: the cover has gone  com.tj.optimized/com.tj.optimized.MainActivity
+      cleanup 11.5 s; 12.22  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 1375 ms; 130.32  tune net.thunderbird.android: 118099 ms
+PASS  the mail app is tuned  speed-profile
+PASS  it ran on meanwhile  6765 6765
+PASS  Brave is not touched, though it was ticked  speed-profile (empty) -> speed-profile (empty)
+PASS  Android's own app is not touched  
+      mail app, start to screen: [680, 700, 765, 774, 816, 875] ms before, [360, 621, 642, 651, 689, 694] ms tuned
+      tune-3-again: 2.2 s
+FAIL  nothing is asked for again on the same day  ['2.03  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 56 ms']
+PASS  nothing is left running  om.tj.optimized Jit thread pool Signal Catcher ADB-JDWP Connec HeapTaskDaemon ReferenceQueueD FinalizerDaemon FinalizerWatchd Binder:5120_1 Binder:5120_2 Profile Saver Binder:5120_3 RenderThread magnifier pixel Binder:5120_4 queued-work-loo hwuiTask0 hwuiTask1 Binder:5120_5 process reaper Binder:5120_6 
+      not on the screen: Tune for speed
+FAIL  Brave cannot be ticked  
+      not on the screen: Thunderbird
+FAIL  unticked: undone at once  speed-profile
+FAIL  and forgotten  
+      by Android itself: speed-profile
+PASS  Android's own tuning is never undone  False speed-profile
+      stop: mail run-from-apk then, speed-profile later; 5.53  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 224 ms; 5.68  tune com.tj.optimized.lab.three: FAILED or nothing to go by yet, 145 ms; 5.83  tune com.tj.optimized.lab.two: FAILED or nothing to go by yet, 149 ms; 127.53  tune net.thunderbird.android: 121699 ms
+FAIL  stop: only the app in hand is finished  ['5.53  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 224 ms', '5.68  tune com.tj.optimized.lab.three: FAILED or nothing to go by yet, 145 ms', '5.83  tune com.tj.optimized.lab.two: FAILED or nothing to go by yet, 149 ms', '127.53  tune net.thunderbird.android: 121699 ms']
+      home: mail quicken then, speed-profile later; 5.65  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 375 ms; 5.91  tune com.tj.optimized.lab.three: FAILED or nothing to go by yet, 261 ms; 6.18  tune com.tj.optimized.lab.two: FAILED or nothing to go by yet, 270 ms; 127.75  tune net.thunderbird.android: 121565 ms
+FAIL  home: only the app in hand is finished  ['5.65  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 375 ms', '5.91  tune com.tj.optimized.lab.three: FAILED or nothing to go by yet, 261 ms', '6.18  tune com.tj.optimized.lab.two: FAILED or nothing to go by yet, 270 ms', '127.75  tune net.thunderbird.android: 121565 ms']
+      the second cleanup took 101.1 s
+FAIL  a second cleanup while Android tunes waits for it, and works  mail then run-from-apk
+      clean again: mail run-from-apk then, speed-profile later; 161.41  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 32 ms; 161.43  tune com.tj.optimized.lab.three: FAILED or nothing to go by yet, 24 ms; 161.44  tune com.tj.optimized.lab.two: FAILED or nothing to go by yet, 9 ms
+FAIL  and the tuning goes on after it  ['161.41  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 32 ms', '161.43  tune com.tj.optimized.lab.three: FAILED or nothing to go by yet, 24 ms', '161.44  tune com.tj.optimized.lab.two: FAILED or nothing to go by yet, 9 ms']
+      free: /dev/block/vdc 5.8G  977M  4.8G  17% /data
+      tune-9-little-room: 3.6 s
+FAIL  with less than 1 GB free it cleans, but tunes nothing  speed-profile ['6.94  tune net.thunderbird.android: 3659 ms']
+      (993 s)
+
+9 failed: ['nothing is asked for again on the same day', 'Brave cannot be ticked', 'unticked: undone at once', 'and forgotten', 'stop: only the app in hand is finished', 'home: only the app in hand is finished', 'a second cleanup while Android tunes waits for it, and works', 'and the tuning goes on after it', 'with less than 1 GB free it cleans, but tunes nothing']

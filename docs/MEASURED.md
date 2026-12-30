@@ -27,6 +27,11 @@ site's own storage, another app's accessibility service, the owner's launcher as
 up at 14: every time the cleanup ended there and nothing came up over the new screen. Android brings the page that a service presses to the front, so
 before every press the app asks Android which screen is up.
 
+**Tuning (1.1), two mail apps:** 3 to 4 s each with the processor free, 8 to 17 s with three of four cores busy. Android does it at background
+priority, so whatever is in front goes first. Thunderbird, start to screen, middle of six: 733 instead of 759 ms, in another run 647 instead of 770; the research
+with a processor slowed to the tablet's level found 1.19 instead of 1.41 s. A cleanup pressed meanwhile waits with "Clear cache" until the app in hand is
+through (16 and 18 s there), says so, and can be stopped. The cleanup before it waits for nothing.
+
 **Known limits**
 - Between that question and the press or the opening of a page lie a few milliseconds (3, 15 and 16 in the three cases out of about 200 where it was hit). An owner's
   Home in that gap is noticed at the next press, from the time Android wrote on the home screen, where Android writes one (it does with the owner's

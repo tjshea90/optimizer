@@ -1,0 +1,10 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== tunefull
+      free: /dev/block/vdc 5.8G  4.9G  850M  86% /data
+      button at (300, 293)
+      tune-9-little-room: 5.5 s
+PASS  with less than 1 GB free it cleans, but tunes nothing  quicken ['3.01  tune: less than 1 GB is free']
+      (52 s)
+
+all passed

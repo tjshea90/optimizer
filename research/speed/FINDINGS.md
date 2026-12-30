@@ -50,3 +50,12 @@ Run 15 (18 starts per state, two machines): when Brave stays open, its own `DexF
 
 ## Log
 - 2026-12-29 lab written; runs 1 and 2 broke in the set-up; run 3 = trial of every part; run 4 = browser parts; run 5 = accessibility part; run 6 = memory and sleep with the memory filled up to the tablet's level.
+
+
+## Battery Saver and the dark theme (Dec 30, lab parts `saver` and `look`)
+
+Android 10's Battery Saver also forces the dark theme (`UiModeManagerService`: night mode while the `NIGHT_MODE` policy is on), so every switch of it is a
+configuration change: each screen that does not handle `uiMode` is built again. Measured with processors at 40 %: 1.2 to 5 s of processor work after a switch
+with Android's Settings in front, against 0.1 to 0.75 s when the theme is left alone; an app opened right after the switch reacts after 0.7 to 2.2 s instead of
+0.3 to 0.4 s. The global setting `battery_saver_constants` = `enable_night_mode=false` leaves the theme alone and changes nothing else in the policy. Writing it
+needs WRITE_SECURE_SETTINGS (a computer once), so it is not something for Optimized itself.

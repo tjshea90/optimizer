@@ -1,0 +1,34 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browsers
+      browsers here: ['app.kestrel.browser.gecko.debug', 'com.brave.browser_beta']
+PASS  kestrel is there to be tested  
+PASS  brave is there to be tested  
+PASS  kestrel: the login cookie is set  (1798589015.27709, '/page2', 'login=tj-lab-user')
+      kestrel: 3945 files of its own, cache 113 files, 23500 kB
+      button at (300, 293)
+      kestrel-asleep: 4.8 s
+PASS  kestrel: cookies, history, logins, tabs: not one file changed  []
+PASS  kestrel: the cache is empty  0 files left [];    2.21  app.kestrel.browser.gecko.debug: cache done 24080384 -&gt; 32768 B
+      kestrel-again: 0.5 s
+PASS  kestrel: what cannot go is not promised again     0.03  apps: 0 to visit, 0 asleep already, 2 caches empty already, 0 kept awake
+PASS  kestrel: still logged in  (1798589040.5599008, '/page3', 'login=tj-lab-user')
+PASS  kestrel: what the site stored is still there  ['/ls?kept%20stored']
+      kestrel-running: 1.5 s
+PASS  kestrel: left running, not stopped  
+PASS  kestrel: works on and is still logged in after a cleanup behind its back  (1798589051.211318, '/page4', 'login=tj-lab-user')
+PASS  brave: the login cookie is set  (1798589092.6329265, '/page2', 'login=tj-lab-user')
+      brave: 285 files of its own, cache 23 files, 2696 kB
+      brave-asleep: 2.1 s
+PASS  brave: cookies, history, logins, tabs: not one file changed  []
+PASS  brave: the cache is empty  0 files left [];    1.81  com.brave.browser_beta: cache done 75153408 -&gt; 72409088 B
+      brave-again: 0.5 s
+PASS  brave: what cannot go is not promised again     0.01  apps: 0 to visit, 0 asleep already, 2 caches empty already, 0 kept awake
+PASS  brave: still logged in  (1798589112.849506, '/page3', 'login=tj-lab-user')
+PASS  brave: what the site stored is still there  ['/ls?kept%20stored']
+      brave-running: 1.4 s
+PASS  brave: left running, not stopped  
+PASS  brave: works on and is still logged in after a cleanup behind its back  (1798589124.1361127, '/page4', 'login=tj-lab-user')
+      (149 s)
+
+all passed

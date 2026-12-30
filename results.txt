@@ -1,0 +1,11 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== tunefull
+      -rw-r--r-- 1 root root 600408064 2026-12-30 00:13 /data/local/tmp/full
+      free: /dev/block/vdc 5.8G  977M  4.8G  17% /data
+      button at (300, 293)
+      tune-9-little-room: 4.7 s
+FAIL  with less than 1 GB free it cleans, but tunes nothing  speed-profile ['5.52  tune net.thunderbird.android: 3297 ms']
+      (38 s)
+
+1 failed: ['with less than 1 GB free it cleans, but tunes nothing']

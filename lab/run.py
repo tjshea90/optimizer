@@ -1020,7 +1020,7 @@ def part_late():
             sh(f'input tap {x} {y}; sleep {t}; input keyevent HOME')
             until(lambda: not covered(), 5, .1)
             r = saved('report', 'text')
-            if 'App info asked for' in r and 'pressed' not in r and 'went somewhere else' in r:
+            if 'may still come' in r:
                 break
         else:
             check('a page was asked for in the moment of Home', False, r)

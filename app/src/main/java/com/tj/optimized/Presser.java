@@ -496,7 +496,10 @@ final class Presser implements Runnable, Run.Listener {
         closed = true;
         if (thread != null) thread.quitSafely();
         Run.Host h = run.host;
-        if (how == Run.LEFT && late != null && !gone) service.closeLate(late);
+        if (how == Run.LEFT && late != null && !gone) {
+            run.note("  its page may still come: closed then");
+            service.closeLate(late);
+        }
         if (how == Run.LEFT || how == Run.SCREEN_OFF || h == null) {
             over(how);
             if (h != null && how == Run.LEFT) h.leave();

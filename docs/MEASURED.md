@@ -28,7 +28,7 @@ up at 14: every time the cleanup ended there and nothing came up over the new sc
 before every press the app asks Android which screen is up.
 
 **Known limits**
-- Between that question and the press or the opening of a page lie a few milliseconds (3 and 16 in the two cases out of about 130 where it was hit). An owner's
+- Between that question and the press or the opening of a page lie a few milliseconds (3, 15 and 16 in the three cases out of about 200 where it was hit). An owner's
   Home in that gap is noticed at the next press, from the time Android wrote on the home screen, where Android writes one (it does with the owner's
   launcher). Another app that comes up by itself in that gap is covered until the cleanup is over or stopped.
 - A Back that falls exactly between two of Android's pages is lost by Android; the next one counts, and so does Stop.

@@ -962,7 +962,7 @@ def part_tunefull():
     fill(ONE)
     pick(cache=[ONE], tune=[MAIL])
     free = int(sh('df -k /data | tail -1').split()[3])
-    say('      ' + sh(f'fallocate -l {max(0, free - 900000) * 1024} /data/local/tmp/full 2>&1; ls -l /data/local/tmp/full').strip())
+    sh(f'dd if=/dev/zero of=/data/local/tmp/full bs=1M count={max(0, free // 1024 - 850)} 2>/dev/null; sync', timeout=180)
     say('      free: ' + sh('df -h /data | tail -1').strip())
     open_app()
     clean('tune-9-little-room')

@@ -93,13 +93,14 @@ jobs:
           head -20 /tmp/brave.tsv
           URL=$(grep -iE 'x64.*\.apk|x86_64.*\.apk' /tmp/brave.tsv | head -1 | cut -f3)
           [ -n "$URL" ] && curl -sSL -o /tmp/apks/brave.apk "$URL"; ls -l /tmp/apks
-      - name: A mail app and Brave, from their own releases
+      - name: Two mail apps and Brave, from their own releases
         if: contains(matrix.parts, 'tune')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           assets() { gh api "repos/$1/releases?per_page=30" --jq '.[]|select(.prerelease|not)|.assets[]|select(.name|test("apk$"))|[.name,.browser_download_url]|@tsv' || true; }
           curl -sSL -o /tmp/apks/mail.apk "$(assets thunderbird/thunderbird-android | grep -i 'thunderbird-[0-9]' | grep -vi beta | head -1 | cut -f2)"
+          curl -sSL -o /tmp/apks/k9.apk "$(assets thunderbird/thunderbird-android | tee /dev/stderr | grep -i 'k9mail-[0-9]\|k-9-[0-9]' | grep -vi beta | head -1 | cut -f2)"
           curl -sSL -o /tmp/apks/brave.apk "$(assets brave/brave-browser | grep BraveMonox86.apk | head -1 | cut -f2)"
           ls -l /tmp/apks
       - name: The owner's launcher, from its public releases

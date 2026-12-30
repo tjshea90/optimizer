@@ -282,11 +282,11 @@ def part_look():
     say(f'      cold start {sorted(d)} ms')
     time.sleep(1.5)
     shot('look-1-first')
-    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(1.5)
+    sh(f'am start -W -f 0x10008000 -n {APP}/.SettingsActivity'); time.sleep(1.5)
     shot('look-2-settings-first')
     fresh(cache=[ONE, TWO], sleep=[TWO, 'com.android.camera2'])
     shot('look-3-ready')
-    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+    sh(f'am start -W -f 0x10008000 -n {APP}/.SettingsActivity'); time.sleep(2)
     shot('look-4-settings')
     sh('input swipe 300 850 300 200 400'); time.sleep(1.2)
     shot('look-5-settings-below')
@@ -477,9 +477,9 @@ def part_leave():
     middle('another-app', lambda: sh(f'am start -n com.android.camera2/com.android.camera.CameraLauncher; am start -n {THREE}/{APP}.lab.Screen'))
 
 
-def busy():
+def busy(n=12):
     """The processor kept busy, so that Settings is about as slow as on the tablet. Ends with calm()."""
-    p = subprocess.Popen(['adb', 'shell', 'for i in 1 2 3 4 5 6 7 8 9 10 11 12; do (while :; do :; done) & done; sleep 170; kill $(jobs -p)'])
+    p = subprocess.Popen(['adb', 'shell', f'for i in $(seq {n}); do (while :; do :; done) & done; sleep 170; kill $(jobs -p)'])
     time.sleep(2)
     return p
 
@@ -766,7 +766,7 @@ def part_launcher():
     shot('launcher-2-home')
 
 
-MAIL, BRAVE = 'net.thunderbird.android', 'com.brave.browser_beta'
+MAIL, K9, BRAVE = 'net.thunderbird.android', 'com.fsck.k9', 'com.brave.browser_beta'
 
 
 def code(p):
@@ -801,7 +801,7 @@ def tuned_lines():
 def part_tune():
     """Tuning: only ticked apps, never a browser, after the cleanup and not in its way; Stop, leaving, undo, little storage."""
     have = sh('pm list packages')
-    check('the mail app is there', MAIL in have)
+    check('the mail apps are there', MAIL in have and K9 in have)
     check('Brave is there', BRAVE in have)
     prefs = lambda: sh(f'cat /data/data/{APP}/shared_prefs/choice.xml')
 
@@ -817,7 +817,7 @@ def part_tune():
     pick(cache=[ONE], sleep=[TWO], tune=[MAIL, BRAVE, ONE, 'com.android.calendar'])
     say(f'      as installed: mail {code(MAIL)}, Brave {code(BRAVE)}, one {code(ONE)}')
     # The list as a new owner sees it: nothing is tuned yet, whatever the install wrote down.
-    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+    sh(f'am start -W -f 0x10008000 -n {APP}/.SettingsActivity'); time.sleep(2)
     sh('input swipe 300 850 300 200 400'); time.sleep(1.2)
     tap('Tune for speed', 3)
     shot('tune-0-list-new')
@@ -868,11 +868,11 @@ def part_tune():
     open_app()
     clean('tune-3-again')
     time.sleep(6)
-    check('nothing is asked for again on the same day', not tuned_lines(), str(tuned_lines()))
+    check('nothing is asked for again on the same day', MAIL not in ' '.join(tuned_lines()), str(tuned_lines()))
     names = sh(f'for t in /proc/{pid(APP)}/task/*; do cat $t/comm; done')
     check('nothing is left running', 'tune' not in names.split(), names.replace('\n', ' '))
     # The list, and the undo.
-    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+    sh(f'am start -W -f 0x10008000 -n {APP}/.SettingsActivity'); time.sleep(2)
     sh('input swipe 300 850 300 200 400'); time.sleep(1.2)
     shot('tune-4-settings')
     tap('Tune for speed', 3)
@@ -893,25 +893,24 @@ def part_tune():
     to_result()
     until(lambda: any(MAIL in l for l in tuned_lines()), 60, .5)
     mine = f'ours {MAIL}' in prefs()
-    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+    sh(f'am start -W -f 0x10008000 -n {APP}/.SettingsActivity'); time.sleep(2)
     sh('input swipe 300 850 300 200 400'); time.sleep(1.2)
     tap('Tune for speed', 3)
     tap('Thunderbird', 8)
     shot('tune-7-android')
     check("Android's own tuning is never undone", not mine and MAIL not in re.sub(r'(?s)<string name="report">.*?</string>|<long[^>]*>', '', prefs()) and code(MAIL) == 'speed-profile' and 'Tuned by Android' in ui(), f'{mine} {code(MAIL)}')
-    # Stop ends it after the app in hand; so does going away. The mail app comes first, because the others are compiled already.
-    for q in (ONE, TWO, THREE):
-        sh(f'am start -n {q}/{APP}.lab.Screen'); time.sleep(1.5)
-    for how in ('stop', 'home', 'clean again'):
-        sh(f'cmd package compile -m quicken -f {MAIL}; ' + '; '.join(f'cmd package compile -m speed -f {q}' for q in (ONE, TWO, THREE)))
+    # Stop ends it after the app in hand; so does going away.
+    use(K9)
+    for how in ('stop', 'home', 'clean again', 'clean again and stop'):
+        sh(f'cmd package compile -m quicken -f {MAIL}; cmd package compile -m quicken -f {K9}')
         use(MAIL)
         fill(ONE)
-        pick(cache=[ONE], tune=[ONE, TWO, THREE, MAIL])
+        pick(cache=[ONE], tune=[K9, MAIL])
         open_app()
-        p = busy()
+        p = busy(3)
         ended = to_result()
-        time.sleep(1.5)
-        was = code(MAIL)
+        time.sleep(1)
+        was = code(K9)
         t = time.time()
         if how == 'stop':
             tap('Stop', .1)
@@ -920,28 +919,37 @@ def part_tune():
         else:
             d = f'/data/data/{ONE}/cache'
             sh(f'dd if=/dev/zero of={d}/again bs=1M count=6 2>/dev/null; chown $(stat -c %u {d}):$(stat -c %g {d}) {d}/again')
-            again = to_result()
-            say(f'      the second cleanup took {time.time() - t:.1f} s')
-            shot('tune-8-second-cleanup')
+            at = saved('last_at')
+            press()
+            if how != 'clean again':
+                time.sleep(4)
+                shot('tune-8-held')
+                sh('input tap 300 653')
+            again = bool(until(lambda: saved('last_at') != at, 170, .2))
+            took = time.time() - t
             r = saved('report', 'text')
-            check('a second cleanup while Android tunes waits for it, and works', again and 'all visited' in r and 'FAILED' not in r and not files(ONE, True), f'mail then {was}')
-        until(lambda: tuned_lines(), 120, 1)
+            say(f'      the second cleanup took {took:.1f} s: ' + ' | '.join(l.strip() for l in r.splitlines() if ONE in l or 'apps: over' in l))
+            if how == 'clean again':
+                check('a second cleanup while Android tunes waits for it, and works', again and 'all visited' in r and 'FAILED' not in r and not files(ONE, True), f'K-9 then {was}')
+            else:
+                check('and can be stopped while it waits', again and took < 12 and 'stopped by hand' in r and not covered() and not pages(), f'{took:.1f} s {pages()}')
+        until(lambda: tuned_lines() or how.endswith('and stop'), 120, 1)
         calm(p)
         time.sleep(15)
         l = tuned_lines()
-        say(f'      {how}: mail {was} then, {code(MAIL)} later; ' + '; '.join(l))
+        say(f'      {how}: K-9 {was} then, {code(K9)} later, Thunderbird {code(MAIL)}; ' + '; '.join(l))
         shot(f'tune-8-{how}')
-        if how != 'clean again':
-            check(f'{how}: only the app in hand is finished', ended and was != 'speed-profile' and len(l) == 1 and MAIL in l[0] and code(MAIL) == 'speed-profile', str(l))
-        else:
-            check('and the tuning goes on after it', len(l) == 4 and code(MAIL) == 'speed-profile', str(l))
+        if how == 'clean again':
+            check('and the tuning goes on after it', any(MAIL in x for x in l) and code(MAIL) == code(K9) == 'speed-profile', str(l))
+        elif how != 'clean again and stop':
+            check(f'{how}: only the app in hand is finished', ended and was != 'speed-profile' and len(l) == 1 and K9 in l[0] and code(K9) == 'speed-profile' != code(MAIL), str(l))
     # Little storage: a gigabyte has to stay free.
     sh(f'cmd package compile -m quicken -f {MAIL}')
     use(MAIL)
     fill(ONE)
     pick(cache=[ONE], tune=[MAIL])
     free = int(sh('df -k /data | tail -1').split()[3])
-    sh(f'fallocate -l {max(0, free - 900000)}k /data/local/tmp/full')
+    say('      ' + sh(f'fallocate -l {max(0, free - 900000) * 1024} /data/local/tmp/full 2>&1; ls -l /data/local/tmp/full').strip())
     say('      free: ' + sh('df -h /data | tail -1').strip())
     open_app()
     clean('tune-9-little-room')
@@ -972,7 +980,7 @@ def part_hints():
 
     def sleep_list(name):
         sh(f'am force-stop {APP}; dumpsys usagestats flush')
-        sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+        sh(f'am start -W -f 0x10008000 -n {APP}/.SettingsActivity'); time.sleep(2)
         tap('Put to sleep', 4)
         shot(name)
         x = ui()

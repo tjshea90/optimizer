@@ -298,7 +298,7 @@ final class Dash extends ViewGroup {
             String v = settled == 0 ? c.getString(R.string.skipped)
                     : settled < all || failed > 0 ? c.getString(R.string.n_of_m, done + nothing, all)
                     : done == 0 ? c.getString(sleep ? R.string.all_sleeping : R.string.all_empty)
-                    : !sleep && r.exact() && over ? c.getString(R.string.size_gone, Look.size(c, r.cacheFreed()))
+                    : !sleep && r.exact() && over && r.cacheFreed() >= 100_000 ? c.getString(R.string.size_gone, Look.size(c, r.cacheFreed()))
                     : c.getString(sleep ? R.string.n_asleep : R.string.n_cleared, done);
             cell.show(v, failed > 0 ? Cell.FAILED : settled == 0 ? Cell.SKIPPED : Cell.DONE, tappable(r));
         }

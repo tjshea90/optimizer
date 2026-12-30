@@ -1,3 +1,3 @@
-# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, BALLAST, SYS, APPS). Changing this file starts a run. (18)
-saver APPS=launcher,tiklive,ytlite ROUNDS=6
-saver APPS=launcher,tiklive,ytlite ROUNDS=6
+# One emulator per line: parts, then settings (ROUNDS, SLOW, HOG_MB, BALLAST, SYS, APPS). Changing this file starts a run. (19)
+look APPS=launcher,tiklive ROUNDS=6
+look APPS=launcher,tiklive ROUNDS=6

@@ -806,6 +806,52 @@ def part_saver():
     throttle(None)
 
 
+def part_look():
+    """An app opened right after Battery Saver went off: when does the real screen show the app's final picture? (am start -W can't tell: the screen is built twice.)"""
+    sh('dumpsys battery unplug; dumpsys battery set level 60; settings put global low_power_sticky 0; settings put global low_power 0')
+    sh(f'pm grant {SAVER_HOME} android.permission.WRITE_SECURE_SETTINGS; cmd package set-home-activity {SAVER_HOME}/{SAVER_HOME}.RouterActivity')
+    time.sleep(3)
+    throttle(SLOW)
+    apps = [p for p in ('com.android.settings', 'com.tj.tiklive', 'io.github.tjshea90.ytlite') if p in PK]
+    ways, got = ['as Android does it', 'theme left alone', 'no switch'], {}
+    top = 600 * 4 * 40                      # the status bar with its clock does not count
+
+    def pic():
+        return subprocess.run(['adb', 'exec-out', 'screencap'], capture_output=True, timeout=60).stdout[16 + top:]
+
+    def differs(a, b):
+        if len(a) != len(b):
+            return 1.0
+        n = range(0, len(a) - 4, 4 * 37)
+        return sum(a[i:i + 3] != b[i:i + 3] for i in n) / len(n)
+
+    for r in range(ROUNDS or 5):
+        for app in apps:
+            for way in ways[r % 3:] + ways[:r % 3]:
+                sh('settings delete global battery_saver_constants' if way.startswith('as') else 'settings put global battery_saver_constants enable_night_mode=false')
+                sh(f'settings put global low_power 1; am force-stop {app}; am start -W -n {SAVER_HOME}/com.android.launcher3.Launcher')
+                time.sleep(7)
+                sh('logcat -b events -c')
+                home, frames = pic(), []
+                t0 = time.time()
+                p = subprocess.Popen(['adb', 'shell', ('' if way == 'no switch' else 'settings put global low_power 0; ') + f'am start -n {act(app)}'], stdout=subprocess.DEVNULL)
+                while time.time() - t0 < 11:
+                    t = time.time() - t0
+                    frames.append((t, pic()))
+                p.wait()
+                last = frames[-1][1]
+                first = next((t for t, f in frames if differs(f, home) > .3), None)                    # something else than the home
+                final = next((frames[i][0] for i in range(len(frames)) if all(differs(f, last) < .04 for _, f in frames[i:])), None)
+                rel = len(re.findall(r'am_relaunch(?:_resume)?_activity.*' + re.escape(app), sh('logcat -b events -d')))
+                got.setdefault((app, way), []).append((first and first * 1000, final and final * 1000, rel))
+                raw('look', app, way, r, first, final, rel, len(frames))
+    sh('settings put global low_power 0; settings delete global battery_saver_constants')
+    say(f'\nRESULT look (processors at {SLOW} %; seen on the screen itself)\n| app | way | home gone, ms | final picture, ms | built twice |\n| - | - | - | - | - |')
+    for (app, way), v in got.items():
+        say(f'| {app} | {way} | {med([x[0] for x in v])} | {med([x[1] for x in v])} | {sum(x[2] > 0 for x in v)} of {len(v)} |')
+    throttle(None)
+
+
 # ------------------------------------------------------------------
 say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale; getprop pm.dexopt.install; '
        'getprop pm.dexopt.bg-dexopt').replace('\n', ' | '))

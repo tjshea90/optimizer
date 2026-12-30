@@ -1,0 +1,22 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== odd
+      button at (300, 293)
+PASS  process killed: the cover went  
+PASS  process killed: the cleanup came to an end  
+PASS  process killed: the tablet can be used  com.android.settings/com.android.settings.applications.InstalledAppDetails
+PASS  service switched off: the cover went  
+PASS  service switched off: the cleanup came to an end     2.86  apps: over, the accessibility service is not running
+PASS  Settings killed: the cover went  
+PASS  Settings killed: the cleanup came to an end     6.86  apps: over, stopped by hand
+PASS  turned: the cover went  
+PASS  turned: the cleanup came to an end    22.08  apps: over, all visited
+PASS  turned: it went on to the end  
+PASS  app removed: the cover went  
+PASS  app removed: the cleanup came to an end    35.90  apps: over, all visited
+      no-permissions: 6.3 s
+PASS  without sizes and files it still clears and puts to sleep  
+PASS  without the switch it empties the clipboard and says what is missing  
+      (184 s)
+
+all passed

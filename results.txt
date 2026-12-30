@@ -1,0 +1,45 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== tune
+PASS  the mail apps are there  
+PASS  Brave is there  
+      as installed: mail speed-profile (empty), Brave speed-profile (empty), one run-from-apk
+PASS  a new app is not called tuned  
+      button at (300, 293)
+      tune-0-unopened: 3.1 s
+PASS  an app that was never opened is left alone  speed-profile (empty) []
+      tune-1: 11.5 s
+PASS  the result is there before the tuning is done  11.7 s, mail speed-profile (empty)
+PASS  the screen is free: the cover has gone  com.tj.optimized/com.tj.optimized.MainActivity
+      cleanup 11.7 s; 12.52  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 1442 ms; 101.05  tune net.thunderbird.android: 88529 ms
+PASS  the mail app is tuned  speed-profile
+PASS  it ran on meanwhile  6856 6856
+PASS  Brave is not touched, though it was ticked  speed-profile (empty) -> speed-profile (empty)
+PASS  Android's own app is not touched  
+      mail app, start to screen: [725, 728, 756, 761, 776, 869] ms before, [441, 670, 705, 733, 772, 778] ms tuned
+      tune-3-again: 1.9 s
+PASS  nothing is asked for again on the same day  ['1.59  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 90 ms']
+PASS  nothing is left running  om.tj.optimized Jit thread pool Signal Catcher ADB-JDWP Connec HeapTaskDaemon ReferenceQueueD FinalizerDaemon FinalizerWatchd Binder:5188_1 Binder:5188_2 Binder:5188_3 Profile Saver RenderThread magnifier pixel queued-work-loo Binder:5188_4 hwuiTask0 hwuiTask1 Binder:5188_5 Binder:5188_6 process reaper 
+PASS  Brave cannot be ticked  
+PASS  unticked: undone at once  run-from-apk
+PASS  and forgotten  
+      by Android itself: speed-profile
+PASS  Android's own tuning is never undone  False speed-profile
+      stop: K-9 run-from-apk then, speed-profile later, Thunderbird quicken; 12.00  tune com.fsck.k9: 8254 ms
+PASS  stop: only the app in hand is finished  ['12.00  tune com.fsck.k9: 8254 ms']
+      home: K-9 run-from-apk then, speed-profile later, Thunderbird quicken; 12.65  tune com.fsck.k9: 8889 ms
+PASS  home: only the app in hand is finished  ['12.65  tune com.fsck.k9: 8889 ms']
+      the second cleanup took 16.1 s: 15.09  com.tj.optimized.lab.one: 14865 ms | 15.39  apps: over, all visited | 15.39  com.tj.optimized.lab.one: cache done 6336512 -&gt; 40960 B
+PASS  a second cleanup while Android tunes waits for it, and works  K-9 then run-from-apk
+      clean again: K-9 run-from-apk then, speed-profile later, Thunderbird speed-profile; 23.43  tune net.thunderbird.android: 7999 ms
+PASS  and the tuning goes on after it  ['23.43  tune net.thunderbird.android: 7999 ms']
+      the second cleanup took 5.8 s: 5.07  apps: over, stopped by hand | 5.07  com.tj.optimized.lab.one: cache not tried 6336512 -&gt; -1 B
+PASS  and can be stopped while it waits  5.8 s []
+      clean again and stop: K-9 run-from-apk then, speed-profile later, Thunderbird quicken; 
+      -rw-r--r-- 1 root root 459943936 2026-12-30 00:15 /data/local/tmp/full
+      free: /dev/block/vdc 5.8G  977M  4.8G  17% /data
+      tune-9-little-room: 3.6 s
+FAIL  with less than 1 GB free it cleans, but tunes nothing  speed-profile ['6.11  tune net.thunderbird.android: 2965 ms']
+      (583 s)
+
+1 failed: ['with less than 1 GB free it cleans, but tunes nothing']

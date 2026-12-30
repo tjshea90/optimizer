@@ -1,0 +1,30 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== tune
+PASS  the mail apps are there  
+PASS  Brave is there  
+      as installed: mail speed-profile (empty), Brave speed-profile (empty), one run-from-apk
+PASS  a new app is not called tuned  
+      button at (300, 293)
+      tune-0-unopened: 3.3 s
+PASS  an app that was never opened is left alone  speed-profile (empty) []
+      tune-1: 12.1 s
+PASS  the result is there before the tuning is done  12.3 s, mail speed-profile (empty)
+PASS  the screen is free: the cover has gone  com.tj.optimized/com.tj.optimized.MainActivity
+      cleanup 12.3 s; 13.50  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 1990 ms; 167.40  tune net.thunderbird.android: 153882 ms
+PASS  the mail app is tuned  speed-profile
+PASS  it ran on meanwhile  6460 6460
+PASS  Brave is not touched, though it was ticked  speed-profile (empty) -> speed-profile (empty)
+PASS  Android's own app is not touched  
+      mail app, start to screen: [811, 876, 1007, 1042, 1098, 1864] ms before, [632, 746, 770, 815, 837, 849] ms tuned
+      tune-3-again: 3.0 s
+PASS  nothing is asked for again on the same day  ['2.93  tune com.tj.optimized.lab.one: FAILED or nothing to go by yet, 83 ms']
+PASS  nothing is left running  om.tj.optimized Jit thread pool Signal Catcher ADB-JDWP Connec HeapTaskDaemon ReferenceQueueD FinalizerDaemon FinalizerWatchd Binder:4844_1 Binder:4844_2 Binder:4844_3 Profile Saver RenderThread magnifier pixel queued-work-loo Binder:4844_4 hwuiTask0 hwuiTask1 Binder:4844_5 process reaper Binder:4844_6 
+PASS  Brave cannot be ticked  
+PASS  unticked: undone at once  run-from-apk
+FAIL  and forgotten  
+      by Android itself: speed-profile
+PASS  Android's own tuning is never undone  False speed-profile
+      (359 s)
+
+1 failed: ['and forgotten']

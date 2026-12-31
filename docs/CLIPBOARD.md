@@ -25,7 +25,11 @@ Four copies, one press, the box says "Emptied", the report says "clipboard: empt
 ## What was read about others
 - LinkMeter: `ClipShare` puts the phone's copy on the tablet's clipboard when the **phone's** clipboard changes while Run app or the Screen tab is open, or by its Copy paste button. It
   never puts the old one back by itself; the phone keeps its own copy, which this press cannot reach.
-- Kestrel (GeckoView 162): asks Android each time (`widget.clipboard.use-cached-data.enabled` is on only for the Mac). To be tried in the lab.
+- Kestrel (GeckoView 162): asks Android each time (`widget.clipboard.use-cached-data.enabled` is on only for the Mac). Tried (run 33): "Paste" in its press-and-hold menu
+  before, no "Paste" after, and nothing is written.
+- Brave 1.103: before the press its menu and a paste key paste; after it neither does (runs 31 and 33). Its address bar offers "Link you copied" for ten minutes: gone after the press
+  in 4 of 4 tries (run 35), but still there once (run 33, after the page itself had pasted the link): repeated in run 36.
+- What a clip of nothing would do instead of no clip (tried in run 35): the old web view forgets its copy too, but every text box then shows a "Paste" that pastes nothing. Not done.
 - Gboard has a list of its own if the owner switched it on; it sees copies only while it is the keyboard in use, and no app can empty it.
 
 ## How it works now
@@ -47,7 +51,7 @@ was the check's own mistake: before the press, Android's clipboard held a copy a
 ## Where it stands
 - [x] branches, notes
 - [x] 1. made to happen with the versions that are out: lab part `swoopold` (lab run 29)
-- [ ] 2. other places that can still paste: web pages (`swoopold` tries the tablet's WebView 74), Kestrel, Brave, LinkMeter
+- [ ] 2. other places that can still paste: web pages, Kestrel, LinkMeter looked at; Brave's address bar: run 36
 - [x] 3. Swoop: an order from Optimized erases every copy and answers truly
 - [x] 4. Optimized: gives that order, checks, and says only what it knows
 - [x] 5. lab parts `swoop`, `swoopodd` with both new versions (run 30); unit tests in both repos

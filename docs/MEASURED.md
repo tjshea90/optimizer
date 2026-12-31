@@ -32,6 +32,9 @@ priority, so whatever is in front goes first. Thunderbird, start to screen, midd
 with a processor slowed to the tablet's level found 1.19 instead of 1.41 s. A cleanup pressed meanwhile waits with "Clear cache" until the app in hand is
 through (16 and 18 s there), says so, and can be stopped. The cleanup before it waits for nothing.
 
+**The clipboard (1.2), against 1.1, in turns on the same emulator (lab run 33, part `swoopcostme`, middle values):** opening the app 1246 instead of 1292 ms, a cleanup with
+nothing ticked 402 instead of 364 ms (it now waits for Swoop's answer), two apps 6.6 instead of 7.0 s, nothing used in half a minute of rest. When Swoop hangs, the end comes after 8 s and says so.
+
 **Known limits**
 - Between that question and the press or the opening of a page lie a few milliseconds (3, 15 and 16 in the three cases out of about 200 where it was hit). An owner's
   Home in that gap is noticed at the next press, from the time Android wrote on the home screen, where Android writes one (it does with the owner's

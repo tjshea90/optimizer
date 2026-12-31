@@ -269,6 +269,11 @@ def paste():
     return m[-1] if m else None
 
 
+def blank(c):
+    """Nothing there: no clip at all, or the blank one that Optimized leaves. And pasting writes nothing."""
+    return c is not None and c[2] == '' and (c[0], c[1]) in (('false', 'null'), ('true', ''))
+
+
 # ------------------------------------------------------------------------------------------------ the parts
 
 def part_look():
@@ -368,7 +373,7 @@ def part_clean():
     check('the cover is gone', not covered())
     check('Optimized is in front again', APP + '/' in front(), front())
     c = paste()
-    check('nothing can be pasted or seen', c is not None and c[0] == 'false' and c[1] == 'null' and c[2] == '', str(c))
+    check('nothing can be pasted or seen', blank(c), str(c))
     check('the app opens and works after it', 'filled 0' in sh('logcat -d -s lab') and bool(pid(THREE)))
     sh(f'am start -W -n {TWO}/{APP}.lab.Screen'); time.sleep(1)
     check('a sleeping app wakes up when it is opened', not stopped(TWO) and bool(pid(TWO)))
@@ -561,7 +566,7 @@ def part_odd():
     tap('CLEAN WITHOUT IT') or tap('Clean without it')
     time.sleep(2)
     shot('odd-without')
-    check('without the switch it empties the clipboard and says what is missing', (paste() or ('x',))[0] == 'false' and not stopped(TWO))
+    check('without the switch it empties the clipboard and says what is missing', blank(paste()) and not stopped(TWO))
 
 
 def part_slow():
@@ -744,7 +749,8 @@ def part_browserspaste():
     typing(True); sh('input tap 200 200'); time.sleep(1)
     m = menu('paste-view-2-after')
     check('web view, after the press: its menu pastes nothing', 'copy' not in field(), f'{m} {field()!r}')
-    say(f"      web view, after the press: Android {paste()}, but a paste key writes '{key_paste(True)}' (a known limit, docs/CLIPBOARD.md)")
+    k = key_paste(True)
+    check('web view, after the press: a paste key writes nothing', 'copy' not in k, f'{paste()} {k!r}')
     open_app()
 
     for p in [p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'kestrel.browser' in p or 'brave' in p]:
@@ -845,7 +851,8 @@ def part_browsersbar(more=False):
             n = len(Site.seen)
             sh('input keyevent 279'); time.sleep(2)
             m = menu(f'bar-{tag}-2-menu')
-            say(f"      {tag}: in the page, a paste key and the menu {'WROTE ' + Site.seen[-1][1] if any('/ls?typed' in r for _, r, _ in Site.seen[n:]) else 'write nothing'}")
+            wrote = [urllib.parse.unquote(r[10:]) for _, r, _ in Site.seen[n:] if r.startswith('/ls?typed=')]
+            check(f'{tag}, after the press: a paste key and the menu write nothing in the page', all(len(w) <= (0 if reload else pasted) * len(link) for w in wrote), str(wrote[-1:]))
         q = bar(f'{tag}-2-after')
         opened = ''
         if q:
@@ -856,6 +863,7 @@ def part_browsersbar(more=False):
             opened = 'and it OPENS THE OLD LINK' if any(f'page-{tag}' in r for _, r, _ in Site.seen) else 'and it opens nothing'
             shot(f'bar-{tag}-4-tapped')
         say(f"      {tag} ({how}{', page loaded again' if reload else ''}): before {'offered' if a else 'not offered'}; after {'STILL OFFERED ' + opened if opened else 'not offered'}")
+        check(f'{tag}, after the press: the address bar does not have the old link', not q)
         return opened
 
     if more:
@@ -1490,7 +1498,7 @@ def gone(name, tag):
     """Nothing can be pasted: not from Android, not above the keys, not from the keyboard's list; and its file holds nothing."""
     check(f'{name}: the keyboard keeps no file of copies', not held(), str(held()))
     c = paste()
-    check(f"{name}: Android's clipboard is empty", c is not None and c[0] == 'false' and c[2] == '', str(c))
+    check(f"{name}: Android's clipboard is empty", blank(c), str(c))
     k = key_paste()
     check(f'{name}: a paste key writes nothing', k == '', k)
     a, b = offered(f'{tag}-strip'), panel(f'{tag}-panel')
@@ -1634,7 +1642,7 @@ def part_swoopodd():
     x = ui()
     check('an older Swoop: it is said plainly', 'Clipboard, Update Swoop' in x and 'still has its own copies' in x and len(held()) == 2, f'{cell()} {noted(r)}')
     c = paste()
-    check("an older Swoop: Android's clipboard is emptied all the same", c is not None and c[0] == 'false', str(c))
+    check("an older Swoop: Android's clipboard is emptied all the same", blank(c), str(c))
     say('      updated over it: ' + adb('install', '-r', '/tmp/swoop-new/' + os.listdir('/tmp/swoop-new')[0]).strip()[-20:])
     time.sleep(3)
     h = held()
@@ -1677,7 +1685,7 @@ def part_swoopodd():
     r = clean('odd-7')
     x = cell()
     c = paste()
-    check('without Swoop: emptied as before', x == 'Emptied' and c is not None and c[0] == 'false', f'{x} {noted(r)} {c}')
+    check('without Swoop: emptied as before', x == 'Emptied' and blank(c), f'{x} {noted(r)} {c}')
     check('Swoop never crashed', f'Process: {SWOOP}' not in sh('logcat -d -b crash'))
 
 

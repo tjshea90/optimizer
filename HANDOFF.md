@@ -4,7 +4,7 @@
 
 Read `CLAUDE.md` first (the owner's request and every standing rule), then this, then `docs/DESIGN.md`.
 
-## Where it stands (2026-12-30, 00:25Z)
+## Where it stands (2026-12-31)
 
 **Released: version 1.0** (2026-12-29, `main`): everything about cleaning. All parts of the lab were green on it (runs 16 and 18); numbers in
 `docs/MEASURED.md`. An independent review found nine things, all fixed. The hardest part, in case it comes back: Android brings a page that a service
@@ -20,11 +20,15 @@ independent review found twelve things in the new parts; all fixed. Two rare one
 press, and a Back lost on a late page. What is left of that gap is under "Known limits" in `docs/MEASURED.md` (lab part `calls` can hit it: another app
 that comes up by itself in the few milliseconds before a press).
 
-**In progress** (2026-12-31, branch `claude/clipboard-swoop`): the owner's order that one press also empties the copies in the Swoop keyboard, pinned ones
-included, and that nothing copied before can be pasted. Read `docs/CLIPBOARD.md`: findings, design, what is done, the exact next step. The other half is
-in repo `tjshea90/Keyboard`, branch `claude/swoop-copies-erase` (its `HANDOFF.md`, R68). Both are released together.
+**Version 1.2** (2026-12-31, `main`, made on the branch `claude/clipboard-swoop`): one press also erases every copy in the Swoop keyboard, pinned ones included, and "Emptied" is said
+only when Swoop has answered that nothing is left. The owner's words, the cause, the design, the tests and what no app can reach: `docs/CLIPBOARD.md`. It needs Swoop 0.7.0-alpha44 or
+newer (repo `tjshea90/Keyboard`, `research/R68-erase-copies.md`); with an older one the box says "Update Swoop". Files: `Clip` (new), `Run.emptyClipboard`, `Run.finishIfDone`,
+`Run.lookAtClipboard`, `Now.readClip`, `MainActivity` (listens for copies only while it is open), `Dash`, `strings.xml`.
 
-**Exact next step**: wait for what the owner sees on the tablet. Only there can be seen how much faster its own apps open, how long a cleanup takes, and whether
+**Tested**: the whole lab on 1.2 (runs 30 to 36; the red checks among them were the lab's own, each explained in `docs/CLIPBOARD.md` or `docs/REVIEW_1.2.md`), an independent review
+(`docs/REVIEW_1.2.md`: nothing serious, the small ones repaired), 1.2 over 1.1 (`update`), and against 1.1: as fast, nothing used at rest (`docs/MEASURED.md`). Not tested: the real tablet.
+
+**Exact next step**: wait for what the owner sees on the tablet: is Swoop's clipboard empty after a press, and does the box say "Emptied". Only there can be seen how much faster its own apps open, how long a cleanup takes, and whether
 MediaTek's own Settings pages match. The report in the app (gear, "Last cleanup") has a "Share" button; it says what Settings showed when a step failed.
 
 **Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.

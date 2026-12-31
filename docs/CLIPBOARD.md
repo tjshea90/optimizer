@@ -27,15 +27,22 @@ Four copies, one press, the box says "Emptied", the report says "clipboard: empt
   never puts the old one back by itself; the phone keeps its own copy, which this press cannot reach.
 - Kestrel (GeckoView 162): asks Android each time (`widget.clipboard.use-cached-data.enabled` is on only for the Mac). Tried (run 33): "Paste" in its press-and-hold menu
   before, no "Paste" after, and nothing is written.
-- Brave 1.103: before the press its menu and a paste key paste; after it neither does (runs 31 and 33). Its address bar offers "Link you copied" for ten minutes: gone after the press
-  in 4 of 4 tries (run 35), but still there once (run 33, after the page itself had pasted the link): repeated in run 36.
-- What a clip of nothing would do instead of no clip (tried in run 35): the old web view forgets its copy too, but every text box then shows a "Paste" that pastes nothing. Not done.
+- **A third hole: Brave 1.103** (runs 33, 35, 36; the same will hold for Chrome). When a page in Brave has pasted the text once before the press, Brave keeps it in its own memory, like the old
+  web view: a paste key goes on pasting it in the page, and the address bar goes on offering "Link you copied" for ten minutes and **opens the old link** (4 of 4 with the page loaded
+  again, 0 of 4 when only gone back to). When nothing had been pasted in Brave, it was clean (4 of 4).
+
+## Why a blank clip and not "no clip" (since run 37)
+Chromium, old and new, looks at the time of Android's clip when its window comes to the front; with no clip there is no time, and it goes on with what it has. With a blank clip there is one:
+in run 35 the old web view then pasted nothing, in run 36 Brave offered and pasted nothing. So `Clip.clear` puts a blank clip there (`application/x-nothing`, an empty text) instead of
+calling `clearPrimaryClip()`. No app knows that kind, so none takes it for a text or a link (LinkMeter sends no empty text to the phone, read in its code; Swoop takes it as "emptied").
+The price: a text box still shows Android's word "Paste", and pressing it pastes nothing.
+
 - Gboard has a list of its own if the owner switched it on; it sees copies only while it is the keyboard in use, and no app can empty it.
 
 ## How it works now
 - **Swoop** (`CopiesReceiver`): a door for one order, `ERASE_COPIES`, and one question, `LOOK_FOR_COPIES`. It hears only Optimized (Android vouches for the maker of the
   `PendingIntent` that comes with it) and answers with a number: nothing left, or something. It works when the keyboard is not running, asleep, or not the one in use.
-- **Optimized** (`Clip`, `Run.emptyClipboard`): empties Android's clipboard and gives the order, at the start and at the end, and waits for the answer (8 s at most). When the owner
+- **Optimized** (`Clip`, `Run.emptyClipboard`): puts a blank clip on Android's clipboard and gives the order, at the start and at the end, and waits for the answer (8 s at most). When the owner
   has gone somewhere else at the end, a new copy made there is left alone, as before.
 - With the result or the home screen open, the box follows: a new copy is named as new.
 - Swoop also stops offering a copy above its keys once Android's clipboard was emptied by anybody; its list stays then, because a password manager that empties the clipboard
@@ -51,7 +58,7 @@ was the check's own mistake: before the press, Android's clipboard held a copy a
 ## Where it stands
 - [x] branches, notes
 - [x] 1. made to happen with the versions that are out: lab part `swoopold` (lab run 29)
-- [ ] 2. other places that can still paste: web pages, Kestrel, LinkMeter looked at; Brave's address bar: run 36
+- [x] 2. other places that can still paste: web pages in other apps and Brave (both closed by the blank clip), Kestrel (clean), LinkMeter (puts nothing back by itself)
 - [x] 3. Swoop: an order from Optimized erases every copy and answers truly
 - [x] 4. Optimized: gives that order, checks, and says only what it knows
 - [x] 5. lab parts `swoop`, `swoopodd` with both new versions (run 30); unit tests in both repos

@@ -2,6 +2,8 @@ package com.tj.optimized;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
+import android.content.ClipData;
+import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Context;
@@ -28,25 +30,37 @@ final class Clip {
     private static final String ERASE = SWOOP + ".ERASE_COPIES", LOOK = SWOOP + ".LOOK_FOR_COPIES", FROM = "from";
     private static final int NOBODY = 0, NONE = 1, SOME = 2;
 
+    /** The kind of the blank clip: no app knows it, so none takes it for text, a link or a picture. */
+    private static final String BLANK = "application/x-nothing";
+
     private Clip() {}
 
     interface Told {
         void swoop(int left);
     }
 
-    /** Empties Android's clipboard. */
+    /**
+     * Empties Android's clipboard: a blank clip takes the place of the copy, not "no clip". Brave, and web pages inside other apps, keep the last copy they pasted in their own
+     * memory and look whether it is still the newest only when there is a clip to look at: with none they went on pasting the old one (docs/CLIPBOARD.md). The blank one pastes nothing.
+     */
     static void clear(Context c) {
+        ClipboardManager m = c.getSystemService(ClipboardManager.class);
         try {
-            c.getSystemService(ClipboardManager.class).clearPrimaryClip();
+            m.setPrimaryClip(new ClipData("", new String[] {BLANK}, new ClipData.Item("")));
         } catch (RuntimeException e) {
-            // holds() tells
+            try {
+                m.clearPrimaryClip();
+            } catch (RuntimeException f) {
+                // holds() tells
+            }
         }
     }
 
     /** Is there a copy on Android's clipboard? Android answers only the app in front; to any other it looks empty. */
     static boolean holds(Context c) {
         try {
-            return c.getSystemService(ClipboardManager.class).hasPrimaryClip();
+            ClipDescription d = c.getSystemService(ClipboardManager.class).getPrimaryClipDescription();
+            return d != null && !d.hasMimeType(BLANK);
         } catch (RuntimeException e) {
             return true;
         }

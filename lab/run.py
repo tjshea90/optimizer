@@ -1516,7 +1516,7 @@ def part_swoopodd():
     two()
     open_app()
     shot('odd-5-before')
-    check('an older Swoop: the box does not say that all is well', cell() == 'Update Swoop', cell())
+    check('an older Swoop: the box does not say that all is well', cell() == 'Holds a copy', cell())       # Android's own clipboard holds one too
     r = clean('odd-5')
     shot('odd-5-result')
     x = ui()
@@ -1538,6 +1538,79 @@ def part_swoopodd():
     c = paste()
     check('without Swoop: emptied as before', cell() == 'Emptied' or c[0] == 'false', f'{noted(r)} {c}')
     check('Swoop never crashed', f'Process: {SWOOP}' not in sh('logcat -d -b crash'))
+
+
+def middle(v):
+    v = sorted(v)
+    return v[len(v) // 2] if v else 0
+
+
+def part_swoopcost():
+    """The versions that are out against the new ones, in turns on the same emulator: does anything take longer or need more?"""
+    apks = {'out': '/tmp/out-now/' + os.listdir('/tmp/out-now')[0], 'new': '/tmp/apks/optimized.apk'}
+    n = {(w, k): [] for w in apks for k in ('opened', 'emptied', 'cleaned', 'shown', 'cpu', 'memory', 'after an idle minute')}
+    hz = 100
+
+    def ticks(p):
+        f = sh(f'cat /proc/{p}/stat').rsplit(')', 1)[-1].split()
+        return (int(f[11]) + int(f[12])) * 1000 // hz if len(f) > 12 else 0
+
+    for lap in range(3):
+        for w in ('out', 'new') if lap % 2 == 0 else ('new', 'out'):
+            # Optimized: how fast it opens, a cleanup with nothing chosen, and one with two apps
+            adb('uninstall', APP); adb('install', apks[w])
+            swoop(new=w == 'new')
+            choose(); allow()
+            open_app(4)
+            for i in range(5):
+                sh(f'input keyevent HOME; am force-stop {APP}'); time.sleep(1)
+                m = re.search(r'TotalTime: (\d+)', sh(f'am start -W -n {APP}/.MainActivity'))
+                if m and i:
+                    n[w, 'opened'].append(int(m.group(1)))
+                time.sleep(1.2)
+            typing(); copy('first-copy'); copy('last-copy')
+            open_app(); button()
+            for i in range(2):
+                m = re.search(r'over after (\d+) ms', clean(f'cost-{lap}-{w}-{i}'))
+                if m:
+                    n[w, 'emptied'].append(int(m.group(1)))
+                sh('input keyevent HOME'); time.sleep(1); open_app()
+            fresh(cache=[ONE, TWO], sleep=[ONE, TWO])
+            m = re.search(r'over after (\d+) ms', clean(f'cost-{lap}-{w}-apps'))
+            if m:
+                n[w, 'cleaned'].append(int(m.group(1)))
+            # Swoop: from nothing to the keys, and what its process has used by then
+            for i in range(3):
+                sh('input keyevent HOME'); time.sleep(1)
+                p = pid(SWOOP)
+                if p:
+                    sh(f'kill -9 {p}')
+                time.sleep(2)
+                t = time.time()
+                sh(f'am start -W --activity-clear-task -n {THREE}/{APP}.lab.Screen --ez typing true')
+                until(lambda: 'mInputShown=true' in sh('dumpsys input_method'), 20, .1)
+                n[w, 'shown'].append(int((time.time() - t) * 1000))
+                time.sleep(6)
+                p = pid(SWOOP)
+                a = ticks(p)
+                n[w, 'cpu'].append(a)
+                m = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {p}'))
+                if m:
+                    n[w, 'memory'].append(int(m.group(1)))
+            if lap == 2:
+                sh('input keyevent HOME'); time.sleep(3)
+                p, q = pid(SWOOP), pid(APP)
+                a, b = ticks(p), ticks(q) if q else 0
+                time.sleep(60)
+                n[w, 'after an idle minute'].append(ticks(p) - a + ((ticks(q) - b) if q else 0))
+    say(f'      {"":22}{"out":>8}{"new":>8}   (middle value; ms, and KB for memory)')
+    for k in ('opened', 'emptied', 'cleaned', 'shown', 'cpu', 'memory', 'after an idle minute'):
+        a, b = n['out', k], n['new', k]
+        say(f'      {k:22}{middle(a):>8}{middle(b):>8}   {sorted(a)} {sorted(b)}')
+    more = {'opened': 60, 'emptied': 400, 'cleaned': 1000, 'shown': 250, 'cpu': 150, 'memory': 2500, 'after an idle minute': 60}
+    for k, most in more.items():
+        a, b = middle(n['out', k]), middle(n['new', k])
+        check(f'{k}: no more than before', bool(a or k.startswith('after')) and b - a <= most, f'{a} -> {b}')
 
 
 # ------------------------------------------------------------------------------------------------

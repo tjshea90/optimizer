@@ -1,0 +1,56 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== swoopcostme
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      button at (300, 293)
+      cost-0-out-0: 0.9 s
+      cost-0-out-1: 0.5 s
+      cost-0-out-apps: 7.1 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-0-new-0: 0.9 s
+      cost-0-new-1: 0.6 s
+      cost-0-new-apps: 7.5 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-1-new-0: 0.9 s
+      cost-1-new-1: 0.6 s
+      cost-1-new-apps: 7.3 s
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-1-out-0: 0.9 s
+      cost-1-out-1: 0.5 s
+      cost-1-out-apps: 6.7 s
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-2-out-0: 0.8 s
+      cost-2-out-1: 0.5 s
+      cost-2-out-apps: 7.1 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-2-new-0: 0.8 s
+      cost-2-new-1: 0.5 s
+      cost-2-new-apps: 7.3 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-3-new-0: 0.9 s
+      cost-3-new-1: 0.5 s
+      cost-3-new-apps: 7.0 s
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-3-out-0: 0.6 s
+      cost-3-out-1: 0.5 s
+      cost-3-out-apps: 6.8 s
+                                     out     new   (middle value; ms, and KB for memory)
+      opened                        1248    1214   [1137, 1160, 1162, 1179, 1185, 1195, 1211, 1218, 1248, 1250, 1263, 1277, 1280, 1288, 1306, 1460] [1103, 1110, 1124, 1143, 1146, 1150, 1172, 1201, 1214, 1217, 1221, 1222, 1224, 1240, 1331, 1495]
+      emptied                        344     399   [97, 101, 116, 146, 344, 356, 367, 409] [129, 162, 165, 230, 399, 400, 408, 474]
+      cleaned                       6674    6954   [6372, 6419, 6674, 6719] [6479, 6755, 6954, 7183]
+      an idle half minute              0       0   [0, 0] [0, 0]
+PASS  opened: no more than before  1248 -> 1214
+PASS  emptied: no more than before  344 -> 399
+PASS  cleaned: no more than before  6674 -> 6954
+PASS  an idle half minute: no more than before  0 -> 0
+      (644 s)
+
+all passed

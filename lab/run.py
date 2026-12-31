@@ -792,6 +792,67 @@ def part_browserspaste():
         sh('input keyevent HOME')
 
 
+def part_browsersbar():
+    """Brave's address bar offers a "Link you copied". Does it after a cleanup, and does it still open the old link? Beside it: what a clip of nothing would do instead of no clip."""
+    site()
+    keyboard(LATIN)
+    choose(); allow()
+    p = next(p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'brave' in p)
+    say('      ' + ' '.join(re.findall(r'versionName=\S+', sh(f'dumpsys package {p}'))[:1]))
+    first_time(p, 'brave')
+    again = lambda: (sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)'), time.sleep(3))
+
+    def page():
+        n = len(Site.seen)
+        sh(f'am start -W -a android.intent.action.VIEW -d http://127.0.0.1:8123/type {p}')
+        until(lambda: any(q == '/type' for _, q, _ in Site.seen[n:]), 90, .5)
+        time.sleep(5)
+
+    def bar(tag):
+        """Opens the address bar; where the line with the copied link stands, or None."""
+        x = ui()
+        m = re.search(r'resource-id="[^"]*url_bar[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        sh(f'input tap {(int(m[1]) + int(m[3])) // 2} {(int(m[2]) + int(m[4])) // 2}' if m else 'input tap 300 60'); time.sleep(3)
+        shot(f'bar-{tag}')
+        return find('you copied')
+
+    def trial(tag, how, reload=False):
+        link = f'http://127.0.0.1:8123/page-{tag}'
+        copy(link)
+        page()
+        a = bar(f'{tag}-1-before')
+        if how == 'press':
+            open_app(); clean(f'bar-{tag}')
+        else:
+            sh(f'am start -W --activity-clear-task -n {ONE}/{APP}.lab.Screen --ez {how} true'); time.sleep(1.2)
+        if reload:
+            page()
+        else:
+            again()
+        q = bar(f'{tag}-2-after')
+        opened = ''
+        if q:
+            sh(f'input tap 565 {q[1]}'); time.sleep(1.5)
+            shot(f'bar-{tag}-3-eye')
+            q = find('you copied') or find(f'page-{tag}') or q
+            sh(f'input tap 200 {q[1]}'); time.sleep(5)
+            opened = 'and it OPENS THE OLD LINK' if any(f'page-{tag}' in r for _, r, _ in Site.seen) else 'and it opens nothing'
+            shot(f'bar-{tag}-4-tapped')
+        say(f"      {tag} ({how}{', page loaded again' if reload else ''}): before {'offered' if a else 'not offered'}; after {'STILL OFFERED ' + opened if opened else 'not offered'}")
+        return opened
+
+    for i in range(2):
+        for how, reload in (('press', False), ('press', True), ('blank', False), ('blank', True)):
+            trial(f'{how}{int(reload)}{i}', how, reload)
+
+    # A clip of nothing in other places: an app's old web page by a paste key, an ordinary text box, Swoop's strip.
+    copy('web-copy')
+    say(f"      web view before: {key_paste(True)!r}")
+    sh(f'am start -W --activity-clear-task -n {ONE}/{APP}.lab.Screen --ez blank true'); time.sleep(1.2)
+    say(f"      web view with a clip of nothing: {key_paste(True)!r}; another app sees {paste()}")
+    typing(); m = menu('bar-text-box'); say(f"      an ordinary text box: a menu {'comes' if m else 'does not come'}, wrote {field()!r}")
+
+
 def part_browsers():
     site()
     have = [p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'kestrel.browser' in p or 'brave' in p]

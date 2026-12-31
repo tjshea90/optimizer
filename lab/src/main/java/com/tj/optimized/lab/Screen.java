@@ -129,6 +129,7 @@ public final class Screen extends Activity {
         }
         if (getIntent().getBooleanExtra("stranger", false)) stranger();
         if (getIntent().getBooleanExtra("clear", false)) cm.clearPrimaryClip();
+        if (getIntent().getBooleanExtra("blank", false)) cm.setPrimaryClip(new ClipData("", new String[] {"application/x-nothing"}, new ClipData.Item("")));
         if (typing) {
             Log.i("lab", "ready to type, has=" + cm.hasPrimaryClip());
             return;

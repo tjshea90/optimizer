@@ -1,0 +1,28 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== named
+      out: Performing Streamed Install
+Success
+      button at (300, 293)
+      named-out-night: 2.8 s
+      the result: Optimized | Done | in 1 second
+      out: the result stays: [False, False]
+      out: the list is there: [True, True, True, True, True, True]
+      new: Performing Streamed Install
+Success
+      named-new-night: 0.5 s
+      the result: Optimized | Done | in 1 second
+PASS  the result stays when night mode comes and goes  [True, True]
+PASS  the list is there however quick the tap  [True, True, True, True, True, True]
+      the clock of the emulator: Thu Mar 11 22:13:04 UTC 2027
+      named-idle: 0.5 s
+         0.00  big files: none found
+         0.09  over after 90 ms, freed 0 B
+         0.23  big apps not opened for 60 days or more, nothing was done to them, only you can decide:
+         0.23    Lab One, 63 MB, never opened as far as Android remembers
+PASS  a large app that nobody opened is named  
+PASS  one opened today is not, nor one with an accessibility service  
+PASS  nothing was done to it  
+      (229 s)
+
+all passed

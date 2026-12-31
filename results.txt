@@ -1,0 +1,11 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== tunestop
+      button at (300, 293)
+      stop: K-9 run-from-apk then, speed-profile later, Thunderbird quicken; 15.19  tune com.fsck.k9: 11762 ms
+PASS  stop: only the app in hand is finished  ['15.19  tune com.fsck.k9: 11762 ms']
+      home: K-9 run-from-apk then, speed-profile later, Thunderbird quicken; 17.59  tune com.fsck.k9: 15194 ms
+PASS  home: only the app in hand is finished  ['17.59  tune com.fsck.k9: 15194 ms']
+      (152 s)
+
+all passed

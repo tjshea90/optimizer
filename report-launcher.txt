@@ -1,0 +1,24 @@
+   0.00  Optimized 1.3, 2026-12-31 22:41:18
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.01  leftovers: looked at 11 entries in 4 ms
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.01  big files: none found
+   0.12  apps: 2 to visit, 0 asleep already, 0 caches empty already, 1 kept awake
+   0.53    App info asked for
+   2.65    Storage pressed
+   3.62    Clear cache pressed
+   3.82  com.tj.optimized.lab.one: 3288 ms
+   3.89    App info asked for
+   4.46    Force stop pressed
+   5.22    OK pressed
+   5.61    Storage pressed
+   6.21    Clear cache pressed
+   6.46  com.tj.optimized.lab.two: 2509 ms
+   6.82  apps: over, all visited
+   6.83  clipboard: Android nothing left, Swoop nothing left
+   6.83  com.tj.optimized.lab.one: cache done 6160384 -&gt; 40960 B
+   6.83  com.tj.optimized.lab.two: sleep done, cache done 6160384 -&gt; 40960 B
+   6.83  over after 6827 ms, freed 12238848 B
+   7.34  big apps you do not open: none found
+    

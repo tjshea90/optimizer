@@ -1,0 +1,29 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browserspaste
+      no keyboard on the screen
+PASS  web view, before: its menu pastes  True 'web-copy'
+      button at (300, 293)
+      paste-view: 2.7 s
+PASS  web view, after the press: its menu pastes nothing  False 'data:text/html,<html><body><textarea id=t rows=8 cols=30 autofocus oninput="document.title=\'t:\'+this.value"></textarea></body></html>'
+      no keyboard on the screen
+      web view, after the press: Android ('false', 'null', ''), but a paste key writes 'web-copy' (a known limit, docs/CLIPBOARD.md)
+      not on the screen: LATER
+      kestrel, before: the address bar does not offer the copied link
+PASS  kestrel, before: its menu pastes  True 'https://example.com/secret-link'
+      kestrel, before: a paste key does nothing
+      paste-kestrel: 3.8 s
+FAIL  kestrel, after the press: a paste key writes nothing  https://example.com/secret-link
+PASS  kestrel, after the press: its menu pastes nothing  False ''
+PASS  kestrel, after the press: the address bar does not offer the link  
+      not on the screen: LATER
+      brave, before: the address bar offers the copied link
+PASS  brave, before: its menu pastes  True 'https://example.com/secret-link'
+      brave, before: a paste key pastes too
+      paste-brave: 2.5 s
+PASS  brave, after the press: a paste key writes nothing  
+PASS  brave, after the press: its menu pastes nothing  False ''
+FAIL  brave, after the press: the address bar does not offer the link  
+      (266 s)
+
+2 failed: ['kestrel, after the press: a paste key writes nothing', 'brave, after the press: the address bar does not offer the link']

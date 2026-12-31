@@ -1,0 +1,25 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browserspaste
+      no keyboard on the screen
+      web view: a paste key writes 'web-copy'
+      button at (300, 293)
+      paste-view: 3.5 s
+      web view, after the press: Android ('false', 'null', ''), a paste key writes 'web-copy'
+      kestrel: a paste key writes ''
+      kestrel 1-bar: the copied link is not shown by the address bar
+      kestrel: and once more: ''
+      kestrel 3-bar: the copied link is not shown by the address bar
+      paste-kestrel: 6.8 s
+      kestrel 5-bar-after: the copied link is not shown by the address bar
+      kestrel, after the press: a paste key adds NOTHING
+      brave: a paste key writes 'https%3A%2F%2Fexample.com%2Fsecret-link'
+      brave 1-bar: the copied link is not shown by the address bar
+      brave: and once more: 'https%3A%2F%2Fexample.com%2Fsecret-link'
+      brave 3-bar: the copied link is not shown by the address bar
+      paste-brave: 4.8 s
+      brave 5-bar-after: the copied link is not shown by the address bar
+      brave, after the press: a paste key adds NOTHING
+      (443 s)
+
+all passed

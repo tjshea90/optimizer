@@ -1,0 +1,56 @@
+   0.00  Optimized 1.2, 2026-12-31 19:07:23
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.09  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.17  apps: 9 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.56    App info asked for
+   3.34    Force stop pressed
+   4.09    OK pressed
+   4.49  com.android.calendar: 3851 ms
+   4.53    App info asked for
+   5.26    Force stop pressed
+   5.52    OK pressed
+   6.02  com.android.deskclock: 1149 ms
+   6.04    App info asked for
+   6.93    Force stop pressed
+   7.28    OK pressed
+   7.79  com.android.contacts: 1393 ms
+   7.83    App info asked for
+   8.82    Force stop pressed
+   9.03    OK pressed
+   9.65  com.android.gallery3d: 1810 ms
+   9.71    App info asked for
+  10.50    Force stop pressed
+  10.71    OK pressed
+  11.17    Storage pressed
+  11.62    Clear cache pressed
+  11.72  com.tj.optimized.lab.one: 1910 ms
+  11.91    App info asked for
+  12.68    Storage pressed
+  13.17    Clear cache pressed
+  13.25  com.tj.optimized.lab.three: 1433 ms
+  13.33    App info asked for
+  22.42    App info asked for
+  31.54  com.tj.optimized.lab.two: 18233 ms, its page in Settings did not open
+  31.58    in front: com.tj.optimized
+  31.77    App info asked for
+  32.82    Force stop pressed
+  33.01    OK pressed
+  33.38  com.android.messaging: 1429 ms
+  33.40    App info asked for
+  34.55    Force stop pressed
+  34.79    OK pressed
+  35.23  com.android.dialer: 1564 ms
+  35.38  apps: over, all visited
+  35.39  clipboard: Android nothing left, Swoop nothing left
+  35.39  com.android.calendar: sleep done, 
+  35.39  com.android.deskclock: sleep done, 
+  35.39  com.android.contacts: sleep done, 
+  35.39  com.android.gallery3d: sleep done, 
+  35.39  com.tj.optimized.lab.one: sleep done, cache done 6160384 -&gt; 40960 B
+  35.39  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+  35.39  com.tj.optimized.lab.two: sleep FAILED, cache FAILED 6160384 -&gt; -1 B (its page in Settings did not open)
+  35.39  com.android.messaging: sleep done, 
+  35.39  com.android.dialer: sleep done, 
+  35.39  over after 35387 ms, freed 12238848 B
+    

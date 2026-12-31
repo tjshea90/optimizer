@@ -51,4 +51,5 @@ was the check's own mistake: before the press, Android's clipboard held a copy a
 - [x] 3. Swoop: an order from Optimized erases every copy and answers truly
 - [x] 4. Optimized: gives that order, checks, and says only what it knows
 - [x] 5. lab parts `swoop`, `swoopodd` with both new versions (run 30); unit tests in both repos
-- [ ] 6. fresh review; release check; release both (Swoop first)
+- [x] 6. fresh review: `docs/REVIEW_1.2.md`, no serious finding, the small ones repaired
+- [ ] 7. lab run 33 on the repaired code; release check; release both (Swoop first)

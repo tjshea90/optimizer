@@ -15,9 +15,9 @@ import android.content.pm.PackageManager;
  * No copied text comes back, and nothing listens between two cleanups. Main thread.
  */
 final class Clip {
-    /** What can still be pasted: not known yet, nothing, something; or Swoop is too old to be told, or did not answer. */
-    static final int ASKING = 0, GONE = 1, HERE = 2, OLD = 3, SILENT = 4;
-    static final String[] WORD = {"not known yet", "nothing left", "still holds copies", "is an older version, which can't be told", "did not answer"};
+    /** What can still be pasted: not known yet, nothing, something; or Swoop is too old to be told, did not answer, or sleeps and was not asked. */
+    static final int ASKING = 0, GONE = 1, HERE = 2, OLD = 3, SILENT = 4, ASLEEP = 5;
+    static final String[] WORD = {"not known yet", "nothing left", "still holds copies", "is an older version, which can't be told", "did not answer", "is asleep"};
 
     /** Android ends a receiver after ten seconds; a keyboard that is running answers in a few hundredths of one. */
     private static final long PATIENCE = 8_000;
@@ -57,7 +57,7 @@ final class Clip {
         return android ? HERE : swoop;
     }
 
-    /** Is Swoop put to sleep? It holds nothing ready then, and only an order wakes it. */
+    /** Is Swoop put to sleep? Only the order to erase wakes it, never a question. */
     static boolean asleep(Context c) {
         ApplicationInfo a = swoop(c);
         return a != null && (a.flags & ApplicationInfo.FLAG_STOPPED) != 0;
@@ -77,7 +77,7 @@ final class Clip {
      * Android does not tell a receiver who sent something, so a {@link PendingIntent} goes along: that one Android vouches for.
      */
     static void swoop(Context c, boolean erase, Told told) {
-        if (swoop(c) == null || !erase && asleep(c)) {
+        if (swoop(c) == null) {
             told.swoop(GONE);
             return;
         }
@@ -85,6 +85,10 @@ final class Clip {
             c.getPackageManager().getReceiverInfo(EAR, 0);
         } catch (PackageManager.NameNotFoundException e) {
             told.swoop(OLD);
+            return;
+        }
+        if (!erase && asleep(c)) {
+            told.swoop(ASLEEP);
             return;
         }
         Runnable[] late = new Runnable[1];

@@ -10,8 +10,8 @@ public class ClipTest {
     @Test
     public void emptyOnlyWhenBothAre() {
         assertEquals(Clip.GONE, Clip.left(false, Clip.GONE));
-        for (int swoop : new int[] {Clip.ASKING, Clip.HERE, Clip.OLD, Clip.SILENT}) assertNotEquals(Clip.GONE, Clip.left(false, swoop));
-        for (int swoop = Clip.ASKING; swoop <= Clip.SILENT; swoop++) assertEquals("a copy on Android's clipboard counts always", Clip.HERE, Clip.left(true, swoop));
+        for (int swoop : new int[] {Clip.ASKING, Clip.HERE, Clip.OLD, Clip.SILENT, Clip.ASLEEP}) assertNotEquals(Clip.GONE, Clip.left(false, swoop));
+        for (int swoop = Clip.ASKING; swoop <= Clip.ASLEEP; swoop++) assertEquals("a copy on Android's clipboard counts always", Clip.HERE, Clip.left(true, swoop));
     }
 
     @Test

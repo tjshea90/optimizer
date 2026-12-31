@@ -190,7 +190,8 @@ final class Run {
         Clip.swoop(c, false, left -> {
             int was = clip;
             if (mine != asked) return;
-            clip = Clip.left(Clip.holds(c), left);
+            if (left != Clip.ASLEEP) swoop = left;      // asleep, it holds what it held
+            clip = Clip.left(Clip.holds(c), swoop);
             clipWasGone |= clip == Clip.GONE;
             if (clip != was && this == current) tell();
         });

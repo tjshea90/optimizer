@@ -181,7 +181,7 @@ final class Dash extends ViewGroup {
         if (!sure) headline(c.getString(R.string.looking), c.getString(R.string.looking_sub), false);
         else if (bytes >= 100_000) headline(Look.size(c, bytes), c.getString(R.string.ready_bytes_sub), true);
         else if (n.awake > 0) headline(c.getString(R.string.ready), c.getResources().getQuantityString(R.plurals.awake_sub, n.awake, n.awake), false);
-        else if (n.cacheBytes == Apps.UNKNOWN && n.cacheApps > 0 || n.clip == Clip.HERE || n.files.files() > 0) headline(c.getString(R.string.ready), c.getString(R.string.ready_sub), false);
+        else if (n.cacheBytes == Apps.UNKNOWN && n.cacheApps > 0 || n.clip != Clip.GONE || n.files.files() > 0) headline(c.getString(R.string.ready), c.getString(R.string.ready_sub), false);
         else headline(c.getString(R.string.tidy), n.lastAt == 0 ? c.getString(R.string.tidy_sub) : c.getString(R.string.last, ago(n.lastAt)), false);
         sweep.idle(sure ? grains : 0, true, c.getString(R.string.clean), animate);
         sweep.setContentDescription(c.getString(R.string.clean));
@@ -193,7 +193,7 @@ final class Dash extends ViewGroup {
         cells[SLEEP].show(!n.known ? "\u2026" : n.sleepApps == 0 ? c.getString(R.string.choose)
                 : c.getString(n.awake == 0 ? R.string.all_asleep : R.string.with_awake, Look.apps(c, n.sleepApps), n.awake), Cell.PLAIN, taps != null);
         cells[CLIP].show(n.clip == Clip.ASKING ? "\u2026" : c.getString(n.clip == Clip.GONE ? R.string.clip_empty : n.clip == Clip.HERE ? R.string.clip_full
-                : n.clip == Clip.OLD ? R.string.clip_old : R.string.clip_silent), n.clip == Clip.OLD || n.clip == Clip.SILENT ? Cell.SETUP : Cell.PLAIN, taps != null);
+                : n.clip == Clip.OLD ? R.string.clip_old : n.clip == Clip.ASLEEP ? R.string.clip_asleep : R.string.clip_silent), n.clip == Clip.OLD || n.clip == Clip.SILENT ? Cell.SETUP : Cell.PLAIN, taps != null);
         cells[FILES].show(!n.canSee ? c.getString(R.string.files_no_permission) : n.files == null ? c.getString(R.string.searching) : files(n.files),
                 n.canSee ? Cell.PLAIN : Cell.SETUP, taps != null);
     }

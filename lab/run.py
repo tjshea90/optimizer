@@ -4,7 +4,7 @@
 Run by .github/workflows/lab.yml. Parts (comma list in PARTS): look, setup, clean, own, leave, early, odd, slow, idle, browsers, launcher.
 Everything is written to out/: results.txt, the app's own reports, pictures and short films.
 """
-import http.server, os, re, subprocess, sys, threading, time
+import http.server, os, re, subprocess, sys, threading, time, urllib.parse
 from PIL import Image
 
 OUT = 'out'
@@ -649,6 +649,7 @@ class Site(http.server.BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'text/html')
             self.send_header('Set-Cookie', 'login=tj-lab-user; Max-Age=31536000; Path=/')
         elif self.path == '/type':
+            Site.seen.append((time.time(), self.path, None))
             body = (b'<html><meta name=viewport content="width=device-width"><title>Lab type</title><body><textarea id=t autofocus style="width:95%;height:300px;font-size:30px" '
                     b'oninput="new Image().src=\'/ls?typed=\'+encodeURIComponent(this.value)"></textarea></body></html>')
             self.send_response(200)
@@ -695,6 +696,32 @@ def first_time(p, name):
             time.sleep(3)
 
 
+def popups():
+    """Frames of the small windows over an app: the menu of a long press is one."""
+    out = []
+    for w in re.split(r'\n\s*Window #\d+ ', sh('dumpsys window windows')):
+        if 'PopupWindow' in w.split('\n', 1)[0] and 'mHasSurface=true' in w:
+            m = re.search(r'mFrame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]', w) or re.search(r'frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]', w)
+            if m:
+                out.append(tuple(map(int, m.groups())))
+    return out
+
+
+def menu(name, x=200, y=200):
+    """Press and hold in a text box; when a menu comes, its first word is tapped: "Paste", when there is one. Says whether a menu came."""
+    before = popups()
+    sh(f'input swipe {x} {y} {x} {y} 900')
+    time.sleep(1.5)
+    shot(name)
+    new = [f for f in popups() if f not in before and f[2] - f[0] > 60]
+    if new:
+        l, t, r, b = max(new, key=lambda f: f[2] - f[0])
+        sh(f'input tap {l + min(45 * D, (r - l) / 2):.0f} {(t + b) // 2}')
+        time.sleep(1.5)
+        shot(name + '-tapped')
+    return bool(new)
+
+
 def part_browserspaste():
     """What can still be pasted in a web page and offered in an address bar after a cleanup: an app's old web view, Kestrel, Brave."""
     site()
@@ -705,68 +732,63 @@ def part_browserspaste():
 
     def typed():
         q = [q for _, q, _ in Site.seen if q.startswith('/ls?typed=')]
-        return q[-1][10:] if q else ''
-
-    def hold(name):
-        sh('input swipe 300 330 300 330 900'); time.sleep(1.2)
-        shot(name)
-        sh('input keyevent BACK'); time.sleep(.5)
+        return urllib.parse.unquote(q[-1][10:]) if q else ''
 
     # The tablet's own web view, inside an app.
     copy('web-copy')
-    say(f"      web view: a paste key writes '{key_paste(True)}'")
-    hold('paste-view-1-menu')
+    typing(True); sh('input tap 200 200'); time.sleep(1)
+    m = menu('paste-view-1-menu')
+    check('web view, before: its menu pastes', m and field() == 'web-copy', f'{m} {field()!r}')
     open_app()
     clean('paste-view')
-    b = key_paste(True)
-    hold('paste-view-2-menu-after')
-    say(f"      web view, after the press: Android {paste()}, a paste key writes '{b}'")
+    typing(True); sh('input tap 200 200'); time.sleep(1)
+    m = menu('paste-view-2-after')
+    check('web view, after the press: its menu pastes nothing', 'copy' not in field(), f'{m} {field()!r}')
+    say(f"      web view, after the press: Android {paste()}, but a paste key writes '{key_paste(True)}' (a known limit, docs/CLIPBOARD.md)")
     open_app()
 
-    have = [p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'kestrel.browser' in p or 'brave' in p]
-    for p in have:
+    for p in [p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'kestrel.browser' in p or 'brave' in p]:
         name = 'kestrel' if 'kestrel' in p else 'brave'
         first_time(p, name)
+        tap('LATER', 2)
+
+        def page():
+            n = len(Site.seen)
+            sh(f'am start -W -a android.intent.action.VIEW -d http://127.0.0.1:8123/type {p}')
+            until(lambda: any(q == '/type' for _, q, _ in Site.seen[n:]), 90, .5)
+            time.sleep(6)
 
         def bar(tag):
-            x = ui()
-            m = re.search(r'resource-id="[^"]*(?:url_bar|url|address)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
-            c = ((int(m[1]) + int(m[3])) // 2, (int(m[2]) + int(m[4])) // 2) if m else (300, 60)
-            sh(f'input tap {c[0]} {c[1]}'); time.sleep(3)
+            m = re.search(r'resource-id="[^"]*(?:url_bar|url|address)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui())
+            sh(f'input tap {(int(m[1]) + int(m[3])) // 2} {(int(m[2]) + int(m[4])) // 2}' if m else 'input tap 300 60'); time.sleep(3)
             shot(f'paste-{name}-{tag}')
-            say(f"      {name} {tag}: the copied link is {'SHOWN' if 'secret-link' in ui() else 'not shown'} by the address bar")
-            sh('input keyevent BACK; sleep 1; input keyevent BACK' if 'mInputShown=true' in sh('dumpsys input_method') else 'input keyevent BACK'); time.sleep(1.5)
+            return bool(re.search(r'secret-link|you copied', ui()))
 
         copy(link)
-        n = len(Site.seen)
-        sh(f'am start -W -a android.intent.action.VIEW -d http://127.0.0.1:8123/type {p}')
-        until(lambda: any(q == '/type' for _, q, _ in Site.seen[n:]), 90, .5)
-        time.sleep(6)
+        page()
+        say(f"      {name}, before: the address bar {'offers' if bar('1-bar') else 'does not offer'} the copied link")
+        page()
         Site.seen.clear()
-        sh('input tap 300 330'); time.sleep(2)
-        sh('input keyevent 279'); time.sleep(2)
-        say(f"      {name}: a paste key writes '{typed()}'")
-        bar('1-bar')
-        copy('text-copied-last')
-        sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)'); time.sleep(3)
-        sh('input tap 300 330'); time.sleep(1.5)
-        sh('input keyevent 279'); time.sleep(2)
+        sh('input tap 200 200'); time.sleep(2)
+        m = menu(f'paste-{name}-2-menu')
         was = typed()
-        say(f"      {name}: and once more: '{was}'")
-        hold(f'paste-{name}-2-menu')
-        copy(link)
-        sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)'); time.sleep(3)
-        bar('3-bar')
+        check(f'{name}, before: its menu pastes', m and was == link, f'{m} {was!r}')
+        sh('input keyevent 279'); time.sleep(2)
+        say(f"      {name}, before: a paste key {'pastes too' if typed() != was else 'does nothing'}")
         open_app()
         clean(f'paste-{name}')
         sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)'); time.sleep(3)
-        shot(f'paste-{name}-4-after')
-        bar('5-bar-after')
-        k = len(Site.seen)
-        sh('input tap 300 330'); time.sleep(1.5)
+        shot(f'paste-{name}-3-back')
+        Site.seen.clear()
+        sh('input tap 200 200'); time.sleep(2)
         sh('input keyevent 279'); time.sleep(2)
-        say(f"      {name}, after the press: a paste key adds {'NOTHING' if len(Site.seen) == k else repr(typed())}")
-        hold(f'paste-{name}-6-menu-after')
+        check(f'{name}, after the press: a paste key writes nothing', not typed(), typed())
+        page()
+        Site.seen.clear()
+        sh('input tap 200 200'); time.sleep(2)
+        m = menu(f'paste-{name}-4-menu')
+        check(f'{name}, after the press: its menu pastes nothing', not typed(), f'{m} {typed()!r}')
+        check(f'{name}, after the press: the address bar does not offer the link', not bar('5-bar'))
         sh('input keyevent HOME')
 
 
@@ -836,8 +858,10 @@ def part_launcher():
     sh('input keyevent HOME'); time.sleep(5)
     shot('launcher-1-home')
     check('the launcher is the home screen', 'com.tj.launcher' in front(), front())
-    p, conn = pid('com.tj.launcher'), helper_bound()
     open_app()
+    button()        # looks at the screen's words, and for that Android connects every accessibility service anew: not between the two looks below
+    time.sleep(3)
+    p, conn = pid('com.tj.launcher'), helper_bound()
     r = clean('launcher', film='launcher')
     check('the cleanup worked', stopped(TWO) and not files(ONE, True) and not files(TWO, True), next((l for l in r.splitlines() if 'apps: over' in l), ''))
     check('the launcher was ticked for sleep and left awake', not stopped('com.tj.launcher') and '1 kept awake' in r)
@@ -1079,7 +1103,7 @@ def part_update():
     time.sleep(3)
     check('it goes over the version that is out', v() != before, f'{before} -> {v()}')
     check('the choices are the same', sh(f'cat /data/data/{APP}/shared_prefs/choice.xml') == was)
-    check('the service is on and connected', bool(re.search(r'label=Optimized', sh('dumpsys accessibility'))) and APP in services(), services())
+    check('the service is on and connected', bool(until(lambda: re.search(r'label=Optimized', sh('dumpsys accessibility')), 20, .5)) and APP in services(), services())
     check('both permissions are still there', 'allow' in sh(f'appops get {APP} GET_USAGE_STATS') and 'WRITE_EXTERNAL_STORAGE: granted=true' in sh(f'dumpsys package {APP}'))
     fill(ONE); fill(TWO)
     open_app()
@@ -1517,6 +1541,10 @@ def part_swoopodd():
     open_app()
     shot('odd-5-before')
     check('an older Swoop: the box does not say that all is well', cell() == 'Holds a copy', cell())       # Android's own clipboard holds one too
+    sh(f'am start -W --activity-clear-task -n {ONE}/{APP}.lab.Screen --ez clear true'); time.sleep(1)
+    open_app()
+    x = ui()
+    check("an older Swoop, and Android's clipboard empty: that is no 'All clean'", 'Clipboard, Update Swoop' in x and 'All clean' not in x, cell())
     r = clean('odd-5')
     shot('odd-5-result')
     x = ui()
@@ -1530,13 +1558,42 @@ def part_swoopodd():
     r = clean('odd-6')
     check('after the update of Swoop: all gone', len(h) == 2 and cell() == 'Emptied' and not held(), f'{h} -> {cell()} {held()} {noted(r)}')
 
+    # Asleep, with copies in its file, before the press: nobody claims to know.
+    two()
+    sh(f'am start -W --activity-clear-task -n {ONE}/{APP}.lab.Screen --ez clear true'); time.sleep(1)
+    keyboard(LATIN); sh(f'am force-stop {SWOOP}'); time.sleep(1)
+    open_app()
+    x = ui()
+    check('asleep, before the press: the box does not say Empty', 'Clipboard, Swoop is asleep' in x and 'All clean' not in x and stopped(SWOOP), cell())
+    clean('odd-6b')
+    check('and after it, all is gone', cell() == 'Emptied' and not held(), f'{cell()} {held()}')
+    keyboard()
+
+    # It hangs: no answer comes.
+    two()
+    open_app()
+    p = pid(SWOOP)
+    sh(f'kill -STOP {p}')
+    t = time.time()
+    r = clean('odd-6c')
+    took = time.time() - t
+    sh(f'kill -CONT {p}')
+    shot('odd-6c-silent')
+    x = ui()
+    check('it hangs: the end comes all the same, and it is said', 'did not answer' in r and took < 25 and ('No answer from Swoop' in x or cell() in ('Emptied', 'Holds a new copy')), f'{took:.0f} s {cell()} {noted(r)}')
+    time.sleep(3)
+    open_app()
+    r = clean('odd-6d')
+    check('and the next press empties it', cell() == 'Emptied' and not held(), f'{cell()} {held()} {noted(r)}')
+
     adb('uninstall', SWOOP); time.sleep(1)
     copy('last-copy')
     open_app()
     check('without Swoop: the box knows of the copy', cell() == 'Holds a copy', cell())
     r = clean('odd-7')
+    x = cell()
     c = paste()
-    check('without Swoop: emptied as before', cell() == 'Emptied' or c[0] == 'false', f'{noted(r)} {c}')
+    check('without Swoop: emptied as before', x == 'Emptied' and c is not None and c[0] == 'false', f'{x} {noted(r)} {c}')
     check('Swoop never crashed', f'Process: {SWOOP}' not in sh('logcat -d -b crash'))
 
 
@@ -1545,19 +1602,73 @@ def middle(v):
     return v[len(v) // 2] if v else 0
 
 
+def compare(n, kinds, most):
+    say(f'      {"":26}{"out":>8}{"new":>8}   (middle value; ms, and KB for memory)')
+    for k in kinds:
+        a, b = n['out', k], n['new', k]
+        say(f'      {k:26}{middle(a):>8}{middle(b):>8}   {sorted(a)} {sorted(b)}')
+    for k in kinds:
+        a, b = middle(n['out', k]), middle(n['new', k])
+        check(f'{k}: no more than before', len(n['out', k]) > 0 and len(n['new', k]) > 0 and b - a <= most[k], f'{a} -> {b}')
+
+
+def ticks(p):
+    """What a process has used of the processor, in ms."""
+    f = sh(f'cat /proc/{p}/stat').rsplit(')', 1)[-1].split()
+    return (int(f[11]) + int(f[12])) * 10 if len(f) > 12 else 0
+
+
 def part_swoopcost():
-    """The versions that are out against the new ones, in turns on the same emulator: does anything take longer or need more?"""
-    apks = {'out': '/tmp/out-now/' + os.listdir('/tmp/out-now')[0], 'new': '/tmp/apks/optimized.apk'}
-    n = {(w, k): [] for w in apks for k in ('opened', 'emptied', 'cleaned', 'shown', 'cpu', 'memory', 'after an idle minute')}
-    hz = 100
-
-    def ticks(p):
-        f = sh(f'cat /proc/{p}/stat').rsplit(')', 1)[-1].split()
-        return (int(f[11]) + int(f[12])) * 1000 // hz if len(f) > 12 else 0
-
-    for lap in range(3):
+    """The keyboard that is out against the new one, in turns on the same emulator. Cold: chosen while its process does not exist and a text box waits. Warm: it runs, and a text box is opened."""
+    kinds = ('cold: until it is shown', 'cold: processor', 'cold: memory', 'warm: until it is shown', 'warm: processor for 5', 'an idle half minute')
+    n = {(w, k): [] for w in ('out', 'new') for k in kinds}
+    shown = lambda: 'mInputShown=true' in sh('dumpsys input_method | grep mInputShown')
+    for lap in range(4):
         for w in ('out', 'new') if lap % 2 == 0 else ('new', 'out'):
-            # Optimized: how fast it opens, a cleanup with nothing chosen, and one with two apps
+            swoop(new=w == 'new')
+            typing()
+            for i in range(5):
+                keyboard(LATIN)
+                sh(f'am force-stop {SWOOP}')
+                sh(f'am start -W --activity-clear-task -n {THREE}/{APP}.lab.Screen --ez typing true')
+                until(shown, 15, .1); time.sleep(2)
+                sh(f'ime enable {KEYS}')
+                t = time.time()
+                sh(f'ime set {KEYS}')
+                until(lambda: keys_top() is not None and pid(SWOOP) and re.search(r'mCurId=' + re.escape(SWOOP), sh('dumpsys input_method')) and shown() and 'mVisibleBound=true' in sh('dumpsys input_method'), 20, .05)
+                took = int((time.time() - t) * 1000)
+                time.sleep(5)
+                p = pid(SWOOP)
+                if i or lap:        # the very first start after the install is another matter
+                    n[w, kinds[0]].append(took)
+                    n[w, kinds[1]].append(ticks(p))
+                    m = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {p}'))
+                    if m:
+                        n[w, kinds[2]].append(int(m.group(1)))
+            p = pid(SWOOP)
+            c = ticks(p)
+            for i in range(5):
+                sh('input keyevent HOME'); time.sleep(1)
+                t = time.time()
+                sh(f'am start -W --activity-clear-task -n {THREE}/{APP}.lab.Screen --ez typing true')
+                until(shown, 20, .05)
+                n[w, kinds[3]].append(int((time.time() - t) * 1000))
+                time.sleep(1)
+            n[w, kinds[4]].append(ticks(p) - c)
+            if lap > 1:
+                sh('input keyevent HOME'); time.sleep(2)
+                c = ticks(p); time.sleep(30)
+                n[w, kinds[5]].append(ticks(p) - c)
+    compare(n, kinds, dict(zip(kinds, (100, 80, 2000, 60, 60, 20))))
+
+
+def part_swoopcostme():
+    """Optimized: the version that is out against the new one, each beside its keyboard."""
+    apks = {'out': '/tmp/out-now/' + os.listdir('/tmp/out-now')[0], 'new': '/tmp/apks/optimized.apk'}
+    kinds = ('opened', 'emptied', 'cleaned', 'an idle half minute')
+    n = {(w, k): [] for w in apks for k in kinds}
+    for lap in range(4):
+        for w in ('out', 'new') if lap % 2 == 0 else ('new', 'out'):
             adb('uninstall', APP); adb('install', apks[w])
             swoop(new=w == 'new')
             choose(); allow()
@@ -1579,38 +1690,13 @@ def part_swoopcost():
             m = re.search(r'over after (\d+) ms', clean(f'cost-{lap}-{w}-apps'))
             if m:
                 n[w, 'cleaned'].append(int(m.group(1)))
-            # Swoop: from nothing to the keys, and what its process has used by then
-            for i in range(3):
-                sh('input keyevent HOME'); time.sleep(1)
-                p = pid(SWOOP)
-                if p:
-                    sh(f'kill -9 {p}')
-                time.sleep(2)
-                t = time.time()
-                sh(f'am start -W --activity-clear-task -n {THREE}/{APP}.lab.Screen --ez typing true')
-                until(lambda: 'mInputShown=true' in sh('dumpsys input_method'), 20, .1)
-                n[w, 'shown'].append(int((time.time() - t) * 1000))
-                time.sleep(6)
-                p = pid(SWOOP)
-                a = ticks(p)
-                n[w, 'cpu'].append(a)
-                m = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {p}'))
-                if m:
-                    n[w, 'memory'].append(int(m.group(1)))
-            if lap == 2:
-                sh('input keyevent HOME'); time.sleep(3)
-                p, q = pid(SWOOP), pid(APP)
-                a, b = ticks(p), ticks(q) if q else 0
-                time.sleep(60)
-                n[w, 'after an idle minute'].append(ticks(p) - a + ((ticks(q) - b) if q else 0))
-    say(f'      {"":22}{"out":>8}{"new":>8}   (middle value; ms, and KB for memory)')
-    for k in ('opened', 'emptied', 'cleaned', 'shown', 'cpu', 'memory', 'after an idle minute'):
-        a, b = n['out', k], n['new', k]
-        say(f'      {k:22}{middle(a):>8}{middle(b):>8}   {sorted(a)} {sorted(b)}')
-    more = {'opened': 60, 'emptied': 400, 'cleaned': 1000, 'shown': 250, 'cpu': 150, 'memory': 2500, 'after an idle minute': 60}
-    for k, most in more.items():
-        a, b = middle(n['out', k]), middle(n['new', k])
-        check(f'{k}: no more than before', bool(a or k.startswith('after')) and b - a <= most, f'{a} -> {b}')
+            if lap > 1:
+                sh('input keyevent HOME'); time.sleep(4)
+                p = pid(APP)
+                c = ticks(p) if p else 0
+                time.sleep(30)
+                n[w, 'an idle half minute'].append(ticks(p) - c if p else 0)
+    compare(n, kinds, {'opened': 50, 'emptied': 400, 'cleaned': 500, 'an idle half minute': 20})
 
 
 # ------------------------------------------------------------------------------------------------

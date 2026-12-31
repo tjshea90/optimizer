@@ -1,0 +1,48 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== updates
+      button at (300, 293)
+      control-0-before: 5.9 s
+      control-0-after: 2.8 s
+      control 0: connected after None s; with the app opened None; the cleanup works True
+      new-0-before: 2.7 s
+      new-0-after: 2.8 s
+      new 0: connected after None s; with the app opened None; the cleanup works True
+      control-1-before: 2.5 s
+      control-1-after: 2.8 s
+      control 1: connected after None s; with the app opened None; the cleanup works True
+      new-1-before: 2.5 s
+      new-1-after: 2.5 s
+      new 1: connected after None s; with the app opened None; the cleanup works True
+      control-2-before: 2.6 s
+      control-2-after: 2.8 s
+      control 2: connected after 0.9 s; with the app opened 3.3; the cleanup works True
+      new-2-before: 2.5 s
+      new-2-after: 2.8 s
+      new 2: connected after None s; with the app opened None; the cleanup works True
+      control-3-before: 2.8 s
+      control-3-after: 2.8 s
+      control 3: connected after None s; with the app opened None; the cleanup works True
+      new-3-before: 2.8 s
+      new-3-after: 2.5 s
+      new 3: connected after None s; with the app opened None; the cleanup works True
+      control: [(None, None, True), (None, None, True), (0.9, 3.3, True), (None, None, True)]
+      new: [(None, None, True), (None, None, True), (None, None, True), (None, None, True)]
+PASS  every cleanup after an update works  
+      (402 s)
+
+== update
+      Optimized-1.2.apk: Performing Streamed Install
+Success
+      update-0-before: 2.8 s
+      over it: Performing Streamed Install
+Success
+PASS  it goes over the version that is out  1.2 -> 1.3
+PASS  the choices are the same  
+FAIL  the service is on and connected  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper:com.tj.optimized/com.tj.optimized.PressService
+PASS  both permissions are still there  
+      update-1-after: 2.8 s
+PASS  a cleanup works  
+      (39 s)
+
+1 failed: ['the service is on and connected']

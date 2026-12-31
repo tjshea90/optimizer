@@ -1,0 +1,1519 @@
+ACCESSIBILITY MANAGER (dumpsys accessibility)
+
+User state[attributes:{id=0, currentUser=true, touchExplorationEnabled=false, displayMagnificationEnabled=false, navBarMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=4}
+     Bound services:{Service[label=Lab Three, feedbackType[FEEDBACK_GENERIC], capabilities=0, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=0], 
+                     Service[label=com.tj.optimized.PressS…, feedbackType[], capabilities=1, eventTypes=, notificationTimeout=0]}
+     Enabled services:{{com.tj.optimized/com.tj.optimized.PressService}, {com.tj.optimized.lab.three/com.tj.optimized.lab.Helper}}
+     Binding services:{}]
+
+
+
+
+--------- beginning of system
+12-31 22:23:21.238 I/DropBoxManagerService( 3559): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-31 22:23:21.242 I/chatty  ( 3559): uid=1000(system) android.io identical 4 lines
+12-31 22:23:21.243 I/DropBoxManagerService( 3559): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-31 22:23:21.334 I/ActivityTaskManager( 3559): START u0 {act=android.settings.APPLICATION_DETAILS_SETTINGS dat=package:com.tj.optimized.lab.one flg=0x4050000 pkg=com.android.settings cmp=com.android.settings/.applications.InstalledAppDetails} from uid 10120
+--------- beginning of main
+12-31 22:23:21.304 I/chatty  ( 5161): uid=10120(com.tj.optimized) expire 4 lines
+12-31 22:23:21.363 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.365 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:21.369 I/chatty  ( 3559): uid=1000(system) Binder:3559_3 identical 38 lines
+12-31 22:23:21.369 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:21.371 W/ActivityThread( 3967): handleWindowVisibility: no activity for token android.os.BinderProxy@37233dc
+12-31 22:23:21.372 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:21.372 I/chatty  ( 3559): uid=1000(system) Binder:3559_3 identical 8 lines
+12-31 22:23:21.372 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:21.380 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:21.380 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:21.382 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.396 D/SettingsActivity( 3967): Starting onCreate
+12-31 22:23:21.416 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.418 D/SettingsActivity( 3967): Starting to set activity title
+12-31 22:23:21.418 D/SettingsActivity( 3967): Done setting title
+12-31 22:23:21.418 D/SettingsActivity( 3967): Switching to fragment com.android.settings.applications.appinfo.AppInfoDashboardFragment
+12-31 22:23:21.434 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.475 I/chatty  ( 5161): uid=10120(com.tj.optimized) identical 1 line
+12-31 22:23:21.492 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.498 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppNotificationPreferenceController
+12-31 22:23:21.499 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppPermissionPreferenceController
+12-31 22:23:21.499 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppStoragePreferenceController
+12-31 22:23:21.499 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.InstantAppDomainsPreferenceController
+12-31 22:23:21.499 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppDataUsagePreferenceController
+12-31 22:23:21.499 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.TimeSpentInAppPreferenceController
+12-31 22:23:21.499 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppOpenByDefaultPreferenceController
+12-31 22:23:21.500 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AdvancedAppInfoPreferenceCategoryController
+12-31 22:23:21.500 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.DrawOverlayDetailPreferenceController
+12-31 22:23:21.500 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.WriteSystemSettingsPreferenceController
+12-31 22:23:21.500 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.specialaccess.pictureinpicture.PictureInPictureDetailPreferenceController
+12-31 22:23:21.500 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.ExternalSourceDetailPreferenceController
+12-31 22:23:21.500 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppInstallerPreferenceCategoryController
+12-31 22:23:21.500 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppInstallerInfoPreferenceController
+12-31 22:23:21.500 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppSettingPreferenceController
+12-31 22:23:21.501 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppVersionPreferenceController
+12-31 22:23:21.502 W/Settings( 3967): Unable to find info for package: null
+12-31 22:23:21.516 W/InstrumentedPrefFrag( 3967): Screen title missing for fragment com.android.settings.applications.appinfo.AppInfoDashboardFragment
+12-31 22:23:21.524 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.543 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.545 W/TileUtils( 3967): Found com.android.settings.Settings$DataUsageSummaryActivity for intent Intent { act=com.android.settings.action.SETTINGS pkg=com.android.settings } missing metadata com.android.settings.category
+12-31 22:23:21.549 D/AppInfoDashboard( 3967): NO dashboard tiles for AppInfoDashboard
+12-31 22:23:21.550 D/AppInfoDashboard( 3967): All preferences added, reporting fully drawn
+12-31 22:23:21.551 I/ActivityTaskManager( 3559): Fully drawn com.android.settings/.applications.InstalledAppDetails: +216ms
+12-31 22:23:21.552 D/SettingsActivity( 3967): Executed frag manager pendingTransactions
+12-31 22:23:21.581 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.582 W/AppButtonsPrefCtl( 3967): App is not explicitly stopped
+12-31 22:23:21.587 W/TileUtils( 3967): Found com.android.settings.Settings$DataUsageSummaryActivity for intent Intent { act=com.android.settings.action.SETTINGS pkg=com.android.settings } missing metadata com.android.settings.category
+12-31 22:23:21.593 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.598 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.598 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.598 E/BluetoothAdapter( 3559): Bluetooth binder is null
+12-31 22:23:21.598 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.598 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.599 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.599 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.599 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.599 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.600 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.600 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.600 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.600 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.601 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.601 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.601 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.601 E/KernelCpuUidFreqTimeReader( 3559): Failed to read /proc/uid_time_in_state: java.nio.file.NoSuchFileException: /proc/uid_time_in_state
+12-31 22:23:21.602 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.602 W/KernelCpuProcStringReader( 3559): File not found. It's normal if not implemented: /proc/uid_time_in_state
+12-31 22:23:21.602 W/KernelCpuProcStringReader( 3559): File not found. It's normal if not implemented: /proc/uid_concurrent_active_time
+12-31 22:23:21.603 W/KernelCpuProcStringReader( 3559): File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+12-31 22:23:21.620 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:21.620 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:21.620 D/SettingsActivity( 3967): Enabled state changed for some tiles, reloading all categories {com.android.settings/com.android.settings.Settings$WifiSettingsActivity},{com.android.settings/com.android.settings.Settings$BluetoothSettingsActivity},{com.android.settings/com.android.settings.Settings$DataUsageSummaryActivity},{com.android.settings/com.android.settings.Settings$ConnectedDeviceDashboardActivity},{com.android.settings/com.android.settings.Settings$PowerUsageSummaryActivity},{com.android.settings/com.android.settings.Settings$UserSettingsActivity},{com.android.settings/com.android.settings.Settings$DevelopmentSettingsDashboardActivity},{com.android.settings/com.android.settings.backup.UserBackupSettingsActivity},{com.android.settings/com.android.settings.Settings$WifiDisplaySettingsActivity},
+12-31 22:23:21.634 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.645 W/TileUtils( 3967): Found com.android.settings.Settings$DataUsageSummaryActivity for intent Intent { act=com.android.settings.action.SETTINGS pkg=com.android.settings } missing metadata com.android.settings.category
+12-31 22:23:21.653 I/netd    ( 3534): trafficSwapActiveStatsMap() <39.23ms>
+12-31 22:23:21.654 I/netd    ( 3534): tetherGetStats() <0.41ms>
+12-31 22:23:21.664 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.697 I/chatty  ( 5161): uid=10120(com.tj.optimized) identical 1 line
+12-31 22:23:21.718 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.721 I/netd    ( 3534): trafficSwapActiveStatsMap() <68.21ms>
+12-31 22:23:21.731 I/netd    ( 3534): tetherGetStats() <0.43ms>
+12-31 22:23:21.772 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.783 D/AppUtils( 3967): Have 0 number of activities in preferred list
+12-31 22:23:21.790 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.830 I/chatty  ( 5161): uid=10120(com.tj.optimized) identical 2 lines
+12-31 22:23:21.848 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.856 D/AppUtils( 3967): Have 0 number of activities in preferred list
+12-31 22:23:21.859 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.876 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.879 W/AppButtonsPrefCtl( 3967): App is not explicitly stopped
+12-31 22:23:21.899 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:21.899 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:21.913 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.946 I/chatty  ( 5161): uid=10120(com.tj.optimized) identical 2 lines
+12-31 22:23:21.963 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.980 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:21.981 I/chatty  ( 1727): uid=1000(system) allocator@2.0-s identical 1 line
+12-31 22:23:21.982 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:21.990 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:21.996 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:22.044 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:22.130 I/chatty  ( 5161): uid=10120(com.tj.optimized) identical 1 line
+12-31 22:23:22.205 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:22.341 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:22.343 I/chatty  ( 3559): uid=1000(system) android.anim identical 18 lines
+12-31 22:23:22.343 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:22.345 W/Role    ( 3787): com.tj.optimized.lab.one not qualified for android.app.role.HOME due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.intent.action.MAIN', mCategories='[android.intent.category.HOME]', mDataScheme='null', mDataType='null'}, mPermission='null', mMetaData=[]}
+12-31 22:23:22.346 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:22.351 W/Role    ( 3787): com.tj.optimized.lab.one not qualified for android.app.role.DIALER due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.intent.action.DIAL', mCategories='[]', mDataScheme='null', mDataType='null'}, mPermission='null', mMetaData=[]}
+12-31 22:23:22.353 W/Role    ( 3787): com.tj.optimized.lab.one not qualified for android.app.role.SMS due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.provider.Telephony.SMS_DELIVER', mCategories='[]', mDataScheme='null', mDataType='null'}, mPermission='android.permission.BROADCAST_SMS', mMetaData=[]}
+12-31 22:23:22.370 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.371 I/chatty  ( 3967): uid=1000(system) com.android.settings identical 29 lines
+12-31 22:23:22.371 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.380 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.385 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.389 I/chatty  ( 3967): uid=1000(system) com.android.settings identical 13 lines
+12-31 22:23:22.389 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.409 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:22.410 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.410 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.411 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.425 D/AppUtils( 3967): Have 0 number of activities in preferred list
+12-31 22:23:22.434 I/ActivityTaskManager( 3559): Displayed com.android.settings/.applications.InstalledAppDetails: +1s10ms
+12-31 22:23:22.436 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.440 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.453 W/AppButtonsPrefCtl( 3967): App is not explicitly stopped
+12-31 22:23:22.454 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.454 I/chatty  ( 3967): uid=1000(system) com.android.settings identical 3 lines
+12-31 22:23:22.454 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.455 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.456 I/ndroid.setting( 3967): Background young concurrent copying GC freed 9612(454KB) AllocSpace objects, 1(20KB) LOS objects, 9% free, 3214KB/3538KB, paused 484us total 112.682ms
+12-31 22:23:22.467 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.467 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.472 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.477 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.478 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.486 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.486 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.486 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.490 I/chatty  ( 3967): uid=1000(system) com.android.settings identical 16 lines
+12-31 22:23:22.490 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.499 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:22.499 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:22.499 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.502 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.507 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.513 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:22.513 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:22.523 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.524 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.524 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:22.524 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.548 I/ActivityTaskManager( 3559): START u0 {act=android.intent.action.MAIN cmp=com.android.settings/.SubSettings (has extras)} from uid 1000
+12-31 22:23:22.551 I/chatty  ( 3967): uid=1000(system) com.android.settings identical 13 lines
+12-31 22:23:22.551 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:22.553 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:22.556 I/chatty  ( 3559): uid=1000(system) Binder:3559_D identical 48 lines
+12-31 22:23:22.556 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:22.572 W/ActivityThread( 3967): handleWindowVisibility: no activity for token android.os.BinderProxy@4460095
+12-31 22:23:22.582 I/ndroid.setting( 3967): Background concurrent copying GC freed 11425(397KB) AllocSpace objects, 1(20KB) LOS objects, 24% free, 3129KB/4172KB, paused 840us total 121.716ms
+12-31 22:23:22.607 D/SettingsActivity( 3967): Starting onCreate
+12-31 22:23:22.661 D/SettingsActivity( 3967): Starting to set activity title
+12-31 22:23:22.661 D/SettingsActivity( 3967): Done setting title
+12-31 22:23:22.661 D/SettingsActivity( 3967): Switching to fragment com.android.settings.applications.AppStorageSettings
+12-31 22:23:22.661 D/SubSettings( 3967): Launching fragment com.android.settings.applications.AppStorageSettings
+12-31 22:23:22.693 D/SettingsActivity( 3967): Executed frag manager pendingTransactions
+12-31 22:23:22.717 W/TileUtils( 3967): Found com.android.settings.Settings$DataUsageSummaryActivity for intent Intent { act=com.android.settings.action.SETTINGS pkg=com.android.settings } missing metadata com.android.settings.category
+12-31 22:23:22.720 D/SettingsActivity( 3967): No enabled state changed, skipping updateCategory call
+12-31 22:23:22.781 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:22.785 I/chatty  ( 1727): uid=1000(system) allocator@2.0-s identical 1 line
+12-31 22:23:22.785 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:22.804 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:22.835 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:22.852 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:22.853 I/chatty  ( 3559): uid=1000(system) android.anim identical 18 lines
+12-31 22:23:22.853 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:22.868 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:22.921 W/SettingsMetricsFeature( 3967): action(Pair<Integer, Object>... taggedData) is deprecated, Use action(int, int, int, String, int) instead.
+12-31 22:23:23.048 I/ActivityTaskManager( 3559): START u0 {act=android.settings.APPLICATION_DETAILS_SETTINGS dat=package:com.tj.optimized.lab.two flg=0x4050000 pkg=com.android.settings cmp=com.android.settings/.applications.InstalledAppDetails} from uid 10120
+12-31 22:23:23.049 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:23.049 I/chatty  ( 3559): uid=1000(system) Binder:3559_8 identical 8 lines
+12-31 22:23:23.049 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:23.058 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:23.060 I/chatty  ( 3559): uid=1000(system) Binder:3559_D identical 38 lines
+12-31 22:23:23.060 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:23.063 W/ActivityThread( 3967): handleWindowVisibility: no activity for token android.os.BinderProxy@d8194b0
+12-31 22:23:23.067 D/SettingsActivity( 3967): Starting onCreate
+12-31 22:23:23.073 D/SettingsActivity( 3967): Starting to set activity title
+12-31 22:23:23.073 D/SettingsActivity( 3967): Done setting title
+12-31 22:23:23.073 D/SettingsActivity( 3967): Switching to fragment com.android.settings.applications.appinfo.AppInfoDashboardFragment
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppNotificationPreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppPermissionPreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppStoragePreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.InstantAppDomainsPreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppDataUsagePreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.TimeSpentInAppPreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppOpenByDefaultPreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AdvancedAppInfoPreferenceCategoryController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.DrawOverlayDetailPreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.WriteSystemSettingsPreferenceController
+12-31 22:23:23.088 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.specialaccess.pictureinpicture.PictureInPictureDetailPreferenceController
+12-31 22:23:23.089 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.ExternalSourceDetailPreferenceController
+12-31 22:23:23.089 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppInstallerPreferenceCategoryController
+12-31 22:23:23.089 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppInstallerInfoPreferenceController
+12-31 22:23:23.089 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppSettingPreferenceController
+12-31 22:23:23.089 D/PrefCtrlListHelper( 3967): Could not find Context-only controller for pref: com.android.settings.applications.appinfo.AppVersionPreferenceController
+12-31 22:23:23.102 W/Settings( 3967): Unable to find info for package: null
+12-31 22:23:23.108 W/InstrumentedPrefFrag( 3967): Screen title missing for fragment com.android.settings.applications.appinfo.AppInfoDashboardFragment
+12-31 22:23:23.121 D/AppInfoDashboard( 3967): NO dashboard tiles for AppInfoDashboard
+12-31 22:23:23.121 D/AppInfoDashboard( 3967): All preferences added, reporting fully drawn
+12-31 22:23:23.121 I/ActivityTaskManager( 3559): Fully drawn com.android.settings/.applications.InstalledAppDetails: +74ms
+12-31 22:23:23.124 D/SettingsActivity( 3967): Executed frag manager pendingTransactions
+12-31 22:23:23.143 W/TileUtils( 3967): Found com.android.settings.Settings$DataUsageSummaryActivity for intent Intent { act=com.android.settings.action.SETTINGS pkg=com.android.settings } missing metadata com.android.settings.category
+12-31 22:23:23.150 D/SettingsActivity( 3967): No enabled state changed, skipping updateCategory call
+12-31 22:23:23.154 W/AppButtonsPrefCtl( 3967): App is not explicitly stopped
+12-31 22:23:23.168 E/BluetoothAdapter( 3559): Bluetooth binder is null
+12-31 22:23:23.180 E/KernelCpuUidFreqTimeReader( 3559): Failed to read /proc/uid_time_in_state: java.nio.file.NoSuchFileException: /proc/uid_time_in_state
+12-31 22:23:23.181 W/KernelCpuProcStringReader( 3559): File not found. It's normal if not implemented: /proc/uid_time_in_state
+12-31 22:23:23.181 W/KernelCpuProcStringReader( 3559): File not found. It's normal if not implemented: /proc/uid_concurrent_active_time
+12-31 22:23:23.181 W/KernelCpuProcStringReader( 3559): File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+12-31 22:23:23.230 I/netd    ( 3534): trafficSwapActiveStatsMap() <41.15ms>
+12-31 22:23:23.232 I/netd    ( 3534): tetherGetStats() <0.35ms>
+12-31 22:23:23.300 I/netd    ( 3534): trafficSwapActiveStatsMap() <68.89ms>
+12-31 22:23:23.306 I/netd    ( 3534): tetherGetStats() <0.61ms>
+12-31 22:23:23.330 D/AppUtils( 3967): Have 0 number of activities in preferred list
+12-31 22:23:23.336 D/AppUtils( 3967): Have 0 number of activities in preferred list
+12-31 22:23:23.351 W/AppButtonsPrefCtl( 3967): App is not explicitly stopped
+12-31 22:23:23.365 W/Role    ( 3787): com.tj.optimized.lab.two not qualified for android.app.role.HOME due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.intent.action.MAIN', mCategories='[android.intent.category.HOME]', mDataScheme='null', mDataType='null'}, mPermission='null', mMetaData=[]}
+12-31 22:23:23.369 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:23.373 W/Role    ( 3787): com.tj.optimized.lab.two not qualified for android.app.role.DIALER due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.intent.action.DIAL', mCategories='[]', mDataScheme='null', mDataType='null'}, mPermission='null', mMetaData=[]}
+12-31 22:23:23.378 W/Role    ( 3787): com.tj.optimized.lab.two not qualified for android.app.role.SMS due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.provider.Telephony.SMS_DELIVER', mCategories='[]', mDataScheme='null', mDataType='null'}, mPermission='android.permission.BROADCAST_SMS', mMetaData=[]}
+12-31 22:23:23.387 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:23.388 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:23.391 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:23.433 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:23.450 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:23.451 I/chatty  ( 3559): uid=1000(system) android.anim identical 18 lines
+12-31 22:23:23.451 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:23.463 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:23.488 D/AppInfoDashboard( 3967): Package change irrelevant, skipping
+12-31 22:23:23.584 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 618496
+12-31 22:23:23.586 I/chatty  ( 1727): uid=1000(system) allocator@2.0-s identical 1 line
+12-31 22:23:23.587 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 618496
+12-31 22:23:23.587 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:23.815 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:23.832 D/AppButtonsPrefCtl( 3967): Stopping package com.tj.optimized.lab.two
+12-31 22:23:23.832 I/ActivityManager( 3559): Force stopping com.tj.optimized.lab.two appid=10119 user=0: from pid 3967
+12-31 22:23:23.833 I/ActivityManager( 3559): Killing 5253:com.tj.optimized.lab.two/u0a119 (adj 905): stop com.tj.optimized.lab.two
+12-31 22:23:23.833 W/ActivityManager( 3559): Scheduling restart of crashed service com.tj.optimized.lab.two/com.tj.optimized.lab.Awake in 1000ms
+12-31 22:23:23.836 W/ActivityTaskManager( 3559): Force removing ActivityRecord{7b300fd u0 com.tj.optimized.lab.two/com.tj.optimized.lab.Screen t7 f}: app died, no saved state
+12-31 22:23:23.849 I/ActivityManager( 3559):   Force stopping service ServiceRecord{5983c75 u0 com.tj.optimized.lab.two/com.tj.optimized.lab.Awake}
+12-31 22:23:23.852 D/AppButtonsPrefCtl( 3967): Sending broadcast to query restart status for com.tj.optimized.lab.two
+12-31 22:23:23.868 D/CarrierSvcBindHelper( 3878): No carrier app for: 0
+12-31 22:23:23.876 E/InputDispatcher( 3559): Window handle Window{c459331 u0 com.android.settings/com.android.settings.applications.InstalledAppDetails} has no registered input channel
+12-31 22:23:23.887 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:23.896 D/AppUtils( 3967): Have 0 number of activities in preferred list
+12-31 22:23:23.899 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:23.903 D/AppButtonsPrefCtl( 3967): Sending broadcast to query restart status for com.tj.optimized.lab.two
+12-31 22:23:23.916 I/Zygote  ( 3536): Process 5253 exited due to signal 9 (Killed)
+12-31 22:23:23.917 W/ActivityManager( 3559): setHasOverlayUi called on unknown pid: 5253
+12-31 22:23:23.919 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:23.920 D/AppButtonsPrefCtl( 3967): Sending broadcast to query restart status for com.tj.optimized.lab.two
+12-31 22:23:23.922 I/libprocessgroup( 3559): Successfully killed process cgroup uid 10119 pid 5253 in 89ms
+12-31 22:23:23.936 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:23.960 I/chatty  ( 3697): uid=10101(com.android.systemui) RenderThread identical 2 lines
+12-31 22:23:23.977 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:23.985 D/AppUtils( 3967): Have 0 number of activities in preferred list
+12-31 22:23:23.986 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:23.989 D/AppButtonsPrefCtl( 3967): Sending broadcast to query restart status for com.tj.optimized.lab.two
+12-31 22:23:24.002 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:24.035 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:24.035 D/AppButtonsPrefCtl( 3967): Got broadcast response: Restart status for com.tj.optimized.lab.two false
+12-31 22:23:24.041 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:24.049 D/AppButtonsPrefCtl( 3967): Got broadcast response: Restart status for com.tj.optimized.lab.two false
+12-31 22:23:24.050 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:24.050 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:24.070 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:24.086 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:24.089 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:24.089 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:24.094 D/AppButtonsPrefCtl( 3967): Got broadcast response: Restart status for com.tj.optimized.lab.two false
+12-31 22:23:24.104 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:24.122 D/AppButtonsPrefCtl( 3967): Got broadcast response: Restart status for com.tj.optimized.lab.two false
+12-31 22:23:24.129 I/ActivityTaskManager( 3559): START u0 {flg=0x24010000 cmp=com.tj.optimized/.MainActivity} from uid 10120
+12-31 22:23:24.130 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:24.130 I/chatty  ( 3559): uid=1000(system) Binder:3559_11 identical 8 lines
+12-31 22:23:24.130 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:24.132 W/MessageQueue( 5161): Handler (android.os.Handler) {a807ea0} sending message to a Handler on a dead thread
+12-31 22:23:24.132 W/MessageQueue( 5161): java.lang.IllegalStateException: Handler (android.os.Handler) {a807ea0} sending message to a Handler on a dead thread
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:558)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.os.Handler.enqueueMessage(Handler.java:754)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.os.Handler.sendMessageAtTime(Handler.java:703)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.os.Handler.sendMessageDelayed(Handler.java:673)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.os.Handler.postDelayed(Handler.java:475)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at com.tj.optimized.PressService.onAccessibilityEvent(r8-map-id-4cc7ffd100d6b01077d09e06614f19cf9dd5e3be5d1d51ec279c9196c8e6981a:19)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.accessibilityservice.AccessibilityService$2.onAccessibilityEvent(AccessibilityService.java:1635)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.executeMessage(AccessibilityService.java:1824)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.os.Looper.loop(Looper.java:214)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at android.app.ActivityThread.main(ActivityThread.java:7356)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+12-31 22:23:24.132 W/MessageQueue( 5161): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:930)
+12-31 22:23:24.134 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:24.135 I/chatty  ( 3559): uid=1000(system) Binder:3559_C identical 28 lines
+12-31 22:23:24.135 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:24.138 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:24.138 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:24.166 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:24.168 I/chatty  ( 1727): uid=1000(system) allocator@2.0-s identical 1 line
+12-31 22:23:24.169 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:24.169 D/EGL_emulation( 5161): eglMakeCurrent: 0xe7f76600: ver 3 0 (tinfo 0xf30da1f0)
+12-31 22:23:24.185 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:24.185 I/chatty  ( 3559): uid=1000(system) android.anim identical 18 lines
+12-31 22:23:24.185 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:24.199 D/EGL_emulation( 3967): eglMakeCurrent: 0xe7f04cc0: ver 3 0 (tinfo 0xe7f57370)
+12-31 22:23:24.199 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:24.388 I/chatty  ( 3697): uid=10101(com.android.systemui) RenderThread identical 12 lines
+12-31 22:23:24.402 D/EGL_emulation( 3697): eglMakeCurrent: 0xdfe1a360: ver 3 0 (tinfo 0xdfe0f5d0)
+12-31 22:23:24.432 I/abb     ( 4960): StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-31 22:23:24.434 I/abb     ( 4960): StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-31 22:23:24.469 I/PackageManager( 3559): Update package com.tj.optimized code path from /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ== to /data/app/com.tj.optimized-oXq2J8N2xbGFiRbUpf6gZQ==; Retain data and using new
+12-31 22:23:24.469 I/PackageManager( 3559): Update package com.tj.optimized resource path from /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ== to /data/app/com.tj.optimized-oXq2J8N2xbGFiRbUpf6gZQ==; Retain data and using new
+12-31 22:23:24.470 I/ActivityManager( 3559): Force stopping com.tj.optimized appid=10120 user=-1: installPackageLI
+12-31 22:23:24.471 I/ActivityManager( 3559): Killing 5161:com.tj.optimized/u0a120 (adj 0): stop com.tj.optimized
+12-31 22:23:24.471 W/ActivityManager( 3559): Scheduling restart of crashed service com.tj.optimized/.PressService in 1000ms
+12-31 22:23:24.471 W/ActivityTaskManager( 3559): Force removing ActivityRecord{b6913ba u0 com.tj.optimized/.MainActivity t8 f}: app died, no saved state
+12-31 22:23:24.483 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:24.493 I/PackageManager( 3559): Un-granting permission android.permission.GLOBAL_SEARCH from package com.android.quicksearchbox (protectionLevel=18 flags=0x3088be45)
+12-31 22:23:24.493 I/PackageManager( 3559): Un-granting permission android.permission.BIND_WALLPAPER from package com.android.camera2 (protectionLevel=18 flags=0x20d8bc45)
+12-31 22:23:24.494 I/PackageManager( 3559): Un-granting permission android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS from package com.android.captiveportallogin (protectionLevel=18 flags=0x38c8be45)
+12-31 22:23:24.494 I/PackageManager( 3559): Un-granting permission android.permission.NETWORK_BYPASS_PRIVATE_DNS from package com.android.captiveportallogin (protectionLevel=2 flags=0x38c8be45)
+12-31 22:23:24.494 I/PackageManager( 3559): Un-granting permission android.permission.PACKAGE_USAGE_STATS from package com.tj.optimized (protectionLevel=114 flags=0x20083e44)
+12-31 22:23:24.494 I/PackageManager( 3559): Un-granting permission android.permission.WRITE_SECURE_SETTINGS from package com.tj.optimized (protectionLevel=50 flags=0x20083e44)
+12-31 22:23:24.506 D/PackageManager( 3559): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 22:23:24.506 D/PackageManager( 3559): Clear ephemeral installer activity
+12-31 22:23:24.510 I/chatty  ( 3559): uid=1000(system) ActivityManager identical 18 lines
+12-31 22:23:24.510 W/InputReader( 3559): Device has associated, but no associated display id.
+12-31 22:23:24.511 I/PackageManager.DexOptimizer( 3559): Running dexopt (dexoptNeeded=1) on: /data/app/com.tj.optimized-oXq2J8N2xbGFiRbUpf6gZQ==/base.apk pkg=com.tj.optimized isa=x86 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/com.tj.optimized-oXq2J8N2xbGFiRbUpf6gZQ==/oat classLoaderContext=PCL[]
+12-31 22:23:24.511 V/installd( 1818): DexInv: --- BEGIN '/data/app/com.tj.optimized-oXq2J8N2xbGFiRbUpf6gZQ==/base.apk' ---
+12-31 22:23:24.513 I/ActivityManager( 3559):   Force stopping service ServiceRecord{f0928e8 u0 com.tj.optimized/.PressService}
+12-31 22:23:24.513 W/WindowManager( 3559): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@2266783
+12-31 22:23:24.517 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:24.517 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:24.519 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:24.520 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:24.521 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:24.521 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:24.528 W/dex2oat ( 5418): Unexpected CPU variant for X86 using defaults: x86
+12-31 22:23:24.529 W/dex2oat ( 5418): Mismatch between dex2oat instruction set features to use (ISA: X86 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86 Feature string: ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) for the command line:
+12-31 22:23:24.529 W/dex2oat ( 5418): /apex/com.android.runtime/bin/dex2oat --zip-fd=8 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=10 --oat-fd=9 --oat-location=/data/app/com.tj.optimized-oXq2J8N2xbGFiRbUpf6gZQ==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.runtime/javalib/core-oj.jar:/apex/com.android.runtime/javalib/core-libart.jar:/apex/com.android.runtime/javalib/okhttp.jar:/apex/com.android.runtime/javalib/bouncycastle.jar:/apex/com.android.runtime/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/android.test.base.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --swap-fd=11 --app-image-fd=12 --image-format=lz4 --classpath-dir=/data/app/com.tj.optimized-oXq2J8N2xbGFiRbU
+12-31 22:23:24.530 I/dex2oat ( 5418): /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/com.tj.optimized-oXq2J8N2xbGFiRbUpf6gZQ== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-31 22:23:24.531 I/dex2oat ( 5418): setting boot class path to /apex/com.android.runtime/javalib/core-oj.jar:/apex/com.android.runtime/javalib/core-libart.jar:/apex/com.android.runtime/javalib/okhttp.jar:/apex/com.android.runtime/javalib/bouncycastle.jar:/apex/com.android.runtime/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/android.test.base.jar
+12-31 22:23:24.535 W/ActivityManager( 3559): setHasOverlayUi called on unknown pid: 5161
+12-31 22:23:24.536 I/Zygote  ( 3536): Process 5161 exited due to signal 9 (Killed)
+12-31 22:23:24.545 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:24.547 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:24.550 D/EGL_emulation( 3823): eglMakeCurrent: 0xe7f048a0: ver 3 0 (tinfo 0xe7fa0840)
+12-31 22:23:24.550 D/gralloc_ranchu( 1727): gralloc_alloc: Creating ashmem region of size 2461696
+12-31 22:23:24.562 I/libprocessgroup( 3559): Successfully killed process cgroup uid 10120 pid 5161 in 88ms
+12-31 22:23:24.602 I/dex2oat ( 5418): Explicit concurrent copying GC freed 555(237KB) AllocSpace objects, 0(0B) LOS objects, 99% free, 424B/1536KB, paused 376us total 1.930ms
+12-31 22:23:24.637 I/dex2oat ( 5418): dex2oat took 109.651ms (100.050ms cpu) (threads: 4) arena alloc=20KB (20960B) java alloc=16KB (16808B) native alloc=1627KB (1667056B) free=608KB (622608B)
+12-31 22:23:24.644 V/installd( 1818): DexInv: --- END '/data/app/com.tj.optimized-oXq2J8N2xbGFiRbUpf6gZQ==/base.apk' (success) ---
+12-31 22:23:24.649 E/        ( 1818): Couldn't opendir /data/app/vmdl345036952.tmp: No such file or directory
+12-31 22:23:24.649 E/installd( 1818): Failed to delete /data/app/vmdl345036952.tmp: No such file or directory
+12-31 22:23:24.651 I/ActivityManager( 3559): Force stopping com.tj.optimized appid=10120 user=0: pkg removed
+12-31 22:23:24.668 I/InputReader( 3559): Reconfiguring input devices.  changes=0x00000010
+12-31 22:23:24.677 W/BroadcastQueue( 3559): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.tj.optimized flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-31 22:23:24.687 W/BroadcastQueue( 3559): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.tj.optimized flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-31 22:23:24.687 W/BroadcastQueue( 3559): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tj.optimized flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-31 22:23:24.673 I/chatty  ( 3559): uid=1000(system) InputReader identical 1 line
+12-31 22:23:24.679 I/InputReader( 3559): Reconfiguring input devices.  changes=0x00000010
+12-31 22:23:24.689 D/Zygote  ( 3536): Forked child process 5436
+12-31 22:23:24.690 I/RoleManagerService( 3559): Granting default permissions...
+12-31 22:23:24.696 W/BroadcastQueue( 3559): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tj.optimized flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-31 22:23:24.696 W/BroadcastQueue( 3559): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.tj.optimized flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-31 22:23:24.709 D/WificondControl( 3559): Scan result ready event
+12-31 22:23:24.713 W/om.tj.optimize( 5436): Unexpected CPU variant for X86 using defaults: x86
+12-31 22:23:24.718 I/ActivityManager( 3559): Start proc 5436:com.tj.optimized/u0a120 for service {com.tj.optimized/com.tj.optimized.PressService}
+12-31 22:23:24.718 W/BroadcastQueue( 3559): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.tj.optimized flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-31 22:23:24.786 W/VoiceInteractionManagerService( 3559): no available voice recognition services found for user 0
+12-31 22:23:24.813 W/Looper  ( 3559): Slow dispatch took 123ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@b429058 m=0
+12-31 22:23:24.818 I/Telecom ( 3559): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADs
+12-31 22:23:24.819 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:24.819 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:24.857 I/system_server( 3559): Background concurrent copying GC freed 14884(1118KB) AllocSpace objects, 8(744KB) LOS objects, 19% free, 7109KB/8886KB, paused 454us total 106.120ms
+12-31 22:23:24.865 D/CarrierSvcBindHelper( 3878): No carrier app for: 0
+12-31 22:23:24.867 D/CarrierSvcBindHelper( 3878): No carrier app for: 0
+12-31 22:23:24.871 D/CarrierConfigLoader( 3878): mHandler: 9 phoneId: 0
+12-31 22:23:24.979 I/DropBoxManagerService( 3559): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-31 22:23:24.982 I/chatty  ( 3559): uid=1000(system) android.io identical 3 lines
+12-31 22:23:24.983 I/DropBoxManagerService( 3559): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-31 22:23:25.173 I/RoleUserState( 3559): Wrote roles.xml successfully
+12-31 22:23:25.210 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:25.210 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:25.210 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:25.210 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:25.210 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:25.210 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:25.210 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:25.210 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:25.721 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:25.721 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:25.721 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:25.721 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:25.721 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:25.721 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:25.721 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:25.721 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:26.246 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:26.258 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:26.258 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:26.258 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:26.258 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:26.258 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:26.258 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:26.258 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:26.261 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:26.261 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:26.261 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:26.261 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:26.261 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:26.261 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:26.261 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:26.261 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:26.261 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:26.261 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:26.261 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:26.261 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:26.261 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:26.261 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:26.261 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:26.261 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:26.261 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:26.775 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:26.775 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:26.775 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:26.775 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:26.775 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:26.775 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:26.775 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:26.775 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:26.959 W/audio_hw_generic( 1714): Not supplying enough data to HAL, expected position 517864 , only wrote 259773
+12-31 22:23:26.990 E/TaskPersister( 3559): File error accessing recents directory (directory doesn't exist?).
+12-31 22:23:27.286 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:27.286 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:27.286 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:27.286 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:27.286 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:27.286 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:27.286 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:27.286 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:27.798 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:27.798 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:27.798 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:27.798 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:27.798 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:27.798 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:27.798 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:27.798 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:28.313 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:28.313 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:28.313 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:28.313 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:28.313 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:28.313 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:28.313 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:28.313 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:28.522 I/ProvidersCache( 5072): Updating roots due to change at content://com.android.externalstorage.documents/
+12-31 22:23:28.545 D/Zygote  ( 3536): Forked child process 5481
+12-31 22:23:28.551 W/id.ext.service( 5481): Unexpected CPU variant for X86 using defaults: x86
+12-31 22:23:28.568 I/ActivityManager( 3559): Start proc 5481:android.ext.services/u0a60 for service {android.ext.services/android.ext.services.storage.CacheQuotaServiceImpl}
+12-31 22:23:28.585 D/Zygote  ( 3536): Forked child process 5500
+12-31 22:23:28.587 W/ActivityManager( 3559): Slow operation: 53ms so far, now at startProcess: returned from zygote!
+12-31 22:23:28.587 W/externalstorag( 5500): Unexpected CPU variant for X86 using defaults: x86
+12-31 22:23:28.590 W/ActivityManager( 3559): Slow operation: 57ms so far, now at startProcess: done updating battery stats
+12-31 22:23:28.591 W/ActivityManager( 3559): Slow operation: 57ms so far, now at startProcess: building log message
+12-31 22:23:28.591 I/ActivityManager( 3559): Start proc 5500:com.android.externalstorage/u0a61 for content provider {com.android.externalstorage/com.android.externalstorage.ExternalStorageProvider}
+12-31 22:23:28.591 W/ActivityManager( 3559): Slow operation: 57ms so far, now at startProcess: starting to update pids map
+12-31 22:23:28.593 W/ActivityManager( 3559): Slow operation: 60ms so far, now at startProcess: done updating pids map
+12-31 22:23:28.600 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:28.600 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:28.600 I/id.ext.service( 5481): The ClassLoaderContext is a special shared library.
+12-31 22:23:28.601 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:28.601 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:28.603 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:28.603 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:28.604 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:28.604 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:28.604 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:28.604 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:28.620 I/ActivityManager( 3559): Killing 4635:com.android.camera2/u0a111 (adj 985): empty #17
+12-31 22:23:28.624 I/ActivityManager( 3559): Killing 4656:com.android.contacts/u0a100 (adj 985): empty #17
+12-31 22:23:28.633 I/externalstorag( 5500): The ClassLoaderContext is a special shared library.
+12-31 22:23:28.637 D/ExternalStorage( 5500): After updating volumes, found 2 active roots
+12-31 22:23:28.638 I/ProvidersCache( 5072): Updating roots due to change at content://com.android.externalstorage.documents
+12-31 22:23:28.668 I/Zygote  ( 3536): Process 4635 exited due to signal 9 (Killed)
+12-31 22:23:28.678 I/Zygote  ( 3536): Process 4656 exited due to signal 9 (Killed)
+12-31 22:23:28.698 I/libprocessgroup( 3559): Successfully killed process cgroup uid 10111 pid 4635 in 77ms
+12-31 22:23:28.699 I/libprocessgroup( 3559): Successfully killed process cgroup uid 10100 pid 4656 in 0ms
+12-31 22:23:28.828 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:28.828 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:28.828 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:28.828 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:28.828 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:28.828 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:28.828 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:28.828 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:29.338 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:29.338 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:29.338 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:29.338 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:29.338 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:29.338 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:29.338 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:29.338 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:29.849 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:29.849 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:29.849 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:29.849 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:29.849 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:29.849 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:29.849 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:29.849 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:30.366 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:30.366 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:30.366 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:30.366 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:30.366 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:30.366 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:30.366 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:30.366 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:30.880 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:30.880 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:30.880 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:30.880 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:30.880 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:30.880 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:30.880 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:30.880 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:31.390 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:31.390 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:31.390 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:31.390 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:31.390 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:31.390 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:31.390 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:31.390 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:31.647 I/InputReader( 3559): Reconfiguring input devices.  changes=0x00000010
+12-31 22:23:31.652 E/system_server( 3559): No package ID 7f found for ID 0x7f080247.
+12-31 22:23:31.652 E/system_server( 3559): No package ID 7f found for ID 0x7f121165.
+12-31 22:23:31.653 I/Telecom ( 3559): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADs
+12-31 22:23:31.653 E/system_server( 3559): No package ID 7f found for ID 0x7f080246.
+12-31 22:23:31.653 E/system_server( 3559): No package ID 7f found for ID 0x7f1204d9.
+12-31 22:23:31.654 E/system_server( 3559): No package ID 7f found for ID 0x7f080245.
+12-31 22:23:31.654 E/system_server( 3559): No package ID 7f found for ID 0x7f120ad2.
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.671 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:31.671 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:31.671 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:31.671 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:31.676 W/VoiceInteractionManagerService( 3559): no available voice interaction services found for user 0
+12-31 22:23:31.676 D/CarrierSvcBindHelper( 3878): No carrier app for: 0
+12-31 22:23:31.900 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:31.900 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:31.900 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:31.900 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:31.900 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:31.900 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:31.900 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:31.900 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:32.421 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:32.421 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:32.421 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:32.421 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:32.421 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:32.421 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:32.421 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:32.421 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:32.946 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:32.946 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:32.946 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:32.948 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:32.948 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:32.948 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:32.948 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:32.948 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:33.461 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:33.461 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:33.461 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:33.461 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:33.461 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:33.461 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:33.461 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:33.461 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:33.971 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:33.971 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:33.971 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:33.971 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:33.971 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:33.971 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:33.971 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:33.971 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:34.090 I/ActivityManager( 3559): Killing 4222:com.android.deskclock/u0a115 (adj 985): empty #17
+12-31 22:23:34.093 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:34.093 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:34.094 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:34.094 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:34.095 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:34.095 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:34.095 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:34.095 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:34.096 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:34.096 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:34.097 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:34.097 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:34.097 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:34.097 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:34.098 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:34.098 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:34.138 I/Zygote  ( 3536): Process 4222 exited due to signal 9 (Killed)
+12-31 22:23:34.168 I/libprocessgroup( 3559): Successfully killed process cgroup uid 10115 pid 4222 in 77ms
+12-31 22:23:34.492 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:34.492 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:34.492 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:34.492 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:34.492 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:34.492 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:34.492 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:34.492 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:34.523 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.523 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.523 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.523 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.523 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.523 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.523 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.523 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.524 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.524 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.524 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:34.524 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:34.525 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:34.525 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:34.525 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:34.525 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:34.525 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:34.525 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:34.525 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:35.021 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:35.021 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:35.021 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:35.021 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:35.021 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:35.021 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:35.021 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:35.021 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:35.235 D/ConnectivityService( 3559): handleLingerComplete for NetworkAgentInfo [MOBILE (LTE) - 100]
+12-31 22:23:35.237 I/netd    ( 3534): networkSetPermissionForNetwork(100, 1) <0.97ms>
+12-31 22:23:35.298 I/netd    ( 3534): trafficSwapActiveStatsMap() <57.65ms>
+12-31 22:23:35.299 I/netd    ( 3534): tetherGetStats() <0.22ms>
+12-31 22:23:35.539 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:35.539 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:35.539 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:35.539 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:35.539 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:35.539 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:35.539 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:35.539 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:36.049 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:36.049 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:36.049 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:36.049 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:36.049 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:36.049 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:36.049 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:36.049 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:36.567 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:36.567 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:36.567 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:36.567 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:36.567 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:36.567 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:36.567 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:36.567 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:37.084 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:37.085 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:37.085 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:37.085 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:37.085 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:37.085 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:37.085 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:37.085 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:37.599 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:37.599 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:37.599 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:37.599 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:37.599 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:37.599 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:37.599 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:37.599 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:38.110 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:38.110 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:38.110 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:38.110 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:38.110 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:38.110 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:38.110 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:38.110 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:38.519 E/memtrack( 3559): Couldn't load memtrack module
+12-31 22:23:38.519 W/android.os.Debug( 3559): failed to get memory consumption info: -1
+12-31 22:23:38.621 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:38.621 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:38.621 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:38.621 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:38.621 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:38.621 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:38.621 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:38.621 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:39.132 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:39.132 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:39.132 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:39.132 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:39.132 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:39.132 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:39.132 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:39.132 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:39.643 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:39.643 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:39.643 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:39.643 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:39.643 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:39.643 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:39.643 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:39.643 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:39.948 I/ActivityManager( 3559): Killing 4678:com.android.dynsystem/1000 (adj 985): empty #17
+12-31 22:23:39.958 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.958 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.958 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.958 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.958 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.958 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.958 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.958 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.958 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.958 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.958 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.958 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.958 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.958 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.958 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.958 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.958 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.958 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:39.959 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:39.959 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:39.959 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:39.959 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:40.008 I/Zygote  ( 3536): Process 4678 exited due to signal 9 (Killed)
+12-31 22:23:40.028 I/libprocessgroup( 3559): Successfully killed process cgroup uid 1000 pid 4678 in 79ms
+12-31 22:23:40.153 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:40.153 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:40.153 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:40.153 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:40.153 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:40.153 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:40.153 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:40.153 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:40.666 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:40.666 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:40.666 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:40.666 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:40.666 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:40.666 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:40.666 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:40.666 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:41.175 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:41.175 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:41.175 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:41.175 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:41.175 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:41.175 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:41.175 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:41.175 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:41.687 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:41.687 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:41.687 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:41.687 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:41.687 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:41.687 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:41.687 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:41.687 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:42.197 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:42.197 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:42.197 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:42.197 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:42.197 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:42.197 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:42.197 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:42.197 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:42.707 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:42.707 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:42.707 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:42.707 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:42.707 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:42.707 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:42.707 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:42.707 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:43.217 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:43.217 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:43.217 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:43.217 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:43.217 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:43.217 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:43.217 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:43.218 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:43.729 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:43.729 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:43.729 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:43.729 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:43.729 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:43.729 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:43.729 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:43.729 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:44.240 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:44.240 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:44.240 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:44.240 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:44.240 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:44.240 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:44.240 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:44.240 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:44.598 D/WificondControl( 3559): Scan result ready event
+12-31 22:23:44.750 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:44.750 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:44.750 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:44.751 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:44.751 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:44.751 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:44.751 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:44.751 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:45.260 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:45.260 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:45.260 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:45.260 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:45.260 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:45.260 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:45.260 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:45.260 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:45.510 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.510 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.510 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.510 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.510 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.510 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.510 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.510 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.510 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.510 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.510 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.510 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.510 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.510 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.510 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.510 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.510 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.511 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.511 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.511 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.511 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.512 E/System  ( 3559): Uncaught exception thrown by finalizer
+12-31 22:23:45.512 E/System  ( 3559): java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.res.StringBlock.close()' on a null object reference
+12-31 22:23:45.512 E/System  ( 3559): 	at android.content.res.ApkAssets.close(ApkAssets.java:195)
+12-31 22:23:45.512 E/System  ( 3559): 	at android.content.res.ApkAssets.finalize(ApkAssets.java:185)
+12-31 22:23:45.512 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:289)
+12-31 22:23:45.512 E/System  ( 3559): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:276)
+12-31 22:23:45.512 E/System  ( 3559): 	at java.lang.Daemons$Daemon.run(Daemons.java:137)
+12-31 22:23:45.512 E/System  ( 3559): 	at java.lang.Thread.run(Thread.java:919)
+12-31 22:23:45.522 E/wifi_forwarder( 1902): RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-31 22:23:45.561 E/netmgr  ( 1899): Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-31 22:23:45.770 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:45.770 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:45.771 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:45.771 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:45.771 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:45.771 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:45.771 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:45.771 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:46.280 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:46.280 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:46.280 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:46.280 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:46.280 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:46.280 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:46.280 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:46.280 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:46.793 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:46.793 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:46.794 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:46.794 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:46.794 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:46.794 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:46.794 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:46.794 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:47.302 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:47.302 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:47.303 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:47.303 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:47.303 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:47.303 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:47.303 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:47.303 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:47.813 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:47.813 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:47.813 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:47.813 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:47.813 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:47.813 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:47.813 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:47.813 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:48.322 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:48.322 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:48.322 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:48.322 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:48.322 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:48.322 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:48.322 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:48.322 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:48.834 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:48.834 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:48.834 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:48.834 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:48.834 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:48.834 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:48.835 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:48.835 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:49.344 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:49.344 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:49.344 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:49.344 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:49.344 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:49.344 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:49.344 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:49.344 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:49.854 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:49.855 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:49.855 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:49.855 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized
+12-31 22:23:49.855 W/ziparchive( 3559): Unable to open '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk': No such file or directory
+12-31 22:23:49.855 E/system_server( 3559): Failed to open APK '/data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk' I/O error
+12-31 22:23:49.855 E/ResourcesManager( 3559): failed to add asset path /data/app/com.tj.optimized-ALDPXd5_YOtdeJiUgVwtDQ==/base.apk
+12-31 22:23:49.855 W/PackageManager( 3559): Failure retrieving resources for com.tj.optimized

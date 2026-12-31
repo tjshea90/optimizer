@@ -1,0 +1,25 @@
+   0.00  Optimized 1.3, 2026-12-31 22:09:56
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.08  apps: 2 to visit, 0 asleep already, 0 caches empty already, 2 kept awake
+   0.13  leftovers: looked at 40 entries in 123 ms
+   0.13  leftovers: found 6 files, 2400000 B; deleted 6, 2400000 B; by kind [1, 1, 2, 1, 1, 0]; left alone, own files inside: [com.gone.music]
+   0.13  big files, nothing was done to them, only you can decide:
+   0.14    Movies/big.bin, 63 MB, from 2026-12-31
+   0.56    App info asked for
+   3.10    Storage pressed
+   3.86    Clear cache pressed
+   4.08  com.tj.optimized.lab.one: 3716 ms
+   4.20    App info asked for
+   5.29    Force stop pressed
+   5.97    OK pressed
+   6.67    Storage pressed
+   7.12    Clear cache pressed
+   7.26  com.tj.optimized.lab.two: 3001 ms
+   7.67  apps: over, all visited
+   7.68  clipboard: Android nothing left, Swoop nothing left
+   7.68  com.tj.optimized.lab.one: cache done 6160384 -&gt; 40960 B
+   7.68  com.tj.optimized.lab.two: sleep done, cache done 6160384 -&gt; 40960 B
+   7.68  over after 7682 ms, freed 14638848 B
+   8.19  big apps you do not open: none found
+    

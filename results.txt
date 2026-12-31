@@ -1,0 +1,56 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== clean
+      cache files before: {'com.tj.optimized.lab.one': 18, 'com.tj.optimized.lab.two': 18, 'com.tj.optimized.lab.three': 18}; kept files: [5, 5, 5]
+PASS  there is something to paste first  
+      button at (300, 300)
+      clean: 10.5 s
+PASS  the caches of the ticked apps are empty  0, 0 files left
+PASS  an app that was not ticked keeps its cache  
+PASS  b.one: logins, history, files unchanged  
+PASS  b.two: logins, history, files unchanged  
+PASS  three: logins, history, files unchanged  
+PASS  the app to sleep is asleep  
+PASS  the other apps are not  
+PASS  the app with an accessibility service was ticked for sleep, but left awake  
+PASS  Settings itself was not put to sleep  
+PASS  the other accessibility service is still on and connected  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper:com.tj.optimized/com.tj.optimized.PressService
+PASS  gone: Android/data/com.gone.app  
+PASS  gone: mtklog/mobilelog/main_log  
+PASS  gone: debuglogger/mobilelog/APLog_1/main_log  
+PASS  gone: Download/old.tmp  
+PASS  gone: Documents/Thumbs.db  
+PASS  gone: Pictures/.thumbnails/999999.jpg  
+PASS  kept: Android/data/com.gone.music/files/song.mp3  
+PASS  kept: mtklog/mobilelog/new_log  
+PASS  kept: debuglogger/mobilelog/APLog_1/new_log  
+PASS  kept: debuglogger/settings  
+PASS  kept: Download/young.tmp  
+PASS  kept: Download/book.pdf  
+PASS  kept: DCIM/Camera/a.jpg  
+PASS  kept: Documents/letter.odt  
+PASS  the biggest file is named, and still there  ['0.13  leftovers: looked at 40 entries in 123 ms', '0.13  big files, nothing was done to them, only you can decide:', '0.14    Movies/big.bin, 63 MB, from 2026-12-31', '8.19  big apps you do not open: none found']
+PASS  the report says how much was looked at  
+PASS  the cover is gone  
+PASS  Optimized is in front again  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  nothing can be pasted or seen  ('true', '', '')
+PASS  the app opens and works after it  
+PASS  a sleeping app wakes up when it is opened  
+PASS  clean: Settings is never seen during a cleanup  137 pictures, 0 odd
+      again: 2.2 s
+PASS  a second cleanup does not visit what is done already     0.17  apps: 1 to visit, 0 asleep already, 2 caches empty already, 2 kept awake
+      (37 s)
+
+== own
+PASS  off before  
+      own: 6.1 s
+PASS  it worked      
+PASS  off again, the other service untouched  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper
+PASS  accessibility itself stays on for the other one  
+      services of ours still there: 3, process 6248 (Android ends it when it needs the memory)
+      own-alone: 5.1 s
+      with no other service: list 'null', on 0
+PASS  works when no other service is there  
+      (35 s)
+
+all passed

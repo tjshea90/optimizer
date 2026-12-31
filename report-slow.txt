@@ -1,0 +1,53 @@
+   0.00  Optimized 1.2, 2026-12-31 20:04:40
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.03  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.15  apps: 8 to visit, 1 asleep already, 0 caches empty already, 0 kept awake
+   0.93    App info asked for
+   3.66    Force stop pressed
+   4.91    OK pressed
+   6.07  com.android.calendar: 4342 ms
+   6.08    App info asked for
+   9.03    Force stop pressed
+   9.49    OK pressed
+   9.95  com.android.deskclock: 3567 ms
+  10.00    App info asked for
+  13.10    Force stop pressed
+  13.46    OK pressed
+  14.19  com.android.gallery3d: 3639 ms
+  14.26    App info asked for
+  15.84    Force stop pressed
+  16.15    OK pressed
+  16.50    Storage pressed
+  17.60    Clear cache pressed
+  17.80  com.tj.optimized.lab.one: 3408 ms
+  17.90    App info asked for
+  18.74    Storage pressed
+  20.14    Clear cache pressed
+  20.31  com.tj.optimized.lab.three: 2473 ms
+  20.32    App info asked for
+  20.74    Force stop pressed
+  21.16    OK pressed
+  21.40    Storage pressed
+  21.92    Clear cache pressed
+  22.26  com.tj.optimized.lab.two: 1789 ms
+  22.28    App info asked for
+  23.60    Force stop pressed
+  23.70    OK pressed
+  24.20  com.android.messaging: 1587 ms
+  24.21    App info asked for
+  25.26    Force stop pressed
+  25.59    OK pressed
+  26.00  com.android.dialer: 1556 ms
+  26.36  apps: over, all visited
+  26.36  clipboard: Android nothing left, Swoop nothing left
+  26.36  com.android.calendar: sleep done, 
+  26.36  com.android.deskclock: sleep done, 
+  26.36  com.android.gallery3d: sleep done, 
+  26.36  com.tj.optimized.lab.one: sleep done, cache done 6160384 -&gt; 40960 B
+  26.36  com.tj.optimized.lab.three: cache done 6160384 -&gt; 40960 B
+  26.36  com.tj.optimized.lab.two: sleep done, cache done 6160384 -&gt; 40960 B
+  26.36  com.android.messaging: sleep done, 
+  26.36  com.android.dialer: sleep done, 
+  26.36  over after 26362 ms, freed 18358272 B
+    

@@ -5,7 +5,7 @@ times faster than the tablet's. What happens carries over; seconds do not. Nothi
 
 | | On the emulator |
 | :- | :- |
-| Size of the app | 150 KB |
+| Size of the app | 180 KB |
 | Cold start to the home screen drawn | about 1 s |
 | Memory, service on, app never opened, settled | 6 to 8 MB |
 | Memory, home screen open or just closed | 18 to 22 MB (an app with one bare screen: 23 MB) |
@@ -35,6 +35,11 @@ through (16 and 18 s there), says so, and can be stopped. The cleanup before it 
 **The clipboard (1.2), against 1.1, in turns on the same emulator (lab run 37, part `swoopcostme`, middle values; run 33 in brackets):** opening the app 1214 instead of 1248 ms (1246, 1292), a
 cleanup with nothing ticked 399 instead of 344 ms (402, 364): it now waits for Swoop's answer. Two apps, sleep and cache: 7.0 instead of 6.7 s (6.6, 7.0). Nothing used in half a minute of rest.
 When Swoop hangs, the end comes after 8 s and says so.
+
+**Version 1.3 against 1.2, both beside the same Swoop** (lab run 39, `swoopcostme`, middle values): opening the app 1124 instead of 1128 ms, a cleanup with nothing ticked 246 instead of 335 ms, two apps
+with sleep and cache 4.87 instead of 4.84 s, nothing used in half a minute of rest. Memory with the home screen open 17.8 MB, closed 19.6 MB (run 38). The APK is 5 KB bigger. The large apps nobody opens
+are named 0.2 to 0.6 s after the result, on a thread beside the tuning. Night mode switched on and off (what battery saver does): 1.2 loses the result, 1.3 keeps it. A quick tap on "Tune", with the loading of the list
+held back for 3 s: without the repair the list stays empty, with it the apps are there (run 40).
 
 **Known limits**
 - Between that question and the press or the opening of a page lie a few milliseconds (3, 15 and 16 in the three cases out of about 200 where it was hit). An owner's

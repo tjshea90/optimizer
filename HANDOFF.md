@@ -6,9 +6,16 @@ Read `CLAUDE.md` first (the owner's request and every standing rule), then this,
 
 ## Where it stands (2026-12-31)
 
-**In progress: version 1.3** (order from the owner's AI Hub, a list of 13 fixes F1 to F13; screens and their words stay as they are). Work branch
-`claude/aihub-optimizer-review-es372x`, started from `claude/clipboard-swoop` at 42fc39f; it is merged back there and released from there.
-Done so far: see the commits on the work branch ("F2: ..." and so on). Next step: the first F-number without a commit.
+**Version 1.3** (2026-12-31, made on `claude/aihub-optimizer-review-es372x`, merged into and released from `claude/clipboard-swoop`): 13 items from the owner's AI Hub (F1 to F13 in the commits).
+New for the owner: the report names the biggest files, downloads never finished and large apps not opened for 60 days (`Leftovers.big`, `Apps.idle`, `Run.nameBigFiles`, `Run.nameIdleApps`; rule 13 in
+`docs/DESIGN.md`), and the log folders of the newer MediaTek logger are cleaned (`Leftovers.logFolders`, only four known names). Repairs: the result survives battery saver's night mode, the app list after a quick tap,
+no false "empty", a removed app is asked for again right before its folder goes. No screen looks or reads differently, on purpose: the owner had switched that off for this round.
+
+**Tested on 1.3**: unit tests, lint, and the lab: runs 38, 39 and 42 (every part that touches the changes; what was red came from the lab's own checks, see the commits), F1 shown with and without its repair (run 40),
+1.3 over 1.2 (`update`). **Not tested on a device**: everything in 1.3; above all whether the tablet has `/sdcard/debuglogger`, what the report will name there and how long it takes, and that MediaTek sends night mode with battery saver.
+
+**Waits for the owner's yes** (needs a screen): a "What takes room" screen with these finds, a tap to uninstall or delete, and a search for duplicates. A lasting background restriction would need a change of the rule
+which buttons may be pressed.
 
 **Released: version 1.0** (2026-12-29, `main`): everything about cleaning. All parts of the lab were green on it (runs 16 and 18); numbers in
 `docs/MEASURED.md`. An independent review found nine things, all fixed. The hardest part, in case it comes back: Android brings a page that a service

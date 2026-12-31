@@ -1206,7 +1206,8 @@ def part_update():
     time.sleep(3)
     check('it goes over the version that is out', v() != before, f'{before} -> {v()}')
     check('the choices are the same', sh(f'cat /data/data/{APP}/shared_prefs/choice.xml') == was)
-    check('the service is on and connected', bool(until(lambda: re.search(r'label=Optimized', sh('dumpsys accessibility')), 20, .5)) and APP in services(), services())
+    # Right after an install Android now and then lists it by its class ("com.tj.optimized.PressS…") instead of its label: connected all the same.
+    check('the service is on and connected', bool(until(lambda: re.search(r'label=(Optimized|com\.tj\.optimized\.Press)', sh('dumpsys accessibility')), 20, .5)) and APP in services(), services())
     check('both permissions are still there', 'allow' in sh(f'appops get {APP} GET_USAGE_STATS') and 'WRITE_EXTERNAL_STORAGE: granted=true' in sh(f'dumpsys package {APP}'))
     fill(ONE); fill(TWO)
     open_app()

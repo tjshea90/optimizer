@@ -28,11 +28,27 @@ Four copies, one press, the box says "Emptied", the report says "clipboard: empt
 - Kestrel (GeckoView 162): asks Android each time (`widget.clipboard.use-cached-data.enabled` is on only for the Mac). To be tried in the lab.
 - Gboard has a list of its own if the owner switched it on; it sees copies only while it is the keyboard in use, and no app can empty it.
 
+## How it works now
+- **Swoop** (`CopiesReceiver`): a door for one order, `ERASE_COPIES`, and one question, `LOOK_FOR_COPIES`. It hears only Optimized (Android vouches for the maker of the
+  `PendingIntent` that comes with it) and answers with a number: nothing left, or something. It works when the keyboard is not running, asleep, or not the one in use.
+- **Optimized** (`Clip`, `Run.emptyClipboard`): empties Android's clipboard and gives the order, at the start and at the end, and waits for the answer (8 s at most). When the owner
+  has gone somewhere else at the end, a new copy made there is left alone, as before.
+- With the result or the home screen open, the box follows: a new copy is named as new.
+- Swoop also stops offering a copy above its keys once Android's clipboard was emptied by anybody; its list stays then, because a password manager that empties the clipboard
+  must not wipe it.
+
+## Tested in the lab (run 30: parts `swoop` and `swoopodd`, Android 10 Go emulator, both new versions)
+Gone after one press, tried by the strip, the panel, a paste key, another app in front, and in the file: several copies, a pinned one, one that a password manager marked as
+secret (it is only in memory). Again after a new start of the keyboard. With its process just ended, asleep (force-stopped), another keyboard in use, the history
+switched off. An older Swoop: "Update Swoop"; after the update of Swoop, one press empties it. Without Swoop: as before. The next copies are kept and offered as always; a copy
+that takes the place of another leaves the list alone; another app sending the same order gets no answer and changes nothing. (The one red check of run 30
+was the check's own mistake: before the press, Android's clipboard held a copy as well, and the box rightly said so.)
+
 ## Where it stands
 - [x] branches, notes
 - [x] 1. made to happen with the versions that are out: lab part `swoopold` (lab run 29)
 - [ ] 2. other places that can still paste: web pages (`swoopold` tries the tablet's WebView 74), Kestrel, Brave, LinkMeter
-- [ ] 3. Swoop: an order from Optimized erases every copy and answers truly
-- [ ] 4. Optimized: gives that order, checks, and says only what it knows
-- [ ] 5. lab part `swoop` with both new versions; unit tests in both repos
+- [x] 3. Swoop: an order from Optimized erases every copy and answers truly
+- [x] 4. Optimized: gives that order, checks, and says only what it knows
+- [x] 5. lab parts `swoop`, `swoopodd` with both new versions (run 30); unit tests in both repos
 - [ ] 6. fresh review; release check; release both (Swoop first)

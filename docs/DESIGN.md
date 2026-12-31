@@ -6,7 +6,7 @@ One button. The owner's six points, and what each really does on Android 10:
 |---|---|---|
 | 1 Cache of chosen apps | Opens the app's page in Android's Settings and presses "Clear cache" there | `Presser`, `Visit` |
 | 2 Sleep for chosen apps | On the same page "Force stop" and its OK. The app does nothing until it is opened again | `Presser`, `Visit`, `Keep` |
-| 3 Clipboard | `clearPrimaryClip()` at the start and again at the end; checks that nothing is left | `Run` |
+| 3 Clipboard | At the start and again at the end: `clearPrimaryClip()`, and an order to the Swoop keyboard to erase every copy it keeps, pinned ones too. Says "Emptied" only when Android's clipboard is empty and Swoop has answered that nothing is left (1.2) | `Clip`, `Run` |
 | 4 Kestrel and Brave | The same "Clear cache", ticked from the start. Cookies, history, logins and tabs lie outside the cache | `Keep.isBrowserToClear` |
 | 5 Temp files | `.tmp`/`.temp` files nobody wrote to for a week, MediaTek's debug logs older than a day | `Leftovers` |
 | 6 Other waste | Folders of removed apps, previews of deleted pictures, folder notes of Windows and macOS, and (off until switched on) used installers | `Leftovers` |
@@ -34,7 +34,8 @@ The research behind it, with sources: `docs/RESEARCH.md`.
 
 ## Rules that must stay
 
-1. **Nothing runs between two cleanups.** No timer, no receiver, no notification, no event types on the service.
+1. **Nothing runs between two cleanups.** No timer, no receiver, no notification, no event types on the service. (Android's "a copy was made" is listened to
+   only while Optimized's own screen is open, so that "Empty" does not stay there when it is no longer true.)
 2. **The cover always goes**: at the end, on Stop, Home, Back, when the screen goes off, when the service or the app ends (Android removes the
    window with the process). `MainActivity.whenBack` waits for the home screen at most 2.5 s. After three failed apps in a row the run ends.
 3. **When the owner goes somewhere else, nothing more is pressed.** `Presser.left`.
@@ -56,6 +57,8 @@ The research behind it, with sources: `docs/RESEARCH.md`.
    Android tuned by itself stays. Android holds one lock for a compile and for clearing a cache, so a cache that waits for a tuning in hand is not
    given up (`Screen.held`), and an undo that would meet a cleanup is left for the next time the list is opened.
 11. **A hint is only a hint.** Nothing is ticked by itself, and what Android did not write down is not guessed.
+12. **The Clipboard box says only what is known.** Nobody can look into another app's copies, so Swoop is asked and has to answer: an older Swoop is named ("Update
+   Swoop"), and so is silence. No copied text ever goes from one app to the other. `docs/CLIPBOARD.md` has the reasons and what no app can reach.
 
 ## Decisions
 

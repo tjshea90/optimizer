@@ -1,8 +1,9 @@
-New in this version, both under the gear:
+Now the clipboard is really empty after a press.
 
-- **Tune for speed:** pick apps, and after a cleanup Android prepares the parts of them that you use, so they open a little faster (a mail app: 1.2 instead of 1.4 seconds in a test). About half a minute for each app the first time, with Stop. Browsers and similar apps are left out, because it could slow them down. Untick an app to undo it.
-- **Sleep hints:** the sleep list shows when you last opened each app and what it did in the background this week. Busy apps that you have not opened for a week stand on top.
+Before, Optimized emptied Android's clipboard, but the Swoop keyboard keeps its own list of copies and still offered the last one above its keys. That is what could still be pasted.
 
-Also better: Home pressed in the middle of a cleanup is now noticed even in the very moment of a press.
+- **One press now erases both:** Android's clipboard, and everything Swoop keeps: the list, the pinned copies, the last copy above the keys, and its file.
+- **"Emptied" is only said when it is true:** Swoop has to answer that nothing is left. With an older Swoop the box says "Update Swoop".
+- Something you copy after that is a new copy, and the box says so while Optimized is open.
 
-**Install:** download `Optimized-1.1.apk` below on the tablet and open it. It goes over the version you have; your choices stay.
+**Install in this order:** first Swoop 0.7.0-alpha44 (or newer), then `Optimized-1.2.apk` below. Both go over the versions you have; your choices stay.

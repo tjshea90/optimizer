@@ -20,12 +20,13 @@ independent review found twelve things in the new parts; all fixed. Two rare one
 press, and a Back lost on a late page. What is left of that gap is under "Known limits" in `docs/MEASURED.md` (lab part `calls` can hit it: another app
 that comes up by itself in the few milliseconds before a press).
 
-**Version 1.2** (2026-12-31, `main`, made on the branch `claude/clipboard-swoop`): one press also erases every copy in the Swoop keyboard, pinned ones included, and "Emptied" is said
+**Version 1.2** (2026-12-31, `main`, made on the branch `claude/clipboard-swoop`): one press also erases every copy in the Swoop keyboard, pinned ones included, a
+blank clip takes the place of the last copy (Brave and old web pages remembered it otherwise), and "Emptied" is said
 only when Swoop has answered that nothing is left. The owner's words, the cause, the design, the tests and what no app can reach: `docs/CLIPBOARD.md`. It needs Swoop 0.7.0-alpha44 or
 newer (repo `tjshea90/Keyboard`, `research/R68-erase-copies.md`); with an older one the box says "Update Swoop". Files: `Clip` (new), `Run.emptyClipboard`, `Run.finishIfDone`,
 `Run.lookAtClipboard`, `Now.readClip`, `MainActivity` (listens for copies only while it is open), `Dash`, `strings.xml`.
 
-**Tested**: the whole lab on 1.2 (runs 30 to 36; the red checks among them were the lab's own, each explained in `docs/CLIPBOARD.md` or `docs/REVIEW_1.2.md`), an independent review
+**Tested**: the whole lab on 1.2 (runs 30 to 37; the red checks among them were the lab's own, each explained in `docs/CLIPBOARD.md` or `docs/REVIEW_1.2.md`), an independent review
 (`docs/REVIEW_1.2.md`: nothing serious, the small ones repaired), 1.2 over 1.1 (`update`), and against 1.1: as fast, nothing used at rest (`docs/MEASURED.md`). Not tested: the real tablet.
 
 **Exact next step**: wait for what the owner sees on the tablet: is Swoop's clipboard empty after a press, and does the box say "Emptied". Only there can be seen how much faster its own apps open, how long a cleanup takes, and whether

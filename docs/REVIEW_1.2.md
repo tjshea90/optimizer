@@ -103,10 +103,10 @@ State of this review: FINISHED (2026-12-31). No serious finding. Three of medium
 13. **`docs/release-notes.md`:** first line and "is only said when it is true": see 1 and 3. "alpha44": last remark in 9. The other sentences are true.
 
 ## What became of it (each finding checked in the code first)
-- 1 the sentence is gone from Settings, the release notes name what is out of reach. An empty text left on the clipboard instead of nothing would mend the old web view, but then
-  every app would offer a "Paste" that pastes nothing: not done.
-- 2 repeated on the final code (see `docs/CLIPBOARD.md`).
+- 1 repaired after all: Brave turned out to have the same hole, and its address bar opened the old link by a touch. A blank clip now takes the place of the last copy
+  (`docs/CLIPBOARD.md`); the price, a "Paste" that pastes nothing, stands in the release notes, and so does Gboard's own list.
+- 2 repeated on the final code: green (Keyboard run 53025260451); the red one was the emulator, whose keyboard window never came up.
 - 3, 4 repaired: an older Swoop is named also when it sleeps, a sleeping one is not claimed to be empty ("Swoop is asleep"), after a press the last answer stands, and "All clean" needs an empty clipboard.
 - 5, 6 repaired in Swoop, with a test for 6.
-- 7, 8, 10 repaired in the lab: run 33.
+- 7, 8, 10 repaired in the lab: run 33 (the start of Swoop, measured apart cold and warm, is as fast as before; its record is in the Keyboard repo, `research/R68-erase-copies.md`).
 - 9: left as it is; the version of Swoop is raised at its release.

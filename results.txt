@@ -1,0 +1,25 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browsersbar
+      versionName=1.103.58
+      button at (300, 293)
+      bar-press00: 5.8 s
+      press00 (press): before offered; after not offered
+      bar-press10: 2.1 s
+      press10 (press, page loaded again): before offered; after not offered
+      blank00 (blank): before offered; after not offered
+      blank10 (blank, page loaded again): before offered; after not offered
+      bar-press01: 1.8 s
+      press01 (press): before offered; after not offered
+      bar-press11: 1.7 s
+      press11 (press, page loaded again): before offered; after not offered
+      blank01 (blank): before offered; after not offered
+      blank11 (blank, page loaded again): before offered; after not offered
+      no keyboard on the screen
+      web view before: 'web-copy'
+      no keyboard on the screen
+      web view with a clip of nothing: ''; another app sees ('true', '', '')
+      an ordinary text box: a menu comes, wrote ''
+      (304 s)
+
+all passed

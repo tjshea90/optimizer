@@ -19,7 +19,7 @@
         <!-- singleTask: opened from the home screen it always comes back to its own screen, never to a page of Settings on top of it. -->
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="true"
             android:launchMode="singleTask">
             <intent-filter>

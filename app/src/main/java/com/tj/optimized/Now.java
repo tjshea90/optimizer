@@ -54,12 +54,14 @@ final class Now {
     private void run(Context c, Choice choice, Told told) {
         int cacheApps = 0, sleepApps = 0, awake = 0;
         long bytes = 0;
+        boolean unknown = false;
         for (Apps.App a : Apps.chosen(c, choice, Apps.facts(c))) {
             if (stop) return;
             if (choice.clears(a.pkg)) {
                 cacheApps++;
-                long b = canMeasure ? Apps.toClear(c, choice, a.info) : 0;
-                if (b >= Apps.EMPTY) bytes += b;
+                long b = canMeasure ? Apps.toClear(c, choice, a.info) : Apps.UNKNOWN;
+                if (b == Apps.UNKNOWN) unknown = true;
+                else if (b >= Apps.EMPTY) bytes += b;
             }
             if (choice.sleeps(a.pkg) && a.keep == Keep.FREE) {
                 sleepApps++;
@@ -69,7 +71,8 @@ final class Now {
         int tunes = 0;
         for (String app : choice.allTunes()) if (Tune.installed(c, app) != Long.MAX_VALUE) tunes++;
         int ca = cacheApps, sa = sleepApps, aw = awake, tu = tunes;
-        long by = canMeasure ? bytes : Apps.UNKNOWN;
+        // Some known: their sum stands. None known: nobody may say "empty".
+        long by = !canMeasure || unknown && bytes == 0 ? Apps.UNKNOWN : bytes;
         Run.MAIN.post(() -> {
             this.cacheApps = ca;
             this.sleepApps = sa;

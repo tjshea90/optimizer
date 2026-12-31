@@ -180,6 +180,7 @@ public final class AppsActivity extends Activity {
     private void show(ExecutorService from, List<Apps.App> found) {
         if (from != worker || from.isShutdown()) return;
         all = found;
+        sizes = uses = tuning = false;      // whatever was asked for before was for the list that has just gone
         lines.arrange();
         details();
     }

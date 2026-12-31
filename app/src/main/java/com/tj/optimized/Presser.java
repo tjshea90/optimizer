@@ -379,7 +379,7 @@ final class Presser implements Runnable, Run.Listener {
         clear = button(root, sClear);
         if (clear != null) {
             s.clear = clear.isEnabled() ? Screen.ON : Screen.GREY;
-            s.computing = text(root, sComputing) != null;
+            s.computing = s.clear == Screen.GREY && text(root, sComputing) != null;      // Visit asks only why a button is grey
             return s;
         }
         force = button(root, sForce);

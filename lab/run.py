@@ -648,6 +648,11 @@ class Site(http.server.BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type', 'text/html')
             self.send_header('Set-Cookie', 'login=tj-lab-user; Max-Age=31536000; Path=/')
+        elif self.path == '/type':
+            body = (b'<html><meta name=viewport content="width=device-width"><title>Lab type</title><body><textarea id=t autofocus style="width:95%;height:300px;font-size:30px" '
+                    b'oninput="new Image().src=\'/ls?typed=\'+encodeURIComponent(this.value)"></textarea></body></html>')
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html')
         elif self.path.startswith('/ls?'):
             Site.seen.append((time.time(), self.path, None))
             body = b''
@@ -667,10 +672,106 @@ class Site(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def part_browsers():
+def site():
     s = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
     threading.Thread(target=s.serve_forever, daemon=True).start()
     adb('reverse', 'tcp:8123', 'tcp:8123')
+
+
+def first_time(p, name):
+    """The browser's first start, with its welcome pages."""
+    for k in ('chrome-command-line', 'brave-command-line'):
+        sh(f"echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/{k}; chmod 644 /data/local/tmp/{k}")
+    sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)')
+    time.sleep(25)
+    shot(f'browser-{name}-0-first')
+    if name == 'brave':
+        for _ in range(5):      # its welcome pages
+            x = ui()
+            q = next((find(t, x) for t in ('Continue', 'Not now', 'Skip', 'Next', 'No thanks', 'Maybe later', 'Start browsing', 'Got it') if find(t, x)), None)
+            if not q:
+                break
+            sh(f'input tap {q[0]} {q[1]}')
+            time.sleep(3)
+
+
+def part_browserspaste():
+    """What can still be pasted in a web page and offered in an address bar after a cleanup: an app's old web view, Kestrel, Brave."""
+    site()
+    keyboard(LATIN)
+    choose()
+    allow()
+    link = 'https://example.com/secret-link'
+
+    def typed():
+        q = [q for _, q, _ in Site.seen if q.startswith('/ls?typed=')]
+        return q[-1][10:] if q else ''
+
+    def hold(name):
+        sh('input swipe 300 330 300 330 900'); time.sleep(1.2)
+        shot(name)
+        sh('input keyevent BACK'); time.sleep(.5)
+
+    # The tablet's own web view, inside an app.
+    copy('web-copy')
+    say(f"      web view: a paste key writes '{key_paste(True)}'")
+    hold('paste-view-1-menu')
+    open_app()
+    clean('paste-view')
+    b = key_paste(True)
+    hold('paste-view-2-menu-after')
+    say(f"      web view, after the press: Android {paste()}, a paste key writes '{b}'")
+    open_app()
+
+    have = [p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'kestrel.browser' in p or 'brave' in p]
+    for p in have:
+        name = 'kestrel' if 'kestrel' in p else 'brave'
+        first_time(p, name)
+
+        def bar(tag):
+            x = ui()
+            m = re.search(r'resource-id="[^"]*(?:url_bar|url|address)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+            c = ((int(m[1]) + int(m[3])) // 2, (int(m[2]) + int(m[4])) // 2) if m else (300, 60)
+            sh(f'input tap {c[0]} {c[1]}'); time.sleep(3)
+            shot(f'paste-{name}-{tag}')
+            say(f"      {name} {tag}: the copied link is {'SHOWN' if 'secret-link' in ui() else 'not shown'} by the address bar")
+            sh('input keyevent BACK; sleep 1; input keyevent BACK' if 'mInputShown=true' in sh('dumpsys input_method') else 'input keyevent BACK'); time.sleep(1.5)
+
+        copy(link)
+        n = len(Site.seen)
+        sh(f'am start -W -a android.intent.action.VIEW -d http://127.0.0.1:8123/type {p}')
+        until(lambda: any(q == '/type' for _, q, _ in Site.seen[n:]), 90, .5)
+        time.sleep(6)
+        Site.seen.clear()
+        sh('input tap 300 330'); time.sleep(2)
+        sh('input keyevent 279'); time.sleep(2)
+        say(f"      {name}: a paste key writes '{typed()}'")
+        bar('1-bar')
+        copy('text-copied-last')
+        sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)'); time.sleep(3)
+        sh('input tap 300 330'); time.sleep(1.5)
+        sh('input keyevent 279'); time.sleep(2)
+        was = typed()
+        say(f"      {name}: and once more: '{was}'")
+        hold(f'paste-{name}-2-menu')
+        copy(link)
+        sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)'); time.sleep(3)
+        bar('3-bar')
+        open_app()
+        clean(f'paste-{name}')
+        sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)'); time.sleep(3)
+        shot(f'paste-{name}-4-after')
+        bar('5-bar-after')
+        k = len(Site.seen)
+        sh('input tap 300 330'); time.sleep(1.5)
+        sh('input keyevent 279'); time.sleep(2)
+        say(f"      {name}, after the press: a paste key adds {'NOTHING' if len(Site.seen) == k else repr(typed())}")
+        hold(f'paste-{name}-6-menu-after')
+        sh('input keyevent HOME')
+
+
+def part_browsers():
+    site()
     have = [p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'kestrel.browser' in p or 'brave' in p]
     say(f'      browsers here: {have}')
     for want in ('kestrel', 'brave'):
@@ -685,19 +786,7 @@ def part_browsers():
 
     for p in have:
         name = 'kestrel' if 'kestrel' in p else 'brave'
-        for k in ('chrome-command-line', 'brave-command-line'):
-            sh(f"echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/{k}; chmod 644 /data/local/tmp/{k}")
-        sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)')
-        time.sleep(25)
-        shot(f'browser-{name}-0-first')
-        if name == 'brave':
-            for _ in range(5):      # its welcome pages
-                x = ui()
-                q = next((find(t, x) for t in ('Continue', 'Not now', 'Skip', 'Next', 'No thanks', 'Maybe later', 'Start browsing', 'Got it') if find(t, x)), None)
-                if not q:
-                    break
-                sh(f'input tap {q[0]} {q[1]}')
-                time.sleep(3)
+        first_time(p, name)
         a = go(p, '/page1')
         b = go(p, '/page2')
         shot(f'browser-{name}-1-before')

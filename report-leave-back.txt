@@ -1,0 +1,33 @@
+   0.00  Optimized 1.2, 2026-12-31 19:06:54
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.02  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.12  apps: 9 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.55    App info asked for
+   2.42    Force stop pressed
+   2.85    OK pressed
+   3.63  com.android.calendar: 2578 ms
+   3.66    App info asked for
+   4.19    Force stop pressed
+   4.37    OK pressed
+   4.46  com.android.deskclock: 724 ms
+   4.80    App info asked for
+   5.45    Force stop pressed
+   5.66    OK pressed
+   6.25  com.android.contacts: 1340 ms
+   6.28    App info asked for
+   7.11  the page of com.android.gallery3d was closed
+   7.28    Force stop pressed
+   7.34  apps: over, stopped by hand
+   7.35  clipboard: Android nothing left, Swoop nothing left
+   7.35  com.android.calendar: sleep done, 
+   7.35  com.android.deskclock: sleep done, 
+   7.35  com.android.contacts: sleep done, 
+   7.35  com.android.gallery3d: sleep not tried, 
+   7.35  com.tj.optimized.lab.one: sleep not tried, cache not tried 6160384 -&gt; -1 B
+   7.35  com.tj.optimized.lab.three: cache not tried 6160384 -&gt; -1 B
+   7.35  com.tj.optimized.lab.two: sleep not tried, cache not tried 6160384 -&gt; -1 B
+   7.35  com.android.messaging: sleep not tried, 
+   7.35  com.android.dialer: sleep not tried, 
+   7.35  over after 7348 ms, freed 0 B
+    

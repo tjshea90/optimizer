@@ -1,0 +1,34 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== updates
+      button at (300, 293)
+      control-0-before: 10.2 s
+      control-0-after: 5.4 s
+      control 0: connected after None s; with the app opened None; the cleanup works True
+      new-0-before: 5.4 s
+      new-0-after: 5.9 s
+      new 0: connected after 1.1 s; with the app opened 4.0; the cleanup works True
+      control-1-before: 5.3 s
+      control-1-after: 5.1 s
+      control 1: connected after 1.0 s; with the app opened 3.5; the cleanup works True
+      new-1-before: 5.2 s
+      new-1-after: 5.0 s
+      new 1: connected after 1.0 s; with the app opened None; the cleanup works True
+      control-2-before: 5.5 s
+      control-2-after: 5.4 s
+      control 2: connected after 1.2 s; with the app opened None; the cleanup works True
+      new-2-before: 5.8 s
+      new-2-after: 5.6 s
+      new 2: connected after 1.0 s; with the app opened None; the cleanup works True
+      control-3-before: 5.7 s
+      control-3-after: 5.7 s
+      control 3: connected after None s; with the app opened None; the cleanup works True
+      new-3-before: 5.6 s
+      new-3-after: 5.7 s
+      new 3: connected after 1.1 s; with the app opened None; the cleanup works True
+      control: [(None, None, True), (1.0, 3.5, True), (1.2, None, True), (None, None, True)]
+      new: [(1.1, 4.0, True), (1.0, None, True), (1.0, None, True), (1.1, None, True)]
+PASS  every cleanup after an update works  
+      (357 s)
+
+all passed

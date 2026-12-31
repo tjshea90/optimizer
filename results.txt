@@ -1,0 +1,59 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browsers
+      browsers here: ['app.kestrel.browser.gecko.debug', 'com.brave.browser_beta']
+PASS  kestrel is there to be tested  
+PASS  brave is there to be tested  
+PASS  kestrel: the login cookie is set  (1798754184.2385435, '/page2', 'login=tj-lab-user')
+      kestrel: 3943 files of its own, cache 117 files, 24064 kB
+      button at (300, 293)
+      kestrel-asleep: 5.4 s
+PASS  kestrel: cookies, history, logins, tabs: not one file changed  []
+PASS  kestrel: the cache is empty  0 files left [];    2.64  app.kestrel.browser.gecko.debug: cache done 24657920 -&gt; 32768 B
+      kestrel-again: 0.5 s
+PASS  kestrel: what cannot go is not promised again     0.03  apps: 0 to visit, 0 asleep already, 2 caches empty already, 0 kept awake
+PASS  kestrel: still logged in  (1798754209.505553, '/page3', 'login=tj-lab-user')
+PASS  kestrel: what the site stored is still there  ['/ls?kept%20stored']
+      kestrel-running: 1.5 s
+PASS  kestrel: left running, not stopped  
+PASS  kestrel: works on and is still logged in after a cleanup behind its back  (1798754220.0027938, '/page4', 'login=tj-lab-user')
+PASS  brave: the login cookie is set  (1798754261.399217, '/page2', 'login=tj-lab-user')
+      brave: 285 files of its own, cache 26 files, 3596 kB
+      brave-asleep: 1.8 s
+PASS  brave: cookies, history, logins, tabs: not one file changed  []
+PASS  brave: the cache is empty  0 files left [];    1.38  com.brave.browser_beta: cache done 76369920 -&gt; 72704000 B
+      brave-again: 0.5 s
+PASS  brave: what cannot go is not promised again     0.01  apps: 0 to visit, 0 asleep already, 2 caches empty already, 0 kept awake
+PASS  brave: still logged in  (1798754281.1751454, '/page3', 'login=tj-lab-user')
+PASS  brave: what the site stored is still there  ['/ls?kept%20stored']
+      brave-running: 1.4 s
+PASS  brave: left running, not stopped  
+PASS  brave: works on and is still logged in after a cleanup behind its back  (1798754292.3501673, '/page4', 'login=tj-lab-user')
+      (148 s)
+
+== browserspaste
+      no keyboard on the screen
+PASS  web view, before: its menu pastes  True 'web-copy'
+      paste-view: 1.5 s
+      no keyboard on the screen
+PASS  web view, after the press: its menu pastes nothing  True ''
+PASS  web view, after the press: a paste key writes nothing  ('true', '', '') ''
+      not on the screen: LATER
+      kestrel, before: the address bar does not offer the copied link
+PASS  kestrel, before: its menu pastes  True 'https://example.com/secret-link'
+      kestrel, before: a paste key does nothing
+      paste-kestrel: 1.5 s
+PASS  kestrel, after the press: a paste key writes nothing  https://example.com/secret-link
+PASS  kestrel, after the press: its menu pastes nothing  False ''
+PASS  kestrel, after the press: the address bar does not offer the link  
+      not on the screen: LATER
+      brave, before: the address bar offers the copied link
+PASS  brave, before: its menu pastes  True 'https://example.com/secret-link'
+      brave, before: a paste key pastes too
+      paste-brave: 2.1 s
+PASS  brave, after the press: a paste key writes nothing  
+PASS  brave, after the press: its menu pastes nothing  True ''
+PASS  brave, after the press: the address bar does not offer the link  
+      (266 s)
+
+all passed

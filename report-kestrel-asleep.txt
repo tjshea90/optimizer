@@ -1,0 +1,14 @@
+   0.00  Optimized 1.2, 2026-12-31 20:05:13
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.10  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+   0.63    App info asked for
+   3.08    Storage pressed
+   3.94    Clear cache pressed
+   4.16  app.kestrel.browser.gecko.debug: 3499 ms
+   4.41  apps: over, all visited
+   4.42  clipboard: Android nothing left, Swoop nothing left
+   4.42  app.kestrel.browser.gecko.debug: cache done 23982080 -&gt; 32768 B
+   4.42  over after 4422 ms, freed 23949312 B
+    

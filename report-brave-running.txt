@@ -1,0 +1,14 @@
+   0.00  Optimized 1.2, 2026-12-31 20:07:01
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.16  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+   0.36    App info asked for
+   1.59    Storage pressed
+   2.07    Clear cache pressed
+   2.21  com.brave.browser_beta: 1844 ms
+   2.45  apps: over, all visited
+   2.46  clipboard: Android nothing left, Swoop nothing left
+   2.46  com.brave.browser_beta: cache done 74571776 -&gt; 72785920 B
+   2.46  over after 2457 ms, freed 1785856 B
+    

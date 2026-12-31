@@ -6,6 +6,10 @@ Read `CLAUDE.md` first (the owner's request and every standing rule), then this,
 
 ## Where it stands (2026-12-31)
 
+**In progress: version 1.3** (order from the owner's AI Hub, a list of 13 fixes F1 to F13; screens and their words stay as they are). Work branch
+`claude/aihub-optimizer-review-es372x`, started from `claude/clipboard-swoop` at 42fc39f; it is merged back there and released from there.
+Done so far: see the commits on the work branch ("F2: ..." and so on). Next step: the first F-number without a commit.
+
 **Released: version 1.0** (2026-12-29, `main`): everything about cleaning. All parts of the lab were green on it (runs 16 and 18); numbers in
 `docs/MEASURED.md`. An independent review found nine things, all fixed. The hardest part, in case it comes back: Android brings a page that a service
 presses to the front (`setFocusedActivity`), so a press just after Home undid Home. So Android is asked right before every press whose screen is up

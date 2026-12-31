@@ -3,6 +3,7 @@ package com.tj.optimized;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.AlertDialog;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -14,6 +15,8 @@ import java.util.List;
 public final class MainActivity extends Activity implements Run.Listener, Run.Host, Dash.Taps {
     private Dash dash;
     private Now now;
+    /** Only while this screen is open: a copy that comes in makes "Empty" or "Emptied" untrue. */
+    private final ClipboardManager.OnPrimaryClipChangedListener copied = this::lookAtClipboard;
 
     /** The screen in front, if it is this one; and who waits for it to be there again. */
     private static MainActivity front;
@@ -44,6 +47,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     @Override
     protected void onStart() {
         super.onStart();
+        getSystemService(ClipboardManager.class).addPrimaryClipChangedListener(copied);
         if (Run.current != null) {
             Run.current.add(this);
             dash.show(Run.current, false);
@@ -66,9 +70,12 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     @Override
     public void onWindowFocusChanged(boolean has) {
         super.onWindowFocusChanged(has);
-        if (!has || now == null) return;
-        now.readClip(this);
-        dash.show(now, false);
+        if (has) lookAtClipboard();
+    }
+
+    private void lookAtClipboard() {
+        if (now != null) now.readClip(this, n -> dash.show(n, false));
+        else if (Run.current != null) Run.current.lookAtClipboard();
     }
 
     /** Back while it cleans means stop, not away. */
@@ -93,6 +100,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
 
     @Override
     protected void onStop() {
+        getSystemService(ClipboardManager.class).removePrimaryClipChangedListener(copied);
         if (now != null) now.stop();
         now = null;
         if (Run.current != null && Run.current.state == Run.OVER) {     // a result stays until the owner has left it

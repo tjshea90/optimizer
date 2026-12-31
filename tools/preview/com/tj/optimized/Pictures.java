@@ -53,7 +53,7 @@ public class Pictures {
         n.sleepApps = sleep;
         n.awake = awake;
         n.cacheBytes = cache;
-        n.clipFull = true;
+        n.clip = Clip.HERE;
         n.files = new Leftovers.Sum();
         if (files > 0) {
             n.files.files[1] = 14;
@@ -80,7 +80,8 @@ public class Pictures {
             j.after = 12_000;
             r.jobs.add(j);
         }
-        r.clipEmpty = r.canSeeFiles = true;
+        r.clip = Clip.GONE;
+        r.canSeeFiles = true;
         return r;
     }
 
@@ -103,7 +104,7 @@ public class Pictures {
         d.show(n, false);
         save(d, 600, 948, "idle-first");
         n = now(0, 6, 4, 0, 0);
-        n.clipFull = false;
+        n.clip = Clip.GONE;
         n.lastAt = System.currentTimeMillis() - 30_000;
         d.show(n, false);
         save(d, 600, 948, "idle-clean");

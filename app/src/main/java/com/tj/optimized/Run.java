@@ -1,6 +1,5 @@
 package com.tj.optimized;
 
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Rect;
@@ -89,7 +88,12 @@ final class Run {
     /** Ticked for sleep, but the tablet needs them awake at this moment. */
     int keptAwake;
 
-    boolean clipEmpty;
+    /** What can still be pasted, in {@link Clip}'s words; and whether nothing could be, once: what is there after that is new. */
+    int clip = Clip.ASKING;
+    boolean clipWasGone;
+    private int swoop = Clip.ASKING, asked;
+    /** The clipboard was emptied for the second time, at the end. */
+    private boolean emptiedLast;
     boolean canSeeFiles;
     Leftovers.Sum files;            // null while it searches
     private volatile Leftovers search;
@@ -140,8 +144,7 @@ final class Run {
 
     private void begin(boolean withApps) {
         note("Optimized " + version() + ", " + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date(started)));
-        clipEmpty = clearClipboard(c);
-        note("clipboard: " + (clipEmpty ? "empty" : "NOT empty"));
+        emptyClipboard();
         canSeeFiles = Tablet.canSeeFiles(c);
         Choice choice = new Choice(c);
         if (canSeeFiles) thread("leftovers", () -> clearFiles(choice.installers()));
@@ -160,14 +163,37 @@ final class Run {
         tell();
     }
 
-    static boolean clearClipboard(Context c) {
-        ClipboardManager cm = c.getSystemService(ClipboardManager.class);
-        try {
-            cm.clearPrimaryClip();
-            return !cm.hasPrimaryClip();
-        } catch (RuntimeException e) {
-            return false;
-        }
+    /** Android's clipboard, and what the Swoop keyboard keeps. The end of the cleanup waits for Swoop's answer. */
+    private void emptyClipboard() {
+        Clip.clear(c);
+        int mine = ++asked;
+        clip = Clip.ASKING;
+        Clip.Told told = left -> {
+            if (mine != asked) return;
+            boolean android = Clip.holds(c);
+            swoop = left;
+            clip = Clip.left(android, left);
+            clipWasGone |= clip == Clip.GONE;
+            note("clipboard: Android " + Clip.WORD[android ? Clip.HERE : Clip.GONE] + ", Swoop " + Clip.WORD[left]);
+            tell();
+            finishIfDone();
+        };
+        // Emptied at the start and put to sleep since: it can't have taken a new copy, and is left asleep.
+        if (swoop == Clip.GONE && Clip.asleep(c)) told.swoop(Clip.GONE);
+        else Clip.swoop(c, true, told);
+    }
+
+    /** With the result on the screen: has a copy come in, or was there no telling before? */
+    void lookAtClipboard() {
+        if (state != OVER) return;
+        int mine = ++asked;
+        Clip.swoop(c, false, left -> {
+            int was = clip;
+            if (mine != asked) return;
+            clip = Clip.left(Clip.holds(c), left);
+            clipWasGone |= clip == Clip.GONE;
+            if (clip != was && this == current) tell();
+        });
     }
 
     private void clearFiles(boolean installers) {
@@ -252,6 +278,14 @@ final class Run {
 
     private void finishIfDone() {
         if (!appsDone || files == null || state == OVER) return;
+        if (!emptiedLast) {
+            emptiedLast = true;
+            if (MainActivity.isFront()) {       // when the owner is elsewhere, a new copy there is theirs
+                emptyClipboard();               // and its answer leads back here
+                return;
+            }
+        }
+        if (clip == Clip.ASKING) return;
         for (Job j : jobs) note(j.app.pkg + ": " + (j.sleep ? "sleep " + WORD[j.slept] + ", " : "") + (j.cache ? "cache " + WORD[j.cleared] + " "
                     + j.before + " -> " + j.after + " B" : "") + (j.why.isEmpty() ? "" : " (" + j.why + ")"));
         over();
@@ -265,7 +299,6 @@ final class Run {
         host = null;
         PressService s = PressService.self;
         if (s != null) s.goIfBorrowed();        // it can have come too late to be of use
-        if (MainActivity.isFront()) clipEmpty = clearClipboard(c);      // when the owner is elsewhere, a new copy there is theirs
         note("over after " + (endedUp - startedUp) + " ms, freed " + freed() + " B");
         String report;
         synchronized (log) {

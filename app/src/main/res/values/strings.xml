@@ -38,6 +38,10 @@
     <string name="clip_empty">Empty</string>
     <string name="clip_emptied">Emptied</string>
     <string name="clip_failed">Not emptied</string>
+    <string name="clip_busy">Emptying\u2026</string>
+    <string name="clip_new">Holds a new copy</string>
+    <string name="clip_old">Update Swoop</string>
+    <string name="clip_silent">No answer from Swoop</string>
     <string name="files_none">None found</string>
     <string name="files_no_permission">Not allowed yet</string>
     <string name="searching">Searching\u2026</string>
@@ -75,6 +79,8 @@
     <string name="note_stopped">Stopped before the end</string>
     <string name="note_left">Stopped, because you went to another screen</string>
     <string name="note_screen">Stopped, because the screen went off</string>
+    <string name="note_clip_old">The Swoop keyboard still has its own copies. Update Swoop, then clean again</string>
+    <string name="note_clip_silent">The Swoop keyboard may still have copies. Clean again</string>
     <string name="note_different">Settings looks different on this tablet. See the report</string>
     <plurals name="note_kept">
         <item quantity="one">%d app stayed awake, the tablet needs it now</item>
@@ -101,7 +107,7 @@
     <string name="set_cache">Clear the cache of</string>
     <string name="set_sleep">Put to sleep</string>
     <string name="set_clip">Empty the clipboard</string>
-    <string name="set_clip_text">Every time. The last copy goes too, so nothing can be pasted or seen.</string>
+    <string name="set_clip_text">Every time: the last copy too, and everything the Swoop keyboard keeps, pinned or not. Nothing can be pasted or seen.</string>
     <string name="set_files">Delete leftover files</string>
     <string name="set_files_text">Every time, only what nothing needs any more:</string>
     <string name="set_tune">Tune for speed</string>

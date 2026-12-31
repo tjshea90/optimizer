@@ -1,6 +1,5 @@
 package com.tj.optimized;
 
-import android.content.ClipboardManager;
 import android.content.Context;
 
 /** What there is to clean at this moment, for the screen before the button is pressed. Looked up on a thread that ends when it knows. */
@@ -11,7 +10,9 @@ final class Now {
     int cacheApps, sleepApps, awake, tuneApps;
     /** What the ticked apps' caches add up to, or {@link Apps#UNKNOWN}. */
     long cacheBytes = Apps.UNKNOWN;
-    boolean clipFull;
+    /** What can be pasted, in {@link Clip}'s words. */
+    int clip = Clip.ASKING;
+    private int asked;
     /** The leftover files; null until the search is over. */
     Leftovers.Sum files;
     long lastAt;
@@ -30,7 +31,7 @@ final class Now {
         n.canPress = Access.canPress(c);
         n.canMeasure = Apps.canMeasure(c);
         n.canSee = Tablet.canSeeFiles(c);
-        n.readClip(c);
+        n.readClip(c, told);
         Choice choice = new Choice(c);
         n.lastAt = choice.lastAt();
         if (!n.canSee) n.files = new Leftovers.Sum();
@@ -40,9 +41,14 @@ final class Now {
         return n;
     }
 
-    /** Android answers only the app in front; to any other the clipboard looks empty. */
-    void readClip(Context c) {
-        clipFull = c.getSystemService(ClipboardManager.class).hasPrimaryClip();
+    /** Asked again when the screen has the focus: before that, Android's clipboard looks empty to it. */
+    void readClip(Context c, Told told) {
+        int mine = ++asked;
+        Clip.swoop(c, false, left -> {
+            if (stop || mine != asked) return;
+            clip = Clip.left(Clip.holds(c), left);
+            told.now(this);
+        });
     }
 
     private void run(Context c, Choice choice, Told told) {
@@ -93,7 +99,7 @@ final class Now {
     }
 
     boolean complete() {
-        return known && files != null;
+        return known && files != null && clip != Clip.ASKING;
     }
 
     /** What the button would free, as far as anybody knows. */

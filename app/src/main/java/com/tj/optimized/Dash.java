@@ -181,7 +181,7 @@ final class Dash extends ViewGroup {
         if (!sure) headline(c.getString(R.string.looking), c.getString(R.string.looking_sub), false);
         else if (bytes >= 100_000) headline(Look.size(c, bytes), c.getString(R.string.ready_bytes_sub), true);
         else if (n.awake > 0) headline(c.getString(R.string.ready), c.getResources().getQuantityString(R.plurals.awake_sub, n.awake, n.awake), false);
-        else if (n.cacheBytes == Apps.UNKNOWN && n.cacheApps > 0 || n.clipFull || n.files.files() > 0) headline(c.getString(R.string.ready), c.getString(R.string.ready_sub), false);
+        else if (n.cacheBytes == Apps.UNKNOWN && n.cacheApps > 0 || n.clip == Clip.HERE || n.files.files() > 0) headline(c.getString(R.string.ready), c.getString(R.string.ready_sub), false);
         else headline(c.getString(R.string.tidy), n.lastAt == 0 ? c.getString(R.string.tidy_sub) : c.getString(R.string.last, ago(n.lastAt)), false);
         sweep.idle(sure ? grains : 0, true, c.getString(R.string.clean), animate);
         sweep.setContentDescription(c.getString(R.string.clean));
@@ -192,7 +192,8 @@ final class Dash extends ViewGroup {
                 Cell.PLAIN, taps != null);
         cells[SLEEP].show(!n.known ? "\u2026" : n.sleepApps == 0 ? c.getString(R.string.choose)
                 : c.getString(n.awake == 0 ? R.string.all_asleep : R.string.with_awake, Look.apps(c, n.sleepApps), n.awake), Cell.PLAIN, taps != null);
-        cells[CLIP].show(c.getString(n.clipFull ? R.string.clip_full : R.string.clip_empty), Cell.PLAIN, taps != null);
+        cells[CLIP].show(n.clip == Clip.ASKING ? "\u2026" : c.getString(n.clip == Clip.GONE ? R.string.clip_empty : n.clip == Clip.HERE ? R.string.clip_full
+                : n.clip == Clip.OLD ? R.string.clip_old : R.string.clip_silent), n.clip == Clip.OLD || n.clip == Clip.SILENT ? Cell.SETUP : Cell.PLAIN, taps != null);
         cells[FILES].show(!n.canSee ? c.getString(R.string.files_no_permission) : n.files == null ? c.getString(R.string.searching) : files(n.files),
                 n.canSee ? Cell.PLAIN : Cell.SETUP, taps != null);
     }
@@ -244,6 +245,7 @@ final class Dash extends ViewGroup {
                 : r.ended == Run.SCREEN_OFF ? c.getString(R.string.note_screen)
                 : bad > 0 ? c.getResources().getQuantityString(R.plurals.note_failed, bad, bad)
                 : r.ended == Run.STOPPED && r.freed() >= 100_000 ? c.getString(R.string.note_stopped)
+                : r.clip == Clip.OLD || r.clip == Clip.SILENT ? c.getString(r.clip == Clip.OLD ? R.string.note_clip_old : R.string.note_clip_silent)
                 : r.keptAwake > 0 ? c.getResources().getQuantityString(R.plurals.note_kept, r.keptAwake, r.keptAwake) : "";
         // Below the result: Android tuning apps, with Stop. The button above is free for another cleanup meanwhile. A word to the owner goes first.
         boolean tuning = r.tuning != null, told = tuning && !n.isEmpty();
@@ -268,7 +270,10 @@ final class Dash extends ViewGroup {
         apps(r, false, cells[CACHE], r.alreadyEmpty);
         apps(r, true, cells[SLEEP], r.alreadyAsleep);
         Context c = getContext();
-        cells[CLIP].show(c.getString(r.clipEmpty ? R.string.clip_emptied : R.string.clip_failed), r.clipEmpty ? Cell.DONE : Cell.FAILED, tappable(r));
+        boolean fresh = r.clip == Clip.HERE && r.clipWasGone && r.state == Run.OVER;
+        cells[CLIP].show(c.getString(r.clip == Clip.ASKING ? R.string.clip_busy : r.clip == Clip.GONE ? R.string.clip_emptied : fresh ? R.string.clip_new
+                : r.clip == Clip.OLD ? R.string.clip_old : r.clip == Clip.SILENT ? R.string.clip_silent : R.string.clip_failed),
+                r.clip == Clip.ASKING ? Cell.ACTIVE : r.clip == Clip.GONE ? Cell.DONE : fresh ? Cell.PLAIN : Cell.FAILED, tappable(r));
         if (!r.canSeeFiles) cells[FILES].show(c.getString(R.string.files_no_permission), Cell.SETUP, tappable(r));
         else if (r.files == null) cells[FILES].show(c.getString(R.string.searching), Cell.ACTIVE, false);
         else if (r.files.cut && r.files.files() == 0) cells[FILES].show(c.getString(R.string.skipped), Cell.SKIPPED, tappable(r));

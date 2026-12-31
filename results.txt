@@ -1,0 +1,18 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== update
+      Optimized-1.2.apk: Performing Streamed Install
+Success
+      button at (300, 293)
+      update-0-before: 6.9 s
+      over it: Performing Streamed Install
+Success
+PASS  it goes over the version that is out  1.2 -> 1.3
+PASS  the choices are the same  
+FAIL  the service is on and connected  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper:com.tj.optimized/com.tj.optimized.PressService
+PASS  both permissions are still there  
+      update-1-after: 2.9 s
+PASS  a cleanup works  
+      (46 s)
+
+1 failed: ['the service is on and connected']

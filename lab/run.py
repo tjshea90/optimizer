@@ -1277,6 +1277,22 @@ def part_named():
     sh(f'rm -f /data/data/{ONE}/files/much /data/data/{TWO}/files/much /data/data/{THREE}/files/much; date @{int(time.time())}')
 
 
+def part_quicktap():
+    for p in (ONE, TWO, THREE):
+        fill(p, 1)
+    for fix in (0, 1):
+        sh(f'settings put global lab_fix {fix}')
+        choose(); allow()
+        sh(f'am start -W -f 0x10008000 -n {APP}/.AppsActivity --ei tab 0'); time.sleep(6)
+        at = find('Tune')
+        sh(f'input keyevent HOME; sleep 2; am start -W -n {APP}/.AppsActivity -f 0x30000000; input tap {at[0]} {at[1]}')
+        time.sleep(8)
+        x = ui()
+        shot(f'quicktap-{fix}')
+        say(f'      fix {fix}: ' + ' | '.join(re.findall(r'text="([^"]+)"', x)[6:14]))
+        check(f'fix {fix}: ' + ('the list is there' if fix else 'the list stays empty, as reported'), ('Lab One' in x) == bool(fix))
+
+
 def part_hints():
     """The hints beside the apps to put to sleep: when they were opened, what they did unseen."""
     s = http.server.ThreadingHTTPServer(('127.0.0.1', 8124), Site)

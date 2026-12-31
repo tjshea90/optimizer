@@ -13,9 +13,24 @@ The other half of this job is in repo `tjshea90/Keyboard` (Swoop), branch `claud
 - Swoop keeps copies of its own: up to 30 for an hour, pinned ones until they are deleted, in memory and in its file; and it offers the newest one above the keys for five minutes. Emptying Android's clipboard changes none of that. (`docs/RESEARCH.md` said that Swoop keeps none: wrong, corrected.)
 - `Run.clearClipboard` proves less than it seems: `hasPrimaryClip()` answers "false" to any app that is not in front with the focus, so "empty" can be said without having seen it.
 
+## Made to happen (lab run 29, part `swoopold`: Android 10 Go emulator, Optimized 1.1 and Swoop alpha43 as released; results on branch `lab-results-29-swoopold`)
+Four copies, one press, the box says "Emptied", the report says "clipboard: empty". After that:
+- Android's own clipboard **is** empty: another app in front sees nothing, and pastes nothing. Version 1.1 did that part right.
+- Swoop still has all four in its file and in its list; its first box above the keys pastes the last one. **This is what the owner saw.**
+- **A second hole:** a text box in a web page (WebView 74, the one the tablet has for good) still pastes an old copy when a paste **key** is pressed, though Android's
+  clipboard is empty. Why (Chromium 74, `Clipboard.java` and `clipboard_android.cc`): the page's app keeps the last copy it saw in its own memory. Android 10 tells an app in
+  the background nothing of a change, so it looks at the time stamp of the clip when it gets the focus back, and with no clip there is no time stamp: it goes on with
+  what it has. Its press-and-hold menu asks Android itself, so there is no "Paste" in it. Newer Chromium has this mended (`notifyPrimaryClipUnavailable`).
+
+## What was read about others
+- LinkMeter: `ClipShare` puts the phone's copy on the tablet's clipboard when the **phone's** clipboard changes while Run app or the Screen tab is open, or by its Copy paste button. It
+  never puts the old one back by itself; the phone keeps its own copy, which this press cannot reach.
+- Kestrel (GeckoView 162): asks Android each time (`widget.clipboard.use-cached-data.enabled` is on only for the Mac). To be tried in the lab.
+- Gboard has a list of its own if the owner switched it on; it sees copies only while it is the keyboard in use, and no app can empty it.
+
 ## Where it stands
 - [x] branches, notes
-- [ ] 1. make it happen with the versions that are out: lab part `swoopold` (lab run 29)
+- [x] 1. made to happen with the versions that are out: lab part `swoopold` (lab run 29)
 - [ ] 2. other places that can still paste: web pages (`swoopold` tries the tablet's WebView 74), Kestrel, Brave, LinkMeter
 - [ ] 3. Swoop: an order from Optimized erases every copy and answers truly
 - [ ] 4. Optimized: gives that order, checks, and says only what it knows

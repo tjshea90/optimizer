@@ -1,0 +1,31 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== launcher
+      home com.tj.launcher/.RouterActivity: Success
+PASS  the launcher is the home screen  com.tj.launcher/com.android.launcher3.Launcher
+      button at (300, 293)
+      launcher: 11.9 s
+PASS  the cleanup worked    11.34  apps: over, all visited
+PASS  the launcher was ticked for sleep and left awake  
+PASS  the launcher runs on, the same as before  4835 -> 4835
+PASS  its accessibility service is on and was connected all along  com.tj.launcher/com.tj.launcher.TjAccessibilityService:com.tj.optimized/com.tj.optimized.PressService connected 78ed684 -> 78ed684
+PASS  launcher: Settings is never seen during a cleanup  129 pictures, 0 odd
+PASS  Home during a cleanup: the cover goes  
+PASS  and the launcher is in front  com.tj.launcher/com.android.launcher3.Launcher
+      (67 s)
+
+== update
+      Optimized-1.2.apk: Performing Streamed Install
+Success
+      update-0-before: 6.1 s
+      over it: Performing Streamed Install
+Success
+PASS  it goes over the version that is out  1.2 -> 1.3
+PASS  the choices are the same  
+PASS  the service is on and connected  com.tj.launcher/com.tj.launcher.TjAccessibilityService:com.tj.optimized/com.tj.optimized.PressService
+PASS  both permissions are still there  
+      update-1-after: 5.7 s
+PASS  a cleanup works  
+      (29 s)
+
+all passed

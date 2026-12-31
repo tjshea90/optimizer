@@ -1,0 +1,52 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== swoopcost
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      button at (300, 293)
+      cost-0-out-0: 0.4 s
+      cost-0-out-1: 0.5 s
+      cost-0-out-apps: 4.2 s
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-0-new-0: 0.5 s
+      cost-0-new-1: 0.4 s
+      cost-0-new-apps: 4.1 s
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-1-new-0: 0.8 s
+      cost-1-new-1: 0.5 s
+      cost-1-new-apps: 4.1 s
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-1-out-0: 0.5 s
+      cost-1-out-1: 0.4 s
+      cost-1-out-apps: 4.1 s
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-2-out-0: 0.5 s
+      cost-2-out-1: 0.4 s
+      cost-2-out-apps: 4.1 s
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-2-new-0: 0.8 s
+      cost-2-new-1: 0.5 s
+      cost-2-new-apps: 4.5 s
+                                 out     new   (middle value; ms, and KB for memory)
+      opened                     868     888   [810, 825, 833, 833, 835, 851, 868, 875, 897, 901, 904, 912] [806, 829, 852, 876, 877, 884, 888, 889, 889, 891, 901, 939]
+      emptied                     16     255   [11, 12, 15, 16, 40, 118] [31, 40, 42, 255, 266, 300]
+      cleaned                   3722    3878   [3706, 3722, 3865] [3728, 3878, 4050]
+      shown                      234     399   [150, 201, 201, 215, 234, 255, 283, 294, 945] [227, 229, 232, 287, 399, 953, 991, 1022, 1030]
+      cpu                       1800    1930   [1580, 1720, 1750, 1790, 1800, 1930, 1970, 2060, 2070] [1730, 1830, 1870, 1880, 1930, 2060, 2120, 2290, 3040]
+      memory                   69255   67778   [65574, 66016, 66491, 68194, 69255, 70411, 70954, 71986, 77613] [66514, 66827, 66956, 67344, 67778, 68047, 69050, 69672, 77268]
+      after an idle minute        10       0   [10] [0]
+PASS  opened: no more than before  868 -> 888
+PASS  emptied: no more than before  16 -> 255
+PASS  cleaned: no more than before  3722 -> 3878
+PASS  shown: no more than before  234 -> 399
+PASS  cpu: no more than before  1800 -> 1930
+PASS  memory: no more than before  69255 -> 67778
+PASS  after an idle minute: no more than before  10 -> 0
+      (623 s)
+
+all passed

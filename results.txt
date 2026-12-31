@@ -1,0 +1,35 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== swoopcost
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+                                     out     new   (middle value; ms, and KB for memory)
+      cold: until it is shown       1487    1428   [1331, 1368, 1388, 1421, 1434, 1449, 1454, 1484, 1487, 1487, 1488, 1518, 1530, 1557, 1575, 1606, 1615, 1638, 1686] [330, 1346, 1357, 1375, 1389, 1403, 1410, 1412, 1415, 1428, 1445, 1454, 1481, 1483, 1501, 1540, 1552, 1665, 1723]
+      cold: processor               2880    2800   [2470, 2620, 2710, 2720, 2770, 2840, 2860, 2870, 2870, 2880, 2990, 3000, 3010, 3020, 3030, 3080, 3150, 3190, 3260] [2330, 2530, 2600, 2610, 2700, 2700, 2700, 2720, 2730, 2800, 2820, 2850, 2920, 2920, 3020, 3090, 3120, 3150, 3200]
+      cold: memory                 69636   71641   [65220, 66565, 67225, 67377, 67396, 67517, 67999, 68339, 69365, 69636, 69732, 70486, 71130, 72652, 73232, 74543, 75081, 75698, 76781] [66988, 67463, 68947, 69114, 69170, 69411, 69593, 70927, 71626, 71641, 71829, 72012, 72204, 72534, 73168, 73469, 74806, 75603, 76321]
+      warm: until it is shown        542     546   [481, 482, 488, 488, 491, 506, 506, 515, 528, 540, 542, 544, 546, 549, 554, 559, 575, 581, 629, 665] [406, 442, 446, 474, 483, 483, 497, 501, 516, 538, 546, 553, 559, 561, 562, 562, 563, 586, 588, 630]
+      warm: processor for 5          650     630   [580, 610, 650, 670] [600, 600, 630, 630]
+      an idle half minute             10      10   [10, 10] [0, 10]
+PASS  cold: until it is shown: no more than before  1487 -> 1428
+PASS  cold: processor: no more than before  2880 -> 2800
+FAIL  cold: memory: no more than before  69636 -> 71641
+PASS  warm: until it is shown: no more than before  542 -> 546
+PASS  warm: processor for 5: no more than before  650 -> 630
+PASS  an idle half minute: no more than before  10 -> 10
+      (648 s)
+
+1 failed: ['cold: memory: no more than before']

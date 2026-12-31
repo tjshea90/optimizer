@@ -63,4 +63,6 @@ was the check's own mistake: before the press, Android's clipboard held a copy a
 - [x] 4. Optimized: gives that order, checks, and says only what it knows
 - [x] 5. lab parts `swoop`, `swoopodd` with both new versions (run 30); unit tests in both repos
 - [x] 6. fresh review: `docs/REVIEW_1.2.md`, no serious finding, the small ones repaired
-- [ ] 7. lab run 33 on the repaired code; release check; release both (Swoop first)
+- [x] 7. the whole lab on the final code with Swoop as released (run 37, 13 groups): green. Brave's hard case (the page had pasted it before): 8 of 8 clean, where run 36 had 4 of 8.
+  Release check against 1.1: `docs/MEASURED.md`. Swoop 0.7.0-alpha44 released first, then this app's 1.2.
+- [ ] 8. the owner's own tablet (not tested by anybody here)

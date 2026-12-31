@@ -201,7 +201,11 @@ final class Run {
         Leftovers l = Tablet.finder(c);
         search = l;
         if (stopAsked) l.stop = true;
+        long from = SystemClock.elapsedRealtime();
         l.search(installers);
+        note("leftovers: looked at " + l.looked + " entries in " + (SystemClock.elapsedRealtime() - from) + " ms"
+                + (l.unseen > 0 ? ", " + l.unseen + " could not be looked at" : "")
+                + (l.tooMany ? ", more than " + Leftovers.MAX_ENTRIES + " in one place, the rest was not looked at" : ""));
         Leftovers.Sum gone = Tablet.delete(c, l);
         note("leftovers: found " + l.found.files() + " files, " + l.found.bytes() + " B; deleted " + gone.files() + ", " + gone.bytes() + " B; by kind "
                 + java.util.Arrays.toString(gone.files) + (gone.kept.isEmpty() ? "" : "; left alone, own files inside: " + gone.kept));

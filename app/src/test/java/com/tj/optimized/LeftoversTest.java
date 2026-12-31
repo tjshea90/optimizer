@@ -97,6 +97,18 @@ public class LeftoversTest {
     }
 
     @Test
+    public void moreKindsOfOwnFilesKeepARemovedAppsFolder() throws IOException {
+        for (String end : new String[] {"tif", "tiff", "avif", "mpg", "mpeg", "wmv", "flv", "wma", "cbz", "cbr", "azw3", "djvu", "fb2", "iso", "torrent"}) {
+            File own = file("Android/data/com.gone/files/x." + end, 500, 30 * Leftovers.DAY);
+            age("Android/data/com.gone", 30 * Leftovers.DAY);
+            Leftovers.Sum s = clean(false);
+            assertTrue(end, own.exists());
+            assertEquals(end, Arrays.asList("com.gone"), s.kept);
+            assertTrue(own.delete());
+        }
+    }
+
+    @Test
     public void aFolderInUseStays() throws IOException {
         File f = file("Android/data/com.gone/files/engine.bin", 500, Leftovers.HOUR);
         clean(false);
@@ -259,6 +271,17 @@ public class LeftoversTest {
     }
 
     @Test
+    public void theSearchSaysWhatItCouldNotLookAt() throws IOException {
+        File outside = Files.createTempDirectory("outside").toFile();
+        // At the top of the storage only the walk for loose files comes by, so the link is met once.
+        Files.createSymbolicLink(new File(folder.getRoot(), "link").toPath(), outside.toPath());
+        Leftovers l = finder().search(true);
+        assertEquals(1, l.unseen);
+        assertTrue(l.looked > 0);
+        assertFalse(l.tooMany);
+    }
+
+    @Test
     public void aStoppedSearchDeletesNothing() throws IOException {
         File a = file("Download/a.tmp", 50, 8 * Leftovers.DAY);
         Leftovers l = finder();
@@ -266,6 +289,7 @@ public class LeftoversTest {
         Leftovers.Sum gone = l.search(true).delete(null);
         assertEquals(0, gone.files());
         assertTrue(gone.cut);
+        assertFalse("stopped is not the same as too many", l.tooMany);
         assertTrue(a.exists());
     }
 

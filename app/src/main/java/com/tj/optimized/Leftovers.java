@@ -39,7 +39,8 @@ final class Leftovers {
     static final int KINDS = 6;
 
     static final long HOUR = 3_600_000L, DAY = 24 * HOUR;
-    private static final int MAX_ENTRIES = 300_000, MAX_DEPTH = 24;
+    static final int MAX_ENTRIES = 300_000;
+    private static final int MAX_DEPTH = 24;
 
     /** What only the tablet knows. */
     interface World {
@@ -102,13 +103,20 @@ final class Leftovers {
     private static final Set<String> PERSONAL = new HashSet<>(Arrays.asList("jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "dng",
             "mp4", "mkv", "webm", "mov", "avi", "3gp", "m4v", "ts", "mp3", "m4a", "aac", "ogg", "opus", "flac", "wav", "amr", "mid", "pdf",
             "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "txt", "rtf", "csv", "md", "epub", "mobi", "zip", "7z", "rar", "tar",
-            "gz", "apk", "apks", "xapk", "vcf", "ics", "kdbx", "key", "pem", "bak", "backup", "json", "html"));
+            "gz", "apk", "apks", "xapk", "vcf", "ics", "kdbx", "key", "pem", "bak", "backup", "json", "html",
+            "tif", "tiff", "avif", "mpg", "mpeg", "wmv", "flv", "wma", "cbz", "cbr", "azw3", "djvu", "fb2", "iso", "torrent"));
 
     private final File root;
     private final World world;
     private final long now;
     final List<Item> items = new ArrayList<>();
     final Sum found = new Sum();
+    /** Files and folders the search came to; a place it walks twice counts twice. */
+    int looked;
+    /** Those it could not see into or would not follow: an error, too deep, or a link. */
+    int unseen;
+    /** One walk reached {@link #MAX_ENTRIES} and left the rest of that place alone. */
+    boolean tooMany;
     /** Set from another thread to end a search early; what it found until then stands. */
     volatile boolean stop;
 
@@ -239,7 +247,9 @@ final class Leftovers {
     }
 
     private void installers() {
-        walk(new File(root, "Download"), null, (f, a) -> {
+        File dir = new File(root, "Download");
+        if (!isDir(dir)) return;        // a folder that is not there is not one that could not be looked at
+        walk(dir, null, (f, a) -> {
             long changed = a.lastModifiedTime().toMillis();
             if (ending(f).equals("apk") && changed < now - HOUR && world.usedUp(f)) found(f, INSTALLERS, a.size(), changed);
         });
@@ -312,6 +322,7 @@ final class Leftovers {
             Files.walkFileTree(dir.toPath(), new HashSet<>(), MAX_DEPTH, new SimpleFileVisitor<Path>() {
                 @Override
                 public FileVisitResult preVisitDirectory(Path d, BasicFileAttributes a) {
+                    looked++;
                     newestFolder = Math.max(newestFolder, a.lastModifiedTime().toMillis());
                     if (++seen[0] > MAX_ENTRIES || stop) return end();
                     return skip != null && skip.contains(d.toFile()) ? FileVisitResult.SKIP_SUBTREE : FileVisitResult.CONTINUE;
@@ -319,24 +330,31 @@ final class Leftovers {
 
                 @Override
                 public FileVisitResult visitFile(Path f, BasicFileAttributes a) {
+                    looked++;
                     if (++seen[0] > MAX_ENTRIES || stop) return end();
                     if (a.isRegularFile()) each.file(f.toFile(), a);
-                    else whole[0] = false;      // a folder too deep, or a link
+                    else {                      // a folder too deep, or a link
+                        whole[0] = false;
+                        unseen++;
+                    }
                     return FileVisitResult.CONTINUE;
                 }
 
                 @Override
                 public FileVisitResult visitFileFailed(Path f, IOException e) {
                     whole[0] = false;
+                    unseen++;
                     return FileVisitResult.CONTINUE;
                 }
 
                 private FileVisitResult end() {
                     whole[0] = false;
+                    if (!stop) tooMany = true;
                     return FileVisitResult.TERMINATE;
                 }
             });
         } catch (IOException | SecurityException e) {
+            unseen++;
             return false;
         }
         return whole[0];

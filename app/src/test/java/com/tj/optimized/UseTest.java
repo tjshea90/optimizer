@@ -34,6 +34,15 @@ public class UseTest {
     }
 
     @Test
+    public void forgottenAfterSixtyDays() {
+        assertTrue(use(NOW - 60 * DAY, 0, 0).forgotten(NOW, NOW - 90 * DAY));
+        assertFalse(use(NOW - 59 * DAY, 0, 0).forgotten(NOW, NOW - 90 * DAY));
+        assertTrue("never opened", use(0, 0, 0).forgotten(NOW, NOW - 61 * DAY));
+        assertFalse("installed yesterday", use(0, 0, 0).forgotten(NOW, NOW - DAY));
+        assertFalse("removed this moment", use(0, 0, 0).forgotten(NOW, Long.MAX_VALUE));
+    }
+
+    @Test
     public void daysAreCountedByTheCalendar() {
         TimeZone was = TimeZone.getDefault();
         try {

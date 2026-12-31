@@ -72,6 +72,11 @@ final class Use {
         return now - Math.max(opened, installed) >= WEEK_MS && (background >= 10 * 60_000 || bytes >= 1_000_000);
     }
 
+    /** Not opened for two months, nor installed since. */
+    boolean forgotten(long now, long installed) {
+        return now - Math.max(opened, installed) >= 60 * DAY_MS;
+    }
+
     /** 0 today, 1 yesterday, and so on, by the calendar of the tablet; -1 when nobody knows. */
     static int daysAgo(long then, long now) {
         if (then <= 0 || then > now) return then <= 0 ? -1 : 0;

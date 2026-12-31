@@ -61,6 +61,9 @@ The research behind it, with sources: `docs/RESEARCH.md`.
 12. **The Clipboard box says only what is known.** Nobody can look into another app's copies, so Swoop is asked and has to answer: an older Swoop is named ("Update
    Swoop"), and so is silence. No copied text ever goes from one app to the other. A blank clip, never `clearPrimaryClip()` alone: Brave and old web pages would go on
    pasting what they remember. `docs/CLIPBOARD.md` has the reasons and what no app can reach.
+13. **What only the owner can decide is named in the report, never deleted**: the ten biggest files of 50 MB or more (and downloads of 1 MB or more that were never finished, after 30 days),
+   and up to ten apps of 50 MB or more that were not opened for 60 days (`Leftovers.big`, `Apps.idle`). None of it is ticked, counted as freed or shown elsewhere. The files are
+   those the search passes anyway; the apps are looked up beside the tuning, which does not wait for them, and that ends when the owner leaves.
 
 ## Decisions
 

@@ -1,15 +1,16 @@
 # A commit on a claude/... branch that changes this file starts the lab with these parts. Comma: same emulator. New line or space: another one.
-swoop
-swoopodd
-swoopcostme
-browsersbar
-browsersbar2
-browserspaste
-browsers
 look,setup
 clean,own
-leave,update
+leave
 odd
 slow,idle
 launcher
-# 37
+named,update
+tune
+tunestop
+tuneagain
+tunefull
+swoop
+swoopcostme
+browsers,browserspaste
+# 38

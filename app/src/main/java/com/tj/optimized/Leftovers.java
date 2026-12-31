@@ -106,11 +106,18 @@ final class Leftovers {
             "gz", "apk", "apks", "xapk", "vcf", "ics", "kdbx", "key", "pem", "bak", "backup", "json", "html",
             "tif", "tiff", "avif", "mpg", "mpeg", "wmv", "flv", "wma", "cbz", "cbr", "azw3", "djvu", "fb2", "iso", "torrent"));
 
+    /** From here on a file is worth naming; a download that was never finished already from {@link #PART} on, when it is a month old. */
+    static final long BIG = 50L << 20, PART = 1L << 20;
+    private static final int NAMED = 10;
+    private static final Set<String> PARTS = new HashSet<>(Arrays.asList("crdownload", "part", "partial", "opdownload"));
+
     private final File root;
     private final World world;
     private final long now;
     final List<Item> items = new ArrayList<>();
     final Sum found = new Sum();
+    /** Files of the owner that take much room, the biggest first: named in the report, never deleted, never counted. */
+    final List<Item> big = new ArrayList<>();
     /** Files and folders the search came to; a place it walks twice counts twice. */
     int looked;
     /** Those it could not see into or would not follow: an error, too deep, or a link. */
@@ -229,7 +236,7 @@ final class Leftovers {
         }
     }
 
-    /** Everything outside Android/ and the logs: old temp files, and what Windows and macOS left. */
+    /** Everything outside Android/ and the logs: old temp files, what Windows and macOS left, and the owner's biggest files, only to name them. */
     private void loose() {
         Set<File> skip = new HashSet<>(logFolders());
         skip.add(new File(root, "Android"));
@@ -239,7 +246,21 @@ final class Leftovers {
             String end = ending(f);
             if ((end.equals("tmp") || end.equals("temp")) && changed < now - 7 * DAY) found(f, TEMP, a.size(), changed);
             else if (isTrace(name) && changed < now - HOUR) found(f, TRACES, a.size(), changed);
+            else big(f, end, a.size(), changed);
         });
+    }
+
+    private void big(File f, String end, long bytes, long changed) {
+        boolean worth = bytes >= BIG || bytes >= PART && PARTS.contains(end) && changed < now - 30 * DAY;
+        if (!worth || big.size() == NAMED && bytes <= big.get(NAMED - 1).bytes) return;
+        big.add(new Item(f, -1, bytes, changed, null));
+        big.sort((x, y) -> Long.compare(y.bytes, x.bytes));
+        if (big.size() > NAMED) big.remove(NAMED);
+    }
+
+    /** Does its name say that a browser never finished this download? */
+    static boolean isPart(File f) {
+        return PARTS.contains(ending(f));
     }
 
     static boolean isTrace(String name) {

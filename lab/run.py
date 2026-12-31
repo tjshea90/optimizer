@@ -163,18 +163,18 @@ def fill(p, mb=6):
 
 def rubbish():
     """Leftovers of every kind, and beside them things that only look like it."""
-    sh('''cd /sdcard; rm -rf Android/data/com.gone.app Android/data/com.gone.music mtklog Pictures/.thumbnails Download/* Documents/*
-mkdir -p Android/data/com.gone.app/files Android/data/com.gone.music/files mtklog/mobilelog Pictures/.thumbnails Download Documents DCIM/Camera
-for f in Android/data/com.gone.app/files/engine.bin mtklog/mobilelog/main_log Download/old.tmp Documents/Thumbs.db Pictures/.thumbnails/999999.jpg; do head -c 400000 /dev/urandom > $f; done
-for f in Android/data/com.gone.music/files/song.mp3 mtklog/mobilelog/new_log Download/young.tmp Download/book.pdf DCIM/Camera/a.jpg Documents/letter.odt; do head -c 300000 /dev/urandom > $f; done
-touch -d '2026-11-01 10:00' Android/data/com.gone.app/files/engine.bin Android/data/com.gone.music/files/song.mp3 mtklog/mobilelog/main_log Download/old.tmp Documents/Thumbs.db Download/book.pdf
+    sh('''cd /sdcard; rm -rf Android/data/com.gone.app Android/data/com.gone.music mtklog debuglogger Pictures/.thumbnails Download/* Documents/*
+mkdir -p Android/data/com.gone.app/files Android/data/com.gone.music/files mtklog/mobilelog debuglogger/mobilelog/APLog_1 Pictures/.thumbnails Download Documents DCIM/Camera
+for f in Android/data/com.gone.app/files/engine.bin mtklog/mobilelog/main_log debuglogger/mobilelog/APLog_1/main_log Download/old.tmp Documents/Thumbs.db Pictures/.thumbnails/999999.jpg; do head -c 400000 /dev/urandom > $f; done
+for f in Android/data/com.gone.music/files/song.mp3 mtklog/mobilelog/new_log debuglogger/mobilelog/APLog_1/new_log debuglogger/settings Download/young.tmp Download/book.pdf DCIM/Camera/a.jpg Documents/letter.odt; do head -c 300000 /dev/urandom > $f; done
+touch -d '2026-11-01 10:00' Android/data/com.gone.app/files/engine.bin Android/data/com.gone.music/files/song.mp3 mtklog/mobilelog/main_log debuglogger/mobilelog/APLog_1/main_log debuglogger/settings Download/old.tmp Documents/Thumbs.db Download/book.pdf
 touch -d '2026-11-01 10:00' Android/data/com.gone.app/files Android/data/com.gone.app Android/data/com.gone.music/files Android/data/com.gone.music''')
     sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/DCIM/Camera/a.jpg')
     # Android's clock can be ahead of or behind the dates above; what counts is only that they are weeks old.
 
 
-GONE = ['Android/data/com.gone.app', 'mtklog/mobilelog/main_log', 'Download/old.tmp', 'Documents/Thumbs.db', 'Pictures/.thumbnails/999999.jpg']
-KEPT = ['Android/data/com.gone.music/files/song.mp3', 'mtklog/mobilelog/new_log', 'Download/young.tmp', 'Download/book.pdf', 'DCIM/Camera/a.jpg', 'Documents/letter.odt']
+GONE = ['Android/data/com.gone.app', 'mtklog/mobilelog/main_log', 'debuglogger/mobilelog/APLog_1/main_log', 'Download/old.tmp', 'Documents/Thumbs.db', 'Pictures/.thumbnails/999999.jpg']
+KEPT = ['Android/data/com.gone.music/files/song.mp3', 'mtklog/mobilelog/new_log', 'debuglogger/mobilelog/APLog_1/new_log', 'debuglogger/settings', 'Download/young.tmp', 'Download/book.pdf', 'DCIM/Camera/a.jpg', 'Documents/letter.odt']
 
 
 def there(f):
@@ -349,6 +349,7 @@ def part_clean():
     rubbish()
     data = {p: files(p, False) for p in (ONE, TWO, THREE)}
     cache3 = files(THREE, True)
+    sh('mkdir -p /sdcard/Movies; dd if=/dev/zero of=/sdcard/Movies/big.bin bs=1M count=60 2>/dev/null')
     before = {p: len(files(p, True)) for p in (ONE, TWO, THREE)}
     say(f'      cache files before: {before}; kept files: {[len(d) for d in data.values()]}')
     check('there is something to paste first', (paste() or ('', '', ''))[2] == 'secret123')
@@ -370,6 +371,10 @@ def part_clean():
         check(f'gone: {f}', not there(f))
     for f in KEPT:
         check(f'kept: {f}', there(f))
+    named = [l.strip()[10:] for l in r.splitlines() if 'big' in l or 'looked at' in l]
+    check('the biggest file is named, and still there', any('Movies/big.bin, ' in l for l in named) and there('Movies/big.bin'), str(named))
+    check('the report says how much was looked at', bool(re.search(r'leftovers: looked at \d+ entries in \d+ ms', r)))
+    sh('rm -f /sdcard/Movies/big.bin')
     check('the cover is gone', not covered())
     check('Optimized is in front again', APP + '/' in front(), front())
     c = paste()
@@ -1208,6 +1213,68 @@ def part_update():
     r = clean('update-1-after')
     check('a cleanup works', 'all visited' in r and not files(ONE, True) and stopped(TWO))
     shot('update-1-after')
+
+
+def much(p, mb=60):
+    """Data of this size, as if the app had written it, without ever opening it."""
+    d = f'/data/data/{p}'
+    sh(f'mkdir -p {d}/files; dd if=/dev/zero of={d}/files/much bs=1M count={mb} 2>/dev/null; chown -R $(stat -c %u:%g {d}) {d}/files; restorecon -R {d}/files; sync')
+
+
+def part_named():
+    """Night mode leaves the result alone, the list of apps fills after a quick tap, and the report names large apps nobody opens. The first two on the
+    version that is out as well, to see that they show the difference. The first part of its emulator: no test app may have been opened before."""
+    apks = (('out', '/tmp/out-now/' + os.listdir('/tmp/out-now')[0]), ('new', '/tmp/apks/optimized.apk'))
+    for which, apk in apks:
+        adb('uninstall', APP)
+        say(f'      {which}: ' + adb('install', apk).strip()[-60:])
+        choose()
+        allow()
+        open_app()
+        clean(f'named-{which}-night')
+        time.sleep(1.5)
+        kept = []
+        was = ui()
+        say('      the result: ' + ' | '.join(x for x in re.findall(r'text="([^"]+)"', was)[:6]))
+        for on in ('yes', 'no'):
+            sh(f'cmd uimode night {on}'); time.sleep(3)
+            kept.append(re.findall(r'text="([^"]+)"', ui())[:2] == re.findall(r'text="([^"]+)"', was)[:2])
+        shot(f'named-{which}-night')
+        if which == 'new':
+            check('the result stays when night mode comes and goes', all(kept), str(kept))
+        else:
+            say(f'      {which}: the result stays: {kept}')
+        sh(f'am start -W -f 0x10008000 -n {APP}/.AppsActivity --ei tab 0'); time.sleep(3)
+        at = find('Tune')
+        lists = []
+        p = busy(8)
+        for d in (0, .3, .6, .9, 1.2, 1.6):
+            sh(f'am start -W -n {APP}/.AppsActivity -f 0x10008000 --ei tab 0; sleep 2; input keyevent HOME; sleep 2; '
+               f'(sleep {d}; input tap {at[0]} {at[1]}) & am start -n {APP}/.AppsActivity -f 0x30000000; wait')
+            time.sleep(7)
+            x = ui()
+            lists.append('Lab One' in x if 'Android prepares the parts' in x else None)      # None: the tap came too early to count
+            if lists[-1] is False:
+                shot(f'named-{which}-list-{d}')
+        calm(p)
+        if which == 'new':
+            check('the list is there however quick the tap', False not in lists and True in lists, str(lists))
+        else:
+            say(f'      {which}: the list is there: {lists}')
+    for p in (ONE, TWO, THREE):
+        much(p)
+    sh('settings put global auto_time 0; date @$(($(date +%s) + 70 * 86400))')
+    say('      the clock of the emulator: ' + sh('date').strip())
+    sh(f'am start -W -n {TWO}/{APP}.lab.Screen'); time.sleep(3)
+    open_app()
+    clean('named-idle')
+    r = until(lambda: (lambda x: x if 'big apps' in x else None)(saved('report', 'text')), 20, .5) or ''
+    open(f'{OUT}/report-named-idle.txt', 'w').write(r)
+    say('      ' + '\n      '.join(l for l in r.splitlines() if 'over after' in l or 'big' in l or 'opened' in l))
+    check('a large app that nobody opened is named', bool(re.search(r'Lab One, \d+ MB, never opened', r)))
+    check('one opened today is not, nor one with an accessibility service', 'Lab Two' not in r and 'Lab Three' not in r)
+    check('nothing was done to it', sh(f'stat -c %s /data/data/{ONE}/files/much').strip() == str(60 << 20) and '1 apps' not in r and 'apps: 0 to visit' in r)
+    sh(f'rm -f /data/data/{ONE}/files/much /data/data/{TWO}/files/much /data/data/{THREE}/files/much; date @{int(time.time())}')
 
 
 def part_hints():

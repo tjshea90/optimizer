@@ -209,11 +209,54 @@ final class Run {
         Leftovers.Sum gone = Tablet.delete(c, l);
         note("leftovers: found " + l.found.files() + " files, " + l.found.bytes() + " B; deleted " + gone.files() + ", " + gone.bytes() + " B; by kind "
                 + java.util.Arrays.toString(gone.files) + (gone.kept.isEmpty() ? "" : "; left alone, own files inside: " + gone.kept));
+        nameBigFiles(l);
         MAIN.post(() -> {
             files = gone;
             tell();
             finishIfDone();
         });
+    }
+
+    /** The search came by them anyway. Only the owner can decide about them. */
+    private void nameBigFiles(Leftovers l) {
+        List<Leftovers.Item> there = new ArrayList<>();
+        for (Leftovers.Item i : l.big) if (i.file.exists()) there.add(i);       // a used installer has just gone
+        note(there.isEmpty() ? "big files: none found" : "big files, nothing was done to them, only you can decide:");
+        int root = android.os.Environment.getExternalStorageDirectory().getPath().length() + 1;
+        for (Leftovers.Item i : there) {
+            note("  " + (Leftovers.isPart(i.file) ? "unfinished download: " : "") + i.file.getPath().substring(root) + ", " + Look.size(c, i.bytes) + ", from " + day(i.changed));
+        }
+    }
+
+    private static String day(long at) {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date(at));
+    }
+
+    /**
+     * After the result, beside the tuning so that neither waits for the other: large apps nobody opens are named in the report, nothing more. It ends
+     * early like the tuning, when the owner presses Stop, starts another cleanup or leaves.
+     */
+    private void nameIdleApps(long mine) {
+        try {
+            List<Apps.App> idle = Apps.idle(c, () -> tuneStopped);
+            String cut = tuneStopped ? " (not all were looked at)" : "";
+            if (idle == null) note("big apps you do not open: not known, " + (Apps.canMeasure(c) ? "Android did not answer" : "no Usage access"));
+            else note(idle.isEmpty() ? "big apps you do not open: none found" + cut : "big apps not opened for 60 days or more, nothing was done to them, only you can decide:" + cut);
+            if (idle != null) for (Apps.App a : idle) {
+                note("  " + a.label + ", " + Look.size(c, a.size) + ", " + (a.use.opened > 0 ? "last opened " + day(a.use.opened) : "never opened as far as Android remembers")
+                        + (a.use.background >= Use.SOME_MS ? ", but busy in the background this week" : ""));
+            }
+        } catch (RuntimeException e) {      // only a hint: never worth a crash
+            note("big apps you do not open: " + e);
+        }
+        saveReport(new Choice(c), mine);
+    }
+
+    /** What was noted after the result goes into the saved report too, unless a later cleanup has its own by now. */
+    private void saveReport(Choice choice, long mine) {
+        synchronized (log) {        // two threads save: the later one must have the longer text
+            if (choice.lastAt() == mine) choice.setReport(log.toString());
+        }
     }
 
     /** What there is to do in Settings. An app that is asleep already, or whose cache is empty, is not visited at all. */
@@ -312,7 +355,10 @@ final class Run {
         long now = System.currentTimeMillis();
         new Choice(c).setLast(now, freed(), exact(), report);
         tell();
-        if (ended == ALL && !stopAsked && MainActivity.isFront()) thread("tune", () -> tune(now));
+        if (ended == ALL && !stopAsked && MainActivity.isFront()) {
+            thread("tune", () -> tune(now));
+            thread("idle", () -> nameIdleApps(now));
+        }
     }
 
     /**
@@ -341,11 +387,7 @@ final class Run {
         if (!roomy) note("tune: less than 1 GB is free");
         int all = done;
         boolean room = roomy;
-        String report;
-        synchronized (log) {
-            report = log.toString();
-        }
-        if (choice.lastAt() == mine) choice.setReport(report);
+        saveReport(choice, mine);
         MAIN.post(() -> {
             noRoom = !room;
             tuning(null, apps.size(), apps.size(), all);

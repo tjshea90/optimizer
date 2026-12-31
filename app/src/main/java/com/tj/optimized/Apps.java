@@ -27,12 +27,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 /** The apps on the tablet: which there are, how big their caches are, which are asleep, which must stay awake. Off the main thread. */
 final class Apps {
     /** Below this a cache is only its own empty folders. A visit to its page would cost seconds and free nothing. */
     static final long EMPTY = 96 * 1024;
     static final long UNKNOWN = -1;
+    /** From here on an app that nobody opens is worth naming. */
+    static final long LARGE = 50L << 20;
 
     /** What the owner should know before putting this one to sleep. */
     static final int NO_WARNING = 0, WARN_VPN = 1, WARN_ALARM = 2;
@@ -53,6 +56,8 @@ final class Apps {
         Use use;
         /** Busy in the background, though it was not opened for a week. */
         boolean unused;
+        /** The app and its data in bytes. Only filled by {@link #idle}. */
+        long size;
     }
 
     private Apps() {}
@@ -190,6 +195,34 @@ final class Apps {
         return out;
     }
 
+    /**
+     * The large apps that their owner has not opened for two months, the biggest first, ten at most: named in the report, never touched.
+     *
+     * @param stop asked before each app; true ends it early.
+     * @return null when Android does not tell enough about the use of the apps.
+     */
+    static List<App> idle(Context c, BooleanSupplier stop) {
+        Map<String, Use> uses = Use.all(c);
+        if (uses == null || uses.isEmpty()) return null;
+        Keep.Facts facts = facts(c);
+        if (facts.unknown) return null;
+        PackageManager pm = c.getPackageManager();
+        long now = System.currentTimeMillis();
+        List<App> out = new ArrayList<>();
+        for (ApplicationInfo i : pm.getInstalledApplications(0)) {
+            if (stop.getAsBoolean()) break;
+            if ((i.flags & ApplicationInfo.FLAG_SYSTEM) != 0 || i.packageName.equals(facts.self)) continue;
+            Use u = uses.getOrDefault(i.packageName, new Use());
+            if (!u.forgotten(now, firstInstalled(c, i.packageName))) continue;
+            App a = app(pm, i, facts);
+            if (a.keep != Keep.FREE || (a.size = size(c, i)) < LARGE) continue;     // its size comes last: that is the slow question
+            a.use = u;
+            out.add(a);
+        }
+        out.sort((x, y) -> Long.compare(y.size, x.size));
+        return out.size() > 10 ? out.subList(0, 10) : out;
+    }
+
     private static Set<String> services(PackageManager pm, Intent i) {
         Set<String> s = new HashSet<>();
         for (ResolveInfo r : pm.queryIntentServices(i, 0)) s.add(r.serviceInfo.packageName);
@@ -244,11 +277,21 @@ final class Apps {
 
     /** The app's cache in bytes as Android counts it, or {@link #UNKNOWN}. */
     static long cache(Context c, ApplicationInfo i) {
+        StorageStats s = stats(c, i);
+        return s == null ? UNKNOWN : s.getCacheBytes();
+    }
+
+    /** The app and its data in bytes, or {@link #UNKNOWN}. Android counts the cache as a part of the data. */
+    private static long size(Context c, ApplicationInfo i) {
+        StorageStats s = stats(c, i);
+        return s == null ? UNKNOWN : s.getAppBytes() + s.getDataBytes();
+    }
+
+    private static StorageStats stats(Context c, ApplicationInfo i) {
         try {
-            StorageStats s = c.getSystemService(StorageStatsManager.class).queryStatsForPackage(i.storageUuid, i.packageName, Process.myUserHandle());
-            return s.getCacheBytes();
+            return c.getSystemService(StorageStatsManager.class).queryStatsForPackage(i.storageUuid, i.packageName, Process.myUserHandle());
         } catch (Exception e) {     // not allowed, or the app has gone this moment
-            return UNKNOWN;
+            return null;
         }
     }
 }

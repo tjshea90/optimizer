@@ -293,6 +293,45 @@ public class LeftoversTest {
         assertTrue(a.exists());
     }
 
+    /** A file that says it is this big but takes no room here. */
+    private File hollow(String path, long bytes, long age) throws IOException {
+        File f = file(path, 0, 0);
+        try (java.io.RandomAccessFile r = new java.io.RandomAccessFile(f, "rw")) {
+            r.setLength(bytes);
+        }
+        f.setLastModified(NOW - age);
+        return f;
+    }
+
+    @Test
+    public void bigFilesAreNamedAndStay() throws IOException {
+        File[] films = new File[12];
+        for (int k = 0; k < 12; k++) films[(k * 5) % 12] = hollow("Movies/" + k + ".mkv", Leftovers.BIG + (k * 5) % 12, 400 * Leftovers.DAY);
+        hollow("Android/data/com.here/files/big.bin", Leftovers.BIG * 9, 400 * Leftovers.DAY);
+        Leftovers l = finder().search(false);
+        assertEquals(10, l.big.size());
+        for (int k = 0; k < 10; k++) assertEquals(films[11 - k], l.big.get(k).file);
+        assertEquals("not counted", 0, l.found.files());
+        assertEquals(0, l.delete(null).files());
+        for (File f : films) assertTrue(f.exists());
+    }
+
+    @Test
+    public void oldUnfinishedDownloadsAreNamedAndStay() throws IOException {
+        File old = hollow("Download/film.mkv.crdownload", 2 << 20, 40 * Leftovers.DAY);
+        hollow("Download/new.crdownload", 2 << 20, 5 * Leftovers.DAY);
+        hollow("Download/small.part", 1_000, 40 * Leftovers.DAY);
+        hollow("Download/book.pdf", 2 << 20, 40 * Leftovers.DAY);
+        File tmp = hollow("Download/big.tmp", Leftovers.BIG, 40 * Leftovers.DAY);
+        Leftovers l = finder().search(false);
+        assertEquals(1, l.big.size());
+        assertEquals(old, l.big.get(0).file);
+        assertTrue(Leftovers.isPart(old));
+        l.delete(null);
+        assertTrue(old.exists());
+        assertFalse("a temp file goes as ever, and is not named", tmp.exists());
+    }
+
     @Test
     public void numbers() {
         assertEquals(123, Leftovers.number("123.jpg"));

@@ -36,6 +36,10 @@ and the owner's own app repositories. `[tablet]` = seen in a report from the rea
 - On an uninstall Android deletes `Android/data/<app>`, `Android/media/<app>` and `Android/obb/<app>` [source: installd destroyAppData]. A folder there without its app is what that step would have removed.
 - MediaProvider's nightly job deletes thumbnails in `{Music,Movies,Pictures}/.thumbnails` whose number no longer names a media file [source: pruneThumbnails], and Android 10's first start deletes `DCIM/.thumbnails/.thumbdata*` for good, because nothing reads them since Android 9 [source: deleteLegacyThumbnailData].
 - MediaTek's loggers write to `/sdcard/mtklog` (`mobilelog`, `mdlog`, `netlog`, `aee_exp` = crash dumps); a public boot log of an MTK device shows its crash engine working in `/sdcard/mtklog/aee_exp`.
+- With Android 10 MediaTek's logger became DebugLoggerUI (`com.debug.loggerui`, which is on this tablet: `TABLET_SPEC.md`, section 11). On Android 10 it writes to `/sdcard/debuglogger`,
+  from Android 11 on to `/data/debuglogger` [developers' posts, blog.csdn.net 115798180, 116330274, 105617747; MediaTek's own source is not public]. Named there as log folders: `mobilelog`, `mdlog1`, `gpsdbglog`;
+  `netlog` is the network log of the same logger (cpu52.com/archives/61.html). Its settings are not in there as far as those posts say, but nobody lists the whole folder, so only these four are cleaned.
+  Not seen on the tablet itself: whether the folder exists.
 - `.tmp` on shared storage: the owner's apps (YT Lite `.ytlite-*.tmp`) and most others write a new file under a `.tmp` name and rename it when it is complete, so an old one is a save that was cut off. YT Lite itself treats old ones as leftovers.
 
 ## Reaching the pages quickly and quietly

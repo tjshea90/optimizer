@@ -8,7 +8,7 @@ One button. The owner's six points, and what each really does on Android 10:
 | 2 Sleep for chosen apps | On the same page "Force stop" and its OK. The app does nothing until it is opened again | `Presser`, `Visit`, `Keep` |
 | 3 Clipboard | At the start and again at the end: a blank clip takes the place of the last copy, and an order to the Swoop keyboard to erase every copy it keeps, pinned ones too. Says "Emptied" only when Android's clipboard is empty and Swoop has answered that nothing is left (1.2) | `Clip`, `Run` |
 | 4 Kestrel and Brave | The same "Clear cache", ticked from the start. Cookies, history, logins and tabs lie outside the cache | `Keep.isBrowserToClear` |
-| 5 Temp files | `.tmp`/`.temp` files nobody wrote to for a week, MediaTek's debug logs older than a day | `Leftovers` |
+| 5 Temp files | `.tmp`/`.temp` files nobody wrote to for a week, MediaTek's debug logs older than a day (`mtklog`, and `mobilelog`, `mdlog…`, `netlog`, `gpsdbglog` in `debuglogger`) | `Leftovers` |
 | 6 Other waste | Folders of removed apps, previews of deleted pictures, folder notes of Windows and macOS, and (off until switched on) used installers | `Leftovers` |
 
 Since version 1.1 (chosen by the owner on 2026-12-29 from the speed research):
@@ -45,6 +45,7 @@ The research behind it, with sources: `docs/RESEARCH.md`.
 5. **Other entries of the accessibility list are never touched.** The own entry is appended (`Access.switchOn`) and taken out by Android itself
    (`disableSelf`).
 6. **Files: only what is on the list above**, never through a link, each one checked again (size, time) right before it is deleted.
+   The app of a removed app's folder is asked for again right before its files go: it can have been installed since.
    `Android/media` is never touched. A folder of a removed app that may hold the owner's own files is left alone and named in Settings.
 7. **Every deletion rule has a test** in `LeftoversTest`, with the things that only look like rubbish beside it.
 

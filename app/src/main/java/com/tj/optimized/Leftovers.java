@@ -10,9 +10,11 @@ import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -26,7 +28,7 @@ final class Leftovers {
     static final int REMOVED = 0;
     /** Thumbnails of pictures, films and songs that are gone. The same rule as Android's own nightly job. */
     static final int THUMBS = 1;
-    /** MediaTek's debug and crash logs in /sdcard/mtklog, a day old or more. */
+    /** MediaTek's debug and crash logs in /sdcard/mtklog and the log folders of /sdcard/debuglogger, a day old or more. */
     static final int LOGS = 2;
     /** .tmp and .temp files that nobody has written to for a week: saves that were cut off. */
     static final int TEMP = 3;
@@ -56,12 +58,15 @@ final class Leftovers {
         final File file;
         final int kind;
         final long bytes, changed;
+        /** The removed app whose folder it lies in, or null. */
+        final String app;
 
-        Item(File file, int kind, long bytes, long changed) {
+        Item(File file, int kind, long bytes, long changed, String app) {
             this.file = file;
             this.kind = kind;
             this.bytes = bytes;
             this.changed = changed;
+            this.app = app;
         }
     }
 
@@ -126,7 +131,7 @@ final class Leftovers {
     }
 
     private void found(File f, int kind, long bytes, long changed) {
-        Item i = new Item(f, kind, bytes, changed);
+        Item i = new Item(f, kind, bytes, changed, null);
         items.add(i);
         found.add(i);
     }
@@ -140,11 +145,11 @@ final class Leftovers {
             List<Item> in = new ArrayList<>();
             boolean[] own = {false};
             boolean whole = walk(d, null, (f, a) -> {
-                in.add(new Item(f, REMOVED, a.size(), a.lastModifiedTime().toMillis()));
+                in.add(new Item(f, REMOVED, a.size(), a.lastModifiedTime().toMillis(), name));
                 if (a.size() > 0 && PERSONAL.contains(ending(f)) && !inCache(d, f)) own[0] = true;
             });
             if (!whole) continue;
-            long newest = d.lastModified();
+            long newest = Math.max(d.lastModified(), newestFolder);
             for (Item i : in) newest = Math.max(newest, i.changed);
             if (newest > now - DAY) continue;                   // something is using it, or an app is just being put there
             if (own[0]) {
@@ -155,7 +160,7 @@ final class Leftovers {
                 items.add(i);
                 found.add(i);
             }
-            items.add(new Item(d, REMOVED, 0, -1));             // the empty folders go last
+            items.add(new Item(d, REMOVED, 0, -1, name));             // the empty folders go last
         }
     }
 
@@ -164,19 +169,18 @@ final class Leftovers {
     }
 
     private void thumbnails() {
+        // The lists of files first, the list of media after them: a thumbnail made meanwhile can't look like one without a picture.
+        List<File> numbered = new ArrayList<>();
         for (String place : new String[] {"Music", "Movies", "Pictures"}) {
-            File dir = new File(new File(root, place), ".thumbnails");
-            // The list of files first, the list of media after it: a thumbnail made meanwhile can't look like one without a picture.
-            File[] files = dir.listFiles();
-            if (stop || files == null || files.length == 0) continue;
-            long[] ids = world.mediaIds();
-            if (ids == null || ids.length == 0) return;
-            for (File f : files) {
-                long id = number(f.getName());
-                if (id < 0 || Arrays.binarySearch(ids, id) >= 0) continue;
-                BasicFileAttributes a = file(f);
-                if (a != null) found(f, THUMBS, a.size(), a.lastModifiedTime().toMillis());
-            }
+            File[] in = new File(new File(root, place), ".thumbnails").listFiles();
+            if (in != null) for (File f : in) if (number(f.getName()) >= 0) numbered.add(f);
+        }
+        if (stop) return;
+        long[] ids = numbered.isEmpty() ? null : world.mediaIds();      // all media there are: asked for once, and only when it matters
+        if (ids != null && ids.length > 0) for (File f : numbered) {
+            if (Arrays.binarySearch(ids, number(f.getName())) >= 0) continue;
+            BasicFileAttributes a = file(f);
+            if (a != null) found(f, THUMBS, a.size(), a.lastModifiedTime().toMillis());
         }
         File[] old = new File(root, "DCIM/.thumbnails").listFiles();
         if (old != null) for (File f : old) {
@@ -194,18 +198,33 @@ final class Leftovers {
         return Long.parseLong(n);
     }
 
+    /** The folders in /sdcard/debuglogger that are known to hold nothing but logs. Whatever else may lie there is left alone. */
+    private static final Pattern NEWER_LOGS = Pattern.compile("mobilelog|mdlog[0-9]*|netlog|gpsdbglog");
+
+    /** "mtklog" belongs to MediaTek's older logger, "debuglogger" to the one that took its place with Android 10. */
+    private List<File> logFolders() {
+        List<File> out = new ArrayList<>();
+        out.add(new File(root, "mtklog"));
+        File newer = new File(root, "debuglogger");
+        String[] in = isDir(newer) ? newer.list() : null;
+        if (in != null) for (String name : in) if (NEWER_LOGS.matcher(name).matches()) out.add(new File(newer, name));
+        return out;
+    }
+
     private void logs() {
-        File dir = new File(root, "mtklog");
-        if (!isDir(dir)) return;
-        walk(dir, null, (f, a) -> {
-            long changed = a.lastModifiedTime().toMillis();
-            if (changed < now - DAY) found(f, LOGS, a.size(), changed);
-        });
+        for (File dir : logFolders()) {
+            if (stop || !isDir(dir)) continue;
+            walk(dir, null, (f, a) -> {
+                long changed = a.lastModifiedTime().toMillis();
+                if (changed < now - DAY) found(f, LOGS, a.size(), changed);
+            });
+        }
     }
 
     /** Everything outside Android/ and the logs: old temp files, and what Windows and macOS left. */
     private void loose() {
-        Set<File> skip = new HashSet<>(Arrays.asList(new File(root, "Android"), new File(root, "mtklog")));
+        Set<File> skip = new HashSet<>(logFolders());
+        skip.add(new File(root, "Android"));
         walk(root, skip, (f, a) -> {
             String name = f.getName();
             long changed = a.lastModifiedTime().toMillis();
@@ -243,6 +262,7 @@ final class Leftovers {
                 gone.cut = true;
                 break;
             }
+            if (cameBack(i)) continue;
             if (i.changed == -1) {
                 deleteEmptyFolders(i.file);
                 continue;
@@ -255,6 +275,16 @@ final class Leftovers {
             }
         }
         return gone;
+    }
+
+    private final Map<String, Boolean> back = new HashMap<>();
+
+    /** Has the app of this folder been installed since the search? Then the folder is its own again. Asked once for each app. */
+    private boolean cameBack(Item i) {
+        if (i.app == null) return false;
+        Boolean b = back.get(i.app);
+        if (b == null) back.put(i.app, b = world.installed(i.app));
+        return b;
     }
 
     private static void deleteEmptyFolders(File dir) {
@@ -270,14 +300,19 @@ final class Leftovers {
         void file(File f, BasicFileAttributes a);
     }
 
+    /** When something was last put into or taken out of any folder that the last {@link #walk} came through. */
+    private long newestFolder;
+
     /** Every ordinary file under dir; links are never followed. False when it could not see everything. */
     private boolean walk(File dir, Set<File> skip, Each each) {
         int[] seen = {0};
         boolean[] whole = {true};
+        newestFolder = 0;
         try {
             Files.walkFileTree(dir.toPath(), new HashSet<>(), MAX_DEPTH, new SimpleFileVisitor<Path>() {
                 @Override
                 public FileVisitResult preVisitDirectory(Path d, BasicFileAttributes a) {
+                    newestFolder = Math.max(newestFolder, a.lastModifiedTime().toMillis());
                     if (++seen[0] > MAX_ENTRIES || stop) return end();
                     return skip != null && skip.contains(d.toFile()) ? FileVisitResult.SKIP_SUBTREE : FileVisitResult.CONTINUE;
                 }

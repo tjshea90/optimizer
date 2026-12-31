@@ -24,6 +24,7 @@ public class LeftoversTest {
     private final Set<String> installed = new HashSet<>(Arrays.asList("com.tj.launcher", "com.here"));
     private long[] media = {5, 77};
     private boolean usedUp = true;
+    private int askedForMedia;
 
     private File file(String path, int bytes, long age) throws IOException {
         File f = new File(folder.getRoot(), path);
@@ -49,6 +50,7 @@ public class LeftoversTest {
 
             @Override
             public long[] mediaIds() {
+                askedForMedia++;
                 return media;
             }
 
@@ -102,6 +104,32 @@ public class LeftoversTest {
     }
 
     @Test
+    public void anAppThatIsBackKeepsItsFolder() throws IOException {
+        File f = file("Android/data/com.gone/files/engine.bin", 500, 3 * Leftovers.DAY), other = file("Android/data/com.lost/files/engine.bin", 500, 3 * Leftovers.DAY);
+        new File(folder.getRoot(), "Android/data/com.gone/files/empty").mkdirs();
+        age("Android/data", 3 * Leftovers.DAY);
+        Leftovers l = finder().search(false);
+        assertEquals(2, l.found.files());
+        installed.add("com.gone");
+        Leftovers.Sum s = l.delete(null);
+        assertTrue(f.exists());
+        assertTrue("its empty folders too", new File(folder.getRoot(), "Android/data/com.gone/files/empty").isDirectory());
+        assertFalse(other.exists());
+        assertEquals(1, s.files());
+    }
+
+    @Test
+    public void aFolderFilledLatelyWithOldFilesStays() throws IOException {
+        File f = file("Android/data/com.gone/files/deep/engine.bin", 500, 30 * Leftovers.DAY);
+        age("Android/data/com.gone", 30 * Leftovers.DAY);
+        assertTrue(f.getParentFile().setLastModified(NOW - Leftovers.HOUR));
+        assertEquals(0, clean(false).files());
+        assertTrue(f.exists());
+        age("Android/data/com.gone", 30 * Leftovers.DAY);
+        assertEquals(1, clean(false).files());
+    }
+
+    @Test
     public void thumbnails() throws IOException {
         File stale = file("Pictures/.thumbnails/12.jpg", 100, 0), used = file("Pictures/.thumbnails/77.jpg", 100, 0);
         File song = file("Music/.thumbnails/13.jpg", 100, 0), film = file("Movies/.thumbnails/5.jpg", 100, 0);
@@ -116,6 +144,44 @@ public class LeftoversTest {
         assertTrue(named.exists());
         assertTrue(nomedia.exists());
         assertEquals(3, s.files[Leftovers.THUMBS]);
+        assertEquals("one question for all three folders", 1, askedForMedia);
+    }
+
+    @Test
+    public void androidIsNotAskedForItsMediaWithoutNeed() throws IOException {
+        file("Pictures/.thumbnails/.nomedia", 0, 0);
+        file("Music/.thumbnails/cover.jpg", 10, 0);
+        assertEquals(0, clean(false).files());
+        assertEquals(0, askedForMedia);
+    }
+
+    @Test
+    public void theOldThumbnailStoreNeedsNoMediaList() throws IOException {
+        File old = file("DCIM/.thumbnails/.thumbdata4-1", 5_000, 400 * Leftovers.DAY), numbered = file("Pictures/.thumbnails/12.jpg", 100, 0);
+        media = null;
+        assertEquals(1, clean(false).files());
+        assertFalse(old.exists());
+        assertTrue(numbered.exists());
+    }
+
+    @Test
+    public void theNewerLoggersFolder() throws IOException {
+        File log = file("debuglogger/mobilelog/APLog_1/main_log", 4_000, 2 * Leftovers.DAY), modem = file("debuglogger/mdlog1/MDLog1_1/a.muxz", 4_000, 2 * Leftovers.DAY);
+        File fresh = file("debuglogger/mobilelog/APLog_2/main_log", 4_000, Leftovers.HOUR);
+        File unknown = file("debuglogger/config/filter.bin", 40, 90 * Leftovers.DAY), beside = file("debuglogger/notes", 40, 90 * Leftovers.DAY);
+        File named = file("Documents/debuglogger/mobilelog/x", 40, 90 * Leftovers.DAY), temp = file("debuglogger/config/a.tmp", 40, 8 * Leftovers.DAY);
+        Leftovers.Sum s = clean(false);
+        for (File f : new File[] {log, modem, temp}) assertFalse(f.getPath(), f.exists());
+        for (File f : new File[] {fresh, unknown, beside, named}) assertTrue(f.getPath(), f.exists());
+        assertEquals(2, s.files[Leftovers.LOGS]);
+        assertEquals("a temp file beside the logs, as ever", 1, s.files[Leftovers.TEMP]);
+    }
+
+    @Test
+    public void anOrdinaryFileOfThatNameStays() throws IOException {
+        File f = file("debuglogger", 40, 90 * Leftovers.DAY);
+        assertEquals(0, clean(false).files());
+        assertTrue(f.exists());
     }
 
     @Test

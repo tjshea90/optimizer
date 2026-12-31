@@ -1,0 +1,47 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== swoopodd
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      button at (300, 293)
+PASS  its process had just ended: all gone  Emptied [] 0.47  clipboard: Android nothing left, Swoop nothing left | 0.51  clipboard: Android nothing left, Swoop nothing left
+PASS  its process had just ended: the keyboard keeps no file of copies  []
+PASS  its process had just ended: Android's clipboard is empty  ('false', 'null', '')
+PASS  its process had just ended: a paste key writes nothing  
+PASS  its process had just ended: not above the keys  I 
+PASS  its process had just ended: not in the keyboard's list  I 
+      swoop_clip.xml 
+PASS  history off: the older ones are in the file still, the new one only in memory  ['N 1798743994064 last-copy', 'N 1798743992715 first-copy']
+PASS  history off: it is offered  
+      odd-2: 0.5 s
+PASS  history off: all gone  Emptied [] 0.04  clipboard: Android nothing left, Swoop nothing left | 0.17  clipboard: Android nothing left, Swoop nothing left
+PASS  history off: not above the keys  I 
+      new Swoop: amed Install
+Success 0.7.0-alpha43
+      odd-3: 0.9 s
+PASS  another keyboard is in use: all gone  Emptied [] 0.03  clipboard: Android nothing left, Swoop nothing left | 0.50  clipboard: Android nothing left, Swoop nothing left
+PASS  and with Swoop back in use: the keyboard keeps no file of copies  []
+PASS  and with Swoop back in use: Android's clipboard is empty  ('false', 'null', '')
+PASS  and with Swoop back in use: a paste key writes nothing  
+PASS  and with Swoop back in use: not above the keys  I 
+PASS  and with Swoop back in use: not in the keyboard's list  I 
+PASS  it is asleep, and its file is there  ['N 1798744068937 last-copy', 'N 1798744067599 first-copy']
+      odd-4: 0.5 s
+PASS  asleep: all gone  Emptied [] 0.22  clipboard: Android nothing left, Swoop nothing left
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+PASS  an older Swoop: the box does not say that all is well  Holds a copy
+      odd-5: 0.5 s
+PASS  an older Swoop: it is said plainly  Update Swoop 0.00  clipboard: Android nothing left, Swoop is an older version, which can't be told | 0.15  clipboard: Android nothing left, Swoop is an older version, which can't be told
+PASS  an older Swoop: Android's clipboard is emptied all the same  ('false', 'null', '')
+      updated over it: amed Install
+Success
+      odd-6: 0.6 s
+PASS  after the update of Swoop: all gone  ['N 1798744086220 last-copy', 'N 1798744084888 first-copy'] -> Emptied [] 0.03  clipboard: Android nothing left, Swoop nothing left | 0.19  clipboard: Android nothing left, Swoop nothing left
+PASS  without Swoop: the box knows of the copy  Holds a copy
+      odd-7: 0.6 s
+PASS  without Swoop: emptied as before  0.01  clipboard: Android nothing left, Swoop nothing left | 0.17  clipboard: Android nothing left, Swoop nothing left ('false', 'null', '')
+PASS  Swoop never crashed  
+      (165 s)
+
+all passed

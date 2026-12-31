@@ -1,0 +1,47 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== leave
+      screen (600, 1024)
+      button at (300, 293)
+      Stop at y 653
+PASS  stop: the cover came, and went by itself  0.7 s after it
+PASS  stop: the cleanup ended there     3.31  apps: over, stopped by hand
+PASS  stop: the other accessibility service is still connected  
+PASS  stop: no page of Settings is left open or comes later  []
+PASS  stop: Optimized shows what was done until then  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  home: the cover came, and went by itself  1.1 s after it
+PASS  home: the cleanup ended there     3.30  apps: over, the owner went somewhere else
+PASS  home: the other accessibility service is still connected  
+PASS  home: no page of Settings is left open or comes later  []
+PASS  home: the home screen is in front  com.android.launcher3/com.android.launcher3.Launcher
+PASS  back: the cover came, and went by itself  0.1 s after it
+PASS  back: the cleanup ended there     2.92  apps: over, stopped by hand
+PASS  back: the other accessibility service is still connected  
+PASS  back: no page of Settings is left open or comes later  []
+PASS  back: Optimized is in front  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  screen-off: the cover came, and went by itself  0.1 s after it
+PASS  screen-off: the cleanup ended there     2.56  apps: over, the screen went off
+PASS  screen-off: the other accessibility service is still connected  
+PASS  screen-off: no page of Settings is left open or comes later  []
+PASS  screen off: Optimized is in front when it is on again  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  another-app: the cover came, and went by itself  0.4 s after it
+PASS  another-app: the cleanup ended there     2.37  apps: over, the owner went somewhere else
+PASS  another-app: the other accessibility service is still connected  
+PASS  another-app: no page of Settings is left open or comes later  []
+      (108 s)
+
+== update
+      Optimized-1.1.apk: Performing Streamed Install
+Success
+      update-0-before: 3.5 s
+      over it: Performing Streamed Install
+Success
+PASS  it goes over the version that is out  1.1 -> 1.2
+PASS  the choices are the same  
+PASS  the service is on and connected  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper:com.tj.optimized/com.tj.optimized.PressService
+PASS  both permissions are still there  
+      update-1-after: 3.6 s
+PASS  a cleanup works  
+      (24 s)
+
+all passed

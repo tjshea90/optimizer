@@ -1,0 +1,12 @@
+   0.00  Optimized 1.3, 2026-12-31 21:54:53
+   0.00  who is in front: Android tells always
+   0.00  apps: 0 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.01  leftovers: looked at 11 entries in 5 ms
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.01  big files: none found
+   0.01  clipboard: Android nothing left, Swoop nothing left
+   0.01  apps: over, all visited
+   0.03  clipboard: Android nothing left, Swoop nothing left
+   0.03  over after 31 ms, freed 0 B
+   0.05  big apps you do not open: none found
+    

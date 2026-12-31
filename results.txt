@@ -1,0 +1,56 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== swoopcostme
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      button at (300, 293)
+      cost-0-out-0: 0.4 s
+      cost-0-out-1: 0.5 s
+      cost-0-out-apps: 3.4 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-0-new-0: 0.4 s
+      cost-0-new-1: 0.4 s
+      cost-0-new-apps: 3.5 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-1-new-0: 0.7 s
+      cost-1-new-1: 0.4 s
+      cost-1-new-apps: 3.7 s
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-1-out-0: 0.4 s
+      cost-1-out-1: 0.4 s
+      cost-1-out-apps: 3.7 s
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-2-out-0: 0.4 s
+      cost-2-out-1: 0.4 s
+      cost-2-out-apps: 3.5 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-2-new-0: 0.5 s
+      cost-2-new-1: 0.4 s
+      cost-2-new-apps: 3.5 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-3-new-0: 0.4 s
+      cost-3-new-1: 0.4 s
+      cost-3-new-apps: 3.7 s
+      old Swoop: amed Install
+Success 0.7.0-alpha43
+      cost-3-out-0: 0.4 s
+      cost-3-out-1: 0.4 s
+      cost-3-out-apps: 3.7 s
+                                     out     new   (middle value; ms, and KB for memory)
+      opened                         844     837   [773, 790, 810, 811, 829, 833, 840, 841, 844, 845, 850, 851, 865, 868, 872, 876] [782, 795, 800, 804, 805, 813, 821, 824, 837, 839, 843, 846, 847, 850, 866, 870]
+      emptied                         21     152   [12, 15, 15, 16, 21, 21, 26, 59] [30, 30, 31, 38, 152, 187, 269, 289]
+      cleaned                       3332    3215   [3195, 3213, 3332, 3353] [3177, 3181, 3215, 3466]
+      an idle half minute              0       0   [0, 0] [0, 0]
+PASS  opened: no more than before  844 -> 837
+PASS  emptied: no more than before  21 -> 152
+PASS  cleaned: no more than before  3332 -> 3215
+PASS  an idle half minute: no more than before  0 -> 0
+      (550 s)
+
+all passed

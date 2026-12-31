@@ -1129,6 +1129,146 @@ def part_homeslauncher(first=.5):
     part_homes('com.tj.launcher', first=first)
 
 
+# ------------------------------------------------------------------------------------------------ the owner's keyboard and its copies
+
+SWOOP = 'app.swoop.keyboard'
+KEYS = f'{SWOOP}/.KeysService'
+LATIN = 'com.android.inputmethod.latin/.LatinIME'
+CLIPS = f'/data/data/{SWOOP}/files/clipboard.txt'
+D = 170 / 160
+
+
+def keyboard(k=KEYS):
+    """This keyboard is the one in use, shown even though the emulator has a real one."""
+    sh('settings put secure show_ime_with_hard_keyboard 1')
+    until(lambda: k.split('/')[0] in sh('ime list -a -s'), 30, 1)
+    sh(f'ime enable {k}; ime set {k}')
+    ok = until(lambda: sh('settings get secure default_input_method').strip().split('/')[0] == k.split('/')[0], 10, .5)
+    if not ok:
+        say('      the keyboard could not be chosen: ' + sh('settings get secure default_input_method').strip())
+    return ok
+
+
+def copy(text, app=ONE, sensitive=False):
+    """A copy, made by an app in front as the owner makes it."""
+    sh(f"am start -W --activity-clear-task -n {app}/{APP}.lab.Screen --es copy '{text}'" + (' --ez sensitive true' if sensitive else ''))
+    time.sleep(1.2)
+
+
+def typing(web=False, app=THREE):
+    """An empty text box with the keyboard under it."""
+    sh('logcat -c')
+    sh(f'am start -W --activity-clear-task -n {app}/{APP}.lab.Screen --ez {"web" if web else "typing"} true')
+    ok = until(lambda: 'ready to type' in sh('logcat -d -s lab') and 'mInputShown=true' in sh('dumpsys input_method'), 15, .4)
+    time.sleep(2.5)      # the first words on the strip come from the disk
+    if not ok:
+        say('      no keyboard on the screen')
+    return ok
+
+
+def field():
+    """What stands in the text box now."""
+    m = re.findall(r'field=\[(.*?)\]', sh('logcat -d -s lab'), re.S)
+    return m[-1] if m else ''
+
+
+def keys_top():
+    """The top edge of the keyboard's window."""
+    for b in re.split(r'\n\s*Window #\d+ ', sh('dumpsys window windows')):
+        if 'InputMethod' in b.split('\n', 1)[0]:
+            m = re.search(r'mFrame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]', b) or re.search(r'frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]', b)
+            if m:
+                return int(m.group(2))
+    return None
+
+
+def strip(name):
+    """Where the boxes above the keys are: (y, the clipboard button's x, the first box's x). The buttons are spread out when no box is shown."""
+    p = shot(name)
+    top = keys_top()
+    if top is None:
+        return None
+    y = round(top + (22 + 5 + 17) * D)
+    i = Image.open(p).convert('RGB')
+    left = (5 + 3 * 40 + 3) * D
+    w = i.size[0]
+    box = max(abs(a - b) for a, b in zip(i.getpixel((round(left + 6 * D), y)), i.getpixel((2, y)))) > 6
+    return y, round((5 + 60) * D) if box else w // 2, round(left + 40 * D)
+
+
+def offered(name):
+    """Taps the first box above the keys, and says what that wrote."""
+    typing()
+    s = strip(name)
+    if not s:
+        return '?'
+    sh(f'input tap {s[2]} {s[0]}')
+    time.sleep(.8)
+    return field()
+
+
+def panel(name, card=0, x=80, dy=28):
+    """Opens the keyboard's own clipboard and taps a card; says what that wrote."""
+    typing()
+    s = strip(name + '-keys')
+    if not s:
+        return '?'
+    sh(f'input tap {s[1]} {s[0]}')
+    time.sleep(.8)
+    p = shot(name)
+    top = keys_top()
+    sh(f'input tap {round((x + card * 282) * D)} {round(top + (22 + 44 + 6 + dy) * D)}')
+    time.sleep(.8)
+    return field()
+
+
+def held():
+    """The copies in the keyboard's own file."""
+    return [l for l in sh(f'cat {CLIPS} {CLIPS}.tmp 2>/dev/null').splitlines() if l[:2] in ('P ', 'N ')]
+
+
+def key_paste(web=False):
+    """Paste by a paste key, which asks no menu first: whatever an app would still give."""
+    typing(web)
+    if web:
+        sh('input tap 200 200')
+        time.sleep(1.5)
+    sh('input keyevent 279')
+    time.sleep(1)
+    return field()
+
+
+def part_swoopold():
+    """What the owner saw: the versions that are out, one press, and what can still be pasted."""
+    old = '/tmp/out-now/' + sorted(os.listdir('/tmp/out-now'))[-1]
+    adb('uninstall', APP)
+    say(f'      {os.path.basename(old)}: ' + adb('install', old).strip()[-40:] + '; Swoop: ' + adb('install', '-r', '/tmp/swoop-old/' + os.listdir('/tmp/swoop-old')[0]).strip()[-40:])
+    keyboard()
+    choose(cache=[ONE])
+    allow()
+    typing()
+    for t in ('first-copy', 'second-copy', 'third-copy'):
+        copy(t)
+    time.sleep(1)
+    say(f'      before: file {held()}')
+    a = offered('swoopold-1-strip')
+    b = panel('swoopold-2-panel')
+    say(f"      before: the first box writes '{a}', the first card '{b}', a paste key '{key_paste()}', in a web page '{key_paste(True)}'")
+    copy('fourth-copy')
+    open_app()
+    r = clean('swoopold')
+    shot('swoopold-3-result')
+    say('      ' + ' | '.join(l.strip() for l in r.splitlines() if 'clipboard' in l) + f' ; cell: {re.findall("Clipboard, ([^" + chr(34) + "]*)", ui())}')
+    say(f'      after: file {held()}')
+    say(f"      after: Android's own clipboard {paste()}")
+    say(f"      after: a paste key writes '{key_paste()}', in a web page '{key_paste(True)}'")
+    a = offered('swoopold-4-strip')
+    b = panel('swoopold-5-panel')
+    say(f"      after: the first box writes '{a}', the first card '{b}'")
+    check('the last copy is still offered above the keys', a == 'fourth-copy', a)
+    check('the list in the keyboard is still there', 'copy' in b and len(held()) >= 3, b)
+
+
 # ------------------------------------------------------------------------------------------------
 
 say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale').replace('\n', ' | '))

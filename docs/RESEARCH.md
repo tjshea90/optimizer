@@ -28,7 +28,7 @@ and the owner's own app repositories. `[tablet]` = seen in a report from the rea
 
 ## The clipboard
 - `ClipboardManager.clearPrimaryClip()` (API 28) sets the clip to nothing. Writing and clearing is allowed to any app; reading needs the focus or being the keyboard in use [source: ClipboardService]. Android 10 keeps one clip only, no history.
-- Keyboards could keep their own history. Swoop keeps none (its only clipboard use is copying its diagnostics). Android's own LatinIME keeps none. Gboard, also installed on the tablet, has a clipboard list if the owner switched it on; no other app can empty it.
+- Keyboards keep their own copies, and no other app can empty them unless the keyboard offers it. **Swoop** keeps up to 30 copies for an hour, pinned ones until they are deleted, and offers the newest one above the keys for five minutes (an earlier version of this line said that it keeps none; that was wrong and is why 1.1 left them: `docs/CLIPBOARD.md`). Android's own LatinIME keeps none. Gboard, also installed on the tablet, has a clipboard list if the owner switched it on; it only sees copies while it is the keyboard in use, and no other app can empty it.
 - An app that shares a phone's clipboard can bring a new copy over later; that is a new copy, not the old one.
 
 ## Files

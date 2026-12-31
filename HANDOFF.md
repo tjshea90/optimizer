@@ -20,7 +20,9 @@ independent review found twelve things in the new parts; all fixed. Two rare one
 press, and a Back lost on a late page. What is left of that gap is under "Known limits" in `docs/MEASURED.md` (lab part `calls` can hit it: another app
 that comes up by itself in the few milliseconds before a press).
 
-**In progress**: nothing.
+**In progress** (2026-12-31, branch `claude/clipboard-swoop`): the owner's order that one press also empties the copies in the Swoop keyboard, pinned ones
+included, and that nothing copied before can be pasted. Read `docs/CLIPBOARD.md`: findings, design, what is done, the exact next step. The other half is
+in repo `tjshea90/Keyboard`, branch `claude/swoop-copies-erase` (its `HANDOFF.md`, R68). Both are released together.
 
 **Exact next step**: wait for what the owner sees on the tablet. Only there can be seen how much faster its own apps open, how long a cleanup takes, and whether
 MediaTek's own Settings pages match. The report in the app (gear, "Last cleanup") has a "Share" button; it says what Settings showed when a step failed.

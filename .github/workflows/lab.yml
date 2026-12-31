@@ -104,10 +104,15 @@ jobs:
           curl -sSL -o /tmp/apks/brave.apk "$(assets brave/brave-browser | grep BraveMonox86.apk | head -1 | cut -f2)"
           ls -l /tmp/apks
       - name: The version that is out
-        if: contains(matrix.parts, 'update')
+        if: contains(matrix.parts, 'update') || contains(matrix.parts, 'swoop')
         env:
           GH_TOKEN: ${{ github.token }}
         run: mkdir -p /tmp/out-now; gh release download -R ${{ github.repository }} -p '*.apk' -D /tmp/out-now; ls -l /tmp/out-now
+      - name: The owner's keyboard as it is out, from its public releases
+        if: contains(matrix.parts, 'swoop')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p /tmp/swoop-old; gh release download swoop-v0.7.0-alpha43 -R tjshea90/Keyboard -p '*.apk' -D /tmp/swoop-old; ls -l /tmp/swoop-old
       - name: The owner's launcher, from its public releases
         if: contains(matrix.parts, 'launcher')
         run: |

@@ -5,21 +5,30 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.PersistableBundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
+import android.view.WindowManager;
+import android.webkit.WebChromeClient;
+import android.webkit.WebView;
 import android.widget.EditText;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-/** Fills this app's cache and data, copies, and tells the log what can be pasted. */
+/** Fills this app's cache and data, copies, and tells the log what can be pasted. As a place to type in ("typing", "web") it only tells what is in its field. */
 public final class Screen extends Activity {
     private EditText field;
+    private boolean typing;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         field = new EditText(this);
         setContentView(field);
+        if (getIntent().getBooleanExtra("typing", false)) type();
+        if (getIntent().getBooleanExtra("web", false)) web();
         startService(new Intent(this, Awake.class));
         int mb = getIntent().getIntExtra("fill", 0);
         try {
@@ -40,6 +49,42 @@ public final class Screen extends Activity {
         Log.i("lab", getPackageName() + " filled " + mb);
     }
 
+    private void type() {
+        typing = true;
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        field.requestFocus();
+        field.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable e) {
+                Log.i("lab", "field=[" + e + "]");
+            }
+        });
+    }
+
+    @SuppressWarnings("deprecation")
+    private void web() {
+        type();
+        WebView w = new WebView(this);
+        w.getSettings().setJavaScriptEnabled(true);
+        w.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onReceivedTitle(WebView v, String t) {
+                Log.i("lab", "field=[" + t.replaceFirst("^t:", "") + "]");
+            }
+        });
+        setContentView(w);
+        w.requestFocus();
+        w.loadData("<html><body><textarea id=t rows=8 cols=30 autofocus oninput=\"document.title='t:'+this.value\"></textarea></body></html>", "text/html", "utf-8");
+    }
+
     private static void write(File f, int bytes) throws IOException {
         f.getParentFile().mkdirs();
         byte[] b = new byte[bytes];
@@ -56,8 +101,18 @@ public final class Screen extends Activity {
         ClipboardManager cm = getSystemService(ClipboardManager.class);
         String copy = getIntent().getStringExtra("copy");
         if (copy != null) {
-            cm.setPrimaryClip(ClipData.newPlainText("lab", copy));
+            ClipData d = ClipData.newPlainText("lab", copy);
+            if (getIntent().getBooleanExtra("sensitive", false)) {
+                PersistableBundle b = new PersistableBundle();
+                b.putBoolean("android.content.extra.IS_SENSITIVE", true);
+                d.getDescription().setExtras(b);
+            }
+            cm.setPrimaryClip(d);
             getIntent().removeExtra("copy");
+        }
+        if (typing) {
+            Log.i("lab", "ready to type, has=" + cm.hasPrimaryClip());
+            return;
         }
         field.setText("");
         field.onTextContextMenuItem(android.R.id.paste);

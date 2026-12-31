@@ -792,7 +792,11 @@ def part_browserspaste():
         sh('input keyevent HOME')
 
 
-def part_browsersbar():
+def part_browsersbar2():
+    part_browsersbar(True)
+
+
+def part_browsersbar(more=False):
     """Brave's address bar offers a "Link you copied". Does it after a cleanup, and does it still open the old link? Beside it: what a clip of nothing would do instead of no clip."""
     site()
     keyboard(LATIN)
@@ -816,11 +820,17 @@ def part_browsersbar():
         shot(f'bar-{tag}')
         return find('[^"]*you copied[^"]*')
 
-    def trial(tag, how, reload=False):
+    def trial(tag, how, reload=False, pasted=0):
         link = f'http://127.0.0.1:8123/page-{tag}'
         copy(link)
         page()
         a = bar(f'{tag}-1-before')
+        if pasted:          # the page has pasted it before the press, by its menu and by a paste key
+            page()
+            sh('input tap 200 200'); time.sleep(2)
+            menu(f'bar-{tag}-1-paste')
+            if pasted > 1:
+                sh('input keyevent 279'); time.sleep(2)
         if how == 'press':
             open_app(); clean(f'bar-{tag}')
         else:
@@ -829,6 +839,12 @@ def part_browsersbar():
             page()
         else:
             again()
+        if pasted:
+            sh('input tap 200 200'); time.sleep(2)
+            n = len(Site.seen)
+            sh('input keyevent 279'); time.sleep(2)
+            m = menu(f'bar-{tag}-2-menu')
+            say(f"      {tag}: in the page, a paste key and the menu {'WROTE ' + Site.seen[-1][1] if any('/ls?typed' in r for _, r, _ in Site.seen[n:]) else 'write nothing'}")
         q = bar(f'{tag}-2-after')
         opened = ''
         if q:
@@ -841,6 +857,12 @@ def part_browsersbar():
         say(f"      {tag} ({how}{', page loaded again' if reload else ''}): before {'offered' if a else 'not offered'}; after {'STILL OFFERED ' + opened if opened else 'not offered'}")
         return opened
 
+    if more:
+        for i in range(2):
+            for reload, pasted in ((True, 2), (False, 2), (True, 1), (False, 1)):
+                trial(f'pasted{pasted}{int(reload)}{i}', 'press', reload, pasted)
+        trial('blankpasted', 'blank', True, 2)
+        return
     for i in range(2):
         for how, reload in (('press', False), ('press', True), ('blank', False), ('blank', True)):
             trial(f'{how}{int(reload)}{i}', how, reload)

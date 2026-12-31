@@ -118,7 +118,7 @@ jobs:
           curl -sSL -o /tmp/apks/brave.apk "$(assets brave/brave-browser | grep BraveMonox86.apk | head -1 | cut -f2)"
           ls -l /tmp/apks
       - name: The version that is out
-        if: contains(matrix.parts, 'update') || contains(matrix.parts, 'swoop')
+        if: contains(matrix.parts, 'update') || contains(matrix.parts, 'named') || contains(matrix.parts, 'swoop')
         env:
           GH_TOKEN: ${{ github.token }}
         run: mkdir -p /tmp/out-now; gh release download -R ${{ github.repository }} -p '*.apk' -D /tmp/out-now; ls -l /tmp/out-now

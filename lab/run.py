@@ -371,8 +371,8 @@ def part_clean():
         check(f'gone: {f}', not there(f))
     for f in KEPT:
         check(f'kept: {f}', there(f))
-    named = [l.strip()[10:] for l in r.splitlines() if 'big' in l or 'looked at' in l]
-    check('the biggest file is named, and still there', any('Movies/big.bin, ' in l for l in named) and there('Movies/big.bin'), str(named))
+    named = [l.strip() for l in r.splitlines() if 'big' in l or 'looked at' in l]
+    check('the biggest file is named, and still there', any(' Movies/big.bin, ' in l for l in named) and there('Movies/big.bin'), str(named))
     check('the report says how much was looked at', bool(re.search(r'leftovers: looked at \d+ entries in \d+ ms', r)))
     sh('rm -f /sdcard/Movies/big.bin')
     check('the cover is gone', not covered())
@@ -1828,14 +1828,14 @@ def part_swoopcost():
 
 
 def part_swoopcostme():
-    """Optimized: the version that is out against the new one, each beside its keyboard."""
+    """Optimized: the version that is out against the new one, both beside the same keyboard (1.2 was the first that asks it)."""
     apks = {'out': '/tmp/out-now/' + os.listdir('/tmp/out-now')[0], 'new': '/tmp/apks/optimized.apk'}
     kinds = ('opened', 'emptied', 'cleaned', 'an idle half minute')
     n = {(w, k): [] for w in apks for k in kinds}
     for lap in range(4):
         for w in ('out', 'new') if lap % 2 == 0 else ('new', 'out'):
             adb('uninstall', APP); adb('install', apks[w])
-            swoop(new=w == 'new')
+            swoop()
             choose(); allow()
             open_app(4)
             for i in range(5):

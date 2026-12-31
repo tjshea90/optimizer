@@ -1,0 +1,40 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== swoop
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+PASS  before: copies are kept, one is pinned, the hidden one is not in the file  ['N 1798753984715 third-copy', 'P 1798753978269 second-copy', 'N 1798753976868 first-copy']
+PASS  before: the last one is offered above the keys  
+PASS  before: the box says so  Holds a copy
+      button at (300, 293)
+      swoop: 3.3 s
+PASS  the box says Emptied  Emptied
+PASS  the report names both  0.46  clipboard: Android nothing left, Swoop nothing left | 0.50  clipboard: Android nothing left, Swoop nothing left
+PASS  after the press: the keyboard keeps no file of copies  []
+PASS  after the press: Android's clipboard is empty  ('true', '', '')
+PASS  after the press: a paste key writes nothing  
+PASS  after the press: not above the keys  I 
+PASS  after the press: not in the keyboard's list  I 
+PASS  after a new start of the keyboard: the keyboard keeps no file of copies  []
+PASS  after a new start of the keyboard: Android's clipboard is empty  ('true', '', '')
+PASS  after a new start of the keyboard: a paste key writes nothing  
+PASS  after a new start of the keyboard: not above the keys  I 
+PASS  after a new start of the keyboard: not in the keyboard's list  I 
+PASS  the box says Empty now  Empty
+PASS  the next copy is offered  
+PASS  and kept  ['N 1798754039166 next-copy']
+PASS  a copy that takes its place on the clipboard leaves the list alone  ['N 1798754050501 other-copy', 'N 1798754039166 next-copy']
+PASS  another app empties Android's clipboard: the last copy is not offered any more  I 
+PASS  and the list stays  ['N 1798754050501 other-copy', 'N 1798754039166 next-copy']
+PASS  no other app can order that  [('true', '0'), ('false', '0')] ['N 1798754050501 other-copy', 'N 1798754039166 next-copy']
+PASS  Android's clipboard is empty, Swoop's list is not: the box does not say Empty  Holds a copy
+      swoop-again: 0.5 s
+PASS  emptied  Emptied []
+PASS  a copy that comes in later is told  Holds a new copy
+      swoop-late: 0.6 s
+PASS  and goes with the next press  Emptied []
+      crashes of Swoop: 0
+PASS  Swoop never crashed  
+      (111 s)
+
+all passed

@@ -1269,6 +1269,188 @@ def part_swoopold():
     check('the list in the keyboard is still there', 'copy' in b and len(held()) >= 3, b)
 
 
+
+def swoop(new=True):
+    """The keyboard that is out, or the new one; nothing left of the one before."""
+    d = '/tmp/swoop-new' if new else '/tmp/swoop-old'
+    adb('uninstall', SWOOP)
+    say(f'      {"new" if new else "old"} Swoop: ' + adb('install', f'{d}/{sorted(f for f in os.listdir(d) if f.endswith(".apk"))[0]}').strip()[-20:] + ' '
+        + ' '.join(re.findall(r'versionName=(\S+)', sh(f'dumpsys package {SWOOP}'))[:1]))
+    return keyboard()
+
+
+def cell():
+    """What the Clipboard box says."""
+    m = re.search(r'content-desc="Clipboard, ([^"]*)"', ui())
+    return m.group(1) if m else '?'
+
+
+def noted(r):
+    return ' | '.join(l.strip() for l in r.splitlines() if 'clipboard' in l)
+
+
+def gone(name, tag):
+    """Nothing can be pasted: not from Android, not above the keys, not from the keyboard's list; and its file holds nothing."""
+    check(f'{name}: the keyboard keeps no file of copies', not held(), str(held()))
+    c = paste()
+    check(f"{name}: Android's clipboard is empty", c is not None and c[0] == 'false' and c[2] == '', str(c))
+    k = key_paste()
+    check(f'{name}: a paste key writes nothing', k == '', k)
+    a, b = offered(f'{tag}-strip'), panel(f'{tag}-panel')
+    check(f'{name}: not above the keys', 'copy' not in a, a)
+    check(f"{name}: not in the keyboard's list", 'copy' not in b, b)
+
+
+def part_swoop():
+    """One press takes every copy: Android's, and all that the owner's keyboard keeps."""
+    if not swoop():
+        check('Swoop is the keyboard in use', False)
+        return
+    choose(cache=[ONE])
+    allow()
+    typing()
+    copy('first-copy')
+    copy('second-copy')
+    typing()
+    s = strip('swoop-0-strip')
+    sh(f'input tap {s[1]} {s[0]}'); time.sleep(.8)
+    top = keys_top()
+    sh(f'input tap {round(262 * D)} {round(top + (22 + 44 + 6 + 17) * D)}'); time.sleep(.8)
+    shot('swoop-1-pinned')
+    copy('third-copy')
+    copy('hidden-copy', sensitive=True)
+    time.sleep(1)
+    h = held()
+    check('before: copies are kept, one is pinned, the hidden one is not in the file', any(l[0] == 'P' and 'second' in l for l in h) and len(h) == 3 and 'hidden' not in str(h), str(h))
+    check('before: the last one is offered above the keys', offered('swoop-2-strip') == 'hidden-copy')
+    open_app()
+    check('before: the box says so', cell() == 'Holds a copy', cell())
+    r = clean('swoop')
+    shot('swoop-3-result')
+    check('the box says Emptied', cell() == 'Emptied', cell())
+    check('the report names both', r.count('Android nothing left, Swoop nothing left') == 2, noted(r))
+    gone('after the press', 'swoop-4')
+    sh(f'kill -9 {pid(SWOOP)}'); time.sleep(3)
+    gone('after a new start of the keyboard', 'swoop-5')
+    open_app()
+    check('the box says Empty now', cell() == 'Empty', cell())
+    # Everything goes on as before.
+    copy('next-copy')
+    time.sleep(1)
+    check('the next copy is offered', offered('swoop-6-strip') == 'next-copy')
+    check('and kept', 'next-copy' in str(held()) and panel('swoop-6-panel') == 'next-copy', str(held()))
+    copy('other-copy')
+    time.sleep(1)
+    check('a copy that takes its place on the clipboard leaves the list alone', 'next-copy' in str(held()) and 'other-copy' in str(held()), str(held()))
+    sh(f'am start -W --activity-clear-task -n {ONE}/{APP}.lab.Screen --ez clear true'); time.sleep(1.2)
+    a = offered('swoop-7-strip')
+    check("another app empties Android's clipboard: the last copy is not offered any more", 'copy' not in a, a)
+    check('and the list stays', panel('swoop-7-panel') == 'other-copy' and len(held()) == 2, str(held()))
+    sh('logcat -c')
+    sh(f'am start -W --activity-clear-task -n {TWO}/{APP}.lab.Screen --ez stranger true')
+    until(lambda: sh('logcat -d -s lab').count('stranger named') == 2, 10, .5)
+    m = re.findall(r'stranger named=(\w+) answer=(\d)', sh('logcat -d -s lab'))
+    check('no other app can order that', sorted(m) == [('false', '0'), ('true', '0')] and len(held()) == 2, f'{m} {held()}')
+    open_app()
+    check("Android's clipboard is empty, Swoop's list is not: the box does not say Empty", cell() == 'Holds a copy', cell())
+    r = clean('swoop-again')
+    check('emptied', cell() == 'Emptied' and not held(), f'{cell()} {held()}')
+    # A copy that another app brings while the result is on the screen.
+    sh(f'am startservice -n {TWO}/{APP}.lab.Awake --es copy late-copy'); time.sleep(1.5)
+    shot('swoop-8-late')
+    check('a copy that comes in later is told', cell() == 'Holds a new copy', cell())
+    r = clean('swoop-late')
+    check('and goes with the next press', cell() == 'Emptied' and not held(), f'{cell()} {held()}')
+    say(f'      crashes of Swoop: {sh("logcat -d -b crash").count("Process: " + SWOOP)}')
+    check('Swoop never crashed', f'Process: {SWOOP}' not in sh('logcat -d -b crash'))
+
+
+def part_swoopodd():
+    """The keyboard is not running, not the one in use, asleep, older, or not there; and its history is switched off."""
+    swoop()
+    choose()
+    allow()
+    typing()
+
+    def two():
+        typing(); copy('first-copy'); copy('last-copy'); time.sleep(1)
+
+    two()
+    open_app(); button()
+    p = pid(SWOOP)
+    was = saved('last_at')
+    x, y = button()
+    sh(f'kill -9 {p}; input tap {x} {y}')
+    until(lambda: saved('last_at') != was, 30, .2)
+    r = saved('report', 'text')
+    check('its process had just ended: all gone', bool(p) and cell() == 'Emptied' and not held(), f'{cell()} {held()} {noted(r)}')
+    gone('its process had just ended', 'odd-1')
+
+    two()
+    f = f'/data/data/{SWOOP}/shared_prefs/settings.xml'
+    say('      ' + sh(f'ls /data/data/{SWOOP}/shared_prefs').replace('\n', ' '))
+    sh(f"am start -W -n {SWOOP}/.SetupActivity"); time.sleep(2)
+    for _ in range(6):
+        if find('Clipboard history'):
+            break
+        sh('input swipe 300 800 300 300 300'); time.sleep(.8)
+    tap('Clipboard history', 1)
+    shot('odd-2-switched-off')
+    typing(); copy('memory-copy'); time.sleep(1)
+    h = held()
+    check('history off: the older ones are in the file still, the new one only in memory', len(h) == 2 and 'memory' not in str(h), str(h))
+    check('history off: it is offered', offered('odd-2-strip') == 'memory-copy')
+    open_app()
+    r = clean('odd-2')
+    check('history off: all gone', cell() == 'Emptied' and not held(), f'{cell()} {held()} {noted(r)}')
+    a = offered('odd-2-strip-after')
+    check('history off: not above the keys', 'copy' not in a, a)
+    swoop()
+    choose(); allow()
+
+    two()
+    keyboard(LATIN)
+    open_app()
+    r = clean('odd-3')
+    check('another keyboard is in use: all gone', cell() == 'Emptied' and not held(), f'{cell()} {held()} {noted(r)}')
+    keyboard()
+    gone('and with Swoop back in use', 'odd-3')
+
+    two()
+    sh(f'am force-stop {SWOOP}'); time.sleep(1.5)
+    check('it is asleep, and its file is there', stopped(SWOOP) and len(held()) == 2, str(held()))
+    open_app()
+    r = clean('odd-4')
+    check('asleep: all gone', cell() == 'Emptied' and not held(), f'{cell()} {held()} {noted(r)}')
+
+    swoop(new=False)
+    two()
+    open_app()
+    shot('odd-5-before')
+    check('an older Swoop: the box does not say that all is well', cell() == 'Update Swoop', cell())
+    r = clean('odd-5')
+    shot('odd-5-result')
+    x = ui()
+    check('an older Swoop: it is said plainly', 'Clipboard, Update Swoop' in x and 'still has its own copies' in x and len(held()) == 2, f'{cell()} {noted(r)}')
+    c = paste()
+    check("an older Swoop: Android's clipboard is emptied all the same", c is not None and c[0] == 'false', str(c))
+    say('      updated over it: ' + adb('install', '-r', '/tmp/swoop-new/' + os.listdir('/tmp/swoop-new')[0]).strip()[-20:])
+    time.sleep(3)
+    h = held()
+    open_app()
+    r = clean('odd-6')
+    check('after the update of Swoop: all gone', len(h) == 2 and cell() == 'Emptied' and not held(), f'{h} -> {cell()} {held()} {noted(r)}')
+
+    adb('uninstall', SWOOP); time.sleep(1)
+    copy('last-copy')
+    open_app()
+    check('without Swoop: the box knows of the copy', cell() == 'Holds a copy', cell())
+    r = clean('odd-7')
+    c = paste()
+    check('without Swoop: emptied as before', cell() == 'Emptied' or c[0] == 'false', f'{noted(r)} {c}')
+    check('Swoop never crashed', f'Process: {SWOOP}' not in sh('logcat -d -b crash'))
+
+
 # ------------------------------------------------------------------------------------------------
 
 say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale').replace('\n', ' | '))

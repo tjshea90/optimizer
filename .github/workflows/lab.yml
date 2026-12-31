@@ -40,6 +40,20 @@ jobs:
           ./gradlew :app:assembleRelease :lab:assembleDebug -x lintVitalRelease --console=plain -q
           mkdir -p /tmp/apks; cp app/build/outputs/apk/release/app-release.apk /tmp/apks/optimized.apk
           for f in one two three; do cp lab/build/outputs/apk/$f/debug/*.apk /tmp/apks/$f.apk; done; ls -l /tmp/apks
+      # Swoop as it will be: the branch or the release tag named in lab/SWOOP, built from its public sources with its own public key.
+      - name: The owner's keyboard as it will be
+        if: contains(steps.g.outputs.list, 'swoop')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REF=$(cat lab/SWOOP); mkdir -p /tmp/apks/swoop-new; echo "Swoop $REF"
+          case $REF in
+            swoop-v*) gh release download "$REF" -R tjshea90/Keyboard -p '*.apk' -D /tmp/apks/swoop-new ;;
+            *) git clone -q --depth 1 -b "$REF" https://github.com/tjshea90/Keyboard /tmp/swoop-src; cd /tmp/swoop-src; git log -1 --format='%h %s'
+               ./gradlew :ime:assembleRelease -x lintVitalRelease --console=plain -q
+               cp $(find ime/build/outputs/apk/release -name '*.apk' | head -1) /tmp/apks/swoop-new/swoop.apk ;;
+          esac
+          ls -lR /tmp/apks
       - uses: actions/upload-artifact@v4
         with:
           name: lab-apks
@@ -112,7 +126,7 @@ jobs:
         if: contains(matrix.parts, 'swoop')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: mkdir -p /tmp/swoop-old; gh release download swoop-v0.7.0-alpha43 -R tjshea90/Keyboard -p '*.apk' -D /tmp/swoop-old; ls -l /tmp/swoop-old
+        run: mv /tmp/apks/swoop-new /tmp/swoop-new; mkdir -p /tmp/swoop-old; gh release download swoop-v0.7.0-alpha43 -R tjshea90/Keyboard -p '*.apk' -D /tmp/swoop-old; ls -l /tmp/swoop-old
       - name: The owner's launcher, from its public releases
         if: contains(matrix.parts, 'launcher')
         run: |

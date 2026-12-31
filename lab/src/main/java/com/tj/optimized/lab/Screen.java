@@ -1,8 +1,11 @@
 package com.tj.optimized.lab;
 
 import android.app.Activity;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.PersistableBundle;
@@ -47,6 +50,20 @@ public final class Screen extends Activity {
             Log.e("lab", "fill failed", e);
         }
         Log.i("lab", getPackageName() + " filled " + mb);
+    }
+
+    /** Orders Swoop to erase its copies, as only Optimized may: with this app's own name, or with none. */
+    private void stranger() {
+        for (boolean named : new boolean[] {true, false}) {
+            Intent i = new Intent("app.swoop.keyboard.ERASE_COPIES").setClassName("app.swoop.keyboard", "app.swoop.keyboard.CopiesReceiver");
+            if (named) i.putExtra("from", PendingIntent.getBroadcast(this, 0, new Intent().setPackage("com.tj.optimized"), 0));
+            sendOrderedBroadcast(i, null, new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context c, Intent x) {
+                    Log.i("lab", "stranger named=" + named + " answer=" + getResultCode());
+                }
+            }, null, 0, null, null);
+        }
     }
 
     private void type() {
@@ -110,6 +127,8 @@ public final class Screen extends Activity {
             cm.setPrimaryClip(d);
             getIntent().removeExtra("copy");
         }
+        if (getIntent().getBooleanExtra("stranger", false)) stranger();
+        if (getIntent().getBooleanExtra("clear", false)) cm.clearPrimaryClip();
         if (typing) {
             Log.i("lab", "ready to type, has=" + cm.hasPrimaryClip());
             return;

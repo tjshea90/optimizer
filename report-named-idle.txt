@@ -1,0 +1,13 @@
+   0.00  Optimized 1.3, 2027-03-11 21:56:43
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.00  leftovers: looked at 11 entries in 1 ms
+   0.00  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.00  big files: none found
+   0.09  apps: 0 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.11  apps: over, all visited
+   0.11  clipboard: Android nothing left, Swoop nothing left
+   0.11  over after 109 ms, freed 0 B
+   0.28  big apps not opened for 60 days or more, nothing was done to them, only you can decide:
+   0.29    Lab One, 63 MB, never opened as far as Android remembers
+    

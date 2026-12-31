@@ -47,7 +47,7 @@ MediaTek's own Settings pages match. The report in the app (gear, "Last cleanup"
 
 **Beside this**: branch `claude/speed-research` and the `speed-results-*` branches belong to another job (what else could speed the tablet up). Leave them.
 
-**Branches**: 1.3 was released from `claude/clipboard-swoop` by starting the Release workflow by hand on that branch. `main`, the default branch, was left at 1.2 (its order said so): it can be
-fast-forwarded when the owner wants it. `claude/f1-check` is a throwaway that shows faults on purpose (3 s pause, 1.2 as a control): never merge it.
+**Branches**: 1.3 was released from `claude/clipboard-swoop` by starting the Release workflow by hand on that branch. `main`, the default branch, was
+fast-forwarded to it afterwards, with the owner's yes. `claude/f1-check` is a throwaway that shows faults on purpose (3 s pause, 1.2 as a control): never merge it.
 
-**How to resume**: clone, a new `claude/...` branch from `claude/clipboard-swoop` (or from `main` once it holds the newest version), read the three files above. The signing key: `docs/BUILD.md`.
+**How to resume**: clone, a new `claude/...` branch from `main`, read the three files above. The signing key: `docs/BUILD.md`.

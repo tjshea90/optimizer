@@ -1,0 +1,33 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browsersbar
+      versionName=1.103.58
+      button at (300, 293)
+      bar-press00: 7.1 s
+      press00 (press): before offered; after not offered
+PASS  press00, after the press: the address bar does not have the old link  
+      bar-press10: 2.6 s
+      press10 (press, page loaded again): before offered; after not offered
+PASS  press10, after the press: the address bar does not have the old link  
+      blank00 (blank): before offered; after not offered
+PASS  blank00, after the press: the address bar does not have the old link  
+      blank10 (blank, page loaded again): before offered; after not offered
+PASS  blank10, after the press: the address bar does not have the old link  
+      bar-press01: 3.0 s
+      press01 (press): before offered; after not offered
+PASS  press01, after the press: the address bar does not have the old link  
+      bar-press11: 2.6 s
+      press11 (press, page loaded again): before offered; after not offered
+PASS  press11, after the press: the address bar does not have the old link  
+      blank01 (blank): before offered; after not offered
+PASS  blank01, after the press: the address bar does not have the old link  
+      blank11 (blank, page loaded again): before offered; after not offered
+PASS  blank11, after the press: the address bar does not have the old link  
+      no keyboard on the screen
+      web view before: 'web-copy'
+      no keyboard on the screen
+      web view with a clip of nothing: ''; another app sees ('true', '', '')
+      an ordinary text box: a menu comes, wrote ''
+      (324 s)
+
+all passed

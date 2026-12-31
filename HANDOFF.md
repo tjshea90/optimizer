@@ -40,11 +40,14 @@ newer (repo `tjshea90/Keyboard`, `research/R68-erase-copies.md`); with an older 
 **Tested**: the whole lab on the final code with Swoop as released (run 37; before it runs 30 to 36, whose red checks are each explained in `docs/CLIPBOARD.md` or `docs/REVIEW_1.2.md`), an independent review
 (`docs/REVIEW_1.2.md`: nothing serious, the small ones repaired), 1.2 over 1.1 (`update`), and against 1.1: as fast, nothing used at rest (`docs/MEASURED.md`). Not tested: the real tablet.
 
-**Exact next step**: wait for what the owner sees on the tablet: is Swoop's clipboard empty after a press, and does the box say "Emptied". Only there can be seen how much faster its own apps open, how long a cleanup takes, and whether
+**Exact next step**: nothing is in progress. Wait for what the owner sees on the tablet: what the report of 1.3 names and how long "looked at ... entries" took there; is Swoop's clipboard empty after a press, and does the box say "Emptied". Only there can be seen how much faster its own apps open, how long a cleanup takes, and whether
 MediaTek's own Settings pages match. The report in the app (gear, "Last cleanup") has a "Share" button; it says what Settings showed when a step failed.
 
 **Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.
 
 **Beside this**: branch `claude/speed-research` and the `speed-results-*` branches belong to another job (what else could speed the tablet up). Leave them.
 
-**How to resume**: clone, a new `claude/...` branch from `main`, read the three files above. The signing key: `docs/BUILD.md`.
+**Branches**: 1.3 was released from `claude/clipboard-swoop` by starting the Release workflow by hand on that branch. `main`, the default branch, was left at 1.2 (its order said so): it can be
+fast-forwarded when the owner wants it. `claude/f1-check` is a throwaway that shows faults on purpose (3 s pause, 1.2 as a control): never merge it.
+
+**How to resume**: clone, a new `claude/...` branch from `claude/clipboard-swoop` (or from `main` once it holds the newest version), read the three files above. The signing key: `docs/BUILD.md`.

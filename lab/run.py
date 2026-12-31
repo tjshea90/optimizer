@@ -156,7 +156,7 @@ def allow(usage=True, storage=True, service=True, helper=True, own=False):
 
 
 def fill(p, mb=6):
-    sh('logcat -c')
+    sh('logcat -b main -b system -c')
     sh(f'am start -W --activity-clear-task -n {p}/{APP}.lab.Screen --ei fill {mb}')
     until(lambda: f'{p} filled {mb}' in sh('logcat -d -s lab'), 60, .5)
 
@@ -262,7 +262,7 @@ def fresh(cache=(), sleep=(), cache_not=(), more=False, **k):
 
 def paste():
     """What another app can paste now."""
-    sh('logcat -c')
+    sh('logcat -b main -b system -c')
     sh(f'am start -W --activity-clear-task -n {THREE}/{APP}.lab.Screen')
     until(lambda: 'clip has=' in sh('logcat -d -s lab'), 8, .3)
     m = re.findall(r'clip has=(\w+) text=(.*?) pasted=\[(.*?)\]', sh('logcat -d -s lab'))
@@ -678,9 +678,15 @@ class Site(http.server.BaseHTTPRequestHandler):
         pass
 
 
+SITE = None
+
+
 def site():
-    s = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
-    threading.Thread(target=s.serve_forever, daemon=True).start()
+    global SITE
+    if SITE is None:        # one server for the whole run: a second one could not have the port
+        SITE = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), Site)
+        threading.Thread(target=SITE.serve_forever, daemon=True).start()
+    Site.seen.clear()
     adb('reverse', 'tcp:8123', 'tcp:8123')
 
 
@@ -1301,7 +1307,7 @@ def part_homes(home='launcher3', act='input keyevent HOME', first=.5):
         fresh(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
         was = saved('last_at')
         x, y = button()
-        sh('logcat -G 8M; logcat -c')
+        sh('logcat -G 8M; logcat -b main -b system -c')
         sh(f'input tap {x} {y}; sleep {t:.2f}; log -t lab leaving; {act}; log -t lab left')
         went = until(lambda: not covered(), 5, .1)
         time.sleep(7)       # Android holds a page back for five seconds when it is asked for right after Home
@@ -1362,7 +1368,7 @@ def copy(text, app=ONE, sensitive=False):
 
 def typing(web=False, app=THREE):
     """An empty text box with the keyboard under it."""
-    sh('logcat -c')
+    sh('logcat -b main -b system -c')
     sh(f'am start -W --activity-clear-task -n {app}/{APP}.lab.Screen --ez {"web" if web else "typing"} true')
     ok = until(lambda: 'ready to type' in sh('logcat -d -s lab') and 'mInputShown=true' in sh('dumpsys input_method'), 15, .4)
     time.sleep(2.5)      # the first words on the strip come from the disk
@@ -1551,7 +1557,7 @@ def part_swoop():
     a = offered('swoop-7-strip')
     check("another app empties Android's clipboard: the last copy is not offered any more", 'copy' not in a, a)
     check('and the list stays', panel('swoop-7-panel') == 'other-copy' and len(held()) == 2, str(held()))
-    sh('logcat -c')
+    sh('logcat -b main -b system -c')
     sh(f'am start -W --activity-clear-task -n {TWO}/{APP}.lab.Screen --ez stranger true')
     until(lambda: sh('logcat -d -s lab').count('stranger named') == 2, 10, .5)
     m = re.findall(r'stranger named=(\w+) answer=(\d)', sh('logcat -d -s lab'))
@@ -1795,6 +1801,7 @@ def part_swoopcostme():
 
 say(sh('getprop ro.build.fingerprint; getprop ro.product.cpu.abi; getprop ro.config.low_ram; wm size; wm density; settings get system font_scale').replace('\n', ' | '))
 sh('settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1')
+sh('logcat -b crash -c')      # from here on a crash stays until the end of its part has read it
 for name in os.environ.get('PARTS', 'look').split(','):
     say(f'\n== {name}')
     t = time.time()

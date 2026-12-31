@@ -39,6 +39,9 @@ jobs:
         run: |
           ./gradlew :app:assembleRelease :lab:assembleDebug -x lintVitalRelease --console=plain -q
           mkdir -p /tmp/apks; cp app/build/outputs/apk/release/app-release.apk /tmp/apks/optimized.apk
+          git fetch -q --depth 1 origin tag v1.2; git worktree add -q /tmp/v12 v1.2
+          sed -i "s/versionCode 3/versionCode 4/;s/versionName '1.2'/versionName '1.2x'/" /tmp/v12/app/build.gradle
+          (cd /tmp/v12 && ./gradlew :app:assembleRelease -x lintVitalRelease --console=plain -q); mkdir -p /tmp/apks/control; cp /tmp/v12/app/build/outputs/apk/release/app-release.apk /tmp/apks/control/
           for f in one two three; do cp lab/build/outputs/apk/$f/debug/*.apk /tmp/apks/$f.apk; done; ls -l /tmp/apks
       # Swoop as it will be: the branch or the release tag named in lab/SWOOP, built from its public sources with its own public key.
       - name: The owner's keyboard as it will be

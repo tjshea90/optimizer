@@ -1293,6 +1293,33 @@ def part_quicktap():
         check(f'fix {fix}: ' + ('the list is there' if fix else 'the list stays empty, as reported'), ('Lab One' in x) == bool(fix))
 
 
+def part_updates():
+    old = '/tmp/out-now/' + os.listdir('/tmp/out-now')[0]
+    n = {'control': [], 'new': []}
+    bound = lambda: bool(re.search(r'label=Optimized', sh('dumpsys accessibility')))
+    for lap in range(4):
+        for w, apk in (('control', '/tmp/apks/control/app-release.apk'), ('new', '/tmp/apks/optimized.apk')):
+            adb('uninstall', APP); adb('install', old)
+            choose(cache=[ONE], sleep=[TWO]); allow(); fill(ONE); fill(TWO); open_app(); clean(f'{w}-{lap}-before')
+            sh('logcat -b main -b system -c')
+            t = time.time()
+            adb('install', '-r', apk)
+            ok = until(bound, 25, .5)
+            a = round(time.time() - t, 1) if ok else None
+            if not ok:
+                open(f'{OUT}/late-{w}-{lap}.txt', 'w').write(sh('dumpsys accessibility') + '\n\n' + sh('logcat -d -b main,system -v time'))
+            t = time.time()
+            open_app()
+            b = round(time.time() - t, 1) if until(bound, 10, .5) else None
+            fill(ONE); fill(TWO); open_app()
+            r = clean(f'{w}-{lap}-after')
+            n[w].append((a, b, 'all visited' in r and not files(ONE, True) and stopped(TWO)))
+            say(f'      {w} {lap}: connected after {a} s; with the app opened {b}; the cleanup works {n[w][-1][2]}')
+    for w in n:
+        say(f'      {w}: {n[w]}')
+    check('every cleanup after an update works', all(x[2] for v in n.values() for x in v))
+
+
 def part_hints():
     """The hints beside the apps to put to sleep: when they were opened, what they did unseen."""
     s = http.server.ThreadingHTTPServer(('127.0.0.1', 8124), Site)

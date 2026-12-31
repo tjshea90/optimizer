@@ -1,0 +1,43 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browsersbar2
+      versionName=1.103.58
+      button at (300, 293)
+      bar-pasted210: 7.2 s
+PASS  pasted210, after the press: a paste key and the menu write nothing in the page  ['']
+      pasted210 (press, page loaded again): before offered; after not offered
+PASS  pasted210, after the press: the address bar does not have the old link  
+      bar-pasted200: 3.2 s
+PASS  pasted200, after the press: a paste key and the menu write nothing in the page  ['http://127.0.0.1:8123/page-pasted200http://127.0.0.1:8123/page-pasted200']
+      pasted200 (press): before offered; after not offered
+PASS  pasted200, after the press: the address bar does not have the old link  
+      bar-pasted110: 2.6 s
+PASS  pasted110, after the press: a paste key and the menu write nothing in the page  ['']
+      pasted110 (press, page loaded again): before offered; after not offered
+PASS  pasted110, after the press: the address bar does not have the old link  
+      bar-pasted100: 2.2 s
+PASS  pasted100, after the press: a paste key and the menu write nothing in the page  ['http://127.0.0.1:8123/page-pasted100']
+      pasted100 (press): before offered; after not offered
+PASS  pasted100, after the press: the address bar does not have the old link  
+      bar-pasted211: 2.2 s
+PASS  pasted211, after the press: a paste key and the menu write nothing in the page  ['']
+      pasted211 (press, page loaded again): before offered; after not offered
+PASS  pasted211, after the press: the address bar does not have the old link  
+      bar-pasted201: 2.2 s
+PASS  pasted201, after the press: a paste key and the menu write nothing in the page  ['http://127.0.0.1:8123/page-pasted201http://127.0.0.1:8123/page-pasted201']
+      pasted201 (press): before offered; after not offered
+PASS  pasted201, after the press: the address bar does not have the old link  
+      bar-pasted111: 2.2 s
+PASS  pasted111, after the press: a paste key and the menu write nothing in the page  ['']
+      pasted111 (press, page loaded again): before offered; after not offered
+PASS  pasted111, after the press: the address bar does not have the old link  
+      bar-pasted101: 2.3 s
+PASS  pasted101, after the press: a paste key and the menu write nothing in the page  ['http://127.0.0.1:8123/page-pasted101']
+      pasted101 (press): before offered; after not offered
+PASS  pasted101, after the press: the address bar does not have the old link  
+PASS  blankpasted, after the press: a paste key and the menu write nothing in the page  ['']
+      blankpasted (blank, page loaded again): before offered; after not offered
+PASS  blankpasted, after the press: the address bar does not have the old link  
+      (502 s)
+
+all passed

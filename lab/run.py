@@ -814,7 +814,7 @@ def part_browsersbar():
         m = re.search(r'resource-id="[^"]*url_bar[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
         sh(f'input tap {(int(m[1]) + int(m[3])) // 2} {(int(m[2]) + int(m[4])) // 2}' if m else 'input tap 300 60'); time.sleep(3)
         shot(f'bar-{tag}')
-        return find('you copied')
+        return find('[^"]*you copied[^"]*')
 
     def trial(tag, how, reload=False):
         link = f'http://127.0.0.1:8123/page-{tag}'
@@ -834,7 +834,7 @@ def part_browsersbar():
         if q:
             sh(f'input tap 565 {q[1]}'); time.sleep(1.5)
             shot(f'bar-{tag}-3-eye')
-            q = find('you copied') or find(f'page-{tag}') or q
+            q = find('[^"]*you copied[^"]*') or find(f'[^"]*page-{tag}[^"]*') or q
             sh(f'input tap 200 {q[1]}'); time.sleep(5)
             opened = 'and it OPENS THE OLD LINK' if any(f'page-{tag}' in r for _, r, _ in Site.seen) else 'and it opens nothing'
             shot(f'bar-{tag}-4-tapped')

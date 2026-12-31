@@ -1,0 +1,20 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== swoopold
+      Optimized-1.1.apk: Performing Streamed Install
+Success; Swoop: Performing Streamed Install
+Success
+      before: file ['N 1798742661026 third-copy', 'N 1798742659679 second-copy', 'N 1798742658340 first-copy']
+      before: the first box writes 'third-copy', the first card 'third-copy', a paste key 'third-copy', in a web page 'third-copy'
+      button at (300, 293)
+      swoopold: 3.3 s
+      0.00  clipboard: empty ; cell: ['Emptied']
+      after: file ['N 1798742682877 fourth-copy', 'N 1798742661026 third-copy', 'N 1798742659679 second-copy', 'N 1798742658340 first-copy']
+      after: Android's own clipboard ('false', 'null', '')
+      after: a paste key writes '', in a web page 'third-copy'
+      after: the first box writes 'fourth-copy', the first card 'fourth-copy'
+PASS  the last copy is still offered above the keys  fourth-copy
+PASS  the list in the keyboard is still there  fourth-copy
+      (62 s)
+
+all passed

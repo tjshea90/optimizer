@@ -1,0 +1,10 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== quicktap
+      fix 0: Android prepares the parts of an app that you use, so the app opens a little faster. This runs after a cleanup while you stay on its result, about half a minute for each new app. Untick an app to undo it. | Loading your apps…
+PASS  fix 0: the list stays empty, as reported  
+      fix 1: Android prepares the parts of an app that you use, so the app opens a little faster. This runs after a cleanup while you stay on its result, about half a minute for each new app. Untick an app to undo it. | Lab Three | Not tuned | Lab One | Not tuned | Lab Two | Not tuned
+PASS  fix 1: the list is there  
+      (46 s)
+
+all passed

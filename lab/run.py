@@ -950,6 +950,69 @@ def part_browsers():
         sh('input keyevent HOME')
 
 
+def words(x=None, most=70):
+    """What a page shows, short: name of the thing, its words, whether it can be pressed or is ticked. Only for the lab's own pages."""
+    out = []
+    for m in re.finditer(r'<node [^>]*>', x or ui()):
+        g = lambda a: (re.search(rf' {a}="([^"]*)"', m.group(0)) or ['', ''])[1]
+        t, i = g('text') or g('content-desc'), g('resource-id').split('/')[-1]
+        if t or i and (g('checkable') == 'true' or 'button' in i):
+            out.append(f"[{g('class').split('.')[-1]} {i} '{t[:60]}'{' c' if g('clickable') == 'true' else ''}{' TICKED' if g('checked') == 'true' else ' box' if g('checkable') == 'true' else ''}"
+                       f"{'' if g('enabled') == 'true' else ' grey'}{' scrolls' if g('scrollable') == 'true' else ''} {g('bounds')}]")
+    return '\n         '.join(out[:most])
+
+
+def browsers_here():
+    return [p for p in re.findall(r'package:(\S+)', sh('pm list packages -3')) if 'kestrel.browser' in p or 'brave' in p]
+
+
+def visit_page(p, path):
+    n = len(Site.seen)
+    sh(f'am start -W -a android.intent.action.VIEW -d http://127.0.0.1:8123{path} {p}')
+    ok = until(lambda: any(q == path for _, q, _ in Site.seen[n:]), 90, .5)
+    time.sleep(5)
+    return Site.seen[n:] if ok else []
+
+
+def part_browserspages():
+    """The way to each browser's own "Clear browsing data" page, step by step, with the names and words of everything on it. Nothing is cleared."""
+    site()
+    for p in browsers_here():
+        name = 'kestrel' if 'kestrel' in p else 'brave'
+        say(f'      {p} ' + ' '.join(re.findall(r'versionName=\S+', sh(f'dumpsys package {p}'))[:1]))
+        first_time(p, name)
+        visit_page(p, '/page1'); visit_page(p, '/page2')
+        def step(tag):
+            time.sleep(2.5); shot(f'pages-{name}-{tag}')
+            say(f'      {name} {tag}: {front()}\n         ' + words())
+        step('1-browser')
+        x = ui()
+        m = re.search(r'resource-id="[^"]*/menu_button"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if m:
+            sh(f'input tap {(int(m[1]) + int(m[3])) // 2} {(int(m[2]) + int(m[4])) // 2}')
+        else:
+            tap('Menu')
+        step('2-menu')
+        if not find('History'):
+            sh('input swipe 300 800 300 300 400'); step('2b-menu-below')
+        tap('History'); step('3-history')
+        for t in ('Delete browsing data.*', 'Clear browsing data.*', 'Clear data'):
+            q = find(t)
+            if q:
+                sh(f'input tap {q[0]} {q[1]}'); break
+        step('4-clear')
+        if name == 'brave':
+            if find('More options'):
+                tap('More options'); step('5-more')
+            if find('Advanced'):
+                tap('Advanced'); step('6-advanced')
+            sh('input swipe 300 850 300 300 400'); step('7-below')
+            sh('input swipe 300 300 300 850 400'); time.sleep(1)
+            tap('Time range'); step('8-range')
+            sh('input keyevent BACK')
+        sh('input keyevent HOME')
+
+
 def part_launcher():
     """Beside the owner's own launcher, with its accessibility service on and as the home screen."""
     if 'com.tj.launcher' not in sh('pm list packages'):

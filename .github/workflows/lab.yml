@@ -88,12 +88,13 @@ jobs:
         if: contains(matrix.parts, 'browsers')
         with:
           path: /tmp/kestrel
-          key: kestrel-x86_64-2
+          key: kestrel-x86_64-4
       - name: Kestrel
         if: contains(matrix.parts, 'browsers') && steps.kestrel.outputs.cache-hit != 'true'
         continue-on-error: true
         run: |
           git clone -q --depth 1 https://github.com/tjshea90/Browser /tmp/src && cd /tmp/src
+          sed -i 's/debug { applicationIdSuffix = ".debug"; /debug { /' geckoapp/build.gradle.kts      # under the name it has on the tablet
           ./gradlew :geckoapp:assembleDebug -PgeckoAbi=x86_64 --console=plain -q
           mkdir -p /tmp/kestrel; cp $(find geckoapp/build/outputs/apk -name '*.apk' | head -1) /tmp/kestrel/kestrel.apk
       - if: contains(matrix.parts, 'browsers')

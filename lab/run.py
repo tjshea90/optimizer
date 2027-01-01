@@ -464,7 +464,18 @@ def part_leave():
         check(f'{name}: the cleanup ended there', bool(end) and 'all visited' not in r, next((l for l in r.splitlines() if 'apps: over' in l), 'no end'))
         check(f'{name}: the other accessibility service is still connected', HELPER in services() and helper_bound())
         time.sleep(5)       # Android holds back pages asked for right after Home for five seconds
-        check(f'{name}: no page of Settings is left open or comes later', not pages(), str(pages()))
+        left = pages()
+        if left:        # is Android about to take it down, and does it?
+            d = sh('dumpsys activity activities')
+            say('      ' + ' | '.join(l.strip() for l in d.splitlines() if 'com.android.settings/' in l or 'state=' in l and 'finishing=true' in l or 'mFinishingActivities' in l or 'mStoppingActivities' in l)[:900])
+            i = d.find('InstalledAppDetails')
+            say('      ' + ' | '.join(re.findall(r'(?:state|finishing|visible|task|taskAffinity)=\S+', d[i:i + 6000]))[:500])
+            for n in range(6):
+                time.sleep(5)
+                if not pages():
+                    say(f'      gone {5 * n + 10} s after it')
+                    break
+        check(f'{name}: no page of Settings is left open or comes later', not left, str(left))
         return r
 
     x, y = 300, 0

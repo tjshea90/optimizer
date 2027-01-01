@@ -286,6 +286,10 @@ final class Presser implements Runnable, Run.Listener {
         if (wipe.returning() && s.front == Wipe.Sight.OURS && !MainActivity.isFront()) s.front = Wipe.Sight.NOBODY;       // seen, but not ready yet
         if (leftBrowser(s, now)) return;
         int what = wipe.next(s, now);
+        if (wipe.backedOut) {
+            finish(Run.STOPPED);
+            return;
+        }
         if (what != Wipe.NOTHING && what != Wipe.END && away()) {
             finish(Run.LEFT);
             return;

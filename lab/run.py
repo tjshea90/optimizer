@@ -1115,24 +1115,29 @@ def erase(name):
     login('asleep', '/page5')
 
     # Home, Back and Stop in the middle.
-    for act in ('home', 'back', 'stop'):
-        visit_page(p, f'/page6?{act}')
+    for act in ('home', 'back', 'stop') + (('back on its page',) if name == 'brave' else ()):
+        visit_page(p, f'/page6?{act[:4]}')
         sh('input keyevent HOME'); time.sleep(3)
         choose(cache_not=[p], wipe=[name]); allow(); open_app(); button()
         was = saved('last_at')
         press()
         ok = until(lambda: p in front(), 30, .1)
-        time.sleep(.6)
+        if act == 'back on its page':
+            ok = until(lambda: 'SettingsActivity' in front(), 20, .05)
+        else:
+            time.sleep(.6)
         if act == 'stop':
             tap_stop(f'{name}-stopping')
         else:
-            sh('input keyevent ' + act.upper())
+            sh('input keyevent ' + act[:4].upper())
         t = time.time()
         until(lambda: saved('last_at') != was, 30, .3)
         time.sleep(1.5)
         r = saved('report', 'text'); line(r); shot(f'{name}-{act}')
         say(f'      {act}: {time.time() - t:.1f} s, in front {front()}, covered {covered()}')
         check(f'{name}, {act} in the middle: it ends', ok and saved('last_at') != was and not covered())
+        if act == 'back on its page':
+            check(f'{name}, {act}: stopped there, nothing erased', 'stopped by hand' in r and any('/page6' in u for u in history_of(p)), str(history_of(p)))
         check(f'{name}, {act} in the middle: {"the home screen stays" if act == "home" else "Optimized is in front"}', (APP not in front() and p not in front()) if act == 'home' else APP in front(), front())
     login('end', '/page7')
 

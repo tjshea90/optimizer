@@ -15,7 +15,7 @@ final class Wipe {
     static final int NOTHING = 0, LAUNCH = 1, MENU = 2, HISTORY = 3, DOOR = 4, BOX = 5, RANGE = 6, ALL_TIME = 7, DOWN = 8, UP = 9, CLEAR = 10, CLOSE = 11, BACK = 12, END = 13;
 
     static final long OPEN_MS = 20_000, MENU_MS = 8_000, LIST_MS = 8_000, PAGE_MS = 12_000, BOXES_MS = 8_000, RANGE_MS = 8_000, READ_MS = 8_000, CLEAR_MS = 60_000,
-            BACK_MS = 5_000, AGAIN_MS = 2_500, REFUSED_MS = 400, SETTLE_MS = 400, GONE_MS = 700;
+            BACK_MS = 5_000, AGAIN_MS = 2_500, REFUSED_MS = 400, SETTLE_MS = 400, GONE_MS = 700, CLOSED_MS = 900;
     private static final int MOST = 30;
 
     /** What one look at the browser found. */
@@ -57,11 +57,13 @@ final class Wipe {
     String why = "";
     /** The browser did not make way for Optimized again. */
     boolean stuck;
+    /** The owner has closed a page of the browser: that means stop. */
+    boolean backedOut;
     /** The box to be pressed. */
     String box;
 
     private int phase = OPENING, presses, all;
-    private long phaseAt, lastPress, goneAt;
+    private long phaseAt, lastPress, goneAt, beforeAt;
     private boolean refused, launched;
     private final Map<String, Boolean> read = new LinkedHashMap<>();
     private boolean allTime;
@@ -97,6 +99,14 @@ final class Wipe {
         if (now - phaseAt >= limit() || all > MOST) return fail(now);
         if (s.front != Sight.BROWSER) {
             goneAt = 0;
+            return NOTHING;
+        }
+        // A page that had been reached is closed again, and the one before it stands there: that was the owner's Back.
+        boolean before = phase == TO_PAGE && !s.door && s.menu || phase >= SETTING && phase <= READING && !s.page && (s.door || s.list || s.menu);
+        if (!before) beforeAt = 0;
+        else if (beforeAt == 0) beforeAt = now;
+        else if (now - beforeAt >= CLOSED_MS) {
+            backedOut = true;
             return NOTHING;
         }
         switch (phase) {

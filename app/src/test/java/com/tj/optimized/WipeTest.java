@@ -305,6 +305,28 @@ public class WipeTest {
     }
 
     @Test
+    public void backMeansStop() {
+        for (int page : new int[] {Browser.LIST, Browser.PAGE}) {
+            Browser b = new Browser(true);
+            b.lag = 1_000;
+            Wipe w = new Wipe(true);
+            long closed = 0;
+            for (long now = 1_000; now < 60_000 && !w.backedOut; now += 150) {
+                int what = w.next(b.look(now), now);
+                assertTrue("it goes on", what != Wipe.END);
+                b.act(w, what, now);
+                if (closed == 0 && b.at == page) {
+                    b.go(page == Browser.LIST ? Browser.WEB : Browser.LIST, now);
+                    closed = now;
+                }
+                assertTrue(closed == 0 || now - closed < 2_000);
+            }
+            assertTrue(w.backedOut);
+            assertFalse(b.did.contains(Wipe.CLEAR));
+        }
+    }
+
+    @Test
     public void theLastLookDecides() {
         Wipe.Sight s = new Wipe.Sight();
         s.front = Wipe.Sight.BROWSER;

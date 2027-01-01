@@ -109,6 +109,28 @@ public class LeftoversTest {
     }
 
     @Test
+    public void aDatabaseKeepsARemovedAppsFolderUnlessItIsInItsCache() throws IOException {
+        for (String end : new String[] {"db", "db3", "sqlite", "sqlite3"}) {
+            File own = file("Android/data/com.gone/files/x." + end, 500, 30 * Leftovers.DAY), other = file("Android/data/com.gone/files/engine.bin", 500, 30 * Leftovers.DAY);
+            File cached = file("Android/data/com.lost/cache/x." + end, 500, 30 * Leftovers.DAY);
+            age("Android/data", 30 * Leftovers.DAY);
+            Leftovers.Sum s = clean(false);
+            assertTrue(end, own.exists());
+            assertTrue(end, other.exists());
+            assertFalse(end, cached.exists());
+            assertEquals(end, Arrays.asList("com.gone"), s.kept);
+            assertTrue(own.delete());
+        }
+    }
+
+    @Test
+    public void androidInSmallLettersIsAndroid() throws IOException {
+        File f = file("android/data/a/x.tmp", 50, 90 * Leftovers.DAY);
+        assertEquals(0, clean(false).files());
+        assertTrue(f.exists());
+    }
+
+    @Test
     public void aFolderInUseStays() throws IOException {
         File f = file("Android/data/com.gone/files/engine.bin", 500, Leftovers.HOUR);
         clean(false);

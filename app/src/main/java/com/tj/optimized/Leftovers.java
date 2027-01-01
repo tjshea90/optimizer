@@ -104,7 +104,8 @@ final class Leftovers {
             "mp4", "mkv", "webm", "mov", "avi", "3gp", "m4v", "ts", "mp3", "m4a", "aac", "ogg", "opus", "flac", "wav", "amr", "mid", "pdf",
             "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "txt", "rtf", "csv", "md", "epub", "mobi", "zip", "7z", "rar", "tar",
             "gz", "apk", "apks", "xapk", "vcf", "ics", "kdbx", "key", "pem", "bak", "backup", "json", "html",
-            "tif", "tiff", "avif", "mpg", "mpeg", "wmv", "flv", "wma", "cbz", "cbr", "azw3", "djvu", "fb2", "iso", "torrent"));
+            "tif", "tiff", "avif", "mpg", "mpeg", "wmv", "flv", "wma", "cbz", "cbr", "azw3", "djvu", "fb2", "iso", "torrent",
+            "db", "db3", "sqlite", "sqlite3"));
 
     /** From here on a file is worth naming; a download that was never finished already from {@link #PART} on, when it is a month old. */
     static final long BIG = 50L << 20, PART = 1L << 20;
@@ -238,8 +239,10 @@ final class Leftovers {
 
     /** Everything outside Android/ and the logs: old temp files, what Windows and macOS left, and the owner's biggest files, only to name them. */
     private void loose() {
-        Set<File> skip = new HashSet<>(logFolders());
-        skip.add(new File(root, "Android"));
+        // The shared storage ignores the case of letters: "android" is "Android" there.
+        Set<String> skip = new HashSet<>();
+        for (File f : logFolders()) skip.add(lower(f.getPath()));
+        skip.add(lower(new File(root, "Android").getPath()));
         walk(root, skip, (f, a) -> {
             String name = f.getName();
             long changed = a.lastModifiedTime().toMillis();
@@ -335,7 +338,7 @@ final class Leftovers {
     private long newestFolder;
 
     /** Every ordinary file under dir; links are never followed. False when it could not see everything. */
-    private boolean walk(File dir, Set<File> skip, Each each) {
+    private boolean walk(File dir, Set<String> skip, Each each) {
         int[] seen = {0};
         boolean[] whole = {true};
         newestFolder = 0;
@@ -346,7 +349,7 @@ final class Leftovers {
                     looked++;
                     newestFolder = Math.max(newestFolder, a.lastModifiedTime().toMillis());
                     if (++seen[0] > MAX_ENTRIES || stop) return end();
-                    return skip != null && skip.contains(d.toFile()) ? FileVisitResult.SKIP_SUBTREE : FileVisitResult.CONTINUE;
+                    return skip != null && skip.contains(lower(d.toString())) ? FileVisitResult.SKIP_SUBTREE : FileVisitResult.CONTINUE;
                 }
 
                 @Override
@@ -392,6 +395,10 @@ final class Leftovers {
 
     private static boolean isDir(File f) {
         return Files.isDirectory(f.toPath(), LinkOption.NOFOLLOW_LINKS);
+    }
+
+    private static String lower(String s) {
+        return s.toLowerCase(Locale.ROOT);
     }
 
     private static String ending(File f) {

@@ -7,6 +7,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.os.PersistableBundle;
 import android.text.Editable;
@@ -44,12 +45,14 @@ public final class Screen extends Activity {
                 write(new File(getFilesDir(), "keep"), 50_000);
                 write(new File(getExternalFilesDir(null), "keep"), 50_000);
                 getSharedPreferences("login", MODE_PRIVATE).edit().putString("token", "still here").commit();
-                openOrCreateDatabase("history.db", MODE_PRIVATE, null).execSQL("create table if not exists h (u text)");
+                SQLiteDatabase db = openOrCreateDatabase("history.db", MODE_PRIVATE, null);
+                db.execSQL("create table if not exists h (u text)");
+                db.close();
             }
+            Log.i("lab", getPackageName() + " filled " + mb);
         } catch (IOException e) {
             Log.e("lab", "fill failed", e);
         }
-        Log.i("lab", getPackageName() + " filled " + mb);
     }
 
     /** Orders Swoop to erase its copies, as only Optimized may: with this app's own name, or with none. */
@@ -127,9 +130,19 @@ public final class Screen extends Activity {
             cm.setPrimaryClip(d);
             getIntent().removeExtra("copy");
         }
-        if (getIntent().getBooleanExtra("stranger", false)) stranger();
-        if (getIntent().getBooleanExtra("clear", false)) cm.clearPrimaryClip();
-        if (getIntent().getBooleanExtra("blank", false)) cm.setPrimaryClip(new ClipData("", new String[] {"application/x-nothing"}, new ClipData.Item("")));
+        // Each is done once, not again every time the window comes to the front.
+        if (getIntent().getBooleanExtra("stranger", false)) {
+            getIntent().removeExtra("stranger");
+            stranger();
+        }
+        if (getIntent().getBooleanExtra("clear", false)) {
+            getIntent().removeExtra("clear");
+            cm.clearPrimaryClip();
+        }
+        if (getIntent().getBooleanExtra("blank", false)) {
+            getIntent().removeExtra("blank");
+            cm.setPrimaryClip(new ClipData("", new String[] {"application/x-nothing"}, new ClipData.Item("")));
+        }
         if (typing) {
             Log.i("lab", "ready to type, has=" + cm.hasPrimaryClip());
             return;

@@ -148,7 +148,8 @@ final class Apps {
             if (u == null) u = new Use();
             String[] same = c.getPackageManager().getPackagesForUid(a.info.uid);
             if (same != null && same.length == 1) u.bytes = bytes.getOrDefault(a.info.uid, 0L);      // counted by user id: several apps can share one
-            a.unused = !a.stopped && a.keep == Keep.FREE && u.unused(now, firstInstalled(c, a.pkg));
+            // The install date is another question to Android: asked only when it can change the answer.
+            a.unused = !a.stopped && a.keep == Keep.FREE && u.unused(now, 0) && u.unused(now, firstInstalled(c, a.pkg));
             a.use = u;
         }
     }
@@ -213,7 +214,7 @@ final class Apps {
             if (stop.getAsBoolean()) break;
             if ((i.flags & ApplicationInfo.FLAG_SYSTEM) != 0 || i.packageName.equals(facts.self)) continue;
             Use u = uses.getOrDefault(i.packageName, new Use());
-            if (!u.forgotten(now, firstInstalled(c, i.packageName))) continue;
+            if (!u.forgotten(now, 0) || !u.forgotten(now, firstInstalled(c, i.packageName))) continue;
             App a = app(pm, i, facts);
             if (a.keep != Keep.FREE || (a.size = size(c, i)) < LARGE) continue;     // its size comes last: that is the slow question
             a.use = u;

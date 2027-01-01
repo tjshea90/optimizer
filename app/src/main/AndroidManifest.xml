@@ -29,15 +29,18 @@
         </activity>
         <activity
             android:name=".SettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="true"
             android:label="@string/settings"
             android:parentActivityName=".MainActivity" />
         <activity
             android:name=".AppsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="false"
             android:parentActivityName=".SettingsActivity" />
         <activity
             android:name=".ReportActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="false"
             android:parentActivityName=".SettingsActivity" />
 

@@ -177,6 +177,13 @@ public final class AppsActivity extends Activity {
         super.onStop();
     }
 
+    /** The icons are read again when the list is next drawn: a hidden screen holds on to none of them. */
+    @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= TRIM_MEMORY_UI_HIDDEN) icons.evictAll();
+    }
+
     private void show(ExecutorService from, List<Apps.App> found) {
         if (from != worker || from.isShutdown()) return;
         all = found;

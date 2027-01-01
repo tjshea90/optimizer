@@ -61,7 +61,7 @@ public final class PressService extends AccessibilityService {
      * The owner went Home in the very moment a page of Settings was asked for. Android holds such a page back for five seconds and then shows it
      * after all: if it comes, it is closed again. Nothing is done before that time, and nothing after it.
      */
-    void closeLate(String app) {
+    void closeLate(String app, String force) {
         if (watching) return;
         watching = true;
         long from = SystemClock.uptimeMillis();
@@ -70,7 +70,7 @@ public final class PressService extends AccessibilityService {
 
             @Override
             public void run() {
-                boolean mine = self != null && !Run.isWorking(), there = mine && Presser.isPageOf(getRootInActiveWindow(), app);
+                boolean mine = self != null && !Run.isWorking(), there = mine && Presser.isPageOf(getRootInActiveWindow(), app, force);
                 if (there) {
                     performGlobalAction(GLOBAL_ACTION_BACK);
                     came = true;        // and one look more: a Back that meets a page still on its way up is lost

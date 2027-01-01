@@ -4,6 +4,9 @@ set -e -o pipefail
 unset JAVA_TOOL_OPTIONS
 HERE=$(cd "$(dirname "$0")" && pwd); TREE=$(cd "$HERE/../.." && pwd)
 R=${ROB:-/home/claude/rob}; W=${W:-$R/work-optimized}
+# Files are removed and written under W: never inside the repository.
+mkdir -p "$W"; W=$(cd "$W" && pwd)
+case "$W/" in "$TREE"/*) echo "W must lie outside the repository" >&2; exit 2;; esac
 A=$R/sdk/android-all-10-robolectric-5803371.jar; LIB=$(ls $R/lib/*.jar | tr '\n' ':')
 mkdir -p "$W/out" "$W/gen" "$W/cfg/com/android/tools"
 if [ "$1" = -n ]; then shift; else

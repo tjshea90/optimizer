@@ -42,6 +42,19 @@ public class UseTest {
         assertFalse("removed this moment", use(0, 0, 0).forgotten(NOW, Long.MAX_VALUE));
     }
 
+    /** Apps asks for the install date only when the answer without one is yes. */
+    @Test
+    public void anInstallDateNeverTurnsNoIntoYes() {
+        long[] times = {0, NOW - 90 * DAY, NOW - 60 * DAY, NOW - 59 * DAY, NOW - 7 * DAY, NOW - 2 * DAY, NOW, Long.MAX_VALUE};
+        for (long opened : times) for (long background : new long[] {0, 3_600_000}) {
+            Use u = use(opened == Long.MAX_VALUE ? NOW : opened, background, 0);
+            for (long installed : times) {
+                if (!u.unused(NOW, 0)) assertFalse(u.unused(NOW, installed));
+                if (!u.forgotten(NOW, 0)) assertFalse(u.forgotten(NOW, installed));
+            }
+        }
+    }
+
     @Test
     public void daysAreCountedByTheCalendar() {
         TimeZone was = TimeZone.getDefault();

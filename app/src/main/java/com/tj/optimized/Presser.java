@@ -399,9 +399,10 @@ final class Presser implements Runnable, Run.Listener {
         return null;
     }
 
-    /** Is this window the App info page of the app with this name? */
-    static boolean isPageOf(AccessibilityNodeInfo root, String label) {
-        return root != null && root.getPackageName() != null && SETTINGS.contentEquals(root.getPackageName()) && names(root, label);
+    /** Is this window the App info page of the app with this name? Other pages name the app too; only this one has the "Force stop" button. */
+    static boolean isPageOf(AccessibilityNodeInfo root, String label, String force) {
+        return root != null && root.getPackageName() != null && SETTINGS.contentEquals(root.getPackageName()) && names(root, label)
+                && button(root, force) != null;
     }
 
     /** Is this app's name the title of the page? */
@@ -498,7 +499,7 @@ final class Presser implements Runnable, Run.Listener {
         Run.Host h = run.host;
         if (how == Run.LEFT && late != null && !gone) {
             run.note("  its page may still come: closed then");
-            service.closeLate(late);
+            service.closeLate(late, sForce);
         }
         if (how == Run.LEFT || how == Run.SCREEN_OFF || h == null) {
             over(how);

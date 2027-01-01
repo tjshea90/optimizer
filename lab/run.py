@@ -364,7 +364,7 @@ def part_clean():
         check(f'{p[-5:]}: logins, history, files unchanged', files(p, False) == data[p])
     check('the app to sleep is asleep', stopped(TWO))
     check('the other apps are not', not stopped(ONE) and not stopped(THREE))
-    check('the app with an accessibility service was ticked for sleep, but left awake', not stopped(THREE) and '1 kept awake' in r or '2 kept awake' in r)
+    check('the app with an accessibility service was ticked for sleep, but left awake', not stopped(THREE) and ('1 kept awake' in r or '2 kept awake' in r))
     check('Settings itself was not put to sleep', not stopped('com.android.settings'))
     check('the other accessibility service is still on and connected', HELPER in services() and helper_bound(), services())
     for f in GONE:
@@ -639,9 +639,12 @@ def part_idle():
     say(f'      for comparison, an app with an empty service and one bare screen: {int(empty.group(1)) / 1024 if empty else 0:.1f} MB')
     open_app()
     say(f'      memory with the home screen open {pss():.1f} MB')
-    a = cpu() if (p := pid(APP)) else None
+    p = pid(APP)
+    a = cpu() if p else None
     time.sleep(10)
-    check('the open home screen stands still', cpu() - a <= 1, f'{cpu() - a} hundredths of a second in 10 s')
+    b = cpu() if p else None
+    both = a is not None and b is not None
+    check('the open home screen stands still', both and b - a <= 1, f'{b - a} hundredths of a second in 10 s' if both else f'not measured: {a}, {b}')
 
 
 # ------------------------------------------------------------------------------------------------ the browsers
@@ -1246,7 +1249,10 @@ def part_named():
         else:
             say(f'      {which}: the result stays: {kept}')
         sh(f'am start -W -f 0x10008000 -n {APP}/.AppsActivity --ei tab 0'); time.sleep(3)
-        at = find('Tune')
+        at = until(lambda: find('Tune'), 15, .5)
+        if not at:
+            check(f'{which}: the list of apps shows its tab Tune', False)
+            continue
         lists = []
         p = busy(8)
         for d in (0, .3, .6, .9, 1.2, 1.6):

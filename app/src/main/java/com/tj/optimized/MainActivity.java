@@ -103,10 +103,12 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
         getSystemService(ClipboardManager.class).removePrimaryClipChangedListener(copied);
         if (now != null) now.stop();
         now = null;
-        if (Run.current != null && Run.current.state == Run.OVER) {     // a result stays until the owner has left it
-            Run.current.remove(this);
-            Run.current.stopTuning();
-            Run.current = null;
+        if (Run.current != null) {
+            Run.current.remove(this);       // nothing is drawn while this screen cannot be seen; onStart listens again
+            if (Run.current.state == Run.OVER) {        // a result stays until the owner has left it
+                Run.current.stopTuning();
+                Run.current = null;
+            }
         }
         super.onStop();
     }

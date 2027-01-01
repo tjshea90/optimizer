@@ -26,7 +26,8 @@ public class WipeTest {
         int lag = 300, clearMs = 1_500;
         boolean noMenu, noHistory, noDoor, otherPage, stubborn, unreadable, noAllTime, never, refusesClear, staysAway, lastSaysMore, listGone;
         int cleared, opensAt = WEB;
-        long loadsUntil, clearedAt;
+        long loadsFrom, loadsUntil, clearedAt;
+        int opensIn = 2_000;
         final List<Integer> did = new ArrayList<>();
 
         Browser(boolean range) {
@@ -57,7 +58,7 @@ public class WipeTest {
             s.list = at == LIST && !listGone;
             s.choices = at == CHOICES && !noAllTime;
             s.asks = at == WAIT;
-            s.loading = now < loadsUntil;
+            s.loading = now >= loadsFrom && now < loadsUntil;
             if (at == PAGE && !otherPage) {
                 s.page = true;
                 int i = 0;
@@ -77,7 +78,7 @@ public class WipeTest {
             if (what == Wipe.NOTHING || what == Wipe.END) return;
             did.add(what);
             switch (what) {
-                case Wipe.LAUNCH: go(opensAt, now + 2_000); break;
+                case Wipe.LAUNCH: go(opensAt, now + opensIn); break;
                 case Wipe.MENU: go(MENU, now + lag); break;
                 case Wipe.HISTORY: go(LIST, now + lag); break;
                 case Wipe.DOOR: go(PAGE, now + lag); break;
@@ -323,6 +324,15 @@ public class WipeTest {
         b.loadsUntil = 9_000;
         works(b);
         assertTrue("" + b.clearedAt, b.clearedAt >= 9_000 && b.clearedAt < 9_500);
+        b = new Browser(false);         // its engine comes up late, and only then it says that it loads
+        b.loadsFrom = 9_000;
+        b.loadsUntil = 11_000;
+        works(b);
+        assertTrue("" + b.clearedAt, b.clearedAt >= 11_000 && b.clearedAt < 11_500);
+        b = new Browser(false);         // it was running: nothing to wait for
+        b.opensIn = 400;
+        works(b);
+        assertTrue("" + took, took < 10_000);
         b = new Browser(false);
         b.loadsUntil = Long.MAX_VALUE;
         works(b);

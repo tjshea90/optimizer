@@ -15,7 +15,7 @@ final class Wipe {
     static final int NOTHING = 0, LAUNCH = 1, MENU = 2, HISTORY = 3, DOOR = 4, BOX = 5, RANGE = 6, ALL_TIME = 7, DOWN = 8, UP = 9, CLEAR = 10, CLOSE = 11, BACK = 12, END = 13;
 
     static final long OPEN_MS = 20_000, MENU_MS = 8_000, LIST_MS = 8_000, PAGE_MS = 12_000, BOXES_MS = 8_000, RANGE_MS = 8_000, READ_MS = 8_000, CLEAR_MS = 60_000,
-            BACK_MS = 5_000, AGAIN_MS = 2_500, REFUSED_MS = 400, SETTLE_MS = 400, GONE_MS = 700, CLOSED_MS = 900, ASKS_MS = 4_000, LOAD_MS = 8_000;
+            BACK_MS = 5_000, AGAIN_MS = 2_500, REFUSED_MS = 400, SETTLE_MS = 400, GONE_MS = 700, CLOSED_MS = 900, ASKS_MS = 4_000, LOAD_MS = 8_000, COLD_MS = 1_000;
     private static final int MOST = 30;
 
     /** What one look at the browser found. */
@@ -67,6 +67,8 @@ final class Wipe {
     private int phase = OPENING, presses, all;
     private long phaseAt, lastPress, goneAt, beforeAt, askedAt, loadingFrom;
     private boolean refused, launched;
+    /** The browser took long to come up, so it was not running; a page was seen loading. */
+    private boolean cold, loaded;
     private final Map<String, Boolean> read = new LinkedHashMap<>();
     private boolean allTime;
 
@@ -103,6 +105,8 @@ final class Wipe {
             goneAt = 0;
             return NOTHING;
         }
+        if (phase == OPENING) cold = now - phaseAt >= COLD_MS;
+        loaded |= s.loading;
         // A question of the browser's own, like one about its update, is only the owner's to answer.
         if (!s.asks || phase >= CLEARING) askedAt = 0;
         else if (askedAt == 0) askedAt = now;
@@ -224,9 +228,10 @@ final class Wipe {
         if (s.up) return repeat(now, UP);
         if (!read.containsKey(THE_HISTORY) || !allTime || read.size() < 3) return fail(now);      // history, cookies and the cache are on every such page
         if (!s.last) return NOTHING;
-        // A browser just started loads the page it was left on, and writes that down when it is through: cleared before, it would be on the list again.
+        // Kestrel, just started, loads the page it was left on, and writes that down when it is through: cleared before, it would be on the list again.
+        // It shows that it loads only once its engine is up, some seconds later.
         if (loadingFrom == 0) loadingFrom = now;
-        return s.loading && now - loadingFrom < LOAD_MS ? NOTHING : go(CLEARING, now, CLEAR);
+        return (s.loading || cold && !loaded && !hasRange) && now - loadingFrom < LOAD_MS ? NOTHING : go(CLEARING, now, CLEAR);
     }
 
     /** Asked once more with a look of its own, right before the last button is pressed: is all that can be seen as it has to be? */

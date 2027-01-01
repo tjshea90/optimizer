@@ -613,12 +613,16 @@ def part_idle():
         m = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {APP}'))
         return int(m.group(1)) / 1024 if m else None
 
-    w = wakes()
-    time.sleep(30)
-    w2 = wakes()
-    d = {t: n - w.get(t, (0, 0))[1] for t, (_, n) in w2.items() if n > w.get(t, (0, 0))[1]}
-    own = {t: n for t, n in d.items() if not t.startswith('Profile_Saver')}       # that one is Android's own, once after the start of any app
-    check('half a minute with the tablet lying there: not one wake-up', sum(own.values()) <= 1, str(d))
+    # Three half minutes: in the first Android may still let go of what the cleanup asked it for, which wakes a binder thread once for each such thing. None of the app's own ever wakes.
+    halves = []
+    for _ in range(3):
+        w = wakes()
+        time.sleep(30)
+        w2 = wakes()
+        halves.append({t: n - w.get(t, (0, 0))[1] for t, (_, n) in w2.items() if n > w.get(t, (0, 0))[1]})
+    others = lambda d: {t: n for t, n in d.items() if not t.startswith('Profile_Saver')}       # that one is Android's own, once after the start of any app
+    check('lying there right after a cleanup: nothing of its own wakes up', all(t.startswith('Binder') for d in halves for t in others(d)) and sum(others(halves[0]).values()) < 10, str(halves))
+    check('half a minute with the tablet lying there: not one wake-up', sum(others(halves[2]).values()) <= 1, str(halves[2]))
     a, w = cpu(), wakes()
     # An ordinary minute of somebody using the tablet, Settings included.
     for _ in range(5):

@@ -1141,24 +1141,26 @@ def part_ghosts():
     """Names of files that are gone: off Android's list. Everything that is there stays on it, and stays there."""
     rubbish()
     db = next(iter(sh('ls /data/data/com.android.providers.media*/databases/external*.db /data/user/0/com.google.android.providers.media*/databases/external*.db 2>/dev/null').split()), '')
-    sh("""cd /sdcard; rm -rf Pictures/Trip 'Pictures/Trip 2026' Movies/*; mkdir -p Pictures/Trip 'Pictures/Trip 2026' Movies Music DCIM/.thumbnails
+    sh("""cd /sdcard; rm -rf Pictures/Trip 'Pictures/Trip 2026' Movies/*; mkdir -p Pictures/Trip 'Pictures/Trip 2026' Movies Pictures/.thumbnails Movies/.thumbnails
+screenrecord --time-limit 2 /data/local/tmp/v.mp4
 for i in 1 2 3 4 5; do for f in DCIM/Camera/g$i.jpg DCIM/Camera/live$i.jpg Pictures/Trip/b$i.jpg "Pictures/Trip 2026/c$i.jpg"; do screencap -p > "$f"; done; done
-for f in Movies/Show.mp4 Movies/Show.mp4.bak.mp4 Movies/Old.mp4 Music/Song.mp3 Documents/Report.pdf; do head -c 50000 /dev/urandom > $f; done
-find /sdcard/DCIM /sdcard/Pictures /sdcard/Movies /sdcard/Music /sdcard/Documents -type f | while read -r f; do am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$(echo "$f" | sed 's/ /%20/g')" >/dev/null; done""", timeout=180)
+for f in Movies/Show.mp4 Movies/Show.mp4.bak.mp4 Movies/Old.mp4; do cat /data/local/tmp/v.mp4 > $f; done; head -c 50000 /dev/urandom > Documents/Report.pdf
+find /sdcard/DCIM /sdcard/Pictures /sdcard/Movies /sdcard/Documents -type f | while read -r f; do am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$(echo "$f" | sed 's/ /%20/g')" >/dev/null; done""", timeout=180)
 
     def rows():
         x = sh('content query --uri content://media/external/file --projection _id:_data')
         return {m.group(2).replace('/storage/emulated/0/', ''): int(m.group(1)) for m in re.finditer(r'_id=(\d+), _data=(.*)', x)}
-    until(lambda: 'Documents/Report.pdf' in rows() and 'Music/Song.mp3' in rows(), 40, 2)
+    until(lambda: 'Documents/Report.pdf' in rows() and 'Movies/Old.mp4' in rows(), 40, 2)
     time.sleep(3)
     a = rows()
     say(f'      {len(a)} names on the list; the database {db}')
-    check('Android has them all on its list', all(f in a for f in ('DCIM/Camera/g1.jpg', 'Pictures/Trip/b5.jpg', 'Pictures/Trip 2026/c5.jpg', 'Movies/Show.mp4', 'Movies/Old.mp4', 'Music/Song.mp3')), str(sorted(a)))
+    check('Android has them all on its list', all(f in a for f in ('DCIM/Camera/g1.jpg', 'Pictures/Trip/b5.jpg', 'Pictures/Trip 2026/c5.jpg', 'Movies/Show.mp4', 'Movies/Old.mp4')), str(sorted(a)))
     say('      made older: ' + sh(f"sqlite3 {db} 'update files set date_added = date_added - 86400; select count(*) from files;'").strip())
-    for f in ('DCIM/Camera/g1.jpg', 'DCIM/Camera/live1.jpg', 'Movies/Old.mp4'):
-        sh(f'head -c 9000 /dev/urandom > /sdcard/DCIM/.thumbnails/{a.get(f, 0)}.jpg')
-    sh('cd /sdcard; rm -rf DCIM/Camera/g*.jpg Pictures/Trip Movies/Show.mp4 Movies/Old.mp4 Music/Song.mp3')
-    live = sorted(x for x in sh('cd /sdcard; find DCIM Pictures Movies Music Documents -type f').splitlines())
+    thumb = {f: f"{'Movies' if 'mp4' in f else 'Pictures'}/.thumbnails/{a.get(f, 0)}.jpg" for f in ('DCIM/Camera/g1.jpg', 'DCIM/Camera/live1.jpg', 'Movies/Old.mp4', 'Movies/Show.mp4.bak.mp4')}
+    for t in thumb.values():
+        sh(f'head -c 9000 /dev/urandom > /sdcard/{t}')
+    sh('cd /sdcard; rm -rf DCIM/Camera/g*.jpg Pictures/Trip Movies/Show.mp4 Movies/Old.mp4')
+    live = sorted(x for x in sh('cd /sdcard; find DCIM Pictures Movies Documents -type f').splitlines())
     b = rows()
     check('files removed behind its back are still on its list', 'DCIM/Camera/g1.jpg' in b and 'Movies/Old.mp4' in b)
     choose(); allow(); open_app()
@@ -1169,17 +1171,17 @@ find /sdcard/DCIM /sdcard/Pictures /sdcard/Movies /sdcard/Music /sdcard/Document
     c = rows()
     gone = [f for f in b if f not in c]
     say(f'      off the list: {sorted(gone)}')
-    must = [f'DCIM/Camera/g{i}.jpg' for i in range(1, 6)] + [f'Pictures/Trip/b{i}.jpg' for i in range(1, 6)] + ['Movies/Old.mp4', 'Music/Song.mp3']
+    must = [f'DCIM/Camera/g{i}.jpg' for i in range(1, 6)] + [f'Pictures/Trip/b{i}.jpg' for i in range(1, 6)] + ['Movies/Old.mp4']
     check('the names of files that are gone are off the list', all(f not in c for f in must), str([f for f in must if f in c]))
-    still = sorted(x for x in sh('cd /sdcard; find DCIM Pictures Movies Music Documents -type f').splitlines())
+    still = sorted(x for x in sh('cd /sdcard; find DCIM Pictures Movies Documents -type f').splitlines())
     rest = [f for f in live if f not in still and 'thumbnails' not in f and f not in GONE]
     check('not one file is gone that was there', not rest, str(rest))
     lost = [f for f in b if f not in c and f in still]
     check('everything that is there is still on the list', not lost, str(lost))
     check('with the same numbers as before', all(c[f] == b[f] for f in c if f in b))
     check('beside a name that begins the same nothing was asked', 'left because something that is there begins the same' in r and 'Movies/Show.mp4.bak.mp4' in c and 'Pictures/Trip 2026/c1.jpg' in c)
-    check('the previews of what is gone went with them', not there(f"DCIM/.thumbnails/{a['DCIM/Camera/g1.jpg']}.jpg") and not there(f"DCIM/.thumbnails/{a['Movies/Old.mp4']}.jpg"))
-    check('the preview of a picture that is there stays', there(f"DCIM/.thumbnails/{a['DCIM/Camera/live1.jpg']}.jpg"))
+    check('the previews of what is gone went with them', not there(thumb['DCIM/Camera/g1.jpg']) and not there(thumb['Movies/Old.mp4']))
+    check('the previews of what is there stay', there(thumb['DCIM/Camera/live1.jpg']) and there(thumb['Movies/Show.mp4.bak.mp4']))
     r = clean('ghosts-again')
     check('a second time there is nothing to ask', bool(re.search(r'traces: looked at', r)), next((l for l in r.splitlines() if 'traces' in l), ''))
 

@@ -1,0 +1,21 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== tuneagain
+      button at (300, 293)
+      the second cleanup took 15.7 s: 14.55  com.tj.optimized.lab.one: 14487 ms | 14.78  apps: over, all visited | 14.79  com.tj.optimized.lab.one: cache done 6336512 -&gt; 40960 B
+PASS  a second cleanup while Android tunes waits for it, and works  K-9 then run-from-apk
+      clean again: K-9 run-from-apk then, speed-profile later, Thunderbird speed-profile; 22.74  tune net.thunderbird.android: 7907 ms
+PASS  and the tuning goes on after it  ['22.74  tune net.thunderbird.android: 7907 ms']
+      the second cleanup took 5.7 s: 5.15  apps: over, stopped by hand | 5.17  com.tj.optimized.lab.one: cache not tried 6336512 -&gt; -1 B
+PASS  and can be stopped while it waits  5.7 s []
+      clean again and stop: K-9 run-from-apk then, speed-profile later, Thunderbird quicken; 
+      (153 s)
+
+== tunestop
+      stop: K-9 run-from-apk then, speed-profile later, Thunderbird quicken; 10.44  tune com.fsck.k9: 8155 ms
+PASS  stop: only the app in hand is finished  ['10.44  tune com.fsck.k9: 8155 ms']
+      home: K-9 run-from-apk then, speed-profile later, Thunderbird quicken; 12.72  tune com.fsck.k9: 10491 ms
+PASS  home: only the app in hand is finished  ['12.72  tune com.fsck.k9: 10491 ms']
+      (134 s)
+
+all passed

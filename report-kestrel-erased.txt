@@ -1,0 +1,38 @@
+   0.00  Optimized 1.4, 2027-01-01 23:43:58
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.03  traces: looked at 12 names, 0 of files that are gone, 22 ms
+   0.08  leftovers: looked at 11 entries in 54 ms
+   0.08  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.08  big files: none found
+   0.11  apps: 3 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+   0.55    history: browser asked for
+   5.18    history: menu pressed
+   5.89    history: History pressed
+   6.31    history: on to the boxes
+   7.37    history: a box pressed
+   7.99    history: a box pressed
+  12.57    history: last button pressed
+  13.46    history: list closed
+  15.18    history: back
+  19.01  app.kestrel.browser.gecko: history 18568 ms
+  19.37    App info asked for
+  22.66    Storage pressed
+  23.22    Clear cache pressed
+  23.54  app.kestrel.browser.gecko: 4351 ms
+  23.68    App info asked for
+  24.47    Storage pressed
+  25.20    Clear cache pressed
+  25.31  com.tj.optimized.lab.one: 1570 ms
+  25.42    App info asked for
+  26.21    Force stop pressed
+  26.92    OK pressed
+  27.21  com.tj.optimized.lab.two: 1754 ms
+  27.60  apps: over, all visited
+  27.62  clipboard: Android nothing left, Swoop nothing left
+  27.62  app.kestrel.browser.gecko: history done, cache done 24924160 -&gt; 32768 B
+  27.62  com.tj.optimized.lab.one: cache done 6160384 -&gt; 40960 B
+  27.62  com.tj.optimized.lab.two: sleep done, 
+  27.62  over after 27617 ms, freed 31010816 B
+  28.04  big apps you do not open: none found
+    

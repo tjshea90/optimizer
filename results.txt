@@ -1,0 +1,159 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browsersbrave
+PASS  brave is there to be tested  
+PASS  brave: logged in  
+PASS  brave: pages on its list before  ['http://127.0.0.1:8123/page1', 'http://127.0.0.1:8123/page2', 'http://127.0.0.1:8123/page3']
+PASS  brave: the switch is there and off  
+PASS  brave: switched on by hand, and its cache ticked with it  <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <set name="sleep" />
+    <boolean name="installers" value="false" />
+    <set name="cache">
+        <string>com.tj.optimized.lab.one</string>
+    </set>
+    <set name="cache_not" />
+    <boolean name="wipe_brave" value="true" />
+    <set name="tune" />
+</map>
+
+      button at (300, 293)
+      brave-off: 3.2 s
+PASS  brave, switched off: nothing in its history  ['http://127.0.0.1:8123/page1', 'http://127.0.0.1:8123/page2', 'http://127.0.0.1:8123/page3']
+      brave-erased: 33.1 s
+            0.00  who is in front: Android tells always
+            0.12  apps: 3 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.67    history: browser asked for
+            9.56    history: menu pressed
+           11.08    history: History pressed
+           13.00    history: on to the boxes
+           14.69    history: a box pressed
+           15.01    history: a box pressed
+           15.47    history: time range pressed
+           15.87    history: All time pressed
+           17.15    history: last button pressed
+           19.41    history: list closed
+           20.22    history: back
+           20.92  com.brave.browser_nightly: history 20424 ms
+           32.40  apps: over, all visited
+           32.40  com.brave.browser_nightly: history done, cache done 82067456 -&gt; 77783040 B
+PASS  brave-erased: Settings is never seen during a cleanup  437 pictures, 0 odd
+PASS  brave: erased, says the report    20.92  com.brave.browser_nightly: history 20424 ms
+PASS  brave: Optimized is in front again  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  brave: the other apps had their turn  
+PASS  brave: its list is empty  []
+PASS  brave: left running, not stopped  
+      brave-again: 0.6 s
+            0.00  who is in front: Android tells always
+            0.19  apps: com.brave.browser_nightly was not used since its history was erased
+            0.20  apps: 0 to visit, 1 asleep already, 3 caches empty already, 0 kept awake
+            0.22  apps: over, all visited
+PASS  brave: not used since, so left alone  
+PASS  brave, after: still logged in  (1798847102.1659346, '/page4', 'login=tj-lab-user')
+PASS  brave, after: what the site stored is still there  ['/ls?kept%20stored']
+      brave-asleep: 10.8 s
+            0.00  who is in front: Android tells always
+            0.11  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.54    history: browser asked for
+            1.47    history: menu pressed
+            1.80    history: History pressed
+            2.42    history: on to the boxes
+            4.27    history: last button pressed
+            6.23    history: list closed
+            6.95    history: back
+            7.31  com.brave.browser_nightly: history 6871 ms
+           10.49  apps: over, all visited
+           10.50  com.brave.browser_nightly: history done, sleep done, cache done 78839808 -&gt; 77742080 B
+PASS  brave: erased again, then asleep  []
+PASS  brave, asleep: still logged in  (1798847129.57247, '/page5', 'login=tj-lab-user')
+PASS  brave, asleep: what the site stored is still there  ['/ls?kept%20stored']
+      0.63    history: browser asked for | 1.59    history: menu pressed | 2.75    history: ended at: menu | 2.81  com.brave.browser_nightly: history not tried,
+PASS  brave, home at moment 0: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+      0.71    history: browser asked for | 1.64    history: menu pressed | 1.96    history: History pressed | 2.99    history: ended at: history | 3.06  com.brave.browser_nightly: history not tried,
+PASS  brave, home at moment 1: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+      0.64    history: browser asked for | 1.55    history: menu pressed | 1.86    history: History pressed | 3.22    history: ended at: history | 3.36  com.brave.browser_nightly: history not tried,
+PASS  brave, home at moment 2: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+      0.61    history: browser asked for | 1.54    history: menu pressed | 1.78    history: History pressed | 2.31    history: on to the boxes | 3.63    history: ended at: page | 3.73  com.brave.browser_nightly: history not tried,
+PASS  brave, home at moment 3: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+      0.81    history: browser asked for | 1.70    history: menu pressed | 2.01    history: History pressed | 2.61    history: on to the boxes | 3.57    history: ended at: page | 3.59  com.brave.browser_nightly: history not tried,
+PASS  brave, home at moment 4: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+      0.63    history: browser asked for | 1.54    history: menu pressed | 1.84    history: History pressed | 2.47    history: on to the boxes | 4.55    history: ended at: page | 4.65  com.brave.browser_nightly: history not tried,
+PASS  brave, home at moment 5: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+      0.63    history: browser asked for | 1.45    history: menu pressed | 1.72    history: History pressed | 2.49    history: on to the boxes | 4.17    history: ended at: page | 4.24  com.brave.browser_nightly: history not tried,
+PASS  brave, home at moment 6: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+      0.66    history: browser asked for | 1.45    history: menu pressed | 1.68    history: History pressed | 2.26    history: on to the boxes | 4.17    history: ended at: page | 4.23  com.brave.browser_nightly: history not tried,
+PASS  brave, home at moment 7: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+            0.00  who is in front: Android tells always
+            0.14  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.66    history: browser asked for
+            1.53    history: menu pressed
+            1.84    history: History pressed
+            3.32    history: ended at: history
+            3.36  apps: over, the owner went somewhere else
+            3.36  com.brave.browser_nightly: history not tried, 
+      home: 3.0 s, in front com.android.launcher3/com.android.launcher3.Launcher, covered False
+PASS  brave, home in the middle: it ends  
+PASS  brave, home in the middle: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+            0.00  who is in front: Android tells always
+            0.18  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.57    history: browser asked for
+            1.25    history: menu pressed
+            1.60    history: History pressed
+            2.13    history: on to the boxes
+            4.12    history: last button pressed
+            6.07    history: list closed
+            6.76    history: back
+            7.00  com.brave.browser_nightly: history 6458 ms
+            7.19  apps: over, all visited
+            7.20  com.brave.browser_nightly: history done, 
+PASS  brave, left on that page before: erased all the same  []
+            0.00  who is in front: Android tells always
+            0.25  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.63    history: browser asked for
+            1.49    history: menu pressed
+            1.81    history: History pressed
+            2.42    history: on to the boxes
+            4.82    history: ended at: boxes
+            4.96  apps: over, stopped by hand
+            5.02  com.brave.browser_nightly: history not tried, 
+      back: 3.3 s, in front com.tj.optimized/com.tj.optimized.MainActivity, covered False
+PASS  brave, back in the middle: it ends  
+PASS  brave, back in the middle: Optimized is in front  com.tj.optimized/com.tj.optimized.MainActivity
+      Stop at y 538
+            0.01  who is in front: Android tells always
+            0.18  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.61    history: browser asked for
+            1.41    history: menu pressed
+            1.75    history: History pressed
+            2.37    history: on to the boxes
+            4.46    history: last button pressed
+            5.91    history: list closed
+            6.34    history: back
+            6.54  com.brave.browser_nightly: history 6015 ms
+            6.88  apps: over, all visited
+            6.91  com.brave.browser_nightly: history done, 
+      stop: 6.2 s, in front com.tj.optimized/com.tj.optimized.MainActivity, covered False
+PASS  brave, stop in the middle: it ends  
+PASS  brave, stop in the middle: Optimized is in front  com.tj.optimized/com.tj.optimized.MainActivity
+            0.00  who is in front: Android tells always
+            0.19  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.68    history: browser asked for
+            1.38    history: menu pressed
+            1.84    history: History pressed
+            2.40    history: on to the boxes
+            4.79    history: on to the boxes
+            6.32    history: last button pressed
+            7.48    history: list closed
+            8.00    history: back
+            8.38  com.brave.browser_nightly: history 7830 ms
+            8.67  apps: over, all visited
+            8.67  com.brave.browser_nightly: history done, 
+      back on its page: 6.9 s, in front com.tj.optimized/com.tj.optimized.MainActivity, covered False
+PASS  brave, back on its page in the middle: it ends  
+FAIL  brave, back on its page: stopped there, nothing erased  []
+PASS  brave, back on its page in the middle: Optimized is in front  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  brave, end: still logged in  (1798847392.2715883, '/page7', 'login=tj-lab-user')
+PASS  brave, end: what the site stored is still there  ['/ls?kept%20stored']
+      (444 s)
+
+1 failed: ['brave, back on its page: stopped there, nothing erased']

@@ -1,0 +1,23 @@
+   0.00  Optimized 1.4, 2027-01-01 23:49:21
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.01  who is in front: Android tells always
+   0.04  traces: looked at 12 names, 0 of files that are gone, 34 ms
+   0.30  leftovers: looked at 11 entries in 163 ms
+   0.30  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.30  big files: none found
+   0.42  apps: 9 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.82    App info asked for
+   3.88    Force stop pressed
+   4.65  apps: over, stopped by hand
+   4.67  clipboard: Android nothing left, Swoop nothing left
+   4.67  com.android.calendar: sleep not tried, 
+   4.67  com.android.deskclock: sleep not tried, 
+   4.67  com.android.contacts: sleep not tried, 
+   4.67  com.android.gallery3d: sleep not tried, 
+   4.67  com.tj.optimized.lab.one: sleep not tried, cache not tried 6160384 -&gt; -1 B
+   4.67  com.tj.optimized.lab.three: cache not tried 6160384 -&gt; -1 B
+   4.67  com.tj.optimized.lab.two: sleep not tried, cache not tried 6160384 -&gt; -1 B
+   4.67  com.android.messaging: sleep not tried, 
+   4.67  com.android.dialer: sleep not tried, 
+   4.67  over after 4671 ms, freed 0 B
+    

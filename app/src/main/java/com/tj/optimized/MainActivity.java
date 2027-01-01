@@ -19,10 +19,12 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private final ClipboardManager.OnPrimaryClipChangedListener copied = this::lookAtClipboard;
 
     /** The screen in front, if it is this one; and who waits for it to be there again. */
-    private static MainActivity front;
+    private static volatile MainActivity front;
     private static Runnable waiting;
     /** A page of Settings was asked for since this screen was last in front: it can be on its way still. */
     private boolean opened;
+    /** A browser is open for its history to be erased. Its task is not this one, so this one is not in front, and that is right. */
+    private volatile boolean visiting;
     private int task;
     /** This Android marks the task in front, as Android 10 does: seen when the button was pressed, with this screen surely in front. */
     private volatile boolean tellsAll;
@@ -154,6 +156,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     private void start(boolean withApps) {
         if (now != null) now.stop();
         now = null;
+        visiting = false;
         since = SystemClock.elapsedRealtime();
         tellsAll = front() == Screen.OURS;
         Run r = Run.start(this, this, withApps);
@@ -205,6 +208,35 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     }
 
     @Override
+    public boolean browse(Intent launch) {
+        if (isDestroyed() || isFinishing()) return false;
+        if (away()) {
+            if (Run.isWorking()) Run.current.ownerLeft();
+            return true;
+        }
+        try {
+            visiting = true;
+            opened = false;         // the page of the app before closes with the way back, and that is not the owner's Back
+            startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_NO_USER_ACTION));
+            overridePendingTransition(0, 0);
+            return true;
+        } catch (RuntimeException e) {
+            visiting = false;
+            return false;
+        }
+    }
+
+    @Override
+    public void browsed() {
+        visiting = false;
+    }
+
+    /** This screen in front of everything again. */
+    static Intent back(android.content.Context c) {
+        return new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+    }
+
+    @Override
     public void comeBack() {
         if (front == this && !opened) {     // nothing is on top of it, or will be in a moment
             Runnable w = waiting;
@@ -219,14 +251,17 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
             leave();
             return;
         }
-        startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+        // From behind a browser Android lets only an accessibility service bring a screen up.
+        if (visiting && PressService.self != null) PressService.self.startActivity(back(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        else startActivity(back(this));
+        visiting = false;
     }
 
     @Override
     public boolean away() {
         if (isDestroyed() || isFinishing()) return false;       // the pages are in a task of their own then
         int up = front();
-        return up == Screen.OTHER || up == Screen.NOBODY && tellsAll;
+        return up == Screen.OTHER || up == Screen.NOBODY && tellsAll && !visiting;
     }
 
     /** {@link Screen#OURS}, {@link Screen#OTHER} for the home screen, or {@link Screen#NOBODY}: this task, but Android has not marked it as the one in front. */

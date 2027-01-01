@@ -28,7 +28,8 @@ import java.util.Set;
 /**
  * Works through the pages in Settings, app by app, under Optimized's own screen. {@link Visit} decides what to do, this class looks and
  * presses. It presses three things only: "Force stop", the OK of the question that follows, and "Clear cache", each found by Settings'
- * own wording on a page that names the right app. "Clear storage", the button beside it, is never pressed.
+ * own wording on a page that names the right app. "Clear storage", the button beside it, is never pressed. In a browser whose history the
+ * owner wants erased it works by {@link Wipe}'s one rule, with {@link Browser}'s hands.
  *
  * Looking and pressing happen on a thread of its own that ends with the run; the cover and everything it shows are on the main thread.
  */
@@ -50,6 +51,9 @@ final class Presser implements Runnable, Run.Listener {
     private int at = -1;
     private Visit visit;
     private long visitFrom;
+    private Wipe wipe;                      // the history of this job's browser, before its visit
+    private Browser browser;
+    private boolean browserSeen;
     private final Set<Integer> seen = new HashSet<>(), before = new HashSet<>();    // window numbers of this visit, and of all earlier ones
     private long otherFrom, oursFrom;
     private int failedInARow;
@@ -211,13 +215,17 @@ final class Presser implements Runnable, Run.Listener {
             finish(Run.SCREEN_OFF);
             return;
         }
-        if (visit == null && !nextJob()) {
+        if (visit == null && wipe == null && !nextJob()) {
             // Whoever went Home in the last moment is not called back for the result.
             finish(look(run.jobs.get(run.jobs.size() - 1)).front == Screen.OTHER || away() ? Run.LEFT : Run.ALL);
             return;
         }
         long now = SystemClock.uptimeMillis();
         Run.Job job = run.jobs.get(at);
+        if (wipe != null) {
+            wiping(job, now);
+            return;
+        }
         Screen s = look(job);
         if (left(s, now) || s.front == Screen.OTHER) return;        // nothing is opened or pressed while something else is in front
         int what = visit.next(s, now);
@@ -231,33 +239,126 @@ final class Presser implements Runnable, Run.Listener {
         }
         act(what, job);
         boolean cache = visit.atCache();
-        float part = visit.progress();
+        float part = job.wipe ? .5f + .5f * visit.progress() : visit.progress();
         int n = at;
-        Run.MAIN.post(() -> run.working(n, cache, part));
+        Run.MAIN.post(() -> run.working(n, false, cache, part));
         if (what == Visit.END) visitOver(job, now);
     }
 
     private boolean nextJob() {
         before.addAll(seen);
         seen.clear();
-        Keep.Facts facts = null;
         while (++at < run.jobs.size()) {
             Run.Job j = run.jobs.get(at);
-            boolean sleep = j.sleep;
-            if (sleep) {
-                // Asked again right before the press: it may have become the keyboard, or have a service on, since the list was made.
-                if (facts == null) facts = Apps.facts(service);
-                if (facts.unknown || Keep.reason(j.app.pkg, j.app.info.uid, false, facts) != Keep.FREE) {
-                    sleep = false;
-                    j.why = "needed awake now";
-                }
+            if (j.wipe) {
+                browser = new Browser(service, j.app.pkg);
+                wipe = new Wipe(browser.hasRange());
+                browserSeen = false;
+                visitFrom = SystemClock.uptimeMillis();
+                return true;
             }
-            if (!sleep && !j.cache) continue;
-            visit = new Visit(sleep, j.cache);
-            visitFrom = SystemClock.uptimeMillis();
-            return true;
+            if (startVisit(j)) return true;
         }
         return false;
+    }
+
+    /** False when there is nothing to do in Settings for this app. */
+    private boolean startVisit(Run.Job j) {
+        boolean sleep = j.sleep;
+        if (sleep) {
+            // Asked again right before the press: it may have become the keyboard, or have a service on, since the list was made.
+            Keep.Facts facts = Apps.facts(service);
+            if (facts.unknown || Keep.reason(j.app.pkg, j.app.info.uid, false, facts) != Keep.FREE) {
+                sleep = false;
+                j.why = "needed awake now";
+            }
+        }
+        if (!sleep && !j.cache) return false;
+        visit = new Visit(sleep, j.cache);
+        visitFrom = SystemClock.uptimeMillis();
+        return true;
+    }
+
+    // ---------------------------------------------------------------------------------------------- a browser's history
+
+    private void wiping(Run.Job j, long now) {
+        Wipe.Sight s = browser.look();
+        if (wipe.returning() && s.front == Wipe.Sight.OURS && !MainActivity.isFront()) s.front = Wipe.Sight.NOBODY;       // seen, but not ready yet
+        if (leftBrowser(s, now)) return;
+        int what = wipe.next(s, now);
+        if (what != Wipe.NOTHING && what != Wipe.END && away()) {
+            finish(Run.LEFT);
+            return;
+        }
+        boolean did = true;
+        if (what == Wipe.LAUNCH) launch();
+        else if (what == Wipe.BACK) comeBack();
+        else if (what == Wipe.END) {
+            wipeOver(j, now);
+            return;
+        } else if (what != Wipe.NOTHING) did = browser.act(what, wipe);
+        if (!did) wipe.refused();
+        if (what != Wipe.NOTHING) run.note("  history: " + WIPE_STEP[what] + (did ? "" : ": refused"));
+        float part = .5f * wipe.progress();
+        int n = at;
+        Run.MAIN.post(() -> run.working(n, true, false, part));
+    }
+
+    private static final String[] WIPE_STEP = {"", "browser asked for", "menu pressed", "History pressed", "on to the boxes", "a box pressed", "time range pressed",
+            "All time pressed", "scrolled", "scrolled back", "last button pressed", "list closed", "back", ""};
+
+    /** Like {@link #left}, with the browser where Settings is there. */
+    private boolean leftBrowser(Wipe.Sight s, long now) {
+        if (s.front == Wipe.Sight.BROWSER) browserSeen = true;
+        if (!browserSeen && browser.behindSettings) s.front = Wipe.Sight.NOBODY;        // the page of the app before, until the browser lies over it
+        if (s.front != Wipe.Sight.OTHER) otherFrom = 0;
+        else if (otherFrom == 0) otherFrom = now;
+        if (s.front != Wipe.Sight.OURS || !browserSeen || wipe.returning()) oursFrom = 0;
+        else if (oursFrom == 0) oursFrom = now;
+        if (otherFrom != 0 && now - otherFrom >= LEFT_MS) finish(Run.LEFT);
+        else if (oursFrom != 0 && now - oursFrom >= BACK_MS) finish(Run.STOPPED);
+        else return false;
+        return true;
+    }
+
+    private void launch() {
+        service.listen(true, browser.pkg);
+        Intent i = browser.launch();
+        if (i != null) Run.MAIN.post(() -> {
+            Run.Host h = run.host;
+            if (run.hasLeft() || run.stopAsked() || h == null) return;
+            if (!h.browse(i)) run.note("  history: the browser could not be opened");
+        });
+    }
+
+    private void comeBack() {
+        Run.MAIN.post(() -> {
+            if (run.hasLeft() || run.stopAsked()) return;
+            try {
+                service.startActivity(MainActivity.back(service).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (RuntimeException e) {
+                run.note("  history: no way back: " + e);
+            }
+        });
+    }
+
+    private void wipeOver(Run.Job j, long now) {
+        j.wiped = wipe.result;
+        if (!wipe.why.isEmpty()) j.why = wipe.why;
+        run.note(j.app.pkg + ": history " + (now - visitFrom) + " ms" + (wipe.why.isEmpty() ? "" : ", " + wipe.why));
+        boolean stuck = wipe.stuck;
+        wipe = null;
+        browser = null;
+        otherFrom = oursFrom = 0;
+        service.listen(true);
+        if (stuck) {
+            finish(Run.STOPPED);
+            return;
+        }
+        Run.Host h = run.host;
+        if (h != null) h.browsed();
+        if (j.cache && j.before != Apps.UNKNOWN) j.before = Apps.cache(service, j.app.info);       // the browser has filled it since
+        startVisit(j);
     }
 
     /** True when the owner has gone somewhere else, or back: then the run ends there and nothing more is pressed. */
@@ -289,14 +390,14 @@ final class Presser implements Runnable, Run.Listener {
     private void visitOver(Run.Job j, long now) {
         j.slept = visit.sleep;
         j.cleared = visit.cache;
-        if (!visit.why.isEmpty()) j.why = visit.why;
+        if (!visit.why.isEmpty()) j.why = j.why.isEmpty() ? visit.why : j.why + "; " + visit.why;
         boolean worked = visit.sleep == Visit.DONE || visit.cache == Visit.DONE || visit.sleep == Visit.ALREADY || visit.cache == Visit.ALREADY;
         run.note(j.app.pkg + ": " + (now - visitFrom) + " ms" + (visit.why.isEmpty() ? "" : ", " + visit.why));
         if (j.cleared == Visit.DONE && j.before != Apps.UNKNOWN) {
             j.after = Apps.cache(service, j.app.info);      // now, before a running app fills it again
             if (j.after != Apps.UNKNOWN) new Choice(service).setRest(j.app.pkg, j.after < Apps.EMPTY ? 0 : j.after);
         }
-        if (j.failed()) dump();
+        if (j.slept == Visit.FAILED || j.cleared == Visit.FAILED) dump();
         failedInARow = worked ? 0 : failedInARow + 1;
         visit = null;
         if (failedInARow >= 3) finish(Run.SETTINGS_DIFFERENT);     // never minutes of waiting on pages that are not what we know
@@ -484,6 +585,11 @@ final class Presser implements Runnable, Run.Listener {
             j.cleared = visit.cache;
             if (!opened) late = j.app.label;
         }
+        if (wipe != null && at < run.jobs.size()) {
+            run.jobs.get(at).wiped = wipe.result;
+            run.note("  history: ended at: " + wipe.step());
+        }
+        run.noteWiped();
         Run.MAIN.post(() -> close(how));
         thread.quitSafely();
     }

@@ -88,14 +88,19 @@ public final class PressService extends AccessibilityService {
 
     /** Hears what happens in Settings, and nothing else, while a cleanup runs; hears nothing at all otherwise. */
     void listen(boolean on) {
+        listen(on, null);
+    }
+
+    /** @param browser the one browser that is heard too, while its history is erased; null for none. */
+    void listen(boolean on, String browser) {
         AccessibilityServiceInfo i = getServiceInfo();
         if (i == null) return;
         i.eventTypes = on ? AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED | AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED : 0;
         // Browsers and other apps do extra work while Android lists an accessibility service as on. Without feedback it is connected, but not listed.
         i.feedbackType = on ? AccessibilityServiceInfo.FEEDBACK_GENERIC : 0;
-        i.packageNames = new String[] {Presser.SETTINGS};
+        i.packageNames = browser == null ? new String[] {Presser.SETTINGS} : new String[] {Presser.SETTINGS, browser};
         i.flags = on ? AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS : 0;
-        i.notificationTimeout = 0;
+        i.notificationTimeout = browser == null ? 0 : 100;      // a web page can change all the time
         setServiceInfo(i);
     }
 

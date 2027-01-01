@@ -225,7 +225,7 @@ final class Dash extends ViewGroup {
         if (r.stopAsked()) headline(c.getString(R.string.stopping), "", false);
         else if (r.jobs == null) headline(c.getString(R.string.working), c.getString(R.string.working_apps), false);
         else if (r.at >= 0 && r.at < r.jobs.size()) {
-            headline(r.jobs.get(r.at).app.label, c.getString(!r.onCache ? R.string.doing_sleep : Tune.busy() ? R.string.doing_wait : R.string.doing_cache), false);
+            headline(r.jobs.get(r.at).app.label, c.getString(r.onWipe ? R.string.doing_wipe : !r.onCache ? R.string.doing_sleep : Tune.busy() ? R.string.doing_wait : R.string.doing_cache), false);
         } else if (r.at < 0) headline(c.getString(R.string.working), c.getString(R.string.working_apps), false);
         else headline(c.getString(R.string.working), c.getString(r.files == null ? R.string.working_files : R.string.working_end), false);
         row(!r.stopAsked(), "");

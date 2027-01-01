@@ -28,6 +28,12 @@ final class Run {
         /** Opens a page of Settings on top of this screen. False when the screen is no longer there. */
         boolean open(Intent page);
 
+        /** Opens a browser, in a task of its own. False when this screen is no longer there. */
+        boolean browse(Intent launch);
+
+        /** The browser is done with: pages of Settings open on top of this screen again. */
+        void browsed();
+
         /** Closes whatever is on top of this screen. */
         void comeBack();
 
@@ -48,8 +54,10 @@ final class Run {
     static final class Job {
         Apps.App app;
         boolean sleep, cache;
+        /** Its history is to be erased: a browser, and the owner has switched that on. */
+        boolean wipe;
         /** The results, in {@link Visit}'s words. */
-        int slept, cleared;
+        int slept, cleared, wiped;
         long before = Apps.UNKNOWN, after = Apps.UNKNOWN;
         String why = "";
 
@@ -58,7 +66,7 @@ final class Run {
         }
 
         boolean failed() {
-            return slept == Visit.FAILED || cleared == Visit.FAILED;
+            return slept == Visit.FAILED || cleared == Visit.FAILED || wiped == Visit.FAILED;
         }
     }
 
@@ -81,6 +89,7 @@ final class Run {
     List<Job> jobs;                 // null until they are known
     int at = -1;                    // the job being worked on
     boolean onCache;                // it is at its cache, not its sleep
+    boolean onWipe;                 // it is at its history, before both
     private float part;             // how far that job is
     int ended = ALL;
     /** Ticked apps that needed nothing: asleep already, or an empty cache. */
@@ -284,24 +293,52 @@ final class Run {
         List<Job> out = new ArrayList<>();
         Keep.Facts facts = Apps.facts(c);
         boolean measure = Apps.canMeasure(c);
+        java.util.Map<String, Use> uses = null;
         for (Apps.App a : Apps.chosen(c, choice, facts)) {
             Job j = new Job();
             j.app = a;
+            // Opening a browser wakes it and fills its cache: both come after that, whatever they are now.
+            if (j.wipe = choice.wipes(a.pkg)) {
+                if (uses == null) uses = uses();
+                Use u = uses.get(a.pkg);
+                if (u != null && u.opened != 0 && u.opened == choice.wipedUse(a.pkg)) {
+                    j.wipe = false;
+                    note("apps: " + a.pkg + " was not used since its history was erased");
+                }
+            }
             if (choice.sleeps(a.pkg)) {
                 if (a.keep != Keep.FREE || facts.unknown) keptAwake++;
-                else if (a.stopped) alreadyAsleep++;
+                else if (a.stopped && !j.wipe) alreadyAsleep++;
                 else j.sleep = true;
             }
             if (choice.clears(a.pkg)) {
                 if (measure) j.before = Apps.cache(c, a.info);
-                if (j.before != Apps.UNKNOWN && Apps.toClear(choice, a.pkg, j.before) < Apps.EMPTY) alreadyEmpty++;
+                if (!j.wipe && j.before != Apps.UNKNOWN && Apps.toClear(choice, a.pkg, j.before) < Apps.EMPTY) alreadyEmpty++;
                 else j.cache = true;
             }
-            if (j.sleep || j.cache) out.add(j);
+            if (j.sleep || j.cache || j.wipe) out.add(j);
         }
         note("apps: " + out.size() + " to visit, " + alreadyAsleep + " asleep already, " + alreadyEmpty + " caches empty already, " + keptAwake + " kept awake"
                 + (measure ? "" : "; sizes not known, no Usage access"));
         return out;
+    }
+
+    private java.util.Map<String, Use> uses() {
+        java.util.Map<String, Use> u = Use.all(c);
+        return u == null ? java.util.Collections.emptyMap() : u;
+    }
+
+    /** After the last page: when was each of the browsers whose history has gone last used? As long as that stays the same there is no new one. */
+    void noteWiped() {
+        boolean any = false;
+        for (Job j : jobs) any |= j.wipe;
+        if (!any) return;
+        java.util.Map<String, Use> uses = uses();
+        Choice choice = new Choice(c);
+        for (Job j : jobs) if (j.wipe) {
+            Use u = uses.get(j.app.pkg);
+            choice.setWipedUse(j.app.pkg, u == null || j.wiped != Visit.DONE ? 0 : u.opened);
+        }
     }
 
     private void jobsFound(List<Job> found) {
@@ -322,9 +359,10 @@ final class Run {
     }
 
     /** The presser is at this job now. */
-    void working(int job, boolean cache, float part) {
-        if (state != WORKING || job == at && cache == onCache && part <= this.part) return;
+    void working(int job, boolean wipe, boolean cache, float part) {
+        if (state != WORKING || job == at && wipe == onWipe && cache == onCache && part <= this.part) return;
         at = job;
+        onWipe = wipe;
         onCache = cache;
         this.part = part;
         tell();
@@ -354,7 +392,7 @@ final class Run {
             }
         }
         if (clip == Clip.ASKING) return;
-        for (Job j : jobs) note(j.app.pkg + ": " + (j.sleep ? "sleep " + WORD[j.slept] + ", " : "") + (j.cache ? "cache " + WORD[j.cleared] + " "
+        for (Job j : jobs) note(j.app.pkg + ": " + (j.wipe ? "history " + WORD[j.wiped] + ", " : "") + (j.sleep ? "sleep " + WORD[j.slept] + ", " : "") + (j.cache ? "cache " + WORD[j.cleared] + " "
                     + j.before + " -> " + j.after + " B" : "") + (j.why.isEmpty() ? "" : " (" + j.why + ")"));
         over();
         if (MainActivity.canRead()) lookAtClipboard();      // the focus can have come while the answer was still out

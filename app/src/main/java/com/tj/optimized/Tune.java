@@ -131,7 +131,7 @@ final class Tune {
 
     /** What Android answered: it did it, it did not, or it had not answered when the time was up and may still do it. */
     static final int DONE = 0, REFUSED = 1, LATE = 2;
-    /** Several times as long as the slowest app takes. Without an end, a command that hangs would hold the next cleanup for ever. */
+    /** The slowest app in the lab took 154 s, on a busy emulator. Without an end, a command that hangs would hold the next cleanup for ever. */
     private static final long PATIENCE_MS = 180_000;
 
     /** Runs something later, unless it is told not to. */

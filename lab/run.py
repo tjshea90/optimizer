@@ -1292,9 +1292,11 @@ def to_result():
 
 def part_tune():
     """Tuning: only ticked apps, never a browser, after the cleanup and not in its way; undo."""
+    global BRAVE            # beta, nightly or the ordinary one: whichever its newest release holds
     have = sh('pm list packages')
     check('the mail apps are there', MAIL in have and K9 in have)
-    check('Brave is there', BRAVE in have)
+    BRAVE = next((l[8:].strip() for l in have.splitlines() if l.startswith('package:com.brave.browser')), BRAVE)
+    check('Brave is there', BRAVE in have, BRAVE)
     prefs = lambda: sh(f'cat /data/data/{APP}/shared_prefs/choice.xml')
 
     pick(cache=[ONE], sleep=[TWO], tune=[MAIL, BRAVE, ONE, 'com.android.calendar'])

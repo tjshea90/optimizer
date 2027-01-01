@@ -10,8 +10,12 @@ Work order from the owner's AI Hub: F1 to F24 and the wishes W1 to W4 (traces of
 `claude/aihub-optimizer-audit-kynvsn`, started from `claude/clipboard-swoop` at 3c0ce45. When the build and the tests pass: merge into `claude/clipboard-swoop`, release
 1.4 from there (Release workflow by hand on that branch), never from another one. Screens stay as they are, but for two switches (F19) and one working line (F20).
 
-- Done: see the commits, each names its F-numbers.
-- **How to resume**: fetch the work branch, `git log 3c0ce45..`, go on with the first F-number that is missing there.
+- Done: F1 to F24, each in the commit that names it. New files: `Ghosts` (F17), `Wipe` and `Browser` (F20, F21), tests `GhostsTest`, `WipeTest`, lab parts `ghosts`, `browsersbrave`,
+  `browserskestrel`, `browserspages`. `app/build.gradle` and `docs/release-notes.md` are at 1.4.
+- **Exact next step**: read the lab (branches `lab-results-<run>-...`, run 46 and later), repair what is red, then merge into `claude/clipboard-swoop` and start the Release workflow there.
+- **How to resume**: fetch the work branch, `git log 3c0ce45..`.
+- **Not tested on a device**: everything in 1.4. To be seen only on the tablet: that MediaTek's list of files behaves like Android's (`traces:` in the report), the pages of the Brave installed
+  there (`history:` lines in the report name the step where it ended), and how long both take.
 
 ## Where it stood with 1.3 (2026-12-31)
 

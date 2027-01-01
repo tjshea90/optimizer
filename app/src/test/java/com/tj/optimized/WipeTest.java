@@ -305,6 +305,22 @@ public class WipeTest {
     }
 
     @Test
+    public void aQuestionOfItsOwnIsNotAnswered() {
+        Wipe w = new Wipe(false);
+        w.next(new Wipe.Sight(), 1_000);
+        Wipe.Sight s = new Wipe.Sight();
+        s.front = Wipe.Sight.BROWSER;
+        s.asks = s.menu = true;
+        long now = 2_000;
+        int what;
+        while ((what = w.next(s, now)) == Wipe.NOTHING) now += 150;
+        assertEquals(Wipe.BACK, what);
+        assertTrue("" + now, now < 7_000);
+        assertEquals(Visit.FAILED, w.result);
+        assertTrue(w.why, w.why.contains("question"));
+    }
+
+    @Test
     public void backMeansStop() {
         for (int page : new int[] {Browser.LIST, Browser.PAGE}) {
             Browser b = new Browser(true);

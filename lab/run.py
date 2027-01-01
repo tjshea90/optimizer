@@ -435,6 +435,7 @@ def tap_stop(name):
     # The Stop pill is the first lighter plate below the middle of the screen.
     w, h = i.size
     ys = [q for q in range(int(h * .5), int(h * .72)) if max(abs(a - b) for a, b in zip(i.getpixel((w // 2 - 60, q)), (0x16, 0x1D, 0x20))) < 6]
+    ys = [q for q in ys if q - ys[0] <= 52]       # the boxes further down have the same colour
     yy = sum(ys) // len(ys) if ys else 640
     say(f'      Stop at y {yy}')
     sh(f'input tap {w // 2} {yy}')
@@ -1040,6 +1041,23 @@ def part_browserskestrel():
     erase('kestrel')
 
 
+def kestrel_asks(p):
+    """The lab's Kestrel is a build from some days ago, and asks at every start whether to install the newer one. The report names that; then it is kept from
+    the network, as on a tablet where it is up to date."""
+    sh(f'am start -W $(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {p} | tail -1)')
+    time.sleep(4)
+    x = ui()
+    say('      Kestrel asks at its start: ' + str('alertTitle' in x))
+    if 'alertTitle' in x:
+        sh('input keyevent HOME'); time.sleep(2)
+        choose(cache_not=[p], wipe=['kestrel']); allow(); open_app()
+        r = clean('kestrel-asks')
+        check('kestrel: its question is not answered, and the report says so', 'shows a question of its own' in r and len(history_of(p)) >= 3, next((l for l in r.splitlines() if 'history' in l and 'ms' in l), ''))
+        say('      its files about updates: ' + sh(f'find /data/data/{p} -iname "*update*" | head').replace('\n', ' '))
+    sh(f'am force-stop {p}; find /data/data/{p} -iname "*update*" -prune -exec rm -rf {{}} +; svc wifi disable; svc data disable')
+    time.sleep(2)
+
+
 def erase(name):
     """The history of a browser through its own pages: gone is the list of visited pages, and nothing else."""
     site()
@@ -1054,6 +1072,9 @@ def erase(name):
     sh('input keyevent HOME'); time.sleep(8)
     was = history_of(p)
     check(f'{name}: pages on its list before', sum('/page' in u for u in was) >= 3, str(was))
+
+    if name == 'kestrel':
+        kestrel_asks(p)
 
     def line(r):
         for l in r.splitlines():

@@ -73,6 +73,8 @@ final class Browser {
         s.front = in.isEmpty() ? Wipe.Sight.NOBODY : in.equals(pkg) ? Wipe.Sight.BROWSER : in.equals(service.getPackageName()) ? Wipe.Sight.OURS : Wipe.Sight.OTHER;
         behindSettings = in.equals(Presser.SETTINGS);
         if (s.front != Wipe.Sight.BROWSER) return s;
+        s.asks = id(root, "android:id/progress") != null || id(root, "android:id/alertTitle") != null || id(root, "android:id/button1") != null || id(root, "android:id/message") != null;
+        if (s.asks) return s;
         if (kestrel) kestrel(root, s);
         else brave(root, s);
         s.menu = menu != null && menu.isEnabled();
@@ -84,8 +86,6 @@ final class Browser {
     }
 
     private void brave(AccessibilityNodeInfo root, Wipe.Sight s) {
-        s.asks = id(root, "android:id/progress") != null || id(root, "android:id/alertTitle") != null || id(root, "android:id/button1") != null || id(root, "android:id/message") != null;
-        if (s.asks) return;
         button = id(root, pkg + ":id/clear_button");
         if (button != null) {
             s.page = true;

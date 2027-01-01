@@ -1,0 +1,12 @@
+   0.00  Optimized 1.4, 2027-01-01 23:31:03
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.01  traces: looked at 30 names, 2 of files that are gone; 0 taken off the list, 0 kept by Android, 2 left because something that is there begins the same, 0 for the next cleanup, 6 ms
+   0.09  apps: 0 to visit, 0 asleep already, 0 caches empty already, 0 kept awake
+   0.10  apps: over, all visited
+   0.17  leftovers: looked at 49 entries in 165 ms
+   0.17  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]; left alone, own files inside: [com.gone.music]
+   0.17  big files: none found
+   0.19  clipboard: Android nothing left, Swoop nothing left
+   0.19  over after 186 ms, freed 0 B
+    

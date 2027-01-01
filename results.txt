@@ -1,0 +1,42 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== ghosts
+      42 names on the list; the database /data/data/com.android.providers.media/databases/external.db
+PASS  Android has them all on its list  ['/storage/emulated/0', 'Alarms', 'Android', 'DCIM', 'DCIM/Camera', 'DCIM/Camera/a.jpg', 'DCIM/Camera/g1.jpg', 'DCIM/Camera/g2.jpg', 'DCIM/Camera/g3.jpg', 'DCIM/Camera/g4.jpg', 'DCIM/Camera/g5.jpg', 'DCIM/Camera/live1.jpg', 'DCIM/Camera/live2.jpg', 'DCIM/Camera/live3.jpg', 'DCIM/Camera/live4.jpg', 'DCIM/Camera/live5.jpg', 'Documents', 'Documents/Report.pdf', 'Documents/Thumbs.db', 'Documents/letter.odt', 'Download', 'Movies', 'Movies/Old.mp4', 'Movies/Show.mp4', 'Movies/Show.mp4.bak.mp4', 'Music', 'Notifications', 'Pictures', 'Pictures/Trip', 'Pictures/Trip 2026', 'Pictures/Trip 2026/c1.jpg', 'Pictures/Trip 2026/c2.jpg', 'Pictures/Trip 2026/c3.jpg', 'Pictures/Trip 2026/c4.jpg', 'Pictures/Trip 2026/c5.jpg', 'Pictures/Trip/b1.jpg', 'Pictures/Trip/b2.jpg', 'Pictures/Trip/b3.jpg', 'Pictures/Trip/b4.jpg', 'Pictures/Trip/b5.jpg', 'Podcasts', 'Ringtones']
+      made older: 42
+PASS  files removed behind its back are still on its list  
+      button at (300, 293)
+      ghosts: 3.1 s
+            0.38  traces: looked at 42 names, 13 of files that are gone; 11 taken off the list, 0 kept by Android, 2 left because something that is there begins the same, 0 for the next cleanup, 382 ms
+            0.49  leftovers: looked at 62 entries in 107 ms
+            0.53  traces: looked at 31 names, 3 of files that are gone; 1 taken off the list, 0 kept by Android, 2 left because something that is there begins the same, 0 for the next cleanup, 36 ms
+            0.53  leftovers: found 8 files, 2418000 B; deleted 8, 2418000 B; by kind [1, 3, 2, 1, 1, 0]; left alone, own files inside: [com.gone.music]
+      off the list: ['DCIM/Camera/g1.jpg', 'DCIM/Camera/g2.jpg', 'DCIM/Camera/g3.jpg', 'DCIM/Camera/g4.jpg', 'DCIM/Camera/g5.jpg', 'Documents/Thumbs.db', 'Movies/Old.mp4', 'Pictures/Trip/b1.jpg', 'Pictures/Trip/b2.jpg', 'Pictures/Trip/b3.jpg', 'Pictures/Trip/b4.jpg', 'Pictures/Trip/b5.jpg']
+PASS  the names of files that are gone are off the list  []
+PASS  not one file is gone that was there  []
+PASS  everything that is there is still on the list  []
+PASS  with the same numbers as before  
+PASS  beside a name that begins the same nothing was asked  
+PASS  the previews of what is gone went with them  
+PASS  the previews of what is there stay  
+      ghosts-again: 0.5 s
+PASS  a second time there is nothing to ask     0.01  traces: looked at 30 names, 2 of files that are gone; 0 taken off the list, 0 kept by Android, 2 left because something that is there begins the same, 0 for the next cleanup, 6 ms
+      (20 s)
+
+== idle
+      idle: 4.9 s
+PASS  lying there right after a cleanup: nothing of its own wakes up  [{'Profile_Saver-5810': 1}, {}, {}]
+PASS  half a minute with the tablet lying there: not one wake-up  {}
+      in half a minute of using the tablet: 44.1 ms of processor time, 207 wake-ups: {'om.tj.optimized-5788': (9.7, 89), 'Jit_thread_pool-5794': (7.0, 7), 'Binder:5788_3-5809': (19.5, 66), 'Profile_Saver-5810': (3.1, 1), 'Binder:5788_4-5899': (4.8, 44)}
+PASS  nearly nothing while the tablet is used  1.5 ms for each change of the screen
+      Service[label=Optimized, feedbackType[]
+PASS  other apps are not told of a service that is on  
+      memory with the screen closed 21.3 MB
+PASS  no timer, no wake lock, no notification  
+      memory of the service alone, app never opened 25.4 MB
+      for comparison, an app with an empty service and one bare screen: 22.3 MB
+      memory with the home screen open 19.0 MB
+PASS  the open home screen stands still  0 hundredths of a second in 10 s
+      (187 s)
+
+all passed

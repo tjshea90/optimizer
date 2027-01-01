@@ -1,0 +1,40 @@
+   0.00  Optimized 1.3, 2027-01-01 23:06:59
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.02  traces: looked at 12 names, 0 of files that are gone, 13 ms
+   0.04  leftovers: looked at 11 entries in 18 ms
+   0.04  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.04  big files: none found
+   0.18  apps: 3 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+   0.71    history: browser asked for
+   2.15    history: menu pressed
+   3.16    history: History pressed
+   4.81    history: on to the boxes
+   6.90    history: a box pressed
+   7.30    history: a box pressed
+   7.73    history: time range pressed
+   8.16    history: All time pressed
+   9.39    history: last button pressed
+  11.88    history: list closed
+  12.85    history: back
+  13.22  com.brave.browser_nightly: history 12619 ms
+  13.54    App info asked for
+  18.25    Storage pressed
+  19.68    Clear cache pressed
+  19.95  com.brave.browser_nightly: 6381 ms
+  20.01    App info asked for
+  21.62    Storage pressed
+  22.28    Clear cache pressed
+  22.62  com.tj.optimized.lab.one: 2343 ms
+  22.66    App info asked for
+  24.12    Force stop pressed
+  24.74    OK pressed
+  25.66  com.tj.optimized.lab.two: 2964 ms
+  26.09  apps: over, all visited
+  26.10  clipboard: Android nothing left, Swoop nothing left
+  26.10  com.brave.browser_nightly: history done, cache done 74969088 -&gt; 72581120 B
+  26.10  com.tj.optimized.lab.one: cache done 6160384 -&gt; 40960 B
+  26.10  com.tj.optimized.lab.two: sleep done, 
+  26.10  over after 26099 ms, freed 8507392 B
+  26.78  big apps you do not open: none found
+    

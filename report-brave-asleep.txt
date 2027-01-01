@@ -1,0 +1,27 @@
+   0.00  Optimized 1.3, 2027-01-01 23:08:09
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.01  who is in front: Android tells always
+   0.03  traces: looked at 12 names, 0 of files that are gone, 22 ms
+   0.04  leftovers: looked at 11 entries in 6 ms
+   0.04  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.04  big files: none found
+   0.14  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+   0.58    history: browser asked for
+   1.65    history: menu pressed
+   1.95    history: History pressed
+   2.66    history: on to the boxes
+   5.00    history: last button pressed
+   6.82    history: list closed
+   7.60    history: back
+   7.94  com.brave.browser_nightly: history 7394 ms
+   8.20    App info asked for
+   9.61    Force stop pressed
+   9.86    OK pressed
+  10.52    Storage pressed
+  11.03    Clear cache pressed
+  11.18  com.brave.browser_nightly: 3056 ms
+  11.44  apps: over, all visited
+  11.44  clipboard: Android nothing left, Swoop nothing left
+  11.44  com.brave.browser_nightly: history done, sleep done, cache done 78209024 -&gt; 77688832 B
+  11.44  over after 11437 ms, freed 520192 B
+    

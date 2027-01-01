@@ -378,6 +378,25 @@ public class WipeTest {
     }
 
     @Test
+    public void backBeforeThePageWasRead() {
+        Browser b = new Browser(true);
+        Wipe w = new Wipe(true);
+        long closed = 0, now = 1_000;
+        for (; now < 60_000 && !w.backedOut; now += 150) {
+            Wipe.Sight s = b.look(now);
+            if (b.at == Browser.PAGE) {         // up, but still empty; and Back at once
+                s.page = s.last = false;
+                s.boxes.clear();
+                b.go(Browser.LIST, now);
+                closed = now;
+            }
+            b.act(w, w.next(s, now), now);
+        }
+        assertTrue(w.backedOut && closed > 0 && now - closed < 2_000);
+        assertEquals(1, java.util.Collections.frequency(b.did, Wipe.DOOR));
+    }
+
+    @Test
     public void theLastLookDecides() {
         Wipe.Sight s = new Wipe.Sight();
         s.front = Wipe.Sight.BROWSER;

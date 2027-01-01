@@ -41,6 +41,13 @@ with sleep and cache 4.87 instead of 4.84 s, nothing used in half a minute of re
 are named 0.2 to 0.6 s after the result, on a thread beside the tuning. Night mode switched on and off (what battery saver does): 1.2 loses the result, 1.3 keeps it. A quick tap on "Tune", with the loading of the list
 held back for 3 s: without the repair the list stays empty, with it the apps are there (run 40).
 
+**Version 1.4 against 1.3, both beside the same Swoop** (`swoopcostme`, middle values of lab run 52, two emulators; run 49 in brackets): opening the app 1238 and 864 instead of 1234 and 886 ms (1317
+instead of 1260), a cleanup with nothing ticked 417 and 247 instead of 382 and 281 ms, two apps with sleep and cache 7.1 and 4.6 instead of 7.2 and 4.8 s. The APK is 23 KB bigger. In the first half minute after a
+cleanup Android can still wake the app two to four times, while it lets go of what it was asked; from then on not once (runs 51 and 52).
+
+**The history of a browser (1.4)**: Brave 4 to 7 s when it is running, 9 to 21 s when it has to start; Kestrel 3 to 5 s, and 18 s when it has to start, because the last press waits until its last page has
+loaded. Brave 1.104 and a Kestrel from some days before, cookie login and site storage checked after every round. **Names of files that are gone**: 43 names looked at and 11 taken off in 0.3 s.
+
 **Known limits**
 - Between that question and the press or the opening of a page lie a few milliseconds (3, 15 and 16 in the three cases out of about 200 where it was hit). An owner's
   Home in that gap is noticed at the next press, from the time Android wrote on the home screen, where Android writes one (it does with the owner's

@@ -435,7 +435,13 @@ def tap_stop(name):
     # The Stop pill is the first lighter plate below the middle of the screen.
     w, h = i.size
     ys = [q for q in range(int(h * .5), int(h * .72)) if max(abs(a - b) for a, b in zip(i.getpixel((w // 2 - 60, q)), (0x16, 0x1D, 0x20))) < 6]
-    ys = [q for q in ys if q - ys[0] <= 52]       # the boxes further down have the same colour
+    runs = []           # a letter of the app's name can have a dot of that colour, and the boxes further down have it too: the first plate as high as a button
+    for q in ys:
+        if runs and q - runs[-1][-1] <= 1:
+            runs[-1].append(q)
+        else:
+            runs.append([q])
+    ys = next((r for r in runs if len(r) >= 12), [])
     yy = sum(ys) // len(ys) if ys else 640
     say(f'      Stop at y {yy}')
     sh(f'input tap {w // 2} {yy}')

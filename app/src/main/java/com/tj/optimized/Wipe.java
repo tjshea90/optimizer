@@ -68,7 +68,7 @@ final class Wipe {
     private long phaseAt, lastPress, goneAt, beforeAt, askedAt, loadingFrom;
     private boolean refused, launched;
     /** The browser took long to come up, so it was not running; a page was seen loading. */
-    private boolean cold, loaded;
+    private boolean cold, loaded, through;
     private final Map<String, Boolean> read = new LinkedHashMap<>();
     private boolean allTime;
 
@@ -116,7 +116,8 @@ final class Wipe {
             return back(now);
         }
         // A page that had been reached is closed again, and the one before it stands there: that was the owner's Back.
-        boolean before = phase == TO_PAGE && !s.door && s.menu || phase >= SETTING && phase <= READING && !s.page && (s.door || s.list || s.menu);
+        through |= phase == TO_PAGE && !s.door;       // the list has made way, so the page was coming up
+        boolean before = phase == TO_PAGE && (s.door ? through : s.menu) || phase >= SETTING && phase <= READING && !s.page && (s.door || s.list || s.menu);
         if (!before) beforeAt = 0;
         else if (beforeAt == 0) beforeAt = now;
         else if (now - beforeAt >= CLOSED_MS) {
@@ -156,6 +157,7 @@ final class Wipe {
     }
 
     private int go(int to, long now, int action) {
+        through = false;
         phase = to;
         phaseAt = now;
         presses = 1;

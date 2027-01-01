@@ -7,6 +7,8 @@ final class Now {
     boolean canPress, canMeasure, canSee;
     /** False until the apps have been looked at. */
     boolean known;
+    /** The history of an installed browser is to be erased. */
+    boolean wipes;
     int cacheApps, sleepApps, awake, tuneApps;
     /** What the ticked apps' caches add up to, or {@link Apps#UNKNOWN}. */
     long cacheBytes = Apps.UNKNOWN;
@@ -54,7 +56,7 @@ final class Now {
     private void run(Context c, Choice choice, Told told) {
         int cacheApps = 0, sleepApps = 0, awake = 0;
         long bytes = 0;
-        boolean unknown = false;
+        boolean unknown = false, wipe = false;
         for (Apps.App a : Apps.chosen(c, choice, Apps.facts(c))) {
             if (stop) return;
             if (choice.clears(a.pkg)) {
@@ -63,6 +65,7 @@ final class Now {
                 if (b == Apps.UNKNOWN) unknown = true;
                 else if (b >= Apps.EMPTY) bytes += b;
             }
+            wipe |= choice.wipes(a.pkg);
             if (choice.sleeps(a.pkg) && a.keep == Keep.FREE) {
                 sleepApps++;
                 if (!a.stopped) awake++;
@@ -73,7 +76,9 @@ final class Now {
         int ca = cacheApps, sa = sleepApps, aw = awake, tu = tunes;
         // Some known: their sum stands. None known: nobody may say "empty".
         long by = !canMeasure || unknown && bytes == 0 ? Apps.UNKNOWN : bytes;
+        boolean wi = wipe;
         Run.MAIN.post(() -> {
+            wipes = wi;
             this.cacheApps = ca;
             this.sleepApps = sa;
             this.awake = aw;

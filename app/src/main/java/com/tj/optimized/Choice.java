@@ -11,6 +11,7 @@ import java.util.Set;
 final class Choice {
     private static final String CACHE = "cache", CACHE_NOT = "cache_not", SLEEP = "sleep", INSTALLERS = "installers", TUNE = "tune", TUNED_AT = "tuned ", OURS = "ours ";
     private static final String LAST_AT = "last_at", LAST_BYTES = "last_bytes", LAST_EXACT = "last_exact", REPORT = "report", BORROWED = "borrowed", REST = "rest ";
+    private static final String WIPE_BRAVE = "wipe_brave", WIPE_KESTREL = "wipe_kestrel", WIPED_USE = "wiped_use ";
 
     /** Held while the last result is written, or looked at to change it. Every Choice shares the one file. */
     private static final Object LAST = new Object();
@@ -132,6 +133,36 @@ final class Choice {
 
     void setInstallers(boolean on) {
         prefs.edit().putBoolean(INSTALLERS, on).apply();
+    }
+
+    /** Is the history of this browser erased in every cleanup? Off until the owner switches it on. By its exact name: other apps never. */
+    boolean wipes(String app) {
+        String key = Keep.isBrave(app) ? WIPE_BRAVE : Keep.isKestrel(app) ? WIPE_KESTREL : null;
+        return key != null && prefs.getBoolean(key, false);
+    }
+
+    boolean wipes(boolean brave) {
+        return prefs.getBoolean(brave ? WIPE_BRAVE : WIPE_KESTREL, false);
+    }
+
+    /** "History and cache" is one wish: switched on, the browser is ticked for its cache too. There it can be unticked again. */
+    void setWipes(boolean brave, boolean on) {
+        SharedPreferences.Editor e = prefs.edit().putBoolean(brave ? WIPE_BRAVE : WIPE_KESTREL, on);
+        if (on) {
+            Set<String> not = set(CACHE_NOT);
+            not.removeIf(app -> brave ? Keep.isBrave(app) : Keep.isKestrel(app));
+            e.putStringSet(CACHE_NOT, not);
+        }
+        e.apply();
+    }
+
+    /** When this browser had been used last, in Android's words, as its history was erased; 0 when that is not known. */
+    long wipedUse(String app) {
+        return prefs.getLong(WIPED_USE + app, 0);
+    }
+
+    void setWipedUse(String app, long opened) {
+        prefs.edit().putLong(WIPED_USE + app, opened).apply();
     }
 
     void setLast(long at, long bytes, boolean exact, String report) {

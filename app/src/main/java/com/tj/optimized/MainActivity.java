@@ -148,7 +148,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     }
 
     private boolean hasApps() {
-        return now == null || !now.known || now.cacheApps > 0 || now.sleepApps > 0;
+        return now == null || !now.known || now.cacheApps > 0 || now.sleepApps > 0 || now.wipes;
     }
 
     private void start(boolean withApps) {

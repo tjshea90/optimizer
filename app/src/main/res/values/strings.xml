@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Optimized</string>
-    <string name="service_about">Presses \"Force stop\" and \"Clear cache\" in Settings for the apps you picked, only after you pressed Clean. Between two cleanups it does nothing.</string>
+    <string name="service_about">Presses \"Force stop\" and \"Clear cache\" in Settings for the apps you picked, only after you pressed Clean. With your permission it also erases the history of Brave and Kestrel, in their own pages. Between two cleanups it does nothing.</string>
 
     <!-- The home screen -->
     <string name="clean">Clean</string>
@@ -63,6 +63,8 @@
     <string name="doing_sleep">Putting it to sleep</string>
     <string name="doing_cache">Clearing its cache</string>
 
+    <string name="doing_wipe">Erasing its history</string>
+
     <string name="freed_in">freed in %s</string>
     <string name="done_in">in %s</string>
     <string name="done">Done</string>
@@ -106,6 +108,11 @@
     <string name="back">Back</string>
     <string name="head_apps">What the button does</string>
     <string name="set_cache">Clear the cache of</string>
+    <string name="wipe_brave">Erase Brave\'s history</string>
+    <string name="wipe_brave_text">Every time: the list of visited pages, and the cache. Cookies and logins are never touched, so you stay signed in. Brave opens for a moment. With Brave Sync the history goes from your other devices too. You can\'t get it back, so this is off until you switch it on.</string>
+    <string name="wipe_kestrel">Erase Kestrel\'s history</string>
+    <string name="wipe_kestrel_text">Every time: the list of visited pages, page previews and the Back lists of your tabs, and the cache. Cookies and logins are never touched, so you stay signed in. Kestrel opens for a moment. You can\'t get it back, so this is off until you switch it on.</string>
+    <string name="not_installed">Not installed</string>
     <string name="set_sleep">Put to sleep</string>
     <string name="set_clip">Empty the clipboard</string>
     <string name="set_clip_text">Every time: the last copy too, and everything the Swoop keyboard keeps, pinned or not.</string>

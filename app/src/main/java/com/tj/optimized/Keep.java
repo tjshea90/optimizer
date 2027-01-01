@@ -56,6 +56,18 @@ final class Keep {
                 || app.equals("com.brave.browser") || app.startsWith("com.brave.browser_");
     }
 
+    static final String[] BRAVE = {"com.brave.browser", "com.brave.browser_beta", "com.brave.browser_nightly"},
+            KESTREL = {"app.kestrel.browser", "app.kestrel.browser.gecko"};
+
+    /** The browsers whose history can be erased, by their exact names: nothing is ever pressed in an app that is only called alike. */
+    static boolean isBrave(String app) {
+        return Arrays.asList(BRAVE).contains(app);
+    }
+
+    static boolean isKestrel(String app) {
+        return Arrays.asList(KESTREL).contains(app);
+    }
+
     /** Apps for files and films: they keep pictures and names of files that are long gone in their cache, and nothing else of worth. */
     private static final Set<String> FILE_APPS = new HashSet<>(Arrays.asList("com.google.android.apps.nbu.files", "com.alphainventor.filemanager",
             "org.videolan.vlc", "com.mxtech.videoplayer.ad", "com.mxtech.videoplayer.pro"));

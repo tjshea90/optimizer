@@ -61,6 +61,15 @@ public class KeepTest {
     }
 
     @Test
+    public void historyIsErasedInBrowsersOfExactlyTheseNames() {
+        assertTrue(Keep.isBrave("com.brave.browser") && Keep.isBrave("com.brave.browser_beta") && Keep.isBrave("com.brave.browser_nightly"));
+        assertTrue(Keep.isKestrel("app.kestrel.browser") && Keep.isKestrel("app.kestrel.browser.gecko"));
+        for (String app : new String[] {"com.brave.browser_other", "app.kestrel.browser.gecko.debug", "app.kestrel.courier", "com.android.chrome", ""}) {
+            assertFalse(app, Keep.isBrave(app) || Keep.isKestrel(app));
+        }
+    }
+
+    @Test
     public void accessibilityList() {
         assertEquals(Set.of("com.tj.launcher", "a.b"), Keep.packagesIn("com.tj.launcher/.Sleeper:a.b/c.D"));
         assertTrue(Keep.packagesIn(null).isEmpty());

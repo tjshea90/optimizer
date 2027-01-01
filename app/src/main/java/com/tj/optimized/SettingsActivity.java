@@ -65,6 +65,8 @@ public final class SettingsActivity extends Activity {
         Page.Row clip = new Page.Row(this, R.drawable.ic_clip, getText(R.string.set_clip)).says(getText(R.string.set_clip_text));
         does.addView(cache, Page.wide());
         Page.rule(does, 58);
+        history(does, true, R.string.wipe_brave, R.string.wipe_brave_text);
+        history(does, false, R.string.wipe_kestrel, R.string.wipe_kestrel_text);
         does.addView(sleep, Page.wide());
         Page.rule(does, 58);
         does.addView(clip, Page.wide());
@@ -76,20 +78,9 @@ public final class SettingsActivity extends Activity {
         int[] names = {R.string.kind_removed, R.string.kind_thumbs, R.string.kind_logs, R.string.kind_temp, R.string.kind_traces, R.string.kind_installers};
         for (int k = 0; k < Leftovers.KINDS; k++) {
             Page.rule(left, 58);
-            Page.Row r = kinds[k] = new Page.Row(this, R.drawable.ic_none, getText(names[k]));
-            r.icon.setVisibility(View.INVISIBLE);
-            r.name.setTextSize(15.5f);
-            r.setMinimumHeight(Page.dp(this, 52));
-            r.setPadding(r.getPaddingLeft(), Page.dp(this, 10), r.getPaddingRight(), Page.dp(this, 10));
-            left.addView(r, Page.wide());
+            left.addView(kinds[k] = small(names[k]), Page.wide());
         }
-        installers = new Switch(this);
-        installers.setThumbTintList(new ColorStateList(new int[][] {{android.R.attr.state_checked}, {}}, new int[] {Look.MINT, 0xFFB4C0BD}));
-        installers.setTrackTintList(new ColorStateList(new int[][] {{android.R.attr.state_checked}, {}}, new int[] {Look.TEAL, 0xFF56625F}));
-        installers.setChecked(new Choice(this).installers());
-        installers.setClickable(false);
-        installers.setFocusable(false);
-        installers.setContentDescription(getText(R.string.kind_installers));
+        installers = onOff(R.string.kind_installers, new Choice(this).installers());
         kinds[Leftovers.INSTALLERS].tap(v -> {
             installers.toggle();
             new Choice(this).setInstallers(installers.isChecked());
@@ -117,6 +108,44 @@ public final class SettingsActivity extends Activity {
         version.setText(getString(R.string.version, version()));
         version.setPadding(Page.dp(this, 6), Page.dp(this, 22), 0, 0);
         body.addView(version);
+    }
+
+    /** A line that belongs to the one above it: no icon, and lower. */
+    private Page.Row small(int name) {
+        Page.Row r = new Page.Row(this, R.drawable.ic_none, getText(name));
+        r.icon.setVisibility(View.INVISIBLE);
+        r.name.setTextSize(15.5f);
+        r.setMinimumHeight(Page.dp(this, 52));
+        r.setPadding(r.getPaddingLeft(), Page.dp(this, 10), r.getPaddingRight(), Page.dp(this, 10));
+        return r;
+    }
+
+    /** The switch at the end of a line; the whole line takes the tap. */
+    private Switch onOff(int name, boolean on) {
+        Switch s = new Switch(this);
+        s.setThumbTintList(new ColorStateList(new int[][] {{android.R.attr.state_checked}, {}}, new int[] {Look.MINT, 0xFFB4C0BD}));
+        s.setTrackTintList(new ColorStateList(new int[][] {{android.R.attr.state_checked}, {}}, new int[] {Look.TEAL, 0xFF56625F}));
+        s.setChecked(on);
+        s.setClickable(false);
+        s.setFocusable(false);
+        s.setContentDescription(getText(name));
+        return s;
+    }
+
+    /** "Erase the history of" one browser. */
+    private void history(LinearLayout plate, boolean ofBrave, int name, int text) {
+        boolean there = Apps.hasOneOf(this, ofBrave ? Keep.BRAVE : Keep.KESTREL);
+        Switch s = onOff(name, new Choice(this).wipes(ofBrave));
+        Page.Row r = small(name).says(getText(there ? text : R.string.not_installed));
+        r.end(s);
+        s.setEnabled(there);
+        if (there) r.tap(v -> {
+            s.toggle();
+            new Choice(this).setWipes(ofBrave, s.isChecked());
+            look();         // the browser can be ticked for its cache now
+        });
+        plate.addView(r, Page.wide());
+        Page.rule(plate, 58);
     }
 
     private String version() {

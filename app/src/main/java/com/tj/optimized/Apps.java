@@ -126,7 +126,7 @@ final class Apps {
         PackageManager pm = c.getPackageManager();
         List<App> out = new ArrayList<>();
         for (ApplicationInfo i : pm.getInstalledApplications(0)) {
-            if (i.enabled && !i.packageName.equals(facts.self) && (choice.clears(i.packageName) || choice.sleeps(i.packageName))) {
+            if (i.enabled && !i.packageName.equals(facts.self) && (choice.clears(i.packageName) || choice.sleeps(i.packageName) || choice.wipes(i.packageName))) {
                 out.add(app(pm, i, facts));
             }
         }
@@ -262,6 +262,15 @@ final class Apps {
 
     private static boolean isStopped(ApplicationInfo i) {
         return (i.flags & ApplicationInfo.FLAG_STOPPED) != 0;
+    }
+
+    /** Is one of these apps there and not switched off? */
+    static boolean hasOneOf(Context c, String... apps) {
+        for (String app : apps) try {
+            if (c.getPackageManager().getApplicationInfo(app, 0).enabled) return true;
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
+        return false;
     }
 
     static boolean isStopped(Context c, String pkg) {

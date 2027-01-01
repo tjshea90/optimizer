@@ -950,13 +950,13 @@ def part_browsers():
         sh('input keyevent HOME')
 
 
-def words(x=None, most=70):
+def words(x=None, most=110):
     """What a page shows, short: name of the thing, its words, whether it can be pressed or is ticked. Only for the lab's own pages."""
     out = []
     for m in re.finditer(r'<node [^>]*>', x or ui()):
         g = lambda a: (re.search(rf' {a}="([^"]*)"', m.group(0)) or ['', ''])[1]
         t, i = g('text') or g('content-desc'), g('resource-id').split('/')[-1]
-        if t or i and (g('checkable') == 'true' or 'button' in i):
+        if t or g('checkable') == 'true' or g('scrollable') == 'true' or 'button' in i or 'spinner' in i:
             out.append(f"[{g('class').split('.')[-1]} {i} '{t[:60]}'{' c' if g('clickable') == 'true' else ''}{' TICKED' if g('checked') == 'true' else ' box' if g('checkable') == 'true' else ''}"
                        f"{'' if g('enabled') == 'true' else ' grey'}{' scrolls' if g('scrollable') == 'true' else ''} {g('bounds')}]")
     return '\n         '.join(out[:most])
@@ -996,7 +996,7 @@ def part_browserspages():
         if not find('History'):
             sh('input swipe 300 800 300 300 400'); step('2b-menu-below')
         tap('History'); step('3-history')
-        for t in ('Delete browsing data.*', 'Clear browsing data.*', 'Clear data'):
+        for t in ('Delete browsing data[^"]*', 'Clear browsing data[^"]*', 'Clear data'):
             q = find(t)
             if q:
                 sh(f'input tap {q[0]} {q[1]}'); break

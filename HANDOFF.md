@@ -4,7 +4,16 @@
 
 Read `CLAUDE.md` first (the owner's request and every standing rule), then this, then `docs/DESIGN.md`.
 
-## Where it stands (2026-12-31)
+## In progress: version 1.4 (started 2027-01-01)
+
+Work order from the owner's AI Hub: F1 to F24 and the wishes W1 to W4 (traces of deleted files; history of Brave and Kestrel erased with logins kept). Work branch
+`claude/aihub-optimizer-audit-kynvsn`, started from `claude/clipboard-swoop` at 3c0ce45. When the build and the tests pass: merge into `claude/clipboard-swoop`, release
+1.4 from there (Release workflow by hand on that branch), never from another one. Screens stay as they are, but for two switches (F19) and one working line (F20).
+
+- Done: see the commits, each names its F-numbers.
+- **How to resume**: fetch the work branch, `git log 3c0ce45..`, go on with the first F-number that is missing there.
+
+## Where it stood with 1.3 (2026-12-31)
 
 **Version 1.3** (2026-12-31, made on `claude/aihub-optimizer-review-es372x`, merged into and released from `claude/clipboard-swoop`): 13 items from the owner's AI Hub (F1 to F13 in the commits).
 New for the owner: the report names the biggest files, downloads never finished and large apps not opened for 60 days (`Leftovers.big`, `Apps.idle`, `Run.nameBigFiles`, `Run.nameIdleApps`; rule 13 in

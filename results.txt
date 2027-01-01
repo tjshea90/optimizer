@@ -1,0 +1,32 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== late
+      button at (300, 293)
+      own False, Home after 0.3 s
+      its page came 4.1 s after the cover went; com.tj.optimized.lab.three/com.tj.optimized.lab.Helper:com.tj.optimized/com.tj.optimized.PressService; 0.08  apps: 3 to visit, 0 asleep already, 0 caches empty already, 0 kept awake | 0.46    App info asked for | 1.40  apps: over, the owner went somewhere else
+PASS  own False: a page that comes late is closed again  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  own False: the service is as it was before  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper:com.tj.optimized/com.tj.optimized.PressService
+PASS  own False: a page the owner opens later stays  com.android.settings/com.android.settings.applications.InstalledAppDetails
+      own True, Home after 0.3 s
+      its page came 4.2 s after the cover went; com.tj.optimized.lab.three/com.tj.optimized.lab.Helper:com.tj.optimized/com.tj.optimized.PressService; 0.09  apps: 3 to visit, 0 asleep already, 0 caches empty already, 0 kept awake | 0.57    App info asked for | 0.74  apps: over, the owner went somewhere else
+PASS  own True: a page that comes late is closed again  com.android.launcher3/com.android.launcher3.Launcher []
+PASS  own True: the service is as it was before  com.tj.optimized.lab.three/com.tj.optimized.lab.Helper
+PASS  own True: a page the owner opens later stays  com.android.settings/com.android.settings.applications.InstalledAppDetails
+      (59 s)
+
+== idle
+      idle: 5.6 s
+FAIL  half a minute with the tablet lying there: not one wake-up  {'Binder:5807_2-5828': 1, 'Binder:5807_3-5829': 2, 'Profile_Saver-5830': 1, 'Binder:5807_5-5945': 1}
+      in half a minute of using the tablet: 40.7 ms of processor time, 197 wake-ups: {'om.tj.optimized-5807': (17.1, 88), 'Jit_thread_pool-5812': (4.7, 7), 'Binder:5807_2-5828': (9.9, 49), 'Profile_Saver-5830': (0.8, 2), 'Binder:5807_5-5945': (8.2, 51)}
+PASS  nearly nothing while the tablet is used  1.4 ms for each change of the screen
+      Service[label=Optimized, feedbackType[]
+PASS  other apps are not told of a service that is on  
+      memory with the screen closed 19.1 MB
+PASS  no timer, no wake lock, no notification  
+      memory of the service alone, app never opened 5.5 MB
+      for comparison, an app with an empty service and one bare screen: 29.4 MB
+      memory with the home screen open 20.0 MB
+PASS  the open home screen stands still  0 hundredths of a second in 10 s
+      (129 s)
+
+1 failed: ['half a minute with the tablet lying there: not one wake-up']

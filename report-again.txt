@@ -1,0 +1,18 @@
+   0.00  Optimized 1.4, 2027-01-01 23:17:19
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.00  traces: looked at 13 names, 0 of files that are gone, 3 ms
+   0.01  apps: 1 to visit, 0 asleep already, 2 caches empty already, 2 kept awake
+   0.01  leftovers: looked at 31 entries in 4 ms
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]; left alone, own files inside: [com.gone.music]
+   0.01  big files: none found
+   0.11    App info asked for
+   0.56    Force stop pressed
+   0.68    OK pressed
+   0.82  com.tj.optimized.lab.two: 746 ms
+   1.09  apps: over, all visited
+   1.09  clipboard: Android nothing left, Swoop nothing left
+   1.09  com.tj.optimized.lab.two: sleep done, 
+   1.09  over after 1092 ms, freed 0 B
+   1.10  big apps you do not open: none found
+    

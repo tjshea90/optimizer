@@ -131,12 +131,14 @@ def files(p, cache):
 
 # ------------------------------------------------------------------------------------------------ the apps
 
-def choose(cache=(), sleep=(), cache_not=(), installers=False, tune=()):
+def choose(cache=(), sleep=(), cache_not=(), installers=False, tune=(), wipe=()):
     """The owner's choice, as the app itself saves it."""
     sh(f'am force-stop {APP}')
     s = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
     for k, v in (('cache', cache), ('sleep', sleep), ('cache_not', cache_not), ('tune', tune)):
         s += f'<set name="{k}">' + ''.join(f'<string>{a}</string>' for a in v) + '</set>\n'
+    for w in wipe:
+        s += f'<boolean name="wipe_{w}" value="true" />\n'
     s += f'<boolean name="installers" value="{str(installers).lower()}" />\n</map>\n'
     open('/tmp/choice.xml', 'w').write(s)
     adb('push', '/tmp/choice.xml', '/data/local/tmp/choice.xml')
@@ -428,6 +430,16 @@ def part_own():
     check('works when no other service is there', stopped(TWO))
 
 
+def tap_stop(name):
+    i = Image.open(shot(name)).convert('RGB')
+    # The Stop pill is the first lighter plate below the middle of the screen.
+    w, h = i.size
+    ys = [q for q in range(int(h * .5), int(h * .72)) if max(abs(a - b) for a, b in zip(i.getpixel((w // 2 - 60, q)), (0x16, 0x1D, 0x20))) < 6]
+    yy = sum(ys) // len(ys) if ys else 640
+    say(f'      Stop at y {yy}')
+    sh(f'input tap {w // 2} {yy}')
+
+
 def part_leave():
     """The owner stops it, or goes somewhere else, in the middle of a cleanup: the cover goes, and nothing more is pressed."""
     apps = dict(cache=[ONE, TWO, THREE], sleep=[ONE, TWO], more=True)
@@ -459,14 +471,7 @@ def part_leave():
     say(f'      screen {img.size}')
 
     def stop():
-        shot('leave-running')
-        i = Image.open(f'{OUT}/leave-running.png').convert('RGB')
-        # The Stop pill is the first lighter plate below the middle of the screen.
-        w, h = i.size
-        ys = [q for q in range(int(h * .5), int(h * .72)) if max(abs(a - b) for a, b in zip(i.getpixel((w // 2 - 60, q)), (0x16, 0x1D, 0x20))) < 6]
-        yy = sum(ys) // len(ys) if ys else 640
-        say(f'      Stop at y {yy}')
-        sh(f'input tap {w // 2} {yy}')
+        tap_stop('leave-running')
 
     middle('stop', stop)
     check('stop: Optimized shows what was done until then', APP + '/' in front(), front())
@@ -1011,6 +1016,172 @@ def part_browserspages():
             tap('Time range'); step('8-range')
             sh('input keyevent BACK')
         sh('input keyevent HOME')
+
+
+def history_of(p):
+    """The pages this browser has on its list, read from its own files behind its back."""
+    import glob, shutil, sqlite3
+    src = f'/data/data/{p}/databases/browser.db' if 'kestrel' in p else f'/data/data/{p}/app_chrome/Default/History'
+    sh(f'rm -rf /data/local/tmp/h; mkdir -p /data/local/tmp/h; cp {src}* /data/local/tmp/h/; chmod -R 777 /data/local/tmp/h')
+    shutil.rmtree('/tmp/h', ignore_errors=True)
+    adb('pull', '/data/local/tmp/h', '/tmp/h')
+    try:
+        d = sqlite3.connect('/tmp/h/' + src.split('/')[-1])
+        return sorted(r[0] for r in d.execute('select url from ' + ('history' if 'kestrel' in p else 'urls')))
+    except sqlite3.Error as e:
+        return [f'{e}: ' + ' '.join(glob.glob('/tmp/h/*'))]
+
+
+def part_browsersbrave():
+    erase('brave')
+
+
+def part_browserskestrel():
+    erase('kestrel')
+
+
+def erase(name):
+    """The history of a browser through its own pages: gone is the list of visited pages, and nothing else."""
+    site()
+    p = next(iter(x for x in browsers_here() if name in x), None)
+    check(f'{name} is there to be tested', bool(p))
+    if not p:
+        return
+    first_time(p, name)
+    for i in (1, 2, 3):
+        a = visit_page(p, f'/page{i}')
+    check(f'{name}: logged in', any(c and 'login=tj-lab-user' in c for _, q, c in a if q == '/page3'))
+    sh('input keyevent HOME'); time.sleep(8)
+    was = history_of(p)
+    check(f'{name}: pages on its list before', sum('/page' in u for u in was) >= 3, str(was))
+
+    def line(r):
+        for l in r.splitlines():
+            if 'history' in l or 'to visit' in l or 'apps: over' in l or 'in front' in l:
+                say('         ' + l)
+
+    def login(tag, path):
+        c = visit_page(p, path)
+        shot(f'{name}-{tag}')
+        check(f'{name}, {tag}: still logged in', any(k and 'login=tj-lab-user' in k for _, q, k in c if q == path), str(c and c[0]))
+        check(f'{name}, {tag}: what the site stored is still there', any('kept%20stored' in q for _, q, _ in c), str([q for _, q, _ in c if q.startswith('/ls')]))
+
+    # The switch in the settings, as the owner finds it.
+    choose(cache=[ONE], cache_not=[p]); allow()
+    sh(f'am start -W -n {APP}/.SettingsActivity'); time.sleep(2)
+    line_ = f"Erase {name.capitalize()}'s history"
+    check(f'{name}: the switch is there and off', bool(find(line_)) and 'wipe_' not in sh(f'cat /data/data/{APP}/shared_prefs/choice.xml'))
+    shot(f'{name}-0-settings')
+    tap(line_); time.sleep(1)
+    x = sh(f'cat /data/data/{APP}/shared_prefs/choice.xml')
+    check(f'{name}: switched on by hand, and its cache ticked with it', f'name="wipe_{name}" value="true"' in x and p not in x and x.count('wipe_') == 1, x[-400:])
+    shot(f'{name}-0-settings-on')
+
+    # The switch off: nothing of this happens.
+    choose(cache=[ONE], cache_not=[p]); allow(); open_app()
+    r = clean(f'{name}-off'); check(f'{name}, switched off: nothing in its history', 'history' not in r and len(history_of(p)) >= 3, str(history_of(p)))
+
+    # The whole thing, with two apps to be worked in Settings after it.
+    fresh(cache=[ONE], sleep=[TWO], wipe=[name])
+    r = clean(f'{name}-erased', 200, film=f'{name}-erased')
+    line(r); film(f'{name}-erased')
+    time.sleep(1); shot(f'{name}-1-erased')
+    check(f'{name}: erased, says the report', f'{p}: history done' in r, next((l for l in r.splitlines() if f'{p}: history' in l), ''))
+    check(f'{name}: Optimized is in front again', APP in front(), front())
+    check(f'{name}: the other apps had their turn', stopped(TWO) and not files(ONE, True) and 'all visited' in r)
+    now = history_of(p)
+    check(f'{name}: its list is empty', not now, str(now))
+    check(f'{name}: left running, not stopped', not stopped(p))
+
+    # Nothing new: not opened again.
+    sh('input keyevent HOME'); time.sleep(12)
+    open_app()
+    r = clean(f'{name}-again', 200); line(r)
+    check(f'{name}: not used since, so left alone', 'was not used since its history was erased' in r)
+
+    login('after', '/page4')
+    shot(f'{name}-2-after')
+    if name == 'kestrel':
+        tap('Menu'); tap('History'); tap('Clear data'); time.sleep(3)
+        x = words(); say('         ' + x); shot('kestrel-3-panel')
+        check('kestrel: its list of sites to stay signed in to is as it was', bool(re.search(r"TICKED[^\n]*\n[^\n]*'127\.0\.0\.1'", x)))
+        sh('input keyevent BACK; sleep 1; input keyevent BACK')
+
+    # Used again, and to sleep after it.
+    sh('input keyevent HOME'); time.sleep(3)
+    choose(sleep=[p], wipe=[name]); allow(); open_app()
+    r = clean(f'{name}-asleep', 200); line(r)
+    check(f'{name}: erased again, then asleep', f'{p}: history done' in r and stopped(p) and not [u for u in history_of(p) if '/page' in u], str(history_of(p)))
+    login('asleep', '/page5')
+
+    # Home, Back and Stop in the middle.
+    for act in ('home', 'back', 'stop'):
+        visit_page(p, f'/page6?{act}')
+        sh('input keyevent HOME'); time.sleep(3)
+        choose(cache_not=[p], wipe=[name]); allow(); open_app(); button()
+        was = saved('last_at')
+        press()
+        ok = until(lambda: p in front(), 30, .1)
+        time.sleep(.6)
+        if act == 'stop':
+            tap_stop(f'{name}-stopping')
+        else:
+            sh('input keyevent ' + act.upper())
+        t = time.time()
+        until(lambda: saved('last_at') != was, 30, .3)
+        time.sleep(1.5)
+        r = saved('report', 'text'); line(r); shot(f'{name}-{act}')
+        say(f'      {act}: {time.time() - t:.1f} s, in front {front()}, covered {covered()}')
+        check(f'{name}, {act} in the middle: it ends', ok and saved('last_at') != was and not covered())
+        check(f'{name}, {act} in the middle: {"the home screen stays" if act == "home" else "Optimized is in front"}', (APP not in front() and p not in front()) if act == 'home' else APP in front(), front())
+    login('end', '/page7')
+
+
+def part_ghosts():
+    """Names of files that are gone: off Android's list. Everything that is there stays on it, and stays there."""
+    rubbish()
+    db = next(iter(sh('ls /data/data/com.android.providers.media*/databases/external*.db /data/user/0/com.google.android.providers.media*/databases/external*.db 2>/dev/null').split()), '')
+    sh("""cd /sdcard; rm -rf Pictures/Trip 'Pictures/Trip 2026' Movies/*; mkdir -p Pictures/Trip 'Pictures/Trip 2026' Movies Music DCIM/.thumbnails
+for i in 1 2 3 4 5; do for f in DCIM/Camera/g$i.jpg DCIM/Camera/live$i.jpg Pictures/Trip/b$i.jpg "Pictures/Trip 2026/c$i.jpg"; do screencap -p > "$f"; done; done
+for f in Movies/Show.mp4 Movies/Show.mp4.bak.mp4 Movies/Old.mp4 Music/Song.mp3 Documents/Report.pdf; do head -c 50000 /dev/urandom > $f; done
+find /sdcard/DCIM /sdcard/Pictures /sdcard/Movies /sdcard/Music /sdcard/Documents -type f | while read -r f; do am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$(echo "$f" | sed 's/ /%20/g')" >/dev/null; done""", timeout=180)
+
+    def rows():
+        x = sh('content query --uri content://media/external/file --projection _id:_data')
+        return {m.group(2).replace('/storage/emulated/0/', ''): int(m.group(1)) for m in re.finditer(r'_id=(\d+), _data=(.*)', x)}
+    until(lambda: 'Documents/Report.pdf' in rows() and 'Music/Song.mp3' in rows(), 40, 2)
+    time.sleep(3)
+    a = rows()
+    say(f'      {len(a)} names on the list; the database {db}')
+    check('Android has them all on its list', all(f in a for f in ('DCIM/Camera/g1.jpg', 'Pictures/Trip/b5.jpg', 'Pictures/Trip 2026/c5.jpg', 'Movies/Show.mp4', 'Movies/Old.mp4', 'Music/Song.mp3')), str(sorted(a)))
+    say('      made older: ' + sh(f"sqlite3 {db} 'update files set date_added = date_added - 86400; select count(*) from files;'").strip())
+    for f in ('DCIM/Camera/g1.jpg', 'DCIM/Camera/live1.jpg', 'Movies/Old.mp4'):
+        sh(f'head -c 9000 /dev/urandom > /sdcard/DCIM/.thumbnails/{a.get(f, 0)}.jpg')
+    sh('cd /sdcard; rm -rf DCIM/Camera/g*.jpg Pictures/Trip Movies/Show.mp4 Movies/Old.mp4 Music/Song.mp3')
+    live = sorted(x for x in sh('cd /sdcard; find DCIM Pictures Movies Music Documents -type f').splitlines())
+    b = rows()
+    check('files removed behind its back are still on its list', 'DCIM/Camera/g1.jpg' in b and 'Movies/Old.mp4' in b)
+    choose(); allow(); open_app()
+    r = clean('ghosts')
+    for l in r.splitlines():
+        if 'traces' in l or 'leftovers' in l:
+            say('         ' + l)
+    c = rows()
+    gone = [f for f in b if f not in c]
+    say(f'      off the list: {sorted(gone)}')
+    must = [f'DCIM/Camera/g{i}.jpg' for i in range(1, 6)] + [f'Pictures/Trip/b{i}.jpg' for i in range(1, 6)] + ['Movies/Old.mp4', 'Music/Song.mp3']
+    check('the names of files that are gone are off the list', all(f not in c for f in must), str([f for f in must if f in c]))
+    still = sorted(x for x in sh('cd /sdcard; find DCIM Pictures Movies Music Documents -type f').splitlines())
+    rest = [f for f in live if f not in still and 'thumbnails' not in f and f not in GONE]
+    check('not one file is gone that was there', not rest, str(rest))
+    lost = [f for f in b if f not in c and f in still]
+    check('everything that is there is still on the list', not lost, str(lost))
+    check('with the same numbers as before', all(c[f] == b[f] for f in c if f in b))
+    check('beside a name that begins the same nothing was asked', 'left because something that is there begins the same' in r and 'Movies/Show.mp4.bak.mp4' in c and 'Pictures/Trip 2026/c1.jpg' in c)
+    check('the previews of what is gone went with them', not there(f"DCIM/.thumbnails/{a['DCIM/Camera/g1.jpg']}.jpg") and not there(f"DCIM/.thumbnails/{a['Movies/Old.mp4']}.jpg"))
+    check('the preview of a picture that is there stays', there(f"DCIM/.thumbnails/{a['DCIM/Camera/live1.jpg']}.jpg"))
+    r = clean('ghosts-again')
+    check('a second time there is nothing to ask', bool(re.search(r'traces: looked at', r)), next((l for l in r.splitlines() if 'traces' in l), ''))
 
 
 def part_launcher():

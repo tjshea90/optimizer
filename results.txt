@@ -1,0 +1,19 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== idle
+      button at (300, 293)
+      idle: 7.6 s
+FAIL  half a minute with the tablet lying there: not one wake-up  {'Profile_Saver-5069': 1, 'Binder:5043_4-5110': 1, 'Binder:5043_5-5228': 3}
+      in half a minute of using the tablet: 29.6 ms of processor time, 189 wake-ups: {'om.tj.optimized-5043': (12.2, 83), 'Jit_thread_pool-5048': (4.5, 6), 'Profile_Saver-5069': (1.0, 5), 'Binder:5043_4-5110': (3.4, 30), 'Binder:5043_5-5228': (8.5, 65)}
+PASS  nearly nothing while the tablet is used  1.0 ms for each change of the screen
+      Service[label=Optimized, feedbackType[]
+PASS  other apps are not told of a service that is on  
+      memory with the screen closed 21.7 MB
+PASS  no timer, no wake lock, no notification  
+      memory of the service alone, app never opened 22.3 MB
+      for comparison, an app with an empty service and one bare screen: 21.5 MB
+      memory with the home screen open 20.0 MB
+PASS  the open home screen stands still  0 hundredths of a second in 10 s
+      (132 s)
+
+1 failed: ['half a minute with the tablet lying there: not one wake-up']

@@ -1,0 +1,26 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== ghosts
+      40 names on the list; the database /data/data/com.android.providers.media/databases/external.db
+FAIL  Android has them all on its list  ['/storage/emulated', '/storage/emulated/0', 'Alarms', 'Android', 'DCIM', 'DCIM/Camera', 'DCIM/Camera/a.jpg', 'DCIM/Camera/g1.jpg', 'DCIM/Camera/g2.jpg', 'DCIM/Camera/g3.jpg', 'DCIM/Camera/g4.jpg', 'DCIM/Camera/g5.jpg', 'DCIM/Camera/live1.jpg', 'DCIM/Camera/live2.jpg', 'DCIM/Camera/live3.jpg', 'DCIM/Camera/live4.jpg', 'DCIM/Camera/live5.jpg', 'Documents', 'Documents/Report.pdf', 'Documents/Thumbs.db', 'Documents/letter.odt', 'Download', 'Movies', 'Music', 'Notifications', 'Pictures', 'Pictures/Trip', 'Pictures/Trip 2026', 'Pictures/Trip 2026/c1.jpg', 'Pictures/Trip 2026/c2.jpg', 'Pictures/Trip 2026/c3.jpg', 'Pictures/Trip 2026/c4.jpg', 'Pictures/Trip 2026/c5.jpg', 'Pictures/Trip/b1.jpg', 'Pictures/Trip/b2.jpg', 'Pictures/Trip/b3.jpg', 'Pictures/Trip/b4.jpg', 'Pictures/Trip/b5.jpg', 'Podcasts', 'Ringtones']
+      made older: 41
+FAIL  files removed behind its back are still on its list  
+      button at (300, 293)
+      ghosts: 3.2 s
+            0.26  traces: looked at 40 names, 11 of files that are gone; 10 taken off the list, 0 kept by Android, 1 left because something that is there begins the same, 0 for the next cleanup, 261 ms
+            0.27  leftovers: looked at 60 entries in 9 ms
+            0.37  traces: looked at 30 names, 2 of files that are gone; 1 taken off the list, 0 kept by Android, 1 left because something that is there begins the same, 0 for the next cleanup, 92 ms
+            0.37  leftovers: found 6 files, 2400000 B; deleted 6, 2400000 B; by kind [1, 1, 2, 1, 1, 0]; left alone, own files inside: [com.gone.music]
+      off the list: ['DCIM/Camera/g1.jpg', 'DCIM/Camera/g2.jpg', 'DCIM/Camera/g3.jpg', 'DCIM/Camera/g4.jpg', 'DCIM/Camera/g5.jpg', 'Documents/Thumbs.db', 'Pictures/Trip/b1.jpg', 'Pictures/Trip/b2.jpg', 'Pictures/Trip/b3.jpg', 'Pictures/Trip/b4.jpg', 'Pictures/Trip/b5.jpg']
+PASS  the names of files that are gone are off the list  []
+PASS  not one file is gone that was there  []
+PASS  everything that is there is still on the list  []
+PASS  with the same numbers as before  
+FAIL  beside a name that begins the same nothing was asked  
+FAIL  the previews of what is gone went with them  
+PASS  the preview of a picture that is there stays  
+      ghosts-again: 0.5 s
+PASS  a second time there is nothing to ask     0.01  traces: looked at 29 names, 1 of files that are gone; 0 taken off the list, 0 kept by Android, 1 left because something that is there begins the same, 0 for the next cleanup, 10 ms
+      (59 s)
+
+4 failed: ['Android has them all on its list', 'files removed behind its back are still on its list', 'beside a name that begins the same nothing was asked', 'the previews of what is gone went with them']

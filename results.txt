@@ -1,0 +1,112 @@
+Android/sdk_phone_x86_64/generic_x86_64:10/QSR1.210820.001/7663313:userdebug/test-keys | x86_64 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== browserskestrel
+PASS  kestrel is there to be tested  
+PASS  kestrel: logged in  
+PASS  kestrel: pages on its list before  ['http://127.0.0.1:8123/page1', 'http://127.0.0.1:8123/page2', 'http://127.0.0.1:8123/page3']
+PASS  kestrel: the switch is there and off  
+PASS  kestrel: switched on by hand, and its cache ticked with it  <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <set name="sleep" />
+    <boolean name="installers" value="false" />
+    <set name="cache">
+        <string>com.tj.optimized.lab.one</string>
+    </set>
+    <set name="cache_not" />
+    <boolean name="wipe_kestrel" value="true" />
+    <set name="tune" />
+</map>
+
+      button at (300, 293)
+      kestrel-off: 2.8 s
+PASS  kestrel, switched off: nothing in its history  ['http://127.0.0.1:8123/page1', 'http://127.0.0.1:8123/page2', 'http://127.0.0.1:8123/page3']
+      kestrel-erased: 30.9 s
+            0.00  who is in front: Android tells always
+            0.13  apps: 3 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.60    history: browser asked for
+           20.52    history: back
+           20.80  app.kestrel.browser.gecko: history 20247 ms, its history was not erased, it ended at: open
+           30.55  apps: over, all visited
+           30.56  app.kestrel.browser.gecko: history FAILED, cache done 24915968 -&gt; 32768 B (its history was not erased, it ended at: open)
+PASS  kestrel-erased: Settings is never seen during a cleanup  718 pictures, 0 odd
+FAIL  kestrel: erased, says the report    20.80  app.kestrel.browser.gecko: history 20247 ms, its history was not erased, it ended at: open
+PASS  kestrel: Optimized is in front again  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  kestrel: the other apps had their turn  
+FAIL  kestrel: its list is empty  ['http://127.0.0.1:8123/page1', 'http://127.0.0.1:8123/page2', 'http://127.0.0.1:8123/page3']
+PASS  kestrel: left running, not stopped  
+      kestrel-again: 22.5 s
+            0.00  who is in front: Android tells always
+            0.15  apps: 1 to visit, 1 asleep already, 2 caches empty already, 0 kept awake
+            0.27    history: browser asked for
+           20.31    history: back
+           20.50  app.kestrel.browser.gecko: history 20293 ms, its history was not erased, it ended at: open
+           22.12  apps: over, all visited
+           22.12  app.kestrel.browser.gecko: history FAILED, cache done 32768 -&gt; 32768 B (its history was not erased, it ended at: open)
+FAIL  kestrel: not used since, so left alone  
+PASS  kestrel, after: still logged in  (1798844862.1268678, '/page4', 'login=tj-lab-user')
+PASS  kestrel, after: what the site stored is still there  ['/ls?kept%20stored']
+      not on the screen: Menu
+      not on the screen: History
+      not on the screen: Clear data
+         [TextView alertTitle 'Update ready to install' [103,392][496,428]]
+         [TextView message 'Kestrel 0.3.0-alpha179 - you have 0.3.0-alpha143-debug.&#10;' [77,437][522,561]]
+         [ScrollView buttonPanel '' [77,561][522,626]]
+         [Button button2 'LATER' c [292,565][369,622]]
+         [Button button1 'INSTALL NOW' c [369,565][509,622]]
+FAIL  kestrel: its list of sites to stay signed in to is as it was  
+      kestrel-asleep: 7.6 s
+            0.00  who is in front: Android tells always
+            0.12  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.46    history: browser asked for
+            0.95    history: menu pressed
+            1.11    history: History pressed
+            1.30    history: on to the boxes
+            1.84    history: a box pressed
+            1.97    history: a box pressed
+            3.01    history: last button pressed
+            3.93    history: list closed
+            4.39    history: back
+            4.59  app.kestrel.browser.gecko: history 4194 ms
+            7.31  apps: over, all visited
+            7.32  app.kestrel.browser.gecko: history done, sleep done, cache done 40960 -&gt; 32768 B
+PASS  kestrel: erased again, then asleep  []
+PASS  kestrel, asleep: still logged in  (1798844936.565995, '/page5', 'login=tj-lab-user')
+PASS  kestrel, asleep: what the site stored is still there  ['/ls?kept%20stored']
+            0.00  who is in front: Android tells always
+            0.16  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.50    history: browser asked for
+            1.22    history: menu pressed
+            1.53    history: History pressed
+            1.64    history: on to the boxes
+            2.58    history: ended at: page
+            2.60  apps: over, the owner went somewhere else
+            2.60  app.kestrel.browser.gecko: history not tried, 
+      home: 2.5 s, in front com.android.launcher3/com.android.launcher3.Launcher, covered False
+PASS  kestrel, home in the middle: it ends  
+PASS  kestrel, home in the middle: the home screen stays  com.android.launcher3/com.android.launcher3.Launcher
+            0.00  who is in front: Android tells always
+            0.16  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.50    history: browser asked for
+           20.41    history: back
+           20.59  app.kestrel.browser.gecko: history 20168 ms, its history was not erased, it ended at: open
+           20.81  apps: over, all visited
+           20.81  app.kestrel.browser.gecko: history FAILED,  (its history was not erased, it ended at: open)
+      back: 20.9 s, in front com.tj.optimized/com.tj.optimized.MainActivity, covered False
+PASS  kestrel, back in the middle: it ends  
+PASS  kestrel, back in the middle: Optimized is in front  com.tj.optimized/com.tj.optimized.MainActivity
+      Stop at y 680
+            0.00  who is in front: Android tells always
+            0.19  apps: 1 to visit, 0 asleep already, 1 caches empty already, 0 kept awake
+            0.51    history: browser asked for
+           20.46    history: back
+           20.72  app.kestrel.browser.gecko: history 20213 ms, its history was not erased, it ended at: open
+           20.93  apps: over, all visited
+           20.94  app.kestrel.browser.gecko: history FAILED,  (its history was not erased, it ended at: open)
+      stop: 20.9 s, in front com.tj.optimized/com.tj.optimized.MainActivity, covered False
+PASS  kestrel, stop in the middle: it ends  
+PASS  kestrel, stop in the middle: Optimized is in front  com.tj.optimized/com.tj.optimized.MainActivity
+PASS  kestrel, end: still logged in  (1798845037.1918175, '/page7', 'login=tj-lab-user')
+PASS  kestrel, end: what the site stored is still there  ['/ls?kept%20stored']
+      (348 s)
+
+4 failed: ['kestrel: erased, says the report', 'kestrel: its list is empty', 'kestrel: not used since, so left alone', 'kestrel: its list of sites to stay signed in to is as it was']

@@ -149,6 +149,7 @@ final class Browser {
     }
 
     private void kestrel(AccessibilityNodeInfo root, Wipe.Sight s) {
+        s.loading = text(root, "Stop loading") != null;
         // Its panels lie over each other in one window, and two things in it say "Clear data": the one that counts is in the panel with this title.
         AccessibilityNodeInfo title = text(root, "Clear browsing data");
         if (title != null) {

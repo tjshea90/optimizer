@@ -25,7 +25,8 @@ public class WipeTest {
         int fits = 99, top;
         int lag = 300, clearMs = 1_500;
         boolean noMenu, noHistory, noDoor, otherPage, stubborn, unreadable, noAllTime, never, refusesClear, staysAway, lastSaysMore, listGone;
-        int cleared;
+        int cleared, opensAt = WEB;
+        long loadsUntil, clearedAt;
         final List<Integer> did = new ArrayList<>();
 
         Browser(boolean range) {
@@ -56,6 +57,7 @@ public class WipeTest {
             s.list = at == LIST && !listGone;
             s.choices = at == CHOICES && !noAllTime;
             s.asks = at == WAIT;
+            s.loading = now < loadsUntil;
             if (at == PAGE && !otherPage) {
                 s.page = true;
                 int i = 0;
@@ -75,7 +77,7 @@ public class WipeTest {
             if (what == Wipe.NOTHING || what == Wipe.END) return;
             did.add(what);
             switch (what) {
-                case Wipe.LAUNCH: go(WEB, now + 2_000); break;
+                case Wipe.LAUNCH: go(opensAt, now + 2_000); break;
                 case Wipe.MENU: go(MENU, now + lag); break;
                 case Wipe.HISTORY: go(LIST, now + lag); break;
                 case Wipe.DOOR: go(PAGE, now + lag); break;
@@ -88,6 +90,7 @@ public class WipeTest {
                 case Wipe.DOWN: top = Math.min(boxes.size() - fits, top + fits); break;
                 case Wipe.UP: top = Math.max(0, top - fits); break;
                 case Wipe.CLEAR:
+                    clearedAt = now;
                     for (Map.Entry<String, Boolean> b : boxes.entrySet()) assertEquals("cleared with " + b, b.getKey().equals(Wipe.THE_HISTORY), b.getValue());
                     assertTrue("cleared for all time", allTime);
                     assertFalse("the button said something else", lastSaysMore);
@@ -302,6 +305,28 @@ public class WipeTest {
             s.menu = s.history = s.door = true;
             assertEquals(Wipe.NOTHING, w.next(s, 2_000));
         }
+    }
+
+    @Test
+    public void itStandsWhereItWasLeft() {
+        for (int at : new int[] {Browser.LIST, Browser.PAGE}) {
+            Browser b = new Browser(true);
+            b.opensAt = at;
+            works(b);
+            assertFalse(b.did.contains(Wipe.MENU));
+        }
+    }
+
+    @Test
+    public void aPageThatIsLoadingIsWaitedForButNotForEver() {
+        Browser b = new Browser(false);
+        b.loadsUntil = 9_000;
+        works(b);
+        assertTrue("" + b.clearedAt, b.clearedAt >= 9_000 && b.clearedAt < 9_500);
+        b = new Browser(false);
+        b.loadsUntil = Long.MAX_VALUE;
+        works(b);
+        assertTrue("" + took, took < 25_000);
     }
 
     @Test

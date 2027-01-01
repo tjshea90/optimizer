@@ -1102,7 +1102,8 @@ def erase(name):
     choose(cache=[ONE], cache_not=[p]); allow(); open_app()
     r = clean(f'{name}-off'); check(f'{name}, switched off: nothing in its history', 'history' not in r and len(history_of(p)) >= 3, str(history_of(p)))
 
-    # The whole thing, with two apps to be worked in Settings after it.
+    # The whole thing, with two apps to be worked in Settings after it. The browser starts from nothing and loads its last page again.
+    sh(f'am force-stop {p}')
     fresh(cache=[ONE], sleep=[TWO], wipe=[name])
     r = clean(f'{name}-erased', 200, film=f'{name}-erased')
     line(r); film(f'{name}-erased')
@@ -1136,12 +1137,19 @@ def erase(name):
     login('asleep', '/page5')
 
     # Home, Back and Stop in the middle.
-    for act in ('home', 'back', 'stop') + (('back on its page',) if name == 'brave' else ()):
-        visit_page(p, f'/page6?{act[:4]}')
+    for act in ('home', 'left open', 'back', 'stop') + (('back on its page',) if name == 'brave' else ()):
+        if act != 'left open':
+            visit_page(p, f'/page6?{act[:4]}')
         sh('input keyevent HOME'); time.sleep(3)
         choose(cache_not=[p], wipe=[name]); allow(); open_app(); button()
         was = saved('last_at')
         press()
+        if act == 'left open':      # Home left it on its page with the boxes, or in its list
+            until(lambda: saved('last_at') != was, 60, .5)
+            time.sleep(1.5)
+            r = saved('report', 'text'); line(r)
+            check(f'{name}, left on that page before: erased all the same', f'{p}: history done' in r and not history_of(p), str(history_of(p)))
+            continue
         ok = until(lambda: p in front(), 30, .1)
         if act == 'back on its page':
             ok = until(lambda: 'SettingsActivity' in front(), 20, .05)

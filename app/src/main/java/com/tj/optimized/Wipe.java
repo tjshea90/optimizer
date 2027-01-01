@@ -15,7 +15,7 @@ final class Wipe {
     static final int NOTHING = 0, LAUNCH = 1, MENU = 2, HISTORY = 3, DOOR = 4, BOX = 5, RANGE = 6, ALL_TIME = 7, DOWN = 8, UP = 9, CLEAR = 10, CLOSE = 11, BACK = 12, END = 13;
 
     static final long OPEN_MS = 20_000, MENU_MS = 8_000, LIST_MS = 8_000, PAGE_MS = 12_000, BOXES_MS = 8_000, RANGE_MS = 8_000, READ_MS = 8_000, CLEAR_MS = 60_000,
-            BACK_MS = 5_000, AGAIN_MS = 2_500, REFUSED_MS = 400, SETTLE_MS = 400, GONE_MS = 700, CLOSED_MS = 900, ASKS_MS = 4_000;
+            BACK_MS = 5_000, AGAIN_MS = 2_500, REFUSED_MS = 400, SETTLE_MS = 400, GONE_MS = 700, CLOSED_MS = 900, ASKS_MS = 4_000, LOAD_MS = 8_000;
     private static final int MOST = 30;
 
     /** What one look at the browser found. */
@@ -42,6 +42,8 @@ final class Wipe {
         boolean asks;
         /** The browser's list of visited pages is still open. */
         boolean list;
+        /** A page is still loading. */
+        boolean loading;
     }
 
     static final String THE_HISTORY = "";
@@ -63,7 +65,7 @@ final class Wipe {
     String box;
 
     private int phase = OPENING, presses, all;
-    private long phaseAt, lastPress, goneAt, beforeAt, askedAt;
+    private long phaseAt, lastPress, goneAt, beforeAt, askedAt, loadingFrom;
     private boolean refused, launched;
     private final Map<String, Boolean> read = new LinkedHashMap<>();
     private boolean allTime;
@@ -118,7 +120,10 @@ final class Wipe {
             return NOTHING;
         }
         switch (phase) {
-            case OPENING: return s.menu && !s.asks ? go(TO_MENU, now, MENU) : NOTHING;
+            case OPENING:       // it can stand where it was left, in its history or on the very page
+                if (s.page && s.boxes.containsKey(THE_HISTORY)) return go(SETTING, now, NOTHING);
+                if (!s.page && s.door) return go(TO_PAGE, now, DOOR);
+                return s.menu && !s.asks ? go(TO_MENU, now, MENU) : NOTHING;
             case TO_MENU: return s.history ? go(TO_LIST, now, HISTORY) : s.menu && !s.asks && again(now) ? repeat(now, MENU) : NOTHING;
             case TO_LIST: return s.door ? go(TO_PAGE, now, DOOR) : s.history && again(now) ? repeat(now, HISTORY) : NOTHING;
             case TO_PAGE:
@@ -141,7 +146,7 @@ final class Wipe {
             case TO_PAGE: return PAGE_MS;
             case SETTING: return BOXES_MS;
             case CHOOSING: case CHOSEN: return RANGE_MS;
-            case READING: return READ_MS;
+            case READING: return READ_MS + LOAD_MS;
             default: return CLEAR_MS;
         }
     }
@@ -218,7 +223,10 @@ final class Wipe {
         allTime |= s.range == Sight.ALL;
         if (s.up) return repeat(now, UP);
         if (!read.containsKey(THE_HISTORY) || !allTime || read.size() < 3) return fail(now);      // history, cookies and the cache are on every such page
-        return s.last ? go(CLEARING, now, CLEAR) : NOTHING;
+        if (!s.last) return NOTHING;
+        // A browser just started loads the page it was left on, and writes that down when it is through: cleared before, it would be on the list again.
+        if (loadingFrom == 0) loadingFrom = now;
+        return s.loading && now - loadingFrom < LOAD_MS ? NOTHING : go(CLEARING, now, CLEAR);
     }
 
     /** Asked once more with a look of its own, right before the last button is pressed: is all that can be seen as it has to be? */

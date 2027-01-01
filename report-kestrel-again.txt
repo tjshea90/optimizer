@@ -1,0 +1,13 @@
+   0.00  Optimized 1.4, 2027-01-01 23:16:34
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.01  who is in front: Android tells always
+   0.04  traces: looked at 12 names, 0 of files that are gone, 23 ms
+   0.10  leftovers: looked at 11 entries in 17 ms
+   0.10  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.10  big files: none found
+   0.12  apps: app.kestrel.browser.gecko was not used since its history was erased
+   0.13  apps: 0 to visit, 1 asleep already, 3 caches empty already, 0 kept awake
+   0.15  apps: over, all visited
+   0.16  clipboard: Android nothing left, Swoop nothing left
+   0.16  over after 158 ms, freed 0 B
+    

@@ -39,7 +39,8 @@ final class Leftovers {
     static final int KINDS = 6;
 
     static final long HOUR = 3_600_000L, DAY = 24 * HOUR;
-    static final int MAX_ENTRIES = 300_000;
+    /** So much is looked at in one search, and so much is kept of it: the tablet's memory is small. The rest waits for the next cleanup. */
+    static final int MAX_ENTRIES = 300_000, MAX_ITEMS = 50_000;
     private static final int MAX_DEPTH = 24;
 
     /** What only the tablet knows. */
@@ -123,8 +124,12 @@ final class Leftovers {
     int looked;
     /** Those it could not see into or would not follow: an error, too deep, or a link. */
     int unseen;
-    /** One walk reached {@link #MAX_ENTRIES} and left the rest of that place alone. */
+    /** The search reached {@link #MAX_ENTRIES} or {@link #MAX_ITEMS} and ended there. */
     boolean tooMany;
+    /** What a test sets lower. */
+    int maxEntries = MAX_ENTRIES, maxItems = MAX_ITEMS;
+    long askAgainNs = 2_000_000_000L;
+    private int made;
     /** Set from another thread to end a search early; what it found until then stands. */
     volatile boolean stop;
 
@@ -148,8 +153,13 @@ final class Leftovers {
 
     private void found(File f, int kind, long bytes, long changed) {
         Item i = new Item(f, kind, bytes, changed, null);
+        made++;
         items.add(i);
         found.add(i);
+    }
+
+    private boolean full() {
+        return tooMany |= looked > maxEntries || made >= maxItems;
     }
 
     private void removedApps(File dir) {
@@ -157,12 +167,22 @@ final class Leftovers {
         if (names == null) return;
         for (String name : names) {
             File d = new File(dir, name);
-            if (stop || !PACKAGE.matcher(name).matches() || !isDir(d) || world.installed(name)) continue;
-            List<Item> in = new ArrayList<>();
+            if (stop || tooMany || !PACKAGE.matcher(name).matches() || !isDir(d) || world.installed(name)) continue;
+            List<Item> in = new ArrayList<>(), folders = new ArrayList<>();
             boolean[] own = {false};
-            boolean whole = walk(d, null, (f, a) -> {
-                in.add(new Item(f, REMOVED, a.size(), a.lastModifiedTime().toMillis(), name));
-                if (a.size() > 0 && PERSONAL.contains(ending(f)) && !inCache(d, f)) own[0] = true;
+            boolean whole = walk(d, null, new Each() {
+                @Override
+                public void file(File f, BasicFileAttributes a) {
+                    made++;
+                    in.add(new Item(f, REMOVED, a.size(), a.lastModifiedTime().toMillis(), name));
+                    if (a.size() > 0 && PERSONAL.contains(ending(f)) && !inCache(d, f)) own[0] = true;
+                }
+
+                @Override
+                public void folder(File f) {
+                    made++;
+                    folders.add(new Item(f, REMOVED, 0, -1, name));
+                }
             });
             if (!whole) continue;
             long newest = Math.max(d.lastModified(), newestFolder);
@@ -176,7 +196,7 @@ final class Leftovers {
                 items.add(i);
                 found.add(i);
             }
-            items.add(new Item(d, REMOVED, 0, -1, name));             // the empty folders go last
+            for (int k = folders.size() - 1; k >= 0; k--) items.add(folders.get(k));        // the empty folders go last, the innermost first
         }
     }
 
@@ -189,17 +209,21 @@ final class Leftovers {
         List<File> numbered = new ArrayList<>();
         for (String place : new String[] {"Music", "Movies", "Pictures"}) {
             File[] in = new File(new File(root, place), ".thumbnails").listFiles();
+            if (in != null) looked += in.length;
             if (in != null) for (File f : in) if (number(f.getName()) >= 0) numbered.add(f);
         }
-        if (stop) return;
+        if (stop || full()) return;
         long[] ids = numbered.isEmpty() ? null : world.mediaIds();      // all media there are: asked for once, and only when it matters
         if (ids != null && ids.length > 0) for (File f : numbered) {
+            if (stop || full()) return;
             if (Arrays.binarySearch(ids, number(f.getName())) >= 0) continue;
             BasicFileAttributes a = file(f);
             if (a != null) found(f, THUMBS, a.size(), a.lastModifiedTime().toMillis());
         }
         File[] old = new File(root, "DCIM/.thumbnails").listFiles();
+        if (old != null) looked += old.length;
         if (old != null) for (File f : old) {
+            if (stop || full()) return;
             BasicFileAttributes a = f.getName().startsWith(".thumbdata") ? file(f) : null;
             if (a != null) found(f, THUMBS, a.size(), a.lastModifiedTime().toMillis());
         }
@@ -298,11 +322,12 @@ final class Leftovers {
             }
             if (cameBack(i)) continue;
             if (i.changed == -1) {
-                deleteEmptyFolders(i.file);
+                if (isDir(i.file)) i.file.delete();     // refuses by itself when something is in it, like a folder made since
                 continue;
             }
             BasicFileAttributes a = file(i.file);
             if (a == null || a.size() != i.bytes || a.lastModifiedTime().toMillis() != i.changed) continue;
+            if (i.kind == INSTALLERS && !world.usedUp(i.file)) continue;        // its app has been removed since
             if (i.file.delete()) {
                 gone.add(i);
                 if (tell != null) tell.gone(i.file, i.kind);
@@ -311,27 +336,25 @@ final class Leftovers {
         return gone;
     }
 
-    private final Map<String, Boolean> back = new HashMap<>();
+    private final Set<String> back = new HashSet<>();
+    private final Map<String, Long> goneAt = new HashMap<>();
 
-    /** Has the app of this folder been installed since the search? Then the folder is its own again. Asked once for each app. */
+    /** Has the app of this folder been installed since the search? Then the folder is its own again. A no is asked again after two seconds, a yes stands. */
     private boolean cameBack(Item i) {
         if (i.app == null) return false;
-        Boolean b = back.get(i.app);
-        if (b == null) back.put(i.app, b = world.installed(i.app));
-        return b;
-    }
-
-    private static void deleteEmptyFolders(File dir) {
-        File[] in = dir.listFiles();
-        if (in == null) return;
-        for (File f : in) if (isDir(f)) deleteEmptyFolders(f);
-        dir.delete();       // refuses by itself when something is still in it
+        if (back.contains(i.app)) return true;
+        Long asked = goneAt.get(i.app);
+        if (asked != null && System.nanoTime() - asked < askAgainNs) return false;
+        goneAt.put(i.app, System.nanoTime());
+        return world.installed(i.app) && back.add(i.app);
     }
 
     // ---------------------------------------------------------------------------------------------- files
 
     private interface Each {
         void file(File f, BasicFileAttributes a);
+
+        default void folder(File f) {}
     }
 
     /** When something was last put into or taken out of any folder that the last {@link #walk} came through. */
@@ -339,7 +362,6 @@ final class Leftovers {
 
     /** Every ordinary file under dir; links are never followed. False when it could not see everything. */
     private boolean walk(File dir, Set<String> skip, Each each) {
-        int[] seen = {0};
         boolean[] whole = {true};
         newestFolder = 0;
         try {
@@ -348,14 +370,16 @@ final class Leftovers {
                 public FileVisitResult preVisitDirectory(Path d, BasicFileAttributes a) {
                     looked++;
                     newestFolder = Math.max(newestFolder, a.lastModifiedTime().toMillis());
-                    if (++seen[0] > MAX_ENTRIES || stop) return end();
-                    return skip != null && skip.contains(lower(d.toString())) ? FileVisitResult.SKIP_SUBTREE : FileVisitResult.CONTINUE;
+                    if (stop || full()) return end();
+                    if (skip != null && skip.contains(lower(d.toString()))) return FileVisitResult.SKIP_SUBTREE;
+                    each.folder(d.toFile());
+                    return FileVisitResult.CONTINUE;
                 }
 
                 @Override
                 public FileVisitResult visitFile(Path f, BasicFileAttributes a) {
                     looked++;
-                    if (++seen[0] > MAX_ENTRIES || stop) return end();
+                    if (stop || full()) return end();
                     if (a.isRegularFile()) each.file(f.toFile(), a);
                     else {                      // a folder too deep, or a link
                         whole[0] = false;
@@ -373,7 +397,6 @@ final class Leftovers {
 
                 private FileVisitResult end() {
                     whole[0] = false;
-                    if (!stop) tooMany = true;
                     return FileVisitResult.TERMINATE;
                 }
             });

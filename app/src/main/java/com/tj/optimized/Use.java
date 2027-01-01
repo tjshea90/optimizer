@@ -21,9 +21,16 @@ final class Use {
     /** Over the last seven days: its screen in front; a service of it running, as its notice says, without its screen; bytes over Wi-Fi without either. */
     long front, background, bytes;
 
-    /** @return null without "Usage access". */
+    /** @return null without "Usage access", or when Android does not answer. */
     static Map<String, Use> all(Context c) {
-        if (!Apps.canMeasure(c)) return null;
+        try {
+            return Apps.canMeasure(c) ? read(c) : null;
+        } catch (RuntimeException e) {      // only hints hang on it: never worth a crash
+            return null;
+        }
+    }
+
+    private static Map<String, Use> read(Context c) {
         Map<String, Use> out = new HashMap<>();
         long now = System.currentTimeMillis();
         UsageStatsManager m = c.getSystemService(UsageStatsManager.class);

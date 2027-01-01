@@ -44,4 +44,44 @@ public class TuneTest {
         Files.write(oat.toPath(), ("\177ELF...classpath\0PCL[]\0compiler-filter\0" + filter + "\0concurrent-copying\0true\0").getBytes(StandardCharsets.ISO_8859_1));
         return Tune.state(apk);
     }
+
+    /** Runs on this computer what would be Android's command on the tablet. */
+    private static int hear(long patience, String command) {
+        java.util.Timer t = new java.util.Timer(true);
+        return Tune.hear(new ProcessBuilder("/bin/sh", "-c", command), new Tune.Clock() {
+            private java.util.TimerTask last;
+
+            @Override
+            public void in(long ms, Runnable r) {
+                t.schedule(last = new java.util.TimerTask() {
+                    @Override
+                    public void run() {
+                        r.run();
+                    }
+                }, ms);
+            }
+
+            @Override
+            public void not(Runnable r) {
+                last.cancel();
+            }
+        }, patience);
+    }
+
+    @Test(timeout = 20_000)
+    public void aCommandThatHangsIsGivenUp() {
+        assertEquals(Tune.DONE, hear(10_000, "echo Success"));
+        assertEquals(Tune.REFUSED, hear(10_000, "echo Failure: no"));
+        assertEquals(Tune.REFUSED, hear(10_000, "exit 1"));
+        assertEquals(Tune.LATE, hear(200, "exec sleep 60"));
+        assertEquals("no such command", Tune.REFUSED, Tune.hear(new ProcessBuilder("/no/such/command"), null, 1));
+    }
+
+    @Test
+    public void afterALateAnswerItCanStillBeUndone() {
+        assertTrue(Tune.notOurs(Tune.REFUSED, false));
+        assertTrue("it said yes, but there was nothing to go by", Tune.notOurs(Tune.DONE, false));
+        assertFalse("Android may still finish it", Tune.notOurs(Tune.LATE, false));
+        assertFalse("tuned before: what was noted stays", Tune.notOurs(Tune.REFUSED, true));
+    }
 }

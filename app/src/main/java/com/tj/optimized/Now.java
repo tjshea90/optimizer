@@ -86,12 +86,16 @@ final class Now {
         Leftovers l = Tablet.finder(c);
         finder = l;
         if (stop) return;
-        l.search(choice.installers());
-        Run.MAIN.post(() -> {
-            if (stop) return;
-            files = l.found;
-            told.now(this);
-        });
+        try {
+            Leftovers.Sum sum = l.search(choice.installers()).found;
+            Run.MAIN.post(() -> {
+                if (stop) return;
+                files = sum;
+                told.now(this);
+            });
+        } finally {
+            finder = null;      // the sums are all that is shown; the list of the files itself can go
+        }
     }
 
     /** The screen has gone, or a cleanup starts: whatever is still being looked up is not needed. */

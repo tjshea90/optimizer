@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Supplier;
 
 /** Choosing the apps: a list for the cache, one for sleep, one for tuning. A tick is saved the moment it is made. */
 public final class AppsActivity extends Activity {
@@ -140,30 +141,39 @@ public final class AppsActivity extends Activity {
         if (tab == CACHE && !sizes) {
             sizes = true;
             if (Apps.canMeasure(this)) more(w, found, () -> {
-                for (Apps.App a : found) {
-                    if (w.isShutdown()) return;
-                    a.cache = Apps.toClear(this, choice, a.info);
+                long[] cache = new long[found.size()];
+                for (int k = 0; k < cache.length; k++) {
+                    if (w.isShutdown()) return null;
+                    cache[k] = Apps.toClear(this, choice, found.get(k).info);
                 }
+                return () -> {
+                    for (int k = 0; k < cache.length; k++) found.get(k).cache = cache[k];
+                };
             });
         }
         if (tab != CACHE && !uses) {
             uses = true;
-            more(w, found, () -> Apps.addUse(this, found));
+            more(w, found, () -> Apps.findUse(this, found));
         }
         if (tab == TUNE && !tuning) {
             tuning = true;
             more(w, found, () -> {
-                Apps.addTuning(this, found);
-                for (Apps.App a : found) if (choice.ours(a.pkg) != 0 && !choice.tunes(a.pkg)) runOnUiThread(() -> undo(getApplicationContext(), a.info));       // one that was cut short
+                Runnable tuning = Apps.findTuning(this, found);
+                return () -> {
+                    tuning.run();
+                    for (Apps.App a : found) if (choice.ours(a.pkg) != 0 && !choice.tunes(a.pkg)) undo(getApplicationContext(), a.info);       // one that was cut short
+                };
             });
         }
     }
 
-    private void more(ExecutorService w, List<Apps.App> found, Runnable r) {
+    /** Looks something up on the worker, and writes it into the apps on the main thread, in one go: nothing changes while the list is sorted or drawn. */
+    private void more(ExecutorService w, List<Apps.App> found, Supplier<Runnable> look) {
         w.execute(() -> {
-            r.run();
+            Runnable write = look.get();
             runOnUiThread(() -> {
-                if (w != worker || w.isShutdown() || all != found) return;
+                if (write == null || w != worker || w.isShutdown() || all != found) return;
+                write.run();
                 if (touched && !lines.list.isEmpty()) lines.notifyDataSetChanged();
                 else lines.arrange();
             });
@@ -252,7 +262,10 @@ public final class AppsActivity extends Activity {
 
     private void tickAll(boolean on) {
         if (all == null) return;
-        for (Apps.App a : all) if (!shut(a)) tick(a, on);
+        List<String> names = new ArrayList<>();
+        for (Apps.App a : all) if (!shut(a)) names.add(a.pkg);
+        choice.setAll(tab, names, on);
+        if (tab == TUNE && !on) for (Apps.App a : all) if (!shut(a) && choice.ours(a.pkg) != 0) undo(getApplicationContext(), a.info);
         lines.notifyDataSetChanged();
     }
 

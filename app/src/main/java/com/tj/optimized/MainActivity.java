@@ -47,6 +47,7 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
     @Override
     protected void onStart() {
         super.onStart();
+        Access.tidy(this);
         getSystemService(ClipboardManager.class).addPrimaryClipChangedListener(copied);
         if (Run.current != null) {
             Run.current.add(this);
@@ -121,6 +122,11 @@ public final class MainActivity extends Activity implements Run.Listener, Run.Ho
 
     static boolean isFront() {
         return front != null;
+    }
+
+    /** Does Android tell this app what is on the clipboard? Only the window with the focus may look; to all others it seems empty. */
+    static boolean canRead() {
+        return front != null && front.hasWindowFocus();
     }
 
     private void look() {

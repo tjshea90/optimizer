@@ -130,6 +130,7 @@ public final class SettingsActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        Access.tidy(this);
         boolean on = Access.isOn(this), self = Access.canSwitch(this), size = Apps.canMeasure(this), seen = Tablet.canSeeFiles(this);
         step(press, on || self, self ? R.string.setup_press_self : R.string.setup_press_text, v -> openAccessibility());
         step(measure, size, R.string.setup_measure_text, v -> openUsage());

@@ -2,13 +2,18 @@ package com.tj.optimized;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /** What the owner has chosen, and the last result. Kept in one small file. */
 final class Choice {
     private static final String CACHE = "cache", CACHE_NOT = "cache_not", SLEEP = "sleep", INSTALLERS = "installers", TUNE = "tune", TUNED_AT = "tuned ", OURS = "ours ";
     private static final String LAST_AT = "last_at", LAST_BYTES = "last_bytes", LAST_EXACT = "last_exact", REPORT = "report", BORROWED = "borrowed", REST = "rest ";
+
+    /** Held while the last result is written, or looked at to change it. Every Choice shares the one file. */
+    private static final Object LAST = new Object();
 
     private final SharedPreferences prefs;
 
@@ -17,25 +22,30 @@ final class Choice {
     }
 
     private Set<String> set(String key) {
-        return new HashSet<>(prefs.getStringSet(key, new HashSet<>()));
+        return new HashSet<>(prefs.getStringSet(key, Collections.emptySet()));
     }
 
-    /** Kestrel and Brave are cleared from the start; every other app only after the owner has ticked it. */
+    /** Asked for every app and every line that is drawn, so nothing is copied. */
+    private boolean has(String key, String app) {
+        return prefs.getStringSet(key, Collections.emptySet()).contains(app);
+    }
+
+    /** Kestrel, Brave and the known file and video apps are cleared from the start; every other app only after the owner has ticked it. */
     boolean clears(String app) {
-        return Keep.isBrowserToClear(app) ? !set(CACHE_NOT).contains(app) : set(CACHE).contains(app);
+        return Keep.isClearedFromStart(app) ? !has(CACHE_NOT, app) : has(CACHE, app);
     }
 
     void setClears(String app, boolean on) {
-        boolean browser = Keep.isBrowserToClear(app);
-        String key = browser ? CACHE_NOT : CACHE;
+        boolean start = Keep.isClearedFromStart(app);
+        String key = start ? CACHE_NOT : CACHE;
         Set<String> s = set(key);
-        if (on != browser) s.add(app);
+        if (on != start) s.add(app);
         else s.remove(app);
         prefs.edit().putStringSet(key, s).apply();
     }
 
     boolean sleeps(String app) {
-        return set(SLEEP).contains(app);
+        return has(SLEEP, app);
     }
 
     void setSleeps(String app, boolean on) {
@@ -59,7 +69,7 @@ final class Choice {
 
     /** Only what the owner has ticked is ever tuned. */
     boolean tunes(String app) {
-        return set(TUNE).contains(app);
+        return has(TUNE, app);
     }
 
     Set<String> allTunes() {
@@ -71,6 +81,30 @@ final class Choice {
         if (on) s.add(app);
         else s.remove(app);
         prefs.edit().putStringSet(TUNE, s).apply();
+    }
+
+    /** Ticks or unticks all of these apps at once in one of the lists of {@link AppsActivity}. */
+    void setAll(int list, List<String> apps, boolean on) {
+        SharedPreferences.Editor e = prefs.edit();
+        if (list == AppsActivity.CACHE) {
+            Set<String> yes = set(CACHE), not = set(CACHE_NOT);
+            for (String app : apps) {
+                if (Keep.isClearedFromStart(app)) put(not, app, !on);
+                else put(yes, app, on);
+            }
+            e.putStringSet(CACHE, yes).putStringSet(CACHE_NOT, not);
+        } else {
+            String key = list == AppsActivity.SLEEP ? SLEEP : TUNE;
+            Set<String> s = set(key);
+            for (String app : apps) put(s, app, on);
+            e.putStringSet(key, s);
+        }
+        e.apply();
+    }
+
+    private static void put(Set<String> s, String app, boolean in) {
+        if (in) s.add(app);
+        else s.remove(app);
     }
 
     /** When this app was tuned last, 0 when never. */
@@ -101,11 +135,16 @@ final class Choice {
     }
 
     void setLast(long at, long bytes, boolean exact, String report) {
-        prefs.edit().putLong(LAST_AT, at).putLong(LAST_BYTES, bytes).putBoolean(LAST_EXACT, exact).putString(REPORT, report).apply();
+        synchronized (LAST) {
+            prefs.edit().putLong(LAST_AT, at).putLong(LAST_BYTES, bytes).putBoolean(LAST_EXACT, exact).putString(REPORT, report).apply();
+        }
     }
 
-    void setReport(String report) {
-        prefs.edit().putString(REPORT, report).apply();
+    /** More of the report of the cleanup that was over at this time. Nothing happens when a later one has its own by now. */
+    void setReportIf(long at, String report) {
+        synchronized (LAST) {
+            if (lastAt() == at) prefs.edit().putString(REPORT, report).apply();
+        }
     }
 
     /** This app has switched its own service on and has to switch it off again, also if it was ended in between. Written at once. */

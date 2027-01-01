@@ -153,8 +153,16 @@ final class Run {
             note("leftovers: no permission to see files");
         }
         if (withApps) thread("apps", () -> {
-            List<Job> found = findJobs(choice);
-            MAIN.post(() -> jobsFound(found));
+            try {
+                List<Job> found = findJobs(choice);
+                MAIN.post(() -> jobsFound(found));
+            } catch (RuntimeException e) {      // Android did not answer: the files are still cleaned, and the result says that it is not whole
+                note("apps: " + e);
+                MAIN.post(() -> {
+                    jobs = new ArrayList<>();
+                    appsOver(STOPPED);
+                });
+            }
         });
         else {
             jobs = new ArrayList<>();
@@ -173,7 +181,7 @@ final class Run {
             boolean android = Clip.holds(c);
             swoop = left;
             clip = Clip.left(android, left);
-            clipWasGone |= clip == Clip.GONE;
+            clipWasGone |= clip == Clip.GONE && MainActivity.canRead();      // without the focus Android's clipboard only looks empty
             note("clipboard: Android " + Clip.WORD[android ? Clip.HERE : Clip.GONE] + ", Swoop " + Clip.WORD[left]);
             tell();
             finishIfDone();
@@ -192,26 +200,38 @@ final class Run {
             if (mine != asked) return;
             if (left != Clip.ASLEEP) swoop = left;      // asleep, it holds what it held
             clip = Clip.left(Clip.holds(c), swoop);
-            clipWasGone |= clip == Clip.GONE;
+            clipWasGone |= clip == Clip.GONE && MainActivity.canRead();
             if (clip != was && this == current) tell();
         });
     }
 
     private void clearFiles(boolean installers) {
-        Leftovers l = Tablet.finder(c);
-        search = l;
-        if (stopAsked) l.stop = true;
-        long from = SystemClock.elapsedRealtime();
-        l.search(installers);
-        note("leftovers: looked at " + l.looked + " entries in " + (SystemClock.elapsedRealtime() - from) + " ms"
-                + (l.unseen > 0 ? ", " + l.unseen + " could not be looked at" : "")
-                + (l.tooMany ? ", more than " + Leftovers.MAX_ENTRIES + " in one place, the rest was not looked at" : ""));
-        Leftovers.Sum gone = Tablet.delete(c, l);
-        note("leftovers: found " + l.found.files() + " files, " + l.found.bytes() + " B; deleted " + gone.files() + ", " + gone.bytes() + " B; by kind "
-                + java.util.Arrays.toString(gone.files) + (gone.kept.isEmpty() ? "" : "; left alone, own files inside: " + gone.kept));
-        nameBigFiles(l);
+        Leftovers.Sum gone = null;
+        try {
+            // Names first: the preview of a picture goes only when the picture is off Android's list.
+            note(Tablet.forget(c, () -> stopAsked));
+            Leftovers l = Tablet.finder(c);
+            search = l;
+            if (stopAsked) l.stop = true;
+            long from = SystemClock.elapsedRealtime();
+            l.search(installers);
+            note("leftovers: looked at " + l.looked + " entries in " + (SystemClock.elapsedRealtime() - from) + " ms"
+                    + (l.unseen > 0 ? ", " + l.unseen + " could not be looked at" : "")
+                    + (l.tooMany ? ", more than " + Leftovers.MAX_ENTRIES + " in all or " + Leftovers.MAX_ITEMS + " to delete, the rest was not looked at" : ""));
+            gone = Tablet.delete(c, l, () -> note(Tablet.forget(c, () -> stopAsked)));
+            note("leftovers: found " + l.found.files() + " files, " + l.found.bytes() + " B; deleted " + gone.files() + ", " + gone.bytes() + " B; by kind "
+                    + java.util.Arrays.toString(gone.files) + (gone.kept.isEmpty() ? "" : "; left alone, own files inside: " + gone.kept));
+            nameBigFiles(l);
+        } catch (RuntimeException e) {          // the result has to come all the same, and says that it is not whole
+            note("leftovers: " + e);
+            if (gone == null) gone = new Leftovers.Sum();
+            gone.cut = true;
+        } finally {
+            search = null;      // what was found can be many thousand files: not kept behind the result
+        }
+        Leftovers.Sum sum = gone;
         MAIN.post(() -> {
-            files = gone;
+            files = sum;
             tell();
             finishIfDone();
         });
@@ -255,7 +275,7 @@ final class Run {
     /** What was noted after the result goes into the saved report too, unless a later cleanup has its own by now. */
     private void saveReport(Choice choice, long mine) {
         synchronized (log) {        // two threads save: the later one must have the longer text
-            if (choice.lastAt() == mine) choice.setReport(log.toString());
+            choice.setReportIf(mine, log.toString());
         }
     }
 
@@ -274,7 +294,7 @@ final class Run {
             }
             if (choice.clears(a.pkg)) {
                 if (measure) j.before = Apps.cache(c, a.info);
-                if (j.before != Apps.UNKNOWN && Apps.without(j.before, choice.rest(a.pkg)) < Apps.EMPTY) alreadyEmpty++;
+                if (j.before != Apps.UNKNOWN && Apps.toClear(choice, a.pkg, j.before) < Apps.EMPTY) alreadyEmpty++;
                 else j.cache = true;
             }
             if (j.sleep || j.cache) out.add(j);
@@ -328,7 +348,7 @@ final class Run {
         if (!appsDone || files == null || state == OVER) return;
         if (!emptiedLast) {
             emptiedLast = true;
-            if (MainActivity.isFront()) {       // when the owner is elsewhere, a new copy there is theirs
+            if (MainActivity.isFront() && !left && ended != LEFT) {       // once the owner has been elsewhere, a new copy is theirs, even when they are back
                 emptyClipboard();               // and its answer leads back here
                 return;
             }
@@ -337,6 +357,7 @@ final class Run {
         for (Job j : jobs) note(j.app.pkg + ": " + (j.sleep ? "sleep " + WORD[j.slept] + ", " : "") + (j.cache ? "cache " + WORD[j.cleared] + " "
                     + j.before + " -> " + j.after + " B" : "") + (j.why.isEmpty() ? "" : " (" + j.why + ")"));
         over();
+        if (MainActivity.canRead()) lookAtClipboard();      // the focus can have come while the answer was still out
     }
 
     private static final String[] WORD = {"not tried", "done", "nothing to do", "FAILED"};
@@ -356,7 +377,15 @@ final class Run {
         new Choice(c).setLast(now, freed(), exact(), report);
         tell();
         if (ended == ALL && !stopAsked && MainActivity.isFront()) {
-            thread("tune", () -> tune(now));
+            thread("tune", () -> {
+                try {
+                    tune(now);
+                } catch (RuntimeException e) {
+                    note("tune: " + e);
+                    saveReport(new Choice(c), now);
+                    MAIN.post(() -> tuning(null, 0, 0, 0));
+                }
+            });
             thread("idle", () -> nameIdleApps(now));
         }
     }

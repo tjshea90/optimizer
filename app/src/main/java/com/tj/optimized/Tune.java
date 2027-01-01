@@ -18,6 +18,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -103,15 +104,54 @@ final class Tune {
 
     /**
      * Waits until Android is through: half a minute the first time, a tenth of a second when it finds nothing new. It works in the background
-     * of the tablet, and goes on when nobody waits any more.
+     * of the tablet, and goes on when nobody waits any more: after {@link #PATIENCE_MS} nobody does.
      *
      * @param on false throws the machine code away again; the app is then as it was after its install.
+     * @return {@link #DONE}, {@link #REFUSED} or {@link #LATE}.
      */
-    static boolean ask(String app, boolean on) {
+    private static int ask(String app, boolean on) {
         asking.incrementAndGet();
         try {
-            Process p = (on ? new ProcessBuilder("/system/bin/cmd", "package", "compile", "-m", "speed-profile", app)
-                    : new ProcessBuilder("/system/bin/cmd", "package", "compile", "-m", "quicken", "-f", app)).redirectErrorStream(true).start();
+            return hear(on ? new ProcessBuilder("/system/bin/cmd", "package", "compile", "-m", "speed-profile", app)
+                    : new ProcessBuilder("/system/bin/cmd", "package", "compile", "-m", "quicken", "-f", app), new Clock() {
+                        @Override
+                        public void in(long ms, Runnable r) {
+                            Run.MAIN.postDelayed(r, ms);
+                        }
+
+                        @Override
+                        public void not(Runnable r) {
+                            Run.MAIN.removeCallbacks(r);
+                        }
+                    }, PATIENCE_MS);
+        } finally {
+            asking.decrementAndGet();
+        }
+    }
+
+    /** What Android answered: it did it, it did not, or it had not answered when the time was up and may still do it. */
+    static final int DONE = 0, REFUSED = 1, LATE = 2;
+    /** Several times as long as the slowest app takes. Without an end, a command that hangs would hold the next cleanup for ever. */
+    private static final long PATIENCE_MS = 180_000;
+
+    /** Runs something later, unless it is told not to. */
+    interface Clock {
+        void in(long ms, Runnable r);
+
+        void not(Runnable r);
+    }
+
+    /** Runs a command to its end, or ends it when it takes longer than this. */
+    static int hear(ProcessBuilder command, Clock clock, long patience) {
+        AtomicBoolean late = new AtomicBoolean();
+        Runnable kill = null;
+        try {
+            Process p = command.redirectErrorStream(true).start();
+            kill = () -> {
+                late.set(true);
+                p.destroy();
+            };
+            clock.in(patience, kill);
             p.getOutputStream().close();
             ByteArrayOutputStream said = new ByteArrayOutputStream();
             byte[] b = new byte[512];
@@ -119,15 +159,20 @@ final class Tune {
                 for (int n; (n = in.read(b)) > 0; ) if (said.size() < 4_096) said.write(b, 0, n);
             }
             p.waitFor();
-            return said.toString().contains("Success");
-        } catch (IOException e) {
-            return false;
+            return said.toString().contains("Success") ? DONE : late.get() ? LATE : REFUSED;
+        } catch (IOException e) {           // the pipe of a command that was ended can break like this too
+            return late.get() ? LATE : REFUSED;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            return false;
+            return late.get() ? LATE : REFUSED;
         } finally {
-            asking.decrementAndGet();
+            if (kill != null) clock.not(kill);
         }
+    }
+
+    /** Is the app's machine code certainly not this app's doing after this answer to the wish to tune it? After a late one Android may still make it. */
+    static boolean notOurs(int answer, boolean wasTuned) {
+        return !wasTuned && answer != LATE;
     }
 
     /**
@@ -140,9 +185,9 @@ final class Tune {
         long now = System.currentTimeMillis();
         boolean was = a.tuned == TUNED;
         if (!was) choice.setOurs(a.pkg, now);
-        boolean ok = ask(a.pkg, true);
-        if (!ok || state(a.info) == PLAIN) {        // refused, or nothing to go by yet: Android notes the use of an app a little later
-            if (!was) choice.setOurs(a.pkg, 0);
+        int answer = ask(a.pkg, true);
+        if (answer != DONE || state(a.info) == PLAIN) {        // refused, or nothing to go by yet: Android notes the use of an app a little later
+            if (notOurs(answer, was)) choice.setOurs(a.pkg, 0);
             return false;
         }
         choice.setTunedAt(a.pkg, now);
@@ -155,7 +200,7 @@ final class Tune {
         long ours = choice.ours(app);
         if (ours == 0 || choice.tunes(app)) return;
         if (installed(c, app) > ours) choice.setOurs(app, 0);       // updated or removed since: Android has thrown it away itself
-        else if (!Run.isWorking() && ask(app, false)) choice.setOurs(app, 0);
+        else if (!Run.isWorking() && ask(app, false) == DONE) choice.setOurs(app, 0);
     }
 
     static long installed(Context c, String app) {

@@ -56,6 +56,15 @@ final class Keep {
                 || app.equals("com.brave.browser") || app.startsWith("com.brave.browser_");
     }
 
+    /** Apps for files and films: they keep pictures and names of files that are long gone in their cache, and nothing else of worth. */
+    private static final Set<String> FILE_APPS = new HashSet<>(Arrays.asList("com.google.android.apps.nbu.files", "com.alphainventor.filemanager",
+            "org.videolan.vlc", "com.mxtech.videoplayer.ad", "com.mxtech.videoplayer.pro"));
+
+    /** Does the button clear this app's cache unless the owner unticks it? For every other app it is the other way round. */
+    static boolean isClearedFromStart(String app) {
+        return isBrowserToClear(app) || FILE_APPS.contains(app);
+    }
+
     /** The packages named in Android's list of accessibility services ("a.b/a.b.C:d.e/.F"). */
     static Set<String> packagesIn(String list) {
         Set<String> out = new HashSet<>();

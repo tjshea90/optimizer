@@ -137,35 +137,55 @@ final class Apps {
         return out;
     }
 
-    /** How the apps are used, for the hints beside them. */
-    static void addUse(Context c, List<App> apps) {
+    /**
+     * How the apps are used, for the hints beside them. Only looked up here; running what comes back writes it into the apps, for a list on the screen on
+     * the main thread: the list must not change while it is being sorted.
+     */
+    static Runnable findUse(Context c, List<App> apps) {
         Map<String, Use> uses = Use.all(c);
-        if (uses == null) return;
+        if (uses == null) return () -> {};
+        Use[] use = new Use[apps.size()];
+        boolean[] unused = new boolean[use.length];
         Map<Integer, Long> bytes = Use.unseenBytes(c);
         long now = System.currentTimeMillis();
-        for (App a : apps) {
+        for (int k = 0; k < use.length; k++) {
+            App a = apps.get(k);
             Use u = uses.get(a.pkg);
             if (u == null) u = new Use();
             String[] same = c.getPackageManager().getPackagesForUid(a.info.uid);
             if (same != null && same.length == 1) u.bytes = bytes.getOrDefault(a.info.uid, 0L);      // counted by user id: several apps can share one
             // The install date is another question to Android: asked only when it can change the answer.
-            a.unused = !a.stopped && a.keep == Keep.FREE && u.unused(now, 0) && u.unused(now, firstInstalled(c, a.pkg));
-            a.use = u;
+            unused[k] = !a.stopped && a.keep == Keep.FREE && u.unused(now, 0) && u.unused(now, firstInstalled(c, a.pkg));
+            use[k] = u;
         }
+        return () -> {
+            for (int k = 0; k < use.length; k++) {
+                apps.get(k).use = use[k];
+                apps.get(k).unused = unused[k];
+            }
+        };
     }
 
-    /** Which apps can be tuned, and which are. */
-    static void addTuning(Context c, List<App> apps) {
+    /** Which apps can be tuned, and which are. Written into the apps like {@link #findUse}. */
+    static Runnable findTuning(Context c, List<App> apps) {
         PackageManager pm = c.getPackageManager();
         Set<String> browsers = Tune.browsers(pm);
-        int[] tune = new int[apps.size()];
+        int[] tune = new int[apps.size()], tuned = new int[tune.length];
+        long[] installed = new long[tune.length];
         for (int k = 0; k < tune.length; k++) {
             App a = apps.get(k);
             tune[k] = Tune.reason(pm, a.info, browsers);
-            a.tuned = tune[k] == Tune.CAN ? Tune.state(a.info) : Tune.UNKNOWN;
-            a.installed = Tune.installed(c, a.pkg);
+            tuned[k] = tune[k] == Tune.CAN ? Tune.state(a.info) : Tune.UNKNOWN;
+            installed[k] = Tune.installed(c, a.pkg);
         }
-        for (int k = 0; k < tune.length; k++) apps.get(k).tune = tune[k];       // all at once: a list on the screen shows them all or none
+        return () -> {
+            for (int k = 0; k < tune.length; k++) {
+                App a = apps.get(k);
+                a.tune = tune[k];
+                a.tuned = tuned[k];
+                a.installed = installed[k];
+            }
+        };
     }
 
     private static long firstInstalled(Context c, String app) {
@@ -182,7 +202,7 @@ final class Apps {
         PackageManager pm = c.getPackageManager();
         for (ApplicationInfo i : pm.getInstalledApplications(0)) if (i.enabled && choice.tunes(i.packageName)) out.add(app(pm, i, new Keep.Facts()));
         if (out.isEmpty()) return out;
-        addTuning(c, out);
+        findTuning(c, out).run();
         Map<String, Use> uses = Use.all(c);
         long now = System.currentTimeMillis();
         out.removeIf(a -> {
@@ -267,13 +287,19 @@ final class Apps {
     /** What "Clear cache" would free here, or {@link #UNKNOWN}: Android's count without what the last clearing could not take. */
     static long toClear(Context c, Choice choice, ApplicationInfo i) {
         long now = cache(c, i);
-        if (now == UNKNOWN) return now;
-        return without(now, choice.rest(i.packageName));
+        return now == UNKNOWN ? now : toClear(choice, i.packageName, now);
     }
 
-    /** Less than the rest means that the rest has gone meanwhile: then all of it can be cleared. */
-    static long without(long now, long rest) {
-        return now < rest ? now : now - rest;
+    /** The same for a cache that has just been measured. */
+    static long toClear(Choice choice, String app, long now) {
+        long noted = choice.rest(app), rest = rest(now, noted);
+        if (rest != noted) choice.setRest(app, rest);       // forgotten for good: the next files in there are new ones
+        return now - rest;
+    }
+
+    /** What the last clearing could not take. Less than that there now means that it has gone meanwhile, and all of it can be cleared. */
+    static long rest(long now, long noted) {
+        return now < noted ? 0 : noted;
     }
 
     /** The app's cache in bytes as Android counts it, or {@link #UNKNOWN}. */

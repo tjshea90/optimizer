@@ -355,6 +355,71 @@ public class LeftoversTest {
     }
 
     @Test
+    public void anInstallerStaysWhenItsAppIsRemovedMeanwhile() throws IOException {
+        File apk = file("Download/Kestrel.apk", 1_000, 2 * Leftovers.DAY);
+        Leftovers l = finder().search(true);
+        assertEquals(1, l.found.files());
+        usedUp = false;
+        assertEquals(0, l.delete(null).files());
+        assertTrue(apk.exists());
+    }
+
+    @Test
+    public void anAppThatComesBackInTheMiddleKeepsTheRest() throws IOException {
+        for (int k = 0; k < 5; k++) file("Android/data/com.gone/files/" + k + ".bin", 10, 3 * Leftovers.DAY);
+        age("Android/data", 3 * Leftovers.DAY);
+        Leftovers l = finder().search(false);
+        l.askAgainNs = 0;
+        int[] n = {0};
+        Leftovers.Sum s = l.delete((f, kind) -> {
+            if (++n[0] == 2) installed.add("com.gone");
+        });
+        assertEquals(2, s.files());
+        assertEquals(3, new File(folder.getRoot(), "Android/data/com.gone/files").list().length);
+    }
+
+    @Test
+    public void aFolderMadeMeanwhileStays() throws IOException {
+        File old = file("Android/data/com.gone/files/deep/a.bin", 10, 3 * Leftovers.DAY);
+        age("Android/data", 3 * Leftovers.DAY);
+        Leftovers l = finder().search(false);
+        File fresh = new File(folder.getRoot(), "Android/data/com.gone/files/new");
+        assertTrue(fresh.mkdirs());
+        l.delete(null);
+        assertTrue(fresh.isDirectory());
+        assertFalse(old.getParentFile().exists());
+    }
+
+    @Test
+    public void stopBetweenTheFolders() throws IOException {
+        File f = file("Android/data/com.gone/files/deep/a.bin", 10, 3 * Leftovers.DAY);
+        age("Android/data", 3 * Leftovers.DAY);
+        Leftovers l = finder().search(false);
+        Leftovers.Sum s = l.delete((x, kind) -> l.stop = true);
+        assertTrue(s.cut);
+        assertFalse(f.exists());
+        assertTrue("its folder waits for the next cleanup", f.getParentFile().isDirectory());
+    }
+
+    @Test
+    public void oneLimitForTheWholeSearch() throws IOException {
+        for (int k = 0; k < 20; k++) file("Android/data/com.gone/files/" + k + ".bin", 10, 3 * Leftovers.DAY);
+        age("Android/data", 3 * Leftovers.DAY);
+        File tmp = file("Download/a.tmp", 50, 8 * Leftovers.DAY);
+        for (boolean entries : new boolean[] {true, false}) {
+            Leftovers l = finder();
+            if (entries) l.maxEntries = 10;
+            else l.maxItems = 10;
+            l.search(true);
+            assertTrue(l.tooMany);
+            assertEquals("the folder stays whole", 0, l.delete(null).files());
+            assertEquals(20, new File(folder.getRoot(), "Android/data/com.gone/files").list().length);
+            assertTrue(tmp.exists());
+        }
+        assertEquals(21, clean(false).files());
+    }
+
+    @Test
     public void numbers() {
         assertEquals(123, Leftovers.number("123.jpg"));
         assertEquals(-1, Leftovers.number("12a.jpg"));

@@ -23,6 +23,7 @@ public final class PressService extends AccessibilityService {
 
     private Presser presser;
     private boolean watching;
+    private Runnable watcher;
 
     /** Calls back as soon as Android has started the service, at the latest after this time. */
     static void whenReady(long wait, Ready r) {
@@ -53,8 +54,8 @@ public final class PressService extends AccessibilityService {
     void goIfBorrowed() {
         Choice c = new Choice(this);
         if (watching || !c.borrowed()) return;
-        c.setBorrowed(false);
-        disableSelf();
+        disableSelf();              // Android has written its list when this returns
+        c.setBorrowed(false);       // only now: if this app is ended in between, Access.tidy finds the mark without its entry
     }
 
     /**
@@ -65,12 +66,12 @@ public final class PressService extends AccessibilityService {
         if (watching) return;
         watching = true;
         long from = SystemClock.uptimeMillis();
-        Run.MAIN.postDelayed(new Runnable() {
+        Run.MAIN.postDelayed(watcher = new Runnable() {
             private boolean came;
 
             @Override
             public void run() {
-                boolean mine = self != null && !Run.isWorking(), there = mine && Presser.isPageOf(getRootInActiveWindow(), app, force);
+                boolean mine = self == PressService.this && !Run.isWorking(), there = mine && Presser.isPageOf(getRootInActiveWindow(), app, force);
                 if (there) {
                     performGlobalAction(GLOBAL_ACTION_BACK);
                     came = true;        // and one look more: a Back that meets a page still on its way up is lost
@@ -139,5 +140,8 @@ public final class PressService extends AccessibilityService {
         if (self == this) self = null;
         if (presser != null) presser.serviceGone();
         presser = null;
+        if (watcher != null) Run.MAIN.removeCallbacks(watcher);
+        watcher = null;
+        watching = false;
     }
 }

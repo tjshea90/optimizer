@@ -222,10 +222,12 @@ public class VisitTest {
 
     @Test
     public void whatCannotBeClearedIsNotCountedAgain() {
-        assertEquals(1_000, Apps.without(73_000, 72_000));
-        assertEquals(0, Apps.without(72_000, 72_000));
-        assertEquals("the rest itself has gone", 60_000, Apps.without(60_000, 72_000));
-        assertEquals(5, Apps.without(5, 0));
+        assertEquals(72_000, Apps.rest(73_000, 72_000));
+        assertEquals(72_000, Apps.rest(72_000, 72_000));
+        assertEquals(0, Apps.rest(5, 0));
+        long rest = Apps.rest(0, 10);
+        assertEquals("the rest itself has gone", 0, rest);
+        assertEquals("and what comes after it is new", 10, 10 - Apps.rest(10, rest));
     }
 
     @Test

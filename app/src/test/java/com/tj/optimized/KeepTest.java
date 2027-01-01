@@ -71,4 +71,12 @@ public class KeepTest {
         assertFalse(Keep.names("com.tj.optimized2/com.tj.optimized.PressService", "com.tj.optimized", c));
         assertFalse(Keep.names(null, "com.tj.optimized", c));
     }
+
+    @Test
+    public void whatIsClearedFromTheStart() {
+        for (String app : new String[] {"com.brave.browser", "app.kestrel.browser.gecko", "com.google.android.apps.nbu.files", "com.alphainventor.filemanager", "org.videolan.vlc",
+                "com.mxtech.videoplayer.ad", "com.mxtech.videoplayer.pro"}) assertTrue(app, Keep.isClearedFromStart(app));
+        for (String app : new String[] {"com.android.documentsui", "com.google.android.apps.photos", "org.videolan.vlc.beta", "com.tj.launcher"}) assertFalse(app, Keep.isClearedFromStart(app));
+        assertFalse("only browsers are treated as browsers", Keep.isBrowserToClear("org.videolan.vlc"));
+    }
 }

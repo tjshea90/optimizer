@@ -18,6 +18,14 @@ Since version 1.1 (chosen by the owner on 2026-12-29 from the speed research):
 | Tuning | After a cleanup, Android is asked to turn the used parts of the ticked apps into machine code (`cmd package compile -m speed-profile`) | `Tune`, `Run.tune` |
 | Sleep hints | Beside each app in the sleep list: when it was opened last, and what it did in the background in the last seven days. Busy apps that were not opened for a week stand on top | `Use`, `AppsActivity` |
 
+Since version 1.4 (the owner's wishes of 2027-01-01, in his words in `CLAUDE.md`):
+
+| Addition | What it does | Who makes sure |
+|---|---|---|
+| Names of files that are gone | They leave Android's own list of files, which the file picker and other apps show; the previews of those files go in the same cleanup | `Ghosts`, `Tablet.forget`, `Leftovers` |
+| Caches of file and video apps | Files by Google, File Manager Plus, VLC and MX Player are ticked for "Clear cache" from the start, like the browsers | `Keep.FILE_APPS` |
+| History of Brave and Kestrel | Two switches, off from the start. The browser is opened under the cover and its own "Clear browsing data" page is worked, with only "Browsing history" ticked. Before its sleep and its cache. Skipped when Android's usage record shows that the browser was not used since | `Wipe`, `Browser`, `Presser.wiping` |
+
 The research behind it, with sources: `docs/RESEARCH.md`.
 
 ## The parts
@@ -26,7 +34,10 @@ The research behind it, with sources: `docs/RESEARCH.md`.
   next. Every wait has an end.
 - `Presser`: looks at Settings through the accessibility service and does what `Visit` says. It finds buttons by Settings' own wording (read
   from Settings' resources), on a page whose title is the right app. It presses three things: Force stop, the OK of "Force stop?", Clear cache.
-  "Clear storage" is never pressed: nothing in the code looks for it.
+  "Clear storage" is never pressed: nothing in the code looks for it. In a browser it presses what `Wipe` says, and only when a switch is on.
+- `Wipe`: the way through a browser's pages as a state machine without Android in it, like `Visit`; `Browser`: its eyes and hands in one browser. The names of
+  Brave's buttons and boxes were read from the real Brave 1.104 in the lab (part `browserspages` prints them), Kestrel's also from its source.
+- `Ghosts`: which paths Android may be asked about so that it drops a name, from nothing but the sorted list and the question "is it there".
 - `PressService`: Android's permission for that. It hears nothing between two cleanups.
 - `Dash`: the home screen, and at the same time the cover that lies over Settings while it is worked. Both draw from the same `Run`.
 - `Run`: one cleanup from press to result, on the main thread. `Leftovers`, `Apps`, `Tablet` do their work on threads that end with it.
@@ -46,6 +57,7 @@ The research behind it, with sources: `docs/RESEARCH.md`.
    (`disableSelf`).
 6. **Files: only what is on the list above**, never through a link, each one checked again (size, time) right before it is deleted.
    The app of a removed app's folder is asked for again right before its files go: it can have been installed since.
+   A folder goes only when it is empty at that moment, innermost first. One search looks at 300,000 entries and takes 50,000 at most; the rest waits for the next one.
    `Android/media` is never touched. A folder of a removed app that may hold the owner's own files is left alone and named in Settings.
 7. **Every deletion rule has a test** in `LeftoversTest`, with the things that only look like rubbish beside it.
 
@@ -64,6 +76,20 @@ The research behind it, with sources: `docs/RESEARCH.md`.
 13. **What only the owner can decide is named in the report, never deleted**: the ten biggest files of 50 MB or more (and downloads of 1 MB or more that were never finished, after 30 days),
    and up to ten apps of 50 MB or more that were not opened for 60 days (`Leftovers.big`, `Apps.idle`). None of it is ticked, counted as freed or shown elsewhere. The files are
    those the search passes anyway; the apps are looked up beside the tuning, which does not wait for them, and that ends when the owner leaves.
+14. **Names leave Android's list only by a second look, never by a delete.** Deleting the line would delete a file of that name as well. Android is asked to look again at a path that
+   is surely missing, and only when no live name begins the same: the look also drops every line that begins with that path (`LIKE 'path%'` in Android's scanner). Asked again on the
+   storage right before. Lines younger than ten minutes, files still being written and playlists are left alone; at most 500 paths and 20 s in one cleanup. When not one listed file is
+   there, the storage is not trusted and nothing is asked. The report says how many, never which.
+15. **In a browser the last button is pressed only when "Browsing history" was just read as the only ticked box of the whole page**, with the time range at "All time". Cookies, logins,
+   passwords and tabs are never ticked, so nobody is signed out and the browser's question about important sites never comes up. In Kestrel the button has to read exactly "Clear data"
+   ("..., keep 2 sites" means that cookies would go), and its list "Stay signed in to these sites" is never read or pressed. Before every press the window in front has to be exactly
+   that browser. Anything unknown, unreadable or too slow: nothing more is pressed, back to Optimized, the next app. The report names the step, never a word of what the browser showed.
+
+## What no app can reach
+
+- The private lists of other apps: a player's history, a file manager's "recent", the picker's list of apps used last. Android shows them to nobody without root. "Clear storage" would
+  take them, with all settings and logins, so it is not pressed.
+- Names in the list of Android's download manager that belong to other apps.
 
 ## Decisions
 

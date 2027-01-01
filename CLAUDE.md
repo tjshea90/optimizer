@@ -35,11 +35,21 @@ Read this file and `HANDOFF.md` before any work. `docs/DESIGN.md` says what each
 >
 > Make the gui cool and intuitive
 
+## What the owner asked for next (2027-01-01, word for word)
+> 1) After deleting files from the device storage, some file names still appeared in the android file picker but couldn't be selected because they are no longer there. The owner wants the optimized app to delete app traces of deleted files, including their file names, temporary files, cache files of deleted files and apps, thumbnails of deleted files, and their file names wherever they may still exist, including but not limited to the stock android file picker, files by google app, file manager plus app, video player apps, etc. The app must be very careful not to delete, corrupt, or otherwise alter or destroy apps, data, and files which have not been deleted. This is only meant to be a cleanup of already deleted apps and files or traces of files which are no longer in the paths they were originally (such as if the user moves files into his vault app). Consider where android keeps traces of download files' file names, thumbnails, and other data, and delete only that data which cannot corrupt or otherwise interfere with current apps or files which have not been deleted.
+> 2) the app should have an option in the settings to clean and delete brave browser history and cache, but remain signed into important sites by keeping certain cookies (brave browser itself has a feature that when a user goes to delete browsing history, the browser offers to keep data and cookies and logins for important sites, the optimized app should not touch or delete this data.)
+> 3) the app should have an option in the settings to clean and delete kestrel browser history and cache (the owner's own browser app, found at github.com/tjshea90/browser ), but remain signed into important sites by keeping certain cookies (kestrel browser itself has a feature that when a user goes to delete browsing history, the browser offers to keep data and cookies and logins for important sites, the optimized app should not touch or delete this data.)
+> 4) for all of these features, strong caution must be kept in order to delete only temporary files, trace files, or other files deemed safe to delete without interfering with the operating system or other apps or files.
+
+Built in 1.4. Cookies and site data are not cleared at all there, so every site stays signed in, not only the important ones.
+
 ## Saving work (the owner's rule, for every Claude account)
 "before work starts, read CLAUDE.md and HANDOFF.md. During work, commit and push to a work branch after every finished step (never only at the end), and keep HANDOFF.md current with: what's done, what's in progress, exact next step, files touched, and how to resume. Assume the session can be cut off at any moment by usage limits, and that a different Claude account will pick up from GitHub alone."
 
 ## Rules of this app
 - **Never press anything in Settings but "Clear cache", "Force stop" and that dialog's OK.** "Clear storage" sits beside "Clear cache" and would wipe an app and log the owner out. A button counts only when its text is exactly Settings' own wording, on a page whose app name was checked first.
+- **In a browser, press the last button only with "Browsing history" as the only ticked box** (`docs/DESIGN.md`, rule 15), only in Brave and Kestrel by their exact names, and only when the
+  owner has switched that on. Cookies, logins, passwords and tabs are never ticked. A page that is not exactly as known: press nothing more and say so in the report.
 - **Deleting can't be undone.** A kind of file is deleted only when `docs/DESIGN.md` shows, from Android's source or from the app that owns it, that nothing needs it. Files the owner saved are not temp files. In doubt, leave it alone.
 - **Nothing runs between two cleanups:** no timer, no receiver, no polling, no service of our own. Work happens after a press of the button and ends with it.
 - The app has no dependencies in the APK, and it stays that way: the tablet has 2 GB of memory and four slow cores.

@@ -12,7 +12,7 @@ Work order from the owner's AI Hub: F1 to F24 and the wishes W1 to W4 (traces of
 
 - Done: F1 to F24, each in the commit that names it. New files: `Ghosts` (F17), `Wipe` and `Browser` (F20, F21), tests `GhostsTest`, `WipeTest`, lab parts `ghosts`, `browsersbrave`,
   `browserskestrel`, `browserspages`. `app/build.gradle` and `docs/release-notes.md` are at 1.4.
-- **Exact next step**: read the lab (branches `lab-results-<run>-...`, run 46 and later), repair what is red, then merge into `claude/clipboard-swoop` and start the Release workflow there.
+- **Exact next step**: read the lab (branches `lab-results-<run>-...`: runs 47 and 48 have the browser parts and `ghosts`, 49 the rest and 1.4 against 1.3; green so far: all but what 47 to 49 repeat), repair what is red, then merge into `claude/clipboard-swoop` and start the Release workflow there.
 - **How to resume**: fetch the work branch, `git log 3c0ce45..`.
 - **Not tested on a device**: everything in 1.4. To be seen only on the tablet: that MediaTek's list of files behaves like Android's (`traces:` in the report), the pages of the Brave installed
   there (`history:` lines in the report name the step where it ended), and how long both take.

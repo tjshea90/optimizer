@@ -84,6 +84,7 @@ The research behind it, with sources: `docs/RESEARCH.md`.
    passwords and tabs are never ticked, so nobody is signed out and the browser's question about important sites never comes up. In Kestrel the button has to read exactly "Clear data"
    ("..., keep 2 sites" means that cookies would go), and its list "Stay signed in to these sites" is never read or pressed. Before every press the window in front has to be exactly
    that browser. Anything unknown, unreadable or too slow: nothing more is pressed, back to Optimized, the next app. The report names the step, never a word of what the browser showed.
+   A question of the browser's own (an update, say) is never answered: after 4 s the same. Back, Home and Stop end the cleanup there, as over Settings.
 
 ## What no app can reach
 

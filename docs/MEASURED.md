@@ -5,7 +5,7 @@ times faster than the tablet's. What happens carries over; seconds do not. Nothi
 
 | | On the emulator |
 | :- | :- |
-| Size of the app | 180 KB |
+| Size of the app | 202 KB (1.3: 180 KB) |
 | Cold start to the home screen drawn | about 1 s |
 | Memory, service on, app never opened, settled | 6 to 8 MB |
 | Memory, home screen open or just closed | 18 to 22 MB (an app with one bare screen: 23 MB) |

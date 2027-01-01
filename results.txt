@@ -1,0 +1,56 @@
+Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys | x86 | true | Physical size: 600x1024 | Physical density: 170 | 1.2 | 
+
+== swoopcostme
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      button at (300, 293)
+      cost-0-out-0: 0.9 s
+      cost-0-out-1: 0.6 s
+      cost-0-out-apps: 7.2 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-0-new-0: 0.8 s
+      cost-0-new-1: 0.6 s
+      cost-0-new-apps: 7.6 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-1-new-0: 0.9 s
+      cost-1-new-1: 0.5 s
+      cost-1-new-apps: 7.2 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-1-out-0: 0.9 s
+      cost-1-out-1: 0.6 s
+      cost-1-out-apps: 7.7 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-2-out-0: 0.9 s
+      cost-2-out-1: 0.6 s
+      cost-2-out-apps: 7.6 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-2-new-0: 0.8 s
+      cost-2-new-1: 0.6 s
+      cost-2-new-apps: 6.6 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-3-new-0: 0.9 s
+      cost-3-new-1: 0.5 s
+      cost-3-new-apps: 7.2 s
+      new Swoop: amed Install
+Success 0.7.0-alpha44
+      cost-3-out-0: 0.9 s
+      cost-3-out-1: 0.6 s
+      cost-3-out-apps: 6.9 s
+                                     out     new   (middle value; ms, and KB for memory)
+      opened                        1260    1317   [1141, 1198, 1199, 1217, 1223, 1226, 1247, 1251, 1260, 1260, 1280, 1283, 1308, 1406, 1485, 1579] [1149, 1220, 1224, 1234, 1243, 1245, 1262, 1313, 1317, 1337, 1350, 1381, 1410, 1429, 1583, 1672]
+      emptied                        412     408   [135, 145, 154, 176, 412, 440, 467, 471] [170, 201, 206, 252, 408, 422, 436, 439]
+      cleaned                       7178    6716   [6441, 6727, 7178, 7246] [6375, 6674, 6716, 7103]
+      an idle half minute             10       0   [0, 10] [0, 0]
+FAIL  opened: no more than before  1260 -> 1317
+PASS  emptied: no more than before  412 -> 408
+PASS  cleaned: no more than before  7178 -> 6716
+PASS  an idle half minute: no more than before  10 -> 0
+      (649 s)
+
+1 failed: ['opened: no more than before']

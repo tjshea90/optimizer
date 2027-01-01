@@ -592,10 +592,24 @@ final class Presser implements Runnable, Run.Listener {
         if (wipe != null && at < run.jobs.size()) {
             run.jobs.get(at).wiped = wipe.result;
             run.note("  history: ended at: " + wipe.step());
+            if (how == Run.LEFT) homeAgain();
         }
         run.noteWiped();
         Run.MAIN.post(() -> close(how));
         thread.quitSafely();
+    }
+
+    /**
+     * Home in the very milliseconds of a press: the press has brought the browser back up (see {@link #away}). A page of Settings goes with this app's task,
+     * a browser has a task of its own, so Home is pressed once more. Not when something else came up, and not while the home screen is on its way.
+     */
+    private void homeAgain() {
+        for (int i = 0; i < 10; i++) {
+            if (browser.look().front != Wipe.Sight.BROWSER || !away()) return;
+            SystemClock.sleep(50);
+        }
+        run.note("  history: Home again");
+        service.performGlobalAction(PressService.GLOBAL_ACTION_HOME);
     }
 
     private boolean closed;

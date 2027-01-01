@@ -1,9 +1,7 @@
 # A commit on a claude/... branch that changes this file starts the lab with these parts. Comma: same emulator. New line or space: another one.
 browserskestrel
 browsersbrave
-idle
-late,idle
-ghosts,idle
-swoopcostme
-look,swoopcostme
-# 51
+browsers
+leave
+clean
+# 52

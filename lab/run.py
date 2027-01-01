@@ -1141,6 +1141,22 @@ def erase(name):
     login('asleep', '/page5')
 
     # Home, Back and Stop in the middle.
+    # Home at many moments: one in a few falls into the very milliseconds of a press, which brings the browser back up.
+    for i in range(8):
+        visit_page(p, f'/page8?{i}')
+        sh('input keyevent HOME'); time.sleep(2)
+        choose(cache_not=[p], wipe=[name]); allow(); open_app(); button()
+        was = saved('last_at')
+        press()
+        until(lambda: p in front(), 30, .05)
+        time.sleep(.3 + .23 * i)
+        sh('input keyevent HOME')
+        until(lambda: saved('last_at') != was, 30, .3)
+        time.sleep(1.2)
+        r = saved('report', 'text')
+        say('      ' + ' | '.join(l.strip() for l in r.splitlines() if 'history' in l)[-300:])
+        check(f'{name}, home at moment {i}: the home screen stays', APP not in front() and p not in front(), front())
+
     for act in ('home', 'left open', 'back', 'stop') + (('back on its page',) if name == 'brave' else ()):
         if act != 'left open':
             visit_page(p, f'/page6?{act[:4]}')

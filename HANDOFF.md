@@ -7,7 +7,7 @@ Read `CLAUDE.md` first (the owner's request and every standing rule), then this,
 ## Version 1.4 (2027-01-01)
 
 Work order from the owner's AI Hub: F1 to F24 and his wishes W1 to W4 (word for word in `CLAUDE.md`). Made on `claude/aihub-optimizer-audit-kynvsn` from `claude/clipboard-swoop` at 3c0ce45, merged into and
-released from `claude/clipboard-swoop` (Release workflow by hand on that branch). `main`, the default branch, still holds 1.3: moving it needs the owner's yes.
+released from `claude/clipboard-swoop` (Release workflow by hand on that branch). `main`, the default branch, was fast-forwarded to it afterwards, with the owner's yes (2027-01-02).
 
 - **New for the owner**: names of files that are gone leave Android's list (`Ghosts`, `Tablet.forget`; rule 14 in `docs/DESIGN.md`); two switches, off from the start, that erase the history of Brave and
   Kestrel through their own pages with only "Browsing history" ticked (`Wipe`, `Browser`, `Presser.wiping`; rule 15); the caches of four file and video apps ticked from the start (`Keep.isClearedFromStart`).
@@ -20,7 +20,7 @@ released from `claude/clipboard-swoop` (Release workflow by hand on that branch)
 - **Left for later, needs more than this repository or a screen change**: choosing the important sites and clearing the other cookies (now no cookie is touched at all); a direct way into Kestrel (an intent there);
   a seventh line for the names in the settings; "None found" after a deletion that failed; saying on the screen that a search was cut short.
 - **Exact next step**: nothing is in progress. Wait for what the owner sees on the tablet.
-- **How to resume**: a new `claude/...` branch from `claude/clipboard-swoop` (or `main`, once it holds 1.4), then the files above.
+- **How to resume**: a new `claude/...` branch from `main`, then the files above.
 
 ## Where it stood with 1.3 (2026-12-31)
 

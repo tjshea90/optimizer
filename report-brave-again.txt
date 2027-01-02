@@ -1,0 +1,14 @@
+   0.00  Optimized 1.4, 2027-01-02 00:16:38
+   0.00  clipboard: Android nothing left, Swoop nothing left
+   0.00  who is in front: Android tells always
+   0.01  apps: com.brave.browser_nightly was not used since its history was erased
+   0.01  apps: 0 to visit, 1 asleep already, 3 caches empty already, 0 kept awake
+   0.01  traces: looked at 11 names, 0 of files that are gone, 8 ms
+   0.01  leftovers: looked at 11 entries in 1 ms
+   0.01  leftovers: found 0 files, 0 B; deleted 0, 0 B; by kind [0, 0, 0, 0, 0, 0]
+   0.01  big files: none found
+   0.02  apps: over, all visited
+   0.02  clipboard: Android nothing left, Swoop nothing left
+   0.02  over after 24 ms, freed 0 B
+   0.03  big apps you do not open: none found
+    

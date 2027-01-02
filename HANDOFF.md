@@ -4,19 +4,23 @@
 
 Read `CLAUDE.md` first (the owner's request and every standing rule), then this, then `docs/DESIGN.md`.
 
-## In progress: version 1.4 (started 2027-01-01)
+## Version 1.4 (2027-01-01)
 
-Work order from the owner's AI Hub: F1 to F24 and the wishes W1 to W4 (traces of deleted files; history of Brave and Kestrel erased with logins kept). Work branch
-`claude/aihub-optimizer-audit-kynvsn`, started from `claude/clipboard-swoop` at 3c0ce45. When the build and the tests pass: merge into `claude/clipboard-swoop`, release
-1.4 from there (Release workflow by hand on that branch), never from another one. Screens stay as they are, but for two switches (F19) and one working line (F20).
+Work order from the owner's AI Hub: F1 to F24 and his wishes W1 to W4 (word for word in `CLAUDE.md`). Made on `claude/aihub-optimizer-audit-kynvsn` from `claude/clipboard-swoop` at 3c0ce45, merged into and
+released from `claude/clipboard-swoop` (Release workflow by hand on that branch). `main`, the default branch, still holds 1.3: moving it needs the owner's yes.
 
-- Done: F1 to F24, each in the commit that names it. New files: `Ghosts` (F17), `Wipe` and `Browser` (F20, F21), tests `GhostsTest`, `WipeTest`, lab parts `ghosts`, `browsersbrave`,
-  `browserskestrel`, `browserspages`. `app/build.gradle` and `docs/release-notes.md` are at 1.4.
-- **Exact next step**: read lab run 55 (both browsers and `leave` on the final code; 1.4 is as fast as 1.3, run 52: opening 1238 and 864 ms against 1234 and 886), branches `lab-results-...`;
-  everything else is green. Then merge into `claude/clipboard-swoop` and start the Release workflow there.
-- **How to resume**: fetch the work branch, `git log 3c0ce45..`.
-- **Not tested on a device**: everything in 1.4. To be seen only on the tablet: that MediaTek's list of files behaves like Android's (`traces:` in the report), the pages of the Brave installed
-  there (`history:` lines in the report name the step where it ended), and how long both take.
+- **New for the owner**: names of files that are gone leave Android's list (`Ghosts`, `Tablet.forget`; rule 14 in `docs/DESIGN.md`); two switches, off from the start, that erase the history of Brave and
+  Kestrel through their own pages with only "Browsing history" ticked (`Wipe`, `Browser`, `Presser.wiping`; rule 15); the caches of four file and video apps ticked from the start (`Keep.isClearedFromStart`).
+- **Repairs**: F1 to F16, each in the commit that names it. Found in the lab and repaired on the way: a question of the browser's own held the cleanup for 20 s; Back on a browser's page did not stop; a browser
+  left open on its clearing page was not understood; Kestrel, just started, wrote its last page down again after the erase; Home in the milliseconds of a press left the browser in front.
+- **Tested**: unit tests, lint, the lab (runs 46 to 55; numbers in `docs/MEASURED.md`), 1.4 over 1.3 (`update`). Two checks of `leave` were red once in eight and nine rounds: a page of Settings still on
+  Android's list six seconds after Home (the home screen was in front), and a Back that Android lost between two pages (the known limit). That code is as in 1.3.
+- **Not tested on a device**: everything in 1.4. To be seen only on the tablet: that MediaTek's list of files behaves like Android's (`traces:` in the report), the pages of the Brave installed there (`history:`
+  lines in the report name the step where it ended), and how long both take.
+- **Left for later, needs more than this repository or a screen change**: choosing the important sites and clearing the other cookies (now no cookie is touched at all); a direct way into Kestrel (an intent there);
+  a seventh line for the names in the settings; "None found" after a deletion that failed; saying on the screen that a search was cut short.
+- **Exact next step**: nothing is in progress. Wait for what the owner sees on the tablet.
+- **How to resume**: a new `claude/...` branch from `claude/clipboard-swoop` (or `main`, once it holds 1.4), then the files above.
 
 ## Where it stood with 1.3 (2026-12-31)
 
@@ -54,7 +58,7 @@ newer (repo `tjshea90/Keyboard`, `research/R68-erase-copies.md`); with an older 
 **Tested**: the whole lab on the final code with Swoop as released (run 37; before it runs 30 to 36, whose red checks are each explained in `docs/CLIPBOARD.md` or `docs/REVIEW_1.2.md`), an independent review
 (`docs/REVIEW_1.2.md`: nothing serious, the small ones repaired), 1.2 over 1.1 (`update`), and against 1.1: as fast, nothing used at rest (`docs/MEASURED.md`). Not tested: the real tablet.
 
-**Exact next step**: nothing is in progress. Wait for what the owner sees on the tablet: what the report of 1.3 names and how long "looked at ... entries" took there; is Swoop's clipboard empty after a press, and does the box say "Emptied". Only there can be seen how much faster its own apps open, how long a cleanup takes, and whether
+**Open since 1.3**: wait for what the owner sees on the tablet: what the report of 1.3 names and how long "looked at ... entries" took there; is Swoop's clipboard empty after a press, and does the box say "Emptied". Only there can be seen how much faster its own apps open, how long a cleanup takes, and whether
 MediaTek's own Settings pages match. The report in the app (gear, "Last cleanup") has a "Share" button; it says what Settings showed when a step failed.
 
 **Decided by the owner (2026-12-29)**: this repository is public, with the signing key inside. Never put anything private in it.
